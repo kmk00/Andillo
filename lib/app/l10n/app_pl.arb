@@ -57,6 +57,10 @@
   "playerSpeed": "Prędkość",
   "playerAudioTrack": "Ścieżka audio",
   "playerSubtitlesOff": "Napisy wyłączone",
+  "playerOpenSubtitles": "Otwórz napisy",
+  "playerNextSubtitles": "Następne napisy",
+  "playerSubtitlesEarlier": "Napisy wcześniej",
+  "playerSubtitlesLater": "Napisy później",
   "playerDiagnostics": "Diagnostyka",
   "playerNoAudioTracks": "Brak ścieżek audio",
   "playerError": "Błąd odtwarzania"

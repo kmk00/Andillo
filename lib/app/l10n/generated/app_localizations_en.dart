@@ -139,6 +139,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get playerSubtitlesOff => 'Subtitles off';
 
   @override
+  String get playerOpenSubtitles => 'Open subtitles';
+
+  @override
+  String get playerNextSubtitles => 'Next subtitles';
+
+  @override
+  String get playerSubtitlesEarlier => 'Subtitles earlier';
+
+  @override
+  String get playerSubtitlesLater => 'Subtitles later';
+
+  @override
   String get playerDiagnostics => 'Diagnostics';
 
   @override

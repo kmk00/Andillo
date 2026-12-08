@@ -311,6 +311,30 @@ abstract class AppLocalizations {
   /// **'Subtitles off'**
   String get playerSubtitlesOff;
 
+  /// Open an external subtitle file
+  ///
+  /// In en, this message translates to:
+  /// **'Open subtitles'**
+  String get playerOpenSubtitles;
+
+  /// Lookahead panel title
+  ///
+  /// In en, this message translates to:
+  /// **'Next subtitles'**
+  String get playerNextSubtitles;
+
+  /// Shift subtitles earlier button
+  ///
+  /// In en, this message translates to:
+  /// **'Subtitles earlier'**
+  String get playerSubtitlesEarlier;
+
+  /// Shift subtitles later button
+  ///
+  /// In en, this message translates to:
+  /// **'Subtitles later'**
+  String get playerSubtitlesLater;
+
   /// Diagnostics section title
   ///
   /// In en, this message translates to:

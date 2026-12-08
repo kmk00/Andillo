@@ -159,6 +159,22 @@
   "@playerSubtitlesOff": {
     "description": "Subtitle state for the spike"
   },
+  "playerOpenSubtitles": "Open subtitles",
+  "@playerOpenSubtitles": {
+    "description": "Open an external subtitle file"
+  },
+  "playerNextSubtitles": "Next subtitles",
+  "@playerNextSubtitles": {
+    "description": "Lookahead panel title"
+  },
+  "playerSubtitlesEarlier": "Subtitles earlier",
+  "@playerSubtitlesEarlier": {
+    "description": "Shift subtitles earlier button"
+  },
+  "playerSubtitlesLater": "Subtitles later",
+  "@playerSubtitlesLater": {
+    "description": "Shift subtitles later button"
+  },
   "playerDiagnostics": "Diagnostics",
   "@playerDiagnostics": {
     "description": "Diagnostics section title"

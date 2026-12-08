@@ -3,9 +3,10 @@
 Lokalna aplikacja do immersyjnej nauki japońskiego: odtwarzacz anime z napisami,
 słownik na hover, mining kart i powtórki SRS.
 
-> **Status:** P0.5 — scaffold, motyw krokodyla, EN/PL, routing, SQLite/settings
-> i spike playera (HEVC 10-bit). Pełny plan techniczny i implementacyjny znajduje
-> się w lokalnym katalogu `.docs/` (celowo poza GitHubem).
+> **Status:** P0.6 — scaffold, motyw krokodyla, EN/PL, routing, SQLite/settings,
+> spike playera (HEVC 10-bit) i napisów (ASS/SRT/VTT + sync). Pełny plan
+> techniczny i implementacyjny znajduje się w lokalnym katalogu `.docs/`
+> (celowo poza GitHubem).
 
 ## Wymagania
 
@@ -50,10 +51,13 @@ Spike playera (P0.5):
 ```bash
 tool/make_spike_sample.sh
 ANDILLO_SPIKE_VIDEO="$PWD/test/fixtures/generated/sample_hevc_10bit.mkv" \
+ANDILLO_SPIKE_SUBTITLE="$PWD/test/fixtures/subtitles/spike.ass" \
   flutter run -d linux
 ```
 
-`media_kit` jest z forka `Predidit/media-kit` (bundlowany libmpv). Szczegóły i znane ograniczenia: `.docs/12-implementation-plan.md` (P0.5).
+`media_kit` jest z forka `Predidit/media-kit` (bundlowany libmpv). Napisy parsuje
+własny `AssParser`/`SrtParser`; overlay i offset są w spike playerze. Szczegóły i
+znane ograniczenia: `.docs/12-implementation-plan.md` (P0.5–P0.6).
 
 ## Struktura
 

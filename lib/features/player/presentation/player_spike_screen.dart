@@ -3,6 +3,10 @@ import 'dart:io';
 
 import 'package:andillo/app/l10n/generated/app_localizations.dart';
 import 'package:andillo/app/theme/theme_extensions.dart';
+import 'package:andillo/core/playback/playback_clock.dart';
+import 'package:andillo/core/subtitles/models.dart';
+import 'package:andillo/core/subtitles/subtitle_loader.dart';
+import 'package:andillo/core/subtitles/subtitle_timeline.dart';
 import 'package:file_selector/file_selector.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:media_kit/media_kit.dart';
@@ -19,7 +23,9 @@ class PlayerSpikeScreen extends StatefulWidget {
 class _PlayerSpikeScreenState extends State<PlayerSpikeScreen> {
   late final Player _player;
   late final VideoController _videoController;
+  late final PlaybackClock _clock;
   final _subscriptions = <StreamSubscription<dynamic>>[];
+  Timer? _subtitleTimer;
 
   Tracks _tracks = const Tracks();
   String? _selectedAudioId;
@@ -36,6 +42,12 @@ class _PlayerSpikeScreenState extends State<PlayerSpikeScreen> {
   String? _videoCodec;
   String? _audioCodec;
   VideoParams? _videoParams;
+  SubtitleTimeline? _timeline;
+  String? _subtitlePath;
+  SubtitleLine? _activeSubtitle;
+  List<SubtitleLine> _upcoming = const [];
+  int _subtitleOffsetMs = 0;
+  String _subtitleKey = '';
 
   List<AudioTrack> get _audioTracks => _tracks.audio
       .where((track) => track.id != 'auto' && track.id != 'no')
@@ -47,12 +59,21 @@ class _PlayerSpikeScreenState extends State<PlayerSpikeScreen> {
     MediaKit.ensureInitialized();
     _player = Player();
     _videoController = VideoController(_player);
+    _clock = PlaybackClock();
     _bindStreams();
+    _subtitleTimer = Timer.periodic(
+      const Duration(milliseconds: 50),
+      (_) => _updateSubtitle(),
+    );
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final autoOpen = Platform.environment['ANDILLO_SPIKE_VIDEO'];
       if (autoOpen != null && autoOpen.isNotEmpty) {
         unawaited(_openPath(autoOpen));
+      }
+      final autoSubtitle = Platform.environment['ANDILLO_SPIKE_SUBTITLE'];
+      if (autoSubtitle != null && autoSubtitle.isNotEmpty) {
+        unawaited(_loadSubtitles(autoSubtitle));
       }
     });
   }
@@ -61,6 +82,7 @@ class _PlayerSpikeScreenState extends State<PlayerSpikeScreen> {
     _subscriptions
       ..add(
         _player.stream.playing.listen((playing) {
+          _clock.setPlaying(playing);
           if (mounted) {
             setState(() => _playing = playing);
           }
@@ -68,6 +90,7 @@ class _PlayerSpikeScreenState extends State<PlayerSpikeScreen> {
       )
       ..add(
         _player.stream.position.listen((position) {
+          _clock.onPosition(position);
           if (mounted) {
             setState(() => _position = position);
           }
@@ -96,6 +119,7 @@ class _PlayerSpikeScreenState extends State<PlayerSpikeScreen> {
       )
       ..add(
         _player.stream.rate.listen((rate) {
+          _clock.setRate(rate);
           if (mounted) {
             setState(() => _rate = rate);
           }
@@ -155,6 +179,68 @@ class _PlayerSpikeScreenState extends State<PlayerSpikeScreen> {
     }
   }
 
+  Future<void> _pickSubtitle() async {
+    const typeGroup = XTypeGroup(
+      label: 'Subtitles',
+      extensions: ['ass', 'ssa', 'srt', 'vtt'],
+    );
+    final file = await openFile(acceptedTypeGroups: [typeGroup]);
+    if (file != null) {
+      await _loadSubtitles(file.path);
+    }
+  }
+
+  Future<void> _loadSubtitles(String path) async {
+    try {
+      final document = await SubtitleLoader.load(path);
+      if (!mounted) {
+        return;
+      }
+      setState(() {
+        _timeline = SubtitleTimeline(document.lines);
+        _subtitlePath = path;
+        _activeSubtitle = null;
+        _upcoming = const [];
+        _subtitleKey = '';
+        _error = null;
+      });
+      _updateSubtitle();
+    } on Object catch (error) {
+      if (mounted) {
+        setState(() => _error = error.toString());
+      }
+    }
+  }
+
+  void _updateSubtitle() {
+    final timeline = _timeline;
+    if (!mounted || timeline == null) {
+      return;
+    }
+    final positionMs = _clock.position.inMilliseconds + _subtitleOffsetMs;
+    final active = timeline.activeAt(positionMs);
+    final upcoming = timeline.upcomingAt(positionMs);
+    final key =
+        '${active?.index ?? -1}|'
+        '${upcoming.map((line) => line.index).join(',')}';
+    if (key == _subtitleKey) {
+      return;
+    }
+    setState(() {
+      _activeSubtitle = active;
+      _upcoming = upcoming;
+      _subtitleKey = key;
+    });
+  }
+
+  void _changeSubtitleOffset(int deltaMs) {
+    setState(() {
+      _subtitleOffsetMs += deltaMs;
+      _subtitleKey = '';
+    });
+    _updateSubtitle();
+  }
+
   Future<void> _openPath(String path) async {
     if (_loading) {
       return;
@@ -177,6 +263,7 @@ class _PlayerSpikeScreenState extends State<PlayerSpikeScreen> {
         await platform.setProperty('hwdec', hwdec);
       }
       await _player.open(Media(Uri.file(path).toString()));
+      _clock.onSeek(Duration.zero);
       await _player.setSubtitleTrack(SubtitleTrack.no());
       if (platform is NativePlayer) {
         await platform.setProperty('sub-auto', 'no');
@@ -226,7 +313,12 @@ class _PlayerSpikeScreenState extends State<PlayerSpikeScreen> {
     final clamped = max <= 0
         ? target
         : Duration(milliseconds: target.inMilliseconds.clamp(0, max));
-    await _player.seek(clamped);
+    await _seekTo(clamped);
+  }
+
+  Future<void> _seekTo(Duration target) async {
+    _clock.onSeek(target);
+    await _player.seek(target);
   }
 
   Future<void> _selectAudio(String? id) async {
@@ -253,6 +345,7 @@ class _PlayerSpikeScreenState extends State<PlayerSpikeScreen> {
 
   @override
   void dispose() {
+    _subtitleTimer?.cancel();
     for (final subscription in _subscriptions) {
       unawaited(subscription.cancel());
     }
@@ -269,6 +362,11 @@ class _PlayerSpikeScreenState extends State<PlayerSpikeScreen> {
       appBar: AppBar(
         title: Text(l10n.playerSpikeTitle),
         actions: [
+          IconButton(
+            tooltip: l10n.playerOpenSubtitles,
+            onPressed: _pickSubtitle,
+            icon: const Icon(Icons.subtitles_outlined),
+          ),
           IconButton(
             tooltip: l10n.playerOpenVideo,
             onPressed: _pickVideo,
@@ -298,6 +396,36 @@ class _PlayerSpikeScreenState extends State<PlayerSpikeScreen> {
                       Video(controller: _videoController, controls: null),
                       if (_loading || _buffering)
                         const Center(child: CircularProgressIndicator()),
+                      if (_subtitlePath != null)
+                        Positioned(
+                          top: 12,
+                          left: 12,
+                          child: _SubtitleToolbar(
+                            fileName: p.basename(_subtitlePath!),
+                            offsetMs: _subtitleOffsetMs,
+                            onOpen: _pickSubtitle,
+                            onEarlier: () => _changeSubtitleOffset(-100),
+                            onLater: () => _changeSubtitleOffset(100),
+                            l10n: l10n,
+                          ),
+                        ),
+                      if (_upcoming.isNotEmpty)
+                        Positioned(
+                          top: 12,
+                          right: 12,
+                          width: 280,
+                          child: _UpcomingSubtitles(
+                            lines: _upcoming,
+                            title: l10n.playerNextSubtitles,
+                          ),
+                        ),
+                      if (_activeSubtitle != null)
+                        Positioned(
+                          left: 16,
+                          right: 16,
+                          bottom: 16,
+                          child: _SubtitleOverlay(line: _activeSubtitle!),
+                        ),
                     ],
                   ),
           ),
@@ -322,8 +450,7 @@ class _PlayerSpikeScreenState extends State<PlayerSpikeScreen> {
               onOpen: _pickVideo,
               onTogglePlay: _togglePlay,
               onSeekBy: _seekBy,
-              onSeek: (value) =>
-                  _player.seek(Duration(milliseconds: value.round())),
+              onSeek: (value) => _seekTo(Duration(milliseconds: value.round())),
               onVolumeChanged: (value) => _player.setVolume(value),
               onRateChanged: (value) => _player.setRate(value),
               onAudioChanged: _selectAudio,
@@ -341,6 +468,176 @@ extension on Iterable<AudioTrack> {
   AudioTrack? get firstOrNull {
     final iterator = this.iterator;
     return iterator.moveNext() ? iterator.current : null;
+  }
+}
+
+class _SubtitleToolbar extends StatelessWidget {
+  const _SubtitleToolbar({
+    required this.fileName,
+    required this.offsetMs,
+    required this.onOpen,
+    required this.onEarlier,
+    required this.onLater,
+    required this.l10n,
+  });
+
+  final String fileName;
+  final int offsetMs;
+  final VoidCallback onOpen;
+  final VoidCallback onEarlier;
+  final VoidCallback onLater;
+  final AppLocalizations l10n;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.andillo;
+    final theme = Theme.of(context);
+    final offsetLabel = offsetMs > 0 ? '+$offsetMs ms' : '$offsetMs ms';
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+      decoration: BoxDecoration(
+        color: Colors.black.withValues(alpha: 0.62),
+        borderRadius: BorderRadius.circular(AndilloRadii.pill),
+        border: Border.all(color: colors.primary.withValues(alpha: 0.35)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          IconButton(
+            tooltip: l10n.playerOpenSubtitles,
+            onPressed: onOpen,
+            icon: const Icon(Icons.subtitles_outlined, size: 18),
+            color: colors.primarySoft,
+            visualDensity: VisualDensity.compact,
+            constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
+            padding: EdgeInsets.zero,
+          ),
+          IconButton(
+            tooltip: l10n.playerSubtitlesEarlier,
+            onPressed: onEarlier,
+            icon: const Icon(Icons.remove, size: 16),
+            color: colors.primarySoft,
+            visualDensity: VisualDensity.compact,
+            constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
+            padding: EdgeInsets.zero,
+          ),
+          Text(
+            offsetLabel,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: colors.primarySoft,
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
+          ),
+          IconButton(
+            tooltip: l10n.playerSubtitlesLater,
+            onPressed: onLater,
+            icon: const Icon(Icons.add, size: 16),
+            color: colors.primarySoft,
+            visualDensity: VisualDensity.compact,
+            constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
+            padding: EdgeInsets.zero,
+          ),
+          Container(
+            width: 1,
+            height: 16,
+            margin: const EdgeInsets.symmetric(horizontal: 6),
+            color: colors.primary.withValues(alpha: 0.3),
+          ),
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 180),
+            child: Text(
+              fileName,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: colors.textMuted,
+              ),
+            ),
+          ),
+          const SizedBox(width: 6),
+        ],
+      ),
+    );
+  }
+}
+
+class _UpcomingSubtitles extends StatelessWidget {
+  const _UpcomingSubtitles({required this.lines, required this.title});
+
+  final List<SubtitleLine> lines;
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.andillo;
+    final theme = Theme.of(context);
+
+    return Container(
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        color: Colors.black.withValues(alpha: 0.58),
+        borderRadius: BorderRadius.circular(AndilloRadii.md),
+        border: Border.all(color: colors.primary.withValues(alpha: 0.25)),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: theme.textTheme.labelSmall?.copyWith(
+              color: colors.primary,
+              letterSpacing: 0.4,
+            ),
+          ),
+          const SizedBox(height: 6),
+          for (final line in lines)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 4),
+              child: Text(
+                line.text,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  fontFamily: 'NotoSansJP',
+                  fontSize: 12,
+                  height: 1.3,
+                  color: Color(0xFFD8FFE0),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _SubtitleOverlay extends StatelessWidget {
+  const _SubtitleOverlay({required this.line});
+
+  final SubtitleLine line;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+      decoration: BoxDecoration(
+        color: Colors.black.withValues(alpha: 0.62),
+        borderRadius: BorderRadius.circular(AndilloRadii.md),
+      ),
+      child: Text(
+        line.text,
+        textAlign: TextAlign.center,
+        style: const TextStyle(
+          fontFamily: 'NotoSansJP',
+          fontSize: 30,
+          height: 1.25,
+          color: Colors.white,
+          shadows: [Shadow(blurRadius: 6)],
+        ),
+      ),
+    );
   }
 }
 

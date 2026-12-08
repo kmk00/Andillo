@@ -143,6 +143,18 @@ class AppLocalizationsPl extends AppLocalizations {
   String get playerSubtitlesOff => 'Napisy wyłączone';
 
   @override
+  String get playerOpenSubtitles => 'Otwórz napisy';
+
+  @override
+  String get playerNextSubtitles => 'Następne napisy';
+
+  @override
+  String get playerSubtitlesEarlier => 'Napisy wcześniej';
+
+  @override
+  String get playerSubtitlesLater => 'Napisy później';
+
+  @override
   String get playerDiagnostics => 'Diagnostyka';
 
   @override
