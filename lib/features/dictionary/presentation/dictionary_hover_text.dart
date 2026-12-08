@@ -39,7 +39,8 @@ class DictionaryHoverText extends ConsumerStatefulWidget {
   final ValueChanged<DictionaryMatch>? onAskAi;
   final String? highlightExpression;
 
-  /// When false, moving the mouse over a token does not open the popup.
+  /// When false, hovering, tapping, or Shift-hovering a token does not open
+  /// the popup.
   final bool hoverEnabled;
 
   /// When true, the user must hold Shift while hovering to open the popup.
@@ -206,6 +207,9 @@ class _DictionaryHoverTextState extends ConsumerState<DictionaryHoverText> {
   }
 
   void _onTokenTap(AnnotatedToken token, BuildContext tokenContext) {
+    if (!widget.hoverEnabled) {
+      return;
+    }
     final match = token.match;
     if (match == null) {
       return;

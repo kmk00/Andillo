@@ -10,6 +10,7 @@ import 'package:andillo/core/dictionary/dictionary_service.dart';
 import 'package:andillo/core/media/media_repository.dart';
 import 'package:andillo/core/media/media_store.dart';
 import 'package:andillo/core/settings/settings_repository.dart';
+import 'package:andillo/features/dictionary/presentation/dictionary_hover_text.dart';
 import 'package:andillo/features/mining/data/mining_repository.dart';
 import 'package:andillo/features/mining/domain/mining_models.dart';
 import 'package:andillo/features/review/presentation/card_preview_screen.dart';
@@ -146,12 +147,24 @@ void main() {
     expect(find.textContaining('映画', findRichText: true), findsWidgets);
     expect(find.text('Show answer'), findsOneWidget);
     expect(find.textContaining('movie', findRichText: true), findsNothing);
+    expect(
+      tester
+          .widget<DictionaryHoverText>(find.byType(DictionaryHoverText))
+          .hoverEnabled,
+      isFalse,
+    );
 
     await tester.tap(find.text('Show answer'));
     await tester.pumpAndSettle();
     expect(find.textContaining('movie', findRichText: true), findsWidgets);
     expect(find.textContaining('film', findRichText: true), findsWidgets);
     expect(find.text('Good'), findsOneWidget);
+    expect(
+      tester
+          .widget<DictionaryHoverText>(find.byType(DictionaryHoverText))
+          .hoverEnabled,
+      isTrue,
+    );
 
     await tester.tap(find.text('Good'));
     await tester.pumpAndSettle();

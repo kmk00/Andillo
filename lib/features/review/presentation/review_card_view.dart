@@ -146,6 +146,7 @@ class ReviewCardView extends StatelessWidget {
                     ? note.sentence.replaceFirst(note.expression, '［…］')
                     : note.sentence,
                 textAlign: TextAlign.center,
+                hoverEnabled: revealed,
                 highlightExpression:
                     isCloze || cardType == CardType.wordRecognition
                     ? null

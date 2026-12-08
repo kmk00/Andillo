@@ -160,6 +160,32 @@ void main() {
     expect(find.text('Kanji'), findsOneWidget);
   });
 
+  testWidgets('tapping a token respects hoverEnabled gating', (tester) async {
+    useDesktopSurface(tester);
+    final service = (await tester.runAsync(importAndLoad))!;
+
+    await tester.pumpWidget(
+      wrap(
+        const Scaffold(
+          body: Center(
+            child: DictionaryHoverText(
+              text: '映画',
+              style: TextStyle(fontSize: 28),
+              hoverEnabled: false,
+            ),
+          ),
+        ),
+        service: service,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('映画'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Mini Test Dictionary'), findsNothing);
+  });
+
   testWidgets('paused Shift+hover gating opens the popup', (tester) async {
     useDesktopSurface(tester);
     final service = (await tester.runAsync(importAndLoad))!;
