@@ -129,7 +129,6 @@ class _HomePanelContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.andillo;
-    final theme = Theme.of(context);
 
     final immerseCard = _ActionCard(
       title: l10n.homeImmerseTitle,
@@ -183,11 +182,7 @@ class _HomePanelContent extends StatelessWidget {
         if (compact) ...[
           cards,
           const SizedBox(height: AndilloSpacing.md),
-          Text(
-            l10n.homeFooter,
-            textAlign: TextAlign.center,
-            style: theme.textTheme.bodySmall?.copyWith(color: colors.textFaint),
-          ),
+          _HomeFooter(l10n: l10n),
         ] else
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -198,13 +193,7 @@ class _HomePanelContent extends StatelessWidget {
                   children: [
                     cards,
                     const SizedBox(height: AndilloSpacing.md),
-                    Text(
-                      l10n.homeFooter,
-                      textAlign: TextAlign.center,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: colors.textFaint,
-                      ),
-                    ),
+                    _HomeFooter(l10n: l10n),
                   ],
                 ),
               ),
@@ -215,6 +204,40 @@ class _HomePanelContent extends StatelessWidget {
               ),
             ],
           ),
+      ],
+    );
+  }
+}
+
+class _HomeFooter extends StatelessWidget {
+  const _HomeFooter({required this.l10n});
+
+  final AppLocalizations l10n;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.andillo;
+    final theme = Theme.of(context);
+
+    return Wrap(
+      alignment: WrapAlignment.center,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: AndilloSpacing.sm,
+      children: [
+        Text(
+          l10n.homeFooter,
+          style: theme.textTheme.bodySmall?.copyWith(color: colors.textFaint),
+        ),
+        TextButton.icon(
+          onPressed: () => context.push('/player/spike'),
+          icon: const Icon(Icons.movie_outlined, size: 16),
+          label: Text(l10n.playerSpikeLabel),
+          style: TextButton.styleFrom(
+            foregroundColor: colors.primary,
+            textStyle: theme.textTheme.bodySmall,
+            visualDensity: VisualDensity.compact,
+          ),
+        ),
       ],
     );
   }

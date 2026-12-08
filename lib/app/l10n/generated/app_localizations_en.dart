@@ -97,4 +97,53 @@ class AppLocalizationsEn extends AppLocalizations {
   String playerEpisodeLabel(String id) {
     return 'Episode $id';
   }
+
+  @override
+  String get playerSpikeTitle => 'Player spike';
+
+  @override
+  String get playerSpikeLabel => 'Player spike';
+
+  @override
+  String get playerOpenVideo => 'Open video';
+
+  @override
+  String get playerNoVideoTitle => 'No video loaded';
+
+  @override
+  String get playerNoVideoBody =>
+      'Pick a local MKV/MP4 to test media_kit playback, audio tracks and hwdec.';
+
+  @override
+  String get playerPlay => 'Play';
+
+  @override
+  String get playerPause => 'Pause';
+
+  @override
+  String get playerBack10 => 'Back 10s';
+
+  @override
+  String get playerForward10 => 'Forward 10s';
+
+  @override
+  String get playerVolume => 'Volume';
+
+  @override
+  String get playerSpeed => 'Speed';
+
+  @override
+  String get playerAudioTrack => 'Audio track';
+
+  @override
+  String get playerSubtitlesOff => 'Subtitles off';
+
+  @override
+  String get playerDiagnostics => 'Diagnostics';
+
+  @override
+  String get playerNoAudioTracks => 'No audio tracks';
+
+  @override
+  String get playerError => 'Playback error';
 }

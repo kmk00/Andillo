@@ -232,6 +232,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Episode {id}'**
   String playerEpisodeLabel(String id);
+
+  /// Debug player screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Player spike'**
+  String get playerSpikeTitle;
+
+  /// Home shortcut to the debug player
+  ///
+  /// In en, this message translates to:
+  /// **'Player spike'**
+  String get playerSpikeLabel;
+
+  /// Open a local video file
+  ///
+  /// In en, this message translates to:
+  /// **'Open video'**
+  String get playerOpenVideo;
+
+  /// Empty player title
+  ///
+  /// In en, this message translates to:
+  /// **'No video loaded'**
+  String get playerNoVideoTitle;
+
+  /// Empty player instructions
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a local MKV/MP4 to test media_kit playback, audio tracks and hwdec.'**
+  String get playerNoVideoBody;
+
+  /// Play button
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get playerPlay;
+
+  /// Pause button
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get playerPause;
+
+  /// Seek backwards button
+  ///
+  /// In en, this message translates to:
+  /// **'Back 10s'**
+  String get playerBack10;
+
+  /// Seek forwards button
+  ///
+  /// In en, this message translates to:
+  /// **'Forward 10s'**
+  String get playerForward10;
+
+  /// Volume label
+  ///
+  /// In en, this message translates to:
+  /// **'Volume'**
+  String get playerVolume;
+
+  /// Playback speed label
+  ///
+  /// In en, this message translates to:
+  /// **'Speed'**
+  String get playerSpeed;
+
+  /// Audio track selector label
+  ///
+  /// In en, this message translates to:
+  /// **'Audio track'**
+  String get playerAudioTrack;
+
+  /// Subtitle state for the spike
+  ///
+  /// In en, this message translates to:
+  /// **'Subtitles off'**
+  String get playerSubtitlesOff;
+
+  /// Diagnostics section title
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnostics'**
+  String get playerDiagnostics;
+
+  /// Shown when the file has no selectable audio tracks
+  ///
+  /// In en, this message translates to:
+  /// **'No audio tracks'**
+  String get playerNoAudioTracks;
+
+  /// Playback error title
+  ///
+  /// In en, this message translates to:
+  /// **'Playback error'**
+  String get playerError;
 }
 
 class _AppLocalizationsDelegate

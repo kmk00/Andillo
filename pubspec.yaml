@@ -28,9 +28,16 @@ dependencies:
   logging: ^1.3.0
   markdown_widget: ^2.3.2+8
   material_ui: ^1.13.0
-  media_kit: ^1.2.6
-  media_kit_libs_video: ^1.0.7
-  media_kit_video: ^2.0.1
+  media_kit:
+    git:
+      url: https://github.com/Predidit/media-kit.git
+      ref: 7b5dd6cd72cf7f98def6ad8a71f67f9817b296be
+      path: media_kit
+  media_kit_video:
+    git:
+      url: https://github.com/Predidit/media-kit.git
+      ref: 7b5dd6cd72cf7f98def6ad8a71f67f9817b296be
+      path: media_kit_video
   path: ^1.9.1
   path_provider: ^2.1.6
   riverpod_annotation: ^4.0.8
@@ -48,6 +55,12 @@ dev_dependencies:
   mocktail: ^1.0.5
   riverpod_generator: ^4.0.10
   very_good_analysis: ^11.1.0
+
+dependency_overrides:
+  # Predidit/media-kit pins wakelock_plus 1.3.3 (win32 5.x), while
+  # flutter_secure_storage 11 needs win32 6.x. The APIs used by media_kit_video
+  # are compatible with the newer wakelock_plus.
+  wakelock_plus: ^1.8.2
 
 flutter:
   generate: true

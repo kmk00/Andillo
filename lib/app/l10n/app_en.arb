@@ -106,5 +106,69 @@
         "type": "String"
       }
     }
+  },
+  "playerSpikeTitle": "Player spike",
+  "@playerSpikeTitle": {
+    "description": "Debug player screen title"
+  },
+  "playerSpikeLabel": "Player spike",
+  "@playerSpikeLabel": {
+    "description": "Home shortcut to the debug player"
+  },
+  "playerOpenVideo": "Open video",
+  "@playerOpenVideo": {
+    "description": "Open a local video file"
+  },
+  "playerNoVideoTitle": "No video loaded",
+  "@playerNoVideoTitle": {
+    "description": "Empty player title"
+  },
+  "playerNoVideoBody": "Pick a local MKV/MP4 to test media_kit playback, audio tracks and hwdec.",
+  "@playerNoVideoBody": {
+    "description": "Empty player instructions"
+  },
+  "playerPlay": "Play",
+  "@playerPlay": {
+    "description": "Play button"
+  },
+  "playerPause": "Pause",
+  "@playerPause": {
+    "description": "Pause button"
+  },
+  "playerBack10": "Back 10s",
+  "@playerBack10": {
+    "description": "Seek backwards button"
+  },
+  "playerForward10": "Forward 10s",
+  "@playerForward10": {
+    "description": "Seek forwards button"
+  },
+  "playerVolume": "Volume",
+  "@playerVolume": {
+    "description": "Volume label"
+  },
+  "playerSpeed": "Speed",
+  "@playerSpeed": {
+    "description": "Playback speed label"
+  },
+  "playerAudioTrack": "Audio track",
+  "@playerAudioTrack": {
+    "description": "Audio track selector label"
+  },
+  "playerSubtitlesOff": "Subtitles off",
+  "@playerSubtitlesOff": {
+    "description": "Subtitle state for the spike"
+  },
+  "playerDiagnostics": "Diagnostics",
+  "@playerDiagnostics": {
+    "description": "Diagnostics section title"
+  },
+  "playerNoAudioTracks": "No audio tracks",
+  "@playerNoAudioTracks": {
+    "description": "Shown when the file has no selectable audio tracks"
+  },
+  "playerError": "Playback error",
+  "@playerError": {
+    "description": "Playback error title"
   }
 }

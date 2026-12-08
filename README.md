@@ -3,9 +3,9 @@
 Lokalna aplikacja do immersyjnej nauki japońskiego: odtwarzacz anime z napisami,
 słownik na hover, mining kart i powtórki SRS.
 
-> **Status:** P0.3b — scaffold, motyw krokodyla, fonty, EN/PL i routing.
-> Pełny plan techniczny i implementacyjny znajduje się w lokalnym katalogu
-> `.docs/` (celowo poza GitHubem).
+> **Status:** P0.5 — scaffold, motyw krokodyla, EN/PL, routing, SQLite/settings
+> i spike playera (HEVC 10-bit). Pełny plan techniczny i implementacyjny znajduje
+> się w lokalnym katalogu `.docs/` (celowo poza GitHubem).
 
 ## Wymagania
 
@@ -14,6 +14,10 @@ słownik na hover, mining kart i powtórki SRS.
 - **Linux:** clang, cmake, ninja, pkg-config, GTK 3, libmpv, libepoxy, libsecret,
   ffmpeg.
 - **Windows (później):** Visual Studio Build Tools; bundle `libmpv` + `ffmpeg`.
+
+> **P0.5:** używamy forka `Predidit/media-kit`, który **bundluje libmpv/FFmpeg**
+> przez build hooki. Systemowy libmpv nie jest wymagany w runtime, ale przydaje
+> się do diagnostyki (`mpv --version`).
 
 Na CachyOS/Arch:
 
@@ -40,6 +44,16 @@ dart format .
 flutter analyze
 flutter test
 ```
+
+Spike playera (P0.5):
+
+```bash
+tool/make_spike_sample.sh
+ANDILLO_SPIKE_VIDEO="$PWD/test/fixtures/generated/sample_hevc_10bit.mkv" \
+  flutter run -d linux
+```
+
+`media_kit` jest z forka `Predidit/media-kit` (bundlowany libmpv). Szczegóły i znane ograniczenia: `.docs/12-implementation-plan.md` (P0.5).
 
 ## Struktura
 

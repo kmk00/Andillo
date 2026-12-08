@@ -43,5 +43,21 @@
         "type": "String"
       }
     }
-  }
+  },
+  "playerSpikeTitle": "Test odtwarzacza",
+  "playerSpikeLabel": "Test odtwarzacza",
+  "playerOpenVideo": "Otwórz wideo",
+  "playerNoVideoTitle": "Brak wideo",
+  "playerNoVideoBody": "Wybierz lokalny MKV/MP4, aby przetestować media_kit, ścieżki audio i hwdec.",
+  "playerPlay": "Odtwórz",
+  "playerPause": "Pauza",
+  "playerBack10": "Cofnij 10 s",
+  "playerForward10": "Przewiń 10 s",
+  "playerVolume": "Głośność",
+  "playerSpeed": "Prędkość",
+  "playerAudioTrack": "Ścieżka audio",
+  "playerSubtitlesOff": "Napisy wyłączone",
+  "playerDiagnostics": "Diagnostyka",
+  "playerNoAudioTracks": "Brak ścieżek audio",
+  "playerError": "Błąd odtwarzania"
 }

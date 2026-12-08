@@ -101,4 +101,53 @@ class AppLocalizationsPl extends AppLocalizations {
   String playerEpisodeLabel(String id) {
     return 'Odcinek $id';
   }
+
+  @override
+  String get playerSpikeTitle => 'Test odtwarzacza';
+
+  @override
+  String get playerSpikeLabel => 'Test odtwarzacza';
+
+  @override
+  String get playerOpenVideo => 'Otwórz wideo';
+
+  @override
+  String get playerNoVideoTitle => 'Brak wideo';
+
+  @override
+  String get playerNoVideoBody =>
+      'Wybierz lokalny MKV/MP4, aby przetestować media_kit, ścieżki audio i hwdec.';
+
+  @override
+  String get playerPlay => 'Odtwórz';
+
+  @override
+  String get playerPause => 'Pauza';
+
+  @override
+  String get playerBack10 => 'Cofnij 10 s';
+
+  @override
+  String get playerForward10 => 'Przewiń 10 s';
+
+  @override
+  String get playerVolume => 'Głośność';
+
+  @override
+  String get playerSpeed => 'Prędkość';
+
+  @override
+  String get playerAudioTrack => 'Ścieżka audio';
+
+  @override
+  String get playerSubtitlesOff => 'Napisy wyłączone';
+
+  @override
+  String get playerDiagnostics => 'Diagnostyka';
+
+  @override
+  String get playerNoAudioTracks => 'Brak ścieżek audio';
+
+  @override
+  String get playerError => 'Błąd odtwarzania';
 }
