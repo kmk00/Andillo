@@ -16,6 +16,7 @@ import 'package:andillo/features/review/presentation/card_preview_screen.dart';
 import 'package:andillo/features/review/presentation/review_screen.dart';
 import 'package:andillo/features/review/presentation/stats_screen.dart';
 import 'package:andillo/features/settings/presentation/settings_screen.dart';
+import 'package:andillo/features/sync/presentation/cloud_sync_screen.dart';
 import 'package:andillo/shared/widgets/placeholder_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -105,6 +106,10 @@ GoRouter createAppRouter() {
       GoRoute(
         path: '/settings/ai',
         builder: (context, state) => const AiSettingsScreen(),
+      ),
+      GoRoute(
+        path: '/settings/sync',
+        builder: (context, state) => const CloudSyncScreen(),
       ),
       GoRoute(
         path: '/settings',

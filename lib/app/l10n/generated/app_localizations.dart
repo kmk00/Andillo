@@ -2896,6 +2896,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Text scale: {value}×'**
   String settingsTextScale(String value);
+
+  /// Cloud sync screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud sync'**
+  String get syncTitle;
+
+  /// Cloud sync explanation
+  ///
+  /// In en, this message translates to:
+  /// **'Sync a whole-database snapshot through a folder managed by your cloud provider.'**
+  String get syncDescription;
+
+  /// Sync folder label
+  ///
+  /// In en, this message translates to:
+  /// **'Sync folder'**
+  String get syncFolder;
+
+  /// Choose sync folder button
+  ///
+  /// In en, this message translates to:
+  /// **'Choose folder'**
+  String get syncChooseFolder;
+
+  /// No sync folder configured
+  ///
+  /// In en, this message translates to:
+  /// **'No sync folder configured.'**
+  String get syncNoFolder;
+
+  /// Upload cloud snapshot button
+  ///
+  /// In en, this message translates to:
+  /// **'Upload snapshot'**
+  String get syncUpload;
+
+  /// Restore cloud snapshot button
+  ///
+  /// In en, this message translates to:
+  /// **'Restore from cloud'**
+  String get syncRestore;
+
+  /// No cloud snapshot found
+  ///
+  /// In en, this message translates to:
+  /// **'No cloud snapshot found.'**
+  String get syncNoRemote;
+
+  /// Last upload time label
+  ///
+  /// In en, this message translates to:
+  /// **'Last upload'**
+  String get syncLastUpload;
+
+  /// Local database modified time label
+  ///
+  /// In en, this message translates to:
+  /// **'Local database modified'**
+  String get syncLocalModified;
+
+  /// Cloud snapshot modified time label
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud snapshot modified'**
+  String get syncRemoteModified;
+
+  /// Upload completed
+  ///
+  /// In en, this message translates to:
+  /// **'Snapshot uploaded'**
+  String get syncUploadDone;
+
+  /// Cloud restore staged
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud snapshot staged — restart Andillo to apply'**
+  String get syncRestoreStaged;
+
+  /// Cloud restore confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'Replace the local database and media with the cloud snapshot on the next start?'**
+  String get syncRestoreConfirm;
+
+  /// Local data newer warning
+  ///
+  /// In en, this message translates to:
+  /// **'Local data is newer than the cloud snapshot.'**
+  String get syncLocalNewer;
+
+  /// Cloud data newer warning
+  ///
+  /// In en, this message translates to:
+  /// **'The cloud snapshot is newer than local data.'**
+  String get syncRemoteNewer;
+
+  /// Snapshot sync warning
+  ///
+  /// In en, this message translates to:
+  /// **'Snapshot sync replaces the whole database. Close Andillo on other devices before uploading.'**
+  String get syncWarning;
 }
 
 class _AppLocalizationsDelegate

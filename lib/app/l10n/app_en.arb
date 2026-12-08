@@ -2003,5 +2003,73 @@
         "type": "String"
       }
     }
+  },
+  "syncTitle": "Cloud sync",
+  "@syncTitle": {
+    "description": "Cloud sync screen title"
+  },
+  "syncDescription": "Sync a whole-database snapshot through a folder managed by your cloud provider.",
+  "@syncDescription": {
+    "description": "Cloud sync explanation"
+  },
+  "syncFolder": "Sync folder",
+  "@syncFolder": {
+    "description": "Sync folder label"
+  },
+  "syncChooseFolder": "Choose folder",
+  "@syncChooseFolder": {
+    "description": "Choose sync folder button"
+  },
+  "syncNoFolder": "No sync folder configured.",
+  "@syncNoFolder": {
+    "description": "No sync folder configured"
+  },
+  "syncUpload": "Upload snapshot",
+  "@syncUpload": {
+    "description": "Upload cloud snapshot button"
+  },
+  "syncRestore": "Restore from cloud",
+  "@syncRestore": {
+    "description": "Restore cloud snapshot button"
+  },
+  "syncNoRemote": "No cloud snapshot found.",
+  "@syncNoRemote": {
+    "description": "No cloud snapshot found"
+  },
+  "syncLastUpload": "Last upload",
+  "@syncLastUpload": {
+    "description": "Last upload time label"
+  },
+  "syncLocalModified": "Local database modified",
+  "@syncLocalModified": {
+    "description": "Local database modified time label"
+  },
+  "syncRemoteModified": "Cloud snapshot modified",
+  "@syncRemoteModified": {
+    "description": "Cloud snapshot modified time label"
+  },
+  "syncUploadDone": "Snapshot uploaded",
+  "@syncUploadDone": {
+    "description": "Upload completed"
+  },
+  "syncRestoreStaged": "Cloud snapshot staged — restart Andillo to apply",
+  "@syncRestoreStaged": {
+    "description": "Cloud restore staged"
+  },
+  "syncRestoreConfirm": "Replace the local database and media with the cloud snapshot on the next start?",
+  "@syncRestoreConfirm": {
+    "description": "Cloud restore confirmation"
+  },
+  "syncLocalNewer": "Local data is newer than the cloud snapshot.",
+  "@syncLocalNewer": {
+    "description": "Local data newer warning"
+  },
+  "syncRemoteNewer": "The cloud snapshot is newer than local data.",
+  "@syncRemoteNewer": {
+    "description": "Cloud data newer warning"
+  },
+  "syncWarning": "Snapshot sync replaces the whole database. Close Andillo on other devices before uploading.",
+  "@syncWarning": {
+    "description": "Snapshot sync warning"
   }
 }

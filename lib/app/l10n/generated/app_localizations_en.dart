@@ -1500,4 +1500,59 @@ class AppLocalizationsEn extends AppLocalizations {
   String settingsTextScale(String value) {
     return 'Text scale: $value×';
   }
+
+  @override
+  String get syncTitle => 'Cloud sync';
+
+  @override
+  String get syncDescription =>
+      'Sync a whole-database snapshot through a folder managed by your cloud provider.';
+
+  @override
+  String get syncFolder => 'Sync folder';
+
+  @override
+  String get syncChooseFolder => 'Choose folder';
+
+  @override
+  String get syncNoFolder => 'No sync folder configured.';
+
+  @override
+  String get syncUpload => 'Upload snapshot';
+
+  @override
+  String get syncRestore => 'Restore from cloud';
+
+  @override
+  String get syncNoRemote => 'No cloud snapshot found.';
+
+  @override
+  String get syncLastUpload => 'Last upload';
+
+  @override
+  String get syncLocalModified => 'Local database modified';
+
+  @override
+  String get syncRemoteModified => 'Cloud snapshot modified';
+
+  @override
+  String get syncUploadDone => 'Snapshot uploaded';
+
+  @override
+  String get syncRestoreStaged =>
+      'Cloud snapshot staged — restart Andillo to apply';
+
+  @override
+  String get syncRestoreConfirm =>
+      'Replace the local database and media with the cloud snapshot on the next start?';
+
+  @override
+  String get syncLocalNewer => 'Local data is newer than the cloud snapshot.';
+
+  @override
+  String get syncRemoteNewer => 'The cloud snapshot is newer than local data.';
+
+  @override
+  String get syncWarning =>
+      'Snapshot sync replaces the whole database. Close Andillo on other devices before uploading.';
 }

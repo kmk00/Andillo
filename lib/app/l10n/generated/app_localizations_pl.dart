@@ -1508,4 +1508,60 @@ class AppLocalizationsPl extends AppLocalizations {
   String settingsTextScale(String value) {
     return 'Skala tekstu: $value×';
   }
+
+  @override
+  String get syncTitle => 'Synchronizacja w chmurze';
+
+  @override
+  String get syncDescription =>
+      'Synchronizuj snapshot całej bazy przez folder zarządzany przez Twojego dostawcę chmury.';
+
+  @override
+  String get syncFolder => 'Folder synchronizacji';
+
+  @override
+  String get syncChooseFolder => 'Wybierz folder';
+
+  @override
+  String get syncNoFolder => 'Nie skonfigurowano folderu synchronizacji.';
+
+  @override
+  String get syncUpload => 'Wyślij snapshot';
+
+  @override
+  String get syncRestore => 'Przywróć z chmury';
+
+  @override
+  String get syncNoRemote => 'Nie znaleziono snapshotu w chmurze.';
+
+  @override
+  String get syncLastUpload => 'Ostatnie wysłanie';
+
+  @override
+  String get syncLocalModified => 'Lokalna baza zmodyfikowana';
+
+  @override
+  String get syncRemoteModified => 'Snapshot w chmurze zmodyfikowany';
+
+  @override
+  String get syncUploadDone => 'Snapshot wysłany';
+
+  @override
+  String get syncRestoreStaged =>
+      'Snapshot z chmury przygotowany — uruchom Andillo ponownie';
+
+  @override
+  String get syncRestoreConfirm =>
+      'Zastąpić lokalną bazę i media snapshotem z chmury przy następnym uruchomieniu?';
+
+  @override
+  String get syncLocalNewer => 'Lokalne dane są nowsze niż snapshot w chmurze.';
+
+  @override
+  String get syncRemoteNewer =>
+      'Snapshot w chmurze jest nowszy niż lokalne dane.';
+
+  @override
+  String get syncWarning =>
+      'Synchronizacja snapshotów zastępuje całą bazę. Zamknij Andillo na innych urządzeniach przed wysłaniem.';
 }

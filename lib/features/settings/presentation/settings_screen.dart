@@ -721,6 +721,11 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               icon: const Icon(Icons.unarchive_outlined, size: 18),
               label: Text(l10n.settingsRestore),
             ),
+            OutlinedButton.icon(
+              onPressed: _busy ? null : () => context.push('/settings/sync'),
+              icon: const Icon(Icons.cloud_sync_outlined, size: 18),
+              label: Text(l10n.syncTitle),
+            ),
             OutlinedButton(
               onPressed: _busy
                   ? null

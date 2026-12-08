@@ -501,5 +501,22 @@
   "settingsReducedMotionDesc": "Zatrzymaj obrót banerów i nieistotne animacje.",
   "settingsHighContrast": "Wysoki kontrast",
   "settingsHighContrastDesc": "Rozjaśnij tekst i obramowania nad banerami.",
-  "settingsTextScale": "Skala tekstu: {value}×"
+  "settingsTextScale": "Skala tekstu: {value}×",
+  "syncTitle": "Synchronizacja w chmurze",
+  "syncDescription": "Synchronizuj snapshot całej bazy przez folder zarządzany przez Twojego dostawcę chmury.",
+  "syncFolder": "Folder synchronizacji",
+  "syncChooseFolder": "Wybierz folder",
+  "syncNoFolder": "Nie skonfigurowano folderu synchronizacji.",
+  "syncUpload": "Wyślij snapshot",
+  "syncRestore": "Przywróć z chmury",
+  "syncNoRemote": "Nie znaleziono snapshotu w chmurze.",
+  "syncLastUpload": "Ostatnie wysłanie",
+  "syncLocalModified": "Lokalna baza zmodyfikowana",
+  "syncRemoteModified": "Snapshot w chmurze zmodyfikowany",
+  "syncUploadDone": "Snapshot wysłany",
+  "syncRestoreStaged": "Snapshot z chmury przygotowany — uruchom Andillo ponownie",
+  "syncRestoreConfirm": "Zastąpić lokalną bazę i media snapshotem z chmury przy następnym uruchomieniu?",
+  "syncLocalNewer": "Lokalne dane są nowsze niż snapshot w chmurze.",
+  "syncRemoteNewer": "Snapshot w chmurze jest nowszy niż lokalne dane.",
+  "syncWarning": "Synchronizacja snapshotów zastępuje całą bazę. Zamknij Andillo na innych urządzeniach przed wysłaniem."
 }
