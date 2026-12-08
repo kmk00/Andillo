@@ -18,6 +18,7 @@ import 'package:andillo/features/library/presentation/add_show_dialog.dart';
 import 'package:andillo/features/library/presentation/import_folder_dialog.dart';
 import 'package:andillo/features/onboarding/data/onboarding_repository.dart';
 import 'package:andillo/features/onboarding/domain/onboarding_state.dart';
+import 'package:andillo/shared/background/banner_backdrop.dart';
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -183,84 +184,75 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     final colors = context.andillo;
     final theme = Theme.of(context);
 
-    return Scaffold(
-      body: DecoratedBox(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [colors.bgDeep, colors.bg, colors.surfaceAlt],
-          ),
-        ),
-        child: SafeArea(
-          child: _loading
-              ? const Center(child: CircularProgressIndicator())
-              : Center(
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 920),
-                    child: Padding(
-                      padding: const EdgeInsets.all(28),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Row(
-                            children: [
-                              Icon(
-                                Icons.auto_awesome,
-                                color: colors.primary,
-                                size: 22,
-                              ),
-                              const SizedBox(width: 8),
-                              Text(
-                                l10n.onboardingTitle,
-                                style: theme.textTheme.titleLarge,
-                              ),
-                              const Spacer(),
-                              TextButton(
-                                onPressed: _skipSetup,
-                                child: Text(l10n.onboardingSkipSetup),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 18),
-                          _StepIndicator(step: _step, l10n: l10n),
-                          const SizedBox(height: 18),
-                          Expanded(
-                            child: SingleChildScrollView(
-                              child: _stepContent(l10n, colors, theme),
+    return BannerScaffold(
+      body: SafeArea(
+        child: _loading
+            ? const Center(child: CircularProgressIndicator())
+            : Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 920),
+                  child: Padding(
+                    padding: const EdgeInsets.all(28),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Row(
+                          children: [
+                            Icon(
+                              Icons.auto_awesome,
+                              color: colors.primary,
+                              size: 22,
                             ),
+                            const SizedBox(width: 8),
+                            Text(
+                              l10n.onboardingTitle,
+                              style: theme.textTheme.titleLarge,
+                            ),
+                            const Spacer(),
+                            TextButton(
+                              onPressed: _skipSetup,
+                              child: Text(l10n.onboardingSkipSetup),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 18),
+                        _StepIndicator(step: _step, l10n: l10n),
+                        const SizedBox(height: 18),
+                        Expanded(
+                          child: SingleChildScrollView(
+                            child: _stepContent(l10n, colors, theme),
                           ),
-                          const SizedBox(height: 16),
-                          Row(
-                            children: [
-                              OutlinedButton(
-                                onPressed: _step == OnboardingStep.welcome
-                                    ? null
-                                    : _previous,
-                                child: Text(l10n.onboardingBack),
+                        ),
+                        const SizedBox(height: 16),
+                        Row(
+                          children: [
+                            OutlinedButton(
+                              onPressed: _step == OnboardingStep.welcome
+                                  ? null
+                                  : _previous,
+                              child: Text(l10n.onboardingBack),
+                            ),
+                            const Spacer(),
+                            TextButton(
+                              onPressed: _next,
+                              child: Text(l10n.onboardingSkipStep),
+                            ),
+                            const SizedBox(width: 8),
+                            FilledButton(
+                              onPressed: _next,
+                              child: Text(
+                                _step == OnboardingStep.ready
+                                    ? l10n.onboardingFinish
+                                    : l10n.onboardingNext,
                               ),
-                              const Spacer(),
-                              TextButton(
-                                onPressed: _next,
-                                child: Text(l10n.onboardingSkipStep),
-                              ),
-                              const SizedBox(width: 8),
-                              FilledButton(
-                                onPressed: _next,
-                                child: Text(
-                                  _step == OnboardingStep.ready
-                                      ? l10n.onboardingFinish
-                                      : l10n.onboardingNext,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
+                            ),
+                          ],
+                        ),
+                      ],
                     ),
                   ),
                 ),
-        ),
+              ),
       ),
     );
   }
