@@ -98,7 +98,7 @@ class CardDefinitionsView extends StatelessWidget {
         (match) => '${match[1]}\n',
       );
       text = text.replaceAllMapped(
-        RegExp('([a-z)])Note(?=\\s)'),
+        RegExp(r'([a-z)])Note(?=\s)'),
         (match) => '${match[1]}\nNote',
       );
       text = text.replaceAllMapped(

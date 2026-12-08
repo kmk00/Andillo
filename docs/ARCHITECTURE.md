@@ -1,0 +1,121 @@
+# Architecture
+
+Andillo is a local-first Flutter desktop application. It has no backend and no
+cloud dependency; SQLite, media files and settings live in the application
+support directory.
+
+## Runtime overview
+
+```text
+Flutter UI (Riverpod + go_router)
+        │
+        ├── drift / SQLite  ── library, dictionary, notes, cards, reviews, AI cache
+        ├── media_kit/libmpv ── video playback and audio tracks
+        ├── ffmpeg/ffprobe ─── clips, thumbnails, embedded subtitle extraction
+        └── HTTP (optional) ── OpenAI-compatible AI providers
+```
+
+`media_kit` is pinned to a fork that bundles libmpv and FFmpeg through build
+hooks. The player renders subtitles itself, not through mpv, so dictionary
+tokens can be interactive.
+
+## Layers
+
+| Layer | Location | Responsibility |
+| --- | --- | --- |
+| App shell | `lib/app/` | `MaterialApp`, crocodile theme, routing, locale, generated l10n |
+| Core | `lib/core/` | Database, subtitles, dictionary, media pipeline, FSRS, settings |
+| Features | `lib/features/` | Library, player, dictionary, mining, decks, review, AI, settings |
+| Shared | `lib/shared/` | Reusable widgets such as card definition rendering |
+
+Feature code is split into `data/`, `domain/` and `presentation/` where useful.
+UI code depends on repositories/services through Riverpod providers.
+
+## Data flow
+
+### Library and playback
+
+1. A show is added manually, through AniList, or by importing a folder.
+2. The library scanner parses filenames, groups episodes and pairs subtitles.
+3. Episodes store video paths, duration, progress and thumbnail paths.
+4. The player opens the video with `media_kit`, resumes from `last_position_ms`
+   and saves progress periodically.
+5. External subtitle files are parsed by Andillo. Embedded text tracks are
+   extracted to a temporary ASS file with `ffmpeg`, then parsed by the same
+   subtitle pipeline.
+
+### Dictionary
+
+1. Yomitan ZIP files are imported into `dictionary_sources`, `dict_terms` and
+   `dict_kanji` tables in a transaction.
+2. The deinflector expands inflected forms using bundled rules.
+3. The scanner finds the longest dictionary matches in a line.
+4. The annotator adds furigana, known-word state and ranked definitions.
+5. The popup renders structured content, frequency, pitch and kanji metadata.
+
+### Mining and media
+
+1. A dictionary match becomes a `MiningDraft` with sentence, timestamp and audio
+   track information.
+2. The composer writes a note, cards and tags in one transaction.
+3. Media jobs are queued for audio, image and optional video.
+4. `ffmpeg` writes clips into a content-addressed media store.
+5. SHA-256 deduplication and `ref_count` keep repeated clips shared; GC removes
+   unreferenced assets.
+
+### SRS
+
+1. `FsrsAdapter` maps card state to the `fsrs` package.
+2. The scheduler builds the daily queue with limits, day cutover and sibling
+   burying.
+3. `ReviewSession` handles reveal, answer, undo and summary.
+4. Reviews are persisted in `reviews`; statistics aggregate from cards and
+   reviews.
+
+### AI tutor
+
+1. An AI profile stores provider, base URL, model, parameters and a key
+   reference. The key itself lives in the system keychain.
+2. `PromptBuilder` creates a context payload from the current line, previous
+   lines, selected word and dictionary senses.
+3. `OpenAiCompatibleClient` streams `POST /chat/completions` over SSE.
+4. Responses are cached by prompt version and context hash, and threads are
+   stored per line/action.
+5. `reasoning_effort` is sent when the profile sets a thinking level.
+
+## Storage layout
+
+Under the application support directory:
+
+```text
+andillo.sqlite     # drift schema v6
+media/             # generated audio, image and video clips
+covers/            # AniList covers
+thumbnails/        # episode thumbnails
+logs/              # rotating application logs
+backups/           # ZIP backups created by the app
+```
+
+The database stores library, dictionary, notes, cards, reviews, media metadata,
+AI threads/cache and settings. AI keys are stored separately in the system
+keychain.
+
+## Security and privacy
+
+- No telemetry, accounts or remote sync.
+- AI is optional and receives text context only.
+- API keys are never written to SQLite or logs.
+- Backups exclude logs, API keys and user-imported fonts.
+- Media and database files remain under the user's application data directory.
+
+## Design constraints
+
+- Linux desktop is the primary target; Windows packaging exists but is not
+  verified.
+- The player must keep subtitle text selectable for dictionary lookup, so mpv
+  subtitle rendering is disabled in favour of Andillo's overlay.
+- Bitmap subtitles are not supported by the overlay.
+- Large dictionaries and media generation run through isolates/subprocesses so
+  the UI remains responsive.
+- The app must remain usable offline; AI and AniList are optional online
+  features.

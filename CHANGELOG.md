@@ -1,5 +1,41 @@
 # Changelog
 
+## Unreleased
+
+### Player and library
+- Embedded text subtitles: detect tracks with `ffprobe`, extract them with
+  `ffmpeg`, render them through the Andillo overlay and switch them from the
+  player settings.
+- Player keyboard shortcuts for play/pause, ±15 s and ±10 s seeking, subtitle
+  line navigation, volume, mute, speed, fullscreen and help.
+- `Ctrl+T` toggles the AI tutor panel; `Shift+T` opens it and explains the
+  current subtitle line.
+- Card generation progress is shown in the player.
+- Default window size increased to 1600×900.
+- Playback resume and library polish.
+
+### AI
+- Per-profile thinking effort (`default`, `off/none`, `low`, `medium`, `high`,
+  `max`) sent as `reasoning_effort`.
+- Interactive quiz mode with clickable multiple-choice answers, feedback,
+  explanations and a “Next question” action.
+- Fixed AI profile helper text overlap in the profile editor.
+
+### Dictionary and mining
+- Card definitions are formatted from structured glossary content.
+- “Add to deck” in the dictionary popup is clickable again.
+- Dictionary and library seed tools accept custom ZIP/folder paths.
+
+### Review and decks
+- Card preview browser with thumbnails.
+- Card definitions render as Markdown in review.
+- Deck menu opens deck options instead of deleting the deck.
+
+### Documentation
+- Rewritten public README with feature overview, screenshots and release notes.
+- Added public architecture and testing documentation.
+- Added curated screenshots using a local *K-On!* sample episode.
+
 ## 1.2.2 — 2026-12-08
 
 - Naprawiono „Add to deck” w popupie słownika: przycisk jest znów klikalny

@@ -1,36 +1,175 @@
 # Andillo
 
-Lokalna aplikacja do immersyjnej nauki japońskiego: odtwarzacz anime z napisami,
-słownik na hover, mining kart i powtórki SRS.
+**Local-first desktop app for immersive Japanese learning.** Watch anime with
+Japanese subtitles, hover words for dictionary lookups, mine sentences into
+media-rich flashcards, review them with FSRS, and ask an optional AI tutor for
+context-aware explanations.
 
-> **Status:** P2 zakończone — słownik Yomitan (import ZIP, deinfleksja, skaner,
-> furigana, popup, znane słowa, kanji/frequency/pitch, ustawienia źródeł) działa
-> w spike playerze i na ekranie `/dictionary`. Następny etap: **P3 — mining,
-> karty i media** (P1.3 Library UI pozostaje odłożone). Pełny plan techniczny i
-> implementacyjny znajduje się w lokalnym katalogu `.docs/` (celowo poza GitHubem).
+<p align="center">
+  <img src="docs/screenshots/04-player-dictionary.png" alt="Andillo player with Japanese subtitles and Yomitan dictionary popup" width="920">
+</p>
 
-## Wymagania
+<p align="center">
+  <strong>Version 1.2.2+7</strong> · Linux desktop · Flutter 3.50.2 · Dart 3.14.2
+</p>
 
-- **Flutter 3.50.2 / Dart 3.14.2** — zainstalowany lokalnie w
-  `/home/lukasz/development/flutter` (wrapper w `~/.local/bin/flutter`).
-- **Linux:** clang, cmake, ninja, pkg-config, GTK 3, libmpv, libepoxy, libsecret,
-  ffmpeg.
-- **Windows (później):** Visual Studio Build Tools; bundle `libmpv` + `ffmpeg`.
+> The screenshots use *K-On!* episode 1 with Japanese subtitles as local sample
+> media. Video and subtitle files are **not** included in this repository.
 
-> **P0.5:** używamy forka `Predidit/media-kit`, który **bundluje libmpv/FFmpeg**
-> przez build hooki. Systemowy libmpv nie jest wymagany w runtime, ale przydaje
-> się do diagnostyki (`mpv --version`).
+## Screenshots
 
-Na CachyOS/Arch:
+| Home | Library |
+| --- | --- |
+| ![Home](docs/screenshots/01-home.png) | ![Library](docs/screenshots/02-library.png) |
+| **Show detail** | **Dictionary on hover** |
+| ![Show detail](docs/screenshots/03-show-detail.png) | ![Dictionary popup](docs/screenshots/04-player-dictionary.png) |
+| **AI tutor** | **Interactive quiz** |
+| ![AI tutor](docs/screenshots/05-ai-tutor.png) | ![Interactive quiz](docs/screenshots/06-ai-quiz.png) |
+| **Card composer** | **Card media** |
+| ![Card composer](docs/screenshots/07-card-composer.png) | ![Card media](docs/screenshots/08-card-media.png) |
+| **FSRS review** | **Statistics** |
+| ![Review](docs/screenshots/09-review.png) | ![Statistics](docs/screenshots/10-statistics.png) |
+| **Dictionary management** | **Settings** |
+| ![Dictionary](docs/screenshots/11-dictionary.png) | ![Settings](docs/screenshots/12-settings.png) |
+
+More screenshots, including AI profile and thinking-effort settings, live in
+[`docs/screenshots/`](docs/screenshots/).
+
+## What Andillo does
+
+Andillo combines the tools usually spread across a video player, a dictionary
+extension, Anki and a chat window into one local desktop workflow:
+
+1. **Watch** local anime with Japanese subtitles and a dictionary on hover.
+2. **Mine** a word or sentence into a card with audio, an image and an optional
+   video clip.
+3. **Review** cards with FSRS, including media and furigana.
+4. **Ask** an optional AI tutor about the current line, word, kanji or grammar.
+5. Keep everything **local**: SQLite, media files, settings and backups.
+
+There is no account, cloud sync or telemetry. AI is optional and only receives
+text context.
+
+## Features
+
+### Library and playback
+
+- Local library with covers, search, filters, sorting and “Continue watching”.
+- Manual show creation and AniList GraphQL search with cached covers.
+- Folder import with filename parsing, recursive scanning, subtitle pairing and
+  duplicate skipping.
+- Episode thumbnails generated from video frames and stored as WebP.
+- Episode progress, resume, finished state, missing-file detection and relink.
+- Player built on `media_kit`/libmpv with HEVC 10-bit support, multiple audio
+  tracks, seeking, volume, speed and fullscreen.
+- External subtitles: `.ass`, `.ssa`, `.srt`, `.vtt`.
+- Embedded text subtitles: detects tracks with `ffprobe`, extracts them with
+  `ffmpeg` and renders them through Andillo’s own overlay. Bitmap subtitles
+  (PGS/DVD) are intentionally not supported.
+- Subtitle offset, previous/next line navigation and an interactive shortcuts
+  help dialog.
+- Keyboard shortcuts: `Space`/`K` play-pause, `←`/`→` ±15 s, `J`/`L` ±10 s,
+  `A`/`D` subtitle lines, `F` fullscreen, `Esc` exit fullscreen, `M` mute,
+  `[`/`]` speed, `Shift+T` explain the current line with the AI tutor, `H`/`?`
+  help.
+
+### Yomitan dictionary
+
+- Import Yomitan ZIP dictionaries such as Jitendex, JMdict and KANJIDIC.
+- Background import through an isolate with progress and cancellation.
+- Multiple dictionary sources with enable/disable, priority and deletion.
+- Deinflection rules, longest-prefix scanning and multi-dictionary ranking.
+- Furigana, structured-content rendering, kanji metadata, frequency and pitch.
+- Hover/click popup with definitions, deinflection chain, copy, “Mark known”
+  and “Add to deck”.
+- Known words are dimmed in subtitles and previews.
+- Demo fixture and seeding tools for development.
+
+### Mining and media
+
+- Card composer pre-filled from the player or dictionary popup.
+- Editable word, reading, sentence, translation, notes, deck and tags.
+- Card types: sentence recognition, listening, word recognition and cloze.
+- Audio is generated by default; image and 540p/720p video are optional.
+- `ffmpeg`/`ffprobe` pipeline with audio AAC, WebP images and H.264 video.
+- Content-addressed media store: SHA-256 deduplication, atomic writes,
+  `ref_count`, garbage collection and a persistent job queue.
+- Media dialog with statuses, previews, sizes, regeneration and per-role delete.
+- Deck tree, note search, tag filters and saved filters.
+
+### FSRS review
+
+- FSRS scheduling with four ratings, learning/relearning steps and retention.
+- Daily queue with new/review limits, day cutover, new-card order and sibling
+  burying.
+- Review screen with reveal, media, furigana, interval previews, keyboard
+  shortcuts, undo and a session summary.
+- Card preview browser with thumbnails.
+- Deck options UI and card actions: suspend, bury, reset and set due.
+- Statistics: due/new counts, retention, average time, 30-day forecast and
+  heatmap.
+
+### AI tutor
+
+- OpenAI-compatible profiles: OpenCode Go, Ollama, LM Studio and custom.
+- API keys stored in the system keychain, never in SQLite or logs.
+- Streaming SSE responses with stop, regenerate, copy and clear.
+- Context-aware actions: explain line, explain word, kanji breakdown,
+  translation, examples, quiz and free-form questions.
+- **Interactive quiz mode:** structured multiple-choice questions with clickable
+  answers, immediate feedback, explanations and a “Next question” action.
+- **Thinking effort per profile:** default/provider, off/none, low, medium, high
+  and max. Sent as `reasoning_effort` when configured.
+- 30-day response cache and per-line/action conversation history.
+- AI panel in the player and “Ask AI” from the dictionary popup.
+- `Ctrl+T` toggles the tutor panel; `Shift+T` opens it and explains the current
+  subtitle line.
+
+### Settings, data and release
+
+- English/Polish UI, dark crocodile theme and bundled Japanese fonts.
+- Subtitle size/font, custom font import, furigana and playback preferences.
+- SRS, dictionary, AI and library settings in one place.
+- Review shortcut editor with conflict detection.
+- Data tools: media usage, verify, GC, VACUUM, clear AI cache/history and reset.
+- Backup ZIP with manifest, SQLite database, media and covers; staged restore
+  on the next launch.
+- Diagnostics, log rotation, copy-to-clipboard and “Open data folder”.
+- Linux release bundle, portable `tar.gz` and AppImage packaging.
+- Windows packaging script is prepared but **not verified** on Windows.
+
+## Tech stack
+
+- **Flutter 3.50.2 / Dart 3.14.2**
+- `material_ui` for Material widgets
+- `media_kit` fork with bundled libmpv/FFmpeg
+- `drift` + SQLite (schema v6)
+- `ffmpeg`/`ffprobe` for media clips, thumbnails and embedded subtitle extraction
+- `fsrs` for scheduling
+- `riverpod` for state, `go_router` for navigation
+- `flutter_secure_storage` for AI keys
+- `intl` / ARB for English and Polish UI
+
+## Requirements
+
+- Linux desktop (X11 or Wayland; X11 is the tested path).
+- Flutter 3.50.2 / Dart 3.14.2.
+- `clang`, `cmake`, `ninja`, `pkg-config`, GTK 3, libsecret, libepoxy.
+- `ffmpeg` and `ffprobe` for media generation and thumbnails. Release packages
+  can bundle static binaries.
+- A system keyring for AI API keys (gnome-keyring, kwallet, etc.).
+
+On CachyOS/Arch:
 
 ```bash
 sudo pacman -S --needed base-devel clang cmake ninja pkgconf gtk3 \
   libmpv libsecret libepoxy ffmpeg
 ```
 
-`cmake` i `ninja` są dodatkowo zainstalowane przez `uv tool` w `~/.local/bin`.
+> `media_kit` is pinned to a fork that bundles libmpv/FFmpeg through build hooks.
+> A system libmpv is useful for diagnostics but is not required at runtime.
 
-## Uruchomienie
+## Quick start
 
 ```bash
 flutter pub get
@@ -39,7 +178,7 @@ dart run build_runner build
 flutter run -d linux
 ```
 
-Testy i analiza:
+Run the checks:
 
 ```bash
 tool/make_fixtures.sh
@@ -48,183 +187,37 @@ flutter analyze
 flutter test
 ```
 
-Pełna bramka P0:
-
-```bash
-tool/verify_p0.sh
-```
-
-Spike playera (P0.5):
-
-```bash
-tool/make_spike_sample.sh
-ANDILLO_SPIKE_VIDEO="$PWD/test/fixtures/generated/sample_hevc_10bit.mkv" \
-ANDILLO_SPIKE_SUBTITLE="$PWD/test/fixtures/subtitles/spike.ass" \
-  flutter run -d linux
-```
-
-Spike hovera (P0.7):
-
-```bash
-ANDILLO_START_ROUTE=/hover-spike ANDILLO_HOVER_DEMO=1 \
-  flutter run -d linux
-```
-
-`media_kit` jest z forka `Predidit/media-kit` (bundlowany libmpv). Napisy parsuje
-własny `AssParser`/`SrtParser`; overlay i offset są w spike playerze. Hover ma
-dwa warianty (`WidgetSpan` wybrany). Szczegóły i znane ograniczenia:
-`.docs/12-implementation-plan.md` (P0.5–P0.7).
-
-## Słownik (P2)
-
-Ekran ustawień i podglądu słownika:
-
-```bash
-ANDILLO_START_ROUTE=/dictionary flutter run -d linux
-```
-
-Import ZIP Yomitan (Jitendex, JMdict, KANJIDIC) odbywa się przez ekran
-`/dictionary` lub w tle przez isolate z własnym połączeniem SQLite. Do testów
-lokalnych można zaimportować fixture do bazy aplikacji:
-
-```bash
-dart run tool/seed_dictionary.dart
-```
-
-Aby zobaczyć popup bez ręcznego najeżdżania myszą (np. do screenshota):
-
-```bash
-ANDILLO_START_ROUTE=/dictionary ANDILLO_DICT_DEMO=1 flutter run -d linux
-```
-
-Player ładuje słownik na hoverze napisów; akcje „Mark known” przygaszają znane
-słowa w napisach i podglądzie. Freq/pitch/kanji są renderowane z banków
-`meta_bank`/`kanji_bank`; definicje structured-content obsługują listy, tabele,
-ruby, linki i fallback na tekst.
-
-## Struktura
-
-```
-lib/
-├── app/                 # MaterialApp, motyw, routing (P0.3)
-├── core/                # DB, napisy, słownik, SRS, media, AI, settings
-├── features/            # home, library, player, dictionary, mining, decks, review, ...
-└── shared/              # wspólne widgety
-assets/fonts/            # Komika Display, TikTok Sans, Noto Sans JP
-assets/images/           # ramka, maskotka, sticker, ikona (motyw krokodyla)
-test/                    # unit, widget, fixtures
-integration_test/        # testy integracyjne
-tool/                    # skrypty pomocnicze (np. generator fixture'ów)
-```
-
-## Dokumentacja
-
-`.docs/` zawiera plan produktu, architekturę, schemat bazy, plan implementacji
-(P0–P8) i dziennik decyzji. Katalog jest wpisany do `.gitignore`.
-
-
-## Mining, karty i media (P3)
-
-Talie i notatki:
-
-```bash
-ANDILLO_START_ROUTE=/decks flutter run -d linux
-```
-
-Kompozytor karty (z podglądem słownika i wyborem typów kart):
-
-```bash
-ANDILLO_START_ROUTE=/mining/compose ANDILLO_COMPOSE_DEMO=1 flutter run -d linux
-```
-
-W realnym odcinku: najedź na napis, kliknij „Add to deck”, popraw pola i zapisz.
-Karta powstaje natychmiast; audio, obrazek i wideo 540p są kolejkowane i
-generowane w tle przez `ffmpeg`/`ffprobe` (lokalizator: `ANDILLO_FFMPEG` /
-`ANDILLO_FFPROBE`, potem `PATH`, potem `/usr/bin`). Media są zapisywane jako
-`<appSupport>/media/<xx>/<sha256>.<ext>`, deduplikowane po SHA-256 i podpinane
-przez `ref_count`.
-
-Podgląd mediów karty (gotowe pliki, statusy, regeneracja, usuwanie/GC):
-
-```bash
-ANDILLO_START_ROUTE=/decks ANDILLO_OPEN_FIRST_NOTE=1 flutter run -d linux
-```
-
-Testy P3 obejmują magazyn mediów, probe/generator ffmpeg na fixture, kolejkę
-jobów, repozytorium talii/notatek/kart/tagów oraz widgety kompozytora i ekranu
-talii.
-
-
-## Powtórki FSRS (P4)
-
-```bash
-ANDILLO_START_ROUTE=/review/all flutter run -d linux
-```
-
-Ekran powtórki obsługuje cztery oceny (klawisze `1`–`4`), `Space` = pokaż
-odpowiedź, `Ctrl+Z` = undo. Kolejka respektuje limity nowych/powtórek, day
-cutover 04:00, kolejność nowych kart i opcjonalne bury rodzeństwa. Opcje talii
-(new/review limits, kroki nauki, retention, max interval, bury, new order) są
-dostępne z menu talii. Statystyki i prognoza 30 dni:
-
-```bash
-ANDILLO_START_ROUTE=/stats flutter run -d linux
-```
-
-## AI (P5)
-
-Ustawienia profili OpenAI-compatible:
-
-```bash
-ANDILLO_START_ROUTE=/settings/ai flutter run -d linux
-```
-
-Presety: OpenCode Go, Ollama (`http://localhost:11434/v1`), LM Studio i custom.
-Klucz API jest zapisywany wyłącznie w systemowym keychain (`flutter_secure_storage`),
-nigdy w SQLite ani logach. „Fetch models” pobiera `GET /models`; panel AI
-streamuje `POST /chat/completions` (SSE), obsługuje stop/regenerate/copy, cache
-30 dni i historię per kwestia/akcja. Akcje: explain line/word/kanji, translate,
-examples, quiz oraz własne pytanie. Panel otwiera się z playera lub przez
-„Ask AI” w popupie słownika. Do lokalnego demo można użyć
-`ANDILLO_AI_DEMO=1` (wymaga aktywnego profilu AI).
-
-
-## Biblioteka (P6)
+Useful development routes:
 
 ```bash
 ANDILLO_START_ROUTE=/library flutter run -d linux
+ANDILLO_START_ROUTE=/dictionary flutter run -d linux
+ANDILLO_START_ROUTE=/decks flutter run -d linux
+ANDILLO_START_ROUTE=/review/all flutter run -d linux
+ANDILLO_START_ROUTE=/stats flutter run -d linux
+ANDILLO_START_ROUTE=/settings flutter run -d linux
+ANDILLO_START_ROUTE=/settings/ai flutter run -d linux
 ```
 
-Biblioteka obsługuje siatkę okładek, wyszukiwanie, filtry/sortowanie, AniList
-GraphQL (z cache okładek w `<appSupport>/covers/`), ręczne dodawanie seriali,
-import folderu z parserem nazw (30+ przypadków), parowanie napisów (preferencja
-`.ass` i `ja`), dodawanie/relink odcinków oraz zapis postępu oglądania.
-„Continue watching” pojawia się na Home i otwiera odcinek w playerze.
+### Demo data
 
-## Ustawienia (P7)
+Import the bundled mini dictionary or a real Yomitan ZIP into the app database:
 
 ```bash
-ANDILLO_START_ROUTE=/settings flutter run -d linux
+dart run tool/seed_dictionary.dart [sqlite-path] [yomitan-zip]
 ```
 
-Sekcje: Appearance, Player, Subtitles, Playback, SRS, Dictionary, AI, Library,
-Data, Shortcuts, About. Działają m.in.:
-- język EN/PL, rozmiar/font napisów, import własnego fontu (ładowany przez
-  `FontLoader` i zachowywany po restarcie), furigana, autoplay, opcje wideo,
-- edytor skrótów powtórek z wykrywaniem konfliktów (Space, 1–4, Ctrl+Z),
-- dzień SRS, linki do talii/statystyk/słownika/AI,
-- narzędzia danych: usage, GC, verify, VACUUM, reset danych użytkownika,
-- backup ZIP (DB + media + covers + manifest) i restore przez staging przy
-  następnym starcie,
-- diagnostyka (wersja, schema, rozmiar DB, ffmpeg, media) i kopiowanie do schowka.
+Import a folder of local media into a show library:
 
-Backup nie zawiera logów, kluczy API ani użytkowych fontów; klucze AI są zawsze
-poza DB. Przywrócenie backupu wymaga restartu aplikacji.
+```bash
+dart run tool/seed_library.dart [sqlite-path] [media-folder]
+```
 
+These helpers are intended for local development, demos and screenshots.
 
-## Wydanie 1.0 (P8)
+## Release
 
-Linux — release, portable tar.gz i AppImage:
+Linux:
 
 ```bash
 tool/package_linux.sh
@@ -232,34 +225,65 @@ tool/package_linux.sh
 # dist/Andillo-x86_64.AppImage
 ```
 
-Skrypt pobiera statyczny `ffmpeg`/`ffprobe` (albo używa `ANDILLO_FFMPEG` /
-`ANDILLO_FFPROBE`), bundluje `libmpv` z forka media_kit, ikonę i `.desktop`,
-a następnie buduje AppImage przez `linuxdeploy`/`appimagetool`. Artefakty są
-ignorowane przez git (`dist/`, `tool/cache/`).
-
-Windows (na maszynie z Flutterem i Visual Studio):
+Windows (from a machine with Flutter + Visual Studio):
 
 ```powershell
 ./tool/package_windows.ps1
 # dist/andillo-windows-x64.zip
 ```
 
-Skrypt kopiuje `ffmpeg.exe`/`ffprobe.exe` do `Release/bin`; `libmpv` jest
-dostarczany przez build hooki forka media_kit. Sprawdź ikonę, keychain
-(Windows Credential Manager) i ścieżki z polskimi znakami na czystej VM.
+The Linux scripts bundle static `ffmpeg`/`ffprobe` when available, copy the
+release bundle, add an icon and `.desktop` file, and build an AppImage through
+`linuxdeploy`/`appimagetool`. Build artifacts and the packaging cache are
+gitignored.
 
-Pełna bramka v1:
+## Project structure
 
-```bash
-tool/verify_v1.sh
+```text
+lib/
+├── app/          # MaterialApp, theme, routing, localization
+├── core/         # database, subtitles, dictionary, media, SRS, settings
+├── features/     # library, player, dictionary, mining, decks, review, AI, settings
+└── shared/       # shared widgets
+
+assets/           # fonts, images and bundled dictionary rules
+test/             # unit, widget and fixture tests
+tool/             # fixture, seed, screenshot and packaging scripts
+docs/             # public architecture, testing and screenshots
 ```
 
-### Ograniczenia v1
+## Data and privacy
 
-- Mobile review (P8.3), Anki `.apkg` (P8.4) i sync (P8.5) są poza v1.
-- Windows nie był budowany w tym środowisku; skrypt i kod są przygotowane, ale
-  wymagają smoke testu na Windows.
-- AppImage buduje się i uruchamia na tej maszynie; test na czystym systemie bez
-  GTK/keyringu pozostaje do wykonania.
-- Pełny manualny smoke 100 seriali / 30-minutowego odcinka nie został wykonany;
-  testy automatyczne, fixture'y i screenshoty pokrywają ścieżki krytyczne.
+- All user data stays on the machine, under the application support directory:
+  SQLite database, `media/`, `covers/`, `thumbnails/`, `logs/` and `backups/`.
+- AI keys live in the system keychain. They are never written to SQLite or logs.
+- AI requests send text context only (line, previous lines, selected word and
+  dictionary definitions); no video, audio or file paths are sent.
+- Backups contain the database, media and covers. They do **not** contain logs,
+  API keys or user-imported fonts.
+- No telemetry, accounts or cloud sync.
+
+## Known limitations
+
+- Linux desktop is the primary target. The Windows packaging script is prepared
+  but has not been verified on a Windows VM.
+- Mobile review, Anki `.apkg` export/import and multi-device sync are out of
+  scope for the current release.
+- AppImage has been smoke-tested on the development machine, not on a clean VM
+  without GTK/keyring.
+- Bitmap subtitles (PGS/DVD) cannot be rendered by the custom overlay; external
+  or embedded text subtitles are required for dictionary hover.
+- Some full manual acceptance scenarios (100-show libraries, 30-minute episode
+  runs, clean-VM AppImage) are still pending.
+- The *K-On!* screenshots are documentation examples only. The repository does
+  not distribute the episode or subtitle files.
+
+## Public documentation
+
+- [Architecture](docs/ARCHITECTURE.md)
+- [Testing](docs/TESTING.md)
+- [Changelog](CHANGELOG.md)
+- [Screenshots](docs/screenshots/)
+
+Internal planning notes are kept locally in `.docs/` and are intentionally not
+published.

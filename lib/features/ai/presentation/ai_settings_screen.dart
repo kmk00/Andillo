@@ -553,6 +553,7 @@ class _AiProfileDialogState extends ConsumerState<AiProfileDialog> {
                 decoration: InputDecoration(
                   labelText: l10n.aiThinkingEffort,
                   helperText: l10n.aiThinkingEffortHint,
+                  helperMaxLines: 3,
                   border: const OutlineInputBorder(),
                 ),
                 items: [
@@ -584,6 +585,7 @@ class _AiProfileDialogState extends ConsumerState<AiProfileDialog> {
                 onChanged: (value) =>
                     setState(() => _reasoningEffort = value ?? ''),
               ),
+              const SizedBox(height: 8),
               TextField(
                 controller: _maxTokensController,
                 keyboardType: TextInputType.number,

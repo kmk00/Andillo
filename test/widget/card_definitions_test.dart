@@ -79,7 +79,7 @@ void main() {
     expect(find.textContaining('せめて', findRichText: true), findsWidgets);
     expect(
       find.textContaining(
-        'At the very least, I\'d like to be able to have everyday conversations.',
+        "At the very least, I'd like to be able to have everyday conversations.",
         findRichText: true,
       ),
       findsOneWidget,
@@ -95,14 +95,14 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         theme: AndilloTheme.dark(),
-        home: Scaffold(
+        home: const Scaffold(
           body: SingleChildScrollView(
             child: CardDefinitionsView(
               definitions: [
                 MiningDefinition(
                   source: 'Legacy',
                   expression: 'せめて',
-                  definitions: const [
+                  definitions: [
                     'adverbat least at most (even) justNote expresses a desire or hope JMdict | Tatoeba',
                   ],
                 ),
