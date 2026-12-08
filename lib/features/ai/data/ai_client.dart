@@ -7,6 +7,9 @@ import 'package:andillo/features/ai/domain/ai_models.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 
+const andilloAiUserAgent = 'Andillo/1.2.1';
+const _openCodeSessionHeader = 'x-opencode-session';
+
 final Provider<http.Client> aiHttpClientProvider = Provider<http.Client>((ref) {
   final client = http.Client();
   ref.onDispose(client.close);
@@ -84,6 +87,7 @@ class OpenAiCompatibleClient {
     String? keyOverride,
     double? temperature,
     int? maxTokens,
+    String? sessionId,
     Duration timeout = const Duration(seconds: 120),
   }) async* {
     final key = keyOverride ?? await _key(profile);
@@ -97,7 +101,12 @@ class OpenAiCompatibleClient {
     final request =
         http.Request('POST', _uri(profile.baseUrl, 'chat/completions'))
           ..headers.addAll({
-            ..._headers(key),
+            ..._headers(
+              key,
+              openCodeSession: profile.provider == AiProvider.opencodeGo
+                  ? (sessionId ?? profile.id)
+                  : null,
+            ),
             'Content-Type': 'application/json',
           })
           ..body = body;
@@ -191,10 +200,13 @@ class OpenAiCompatibleClient {
     return keyRef == null ? Future.value() : _secrets.read(keyRef);
   }
 
-  Map<String, String> _headers(String? key) {
+  Map<String, String> _headers(String? key, {String? openCodeSession}) {
     return {
       if (key != null && key.isNotEmpty) 'Authorization': 'Bearer $key',
       'Accept': 'text/event-stream',
+      'User-Agent': andilloAiUserAgent,
+      if (openCodeSession != null && openCodeSession.isNotEmpty)
+        _openCodeSessionHeader: openCodeSession,
     };
   }
 

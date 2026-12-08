@@ -108,7 +108,14 @@ class _AiPanelState extends ConsumerState<AiPanel> {
     }
   }
 
-  AiContext _context({String? question}) {
+  bool _usesSelectedWord(AiAction action) {
+    return action == AiAction.explainWord ||
+        action == AiAction.kanjiBreakdown ||
+        action == AiAction.examples ||
+        action == AiAction.quiz;
+  }
+
+  AiContext _context({required AiAction action, String? question}) {
     return AiContext(
       locale: widget.locale,
       showTitle: widget.showTitle,
@@ -119,7 +126,7 @@ class _AiPanelState extends ConsumerState<AiPanel> {
           ? widget.previousLines
           : const [],
       currentLine: widget.currentLine,
-      selectedWord: widget.selectedWord,
+      selectedWord: _usesSelectedWord(action) ? widget.selectedWord : null,
       userQuestion: question,
     );
   }
@@ -147,7 +154,7 @@ class _AiPanelState extends ConsumerState<AiPanel> {
     await _subscription?.cancel();
     final token = AiCancelToken();
     _token = token;
-    final aiContext = _context(question: question);
+    final aiContext = _context(action: action, question: question);
     final conversations = ref.read(aiConversationRepositoryProvider);
     final cacheKey = conversations.cacheKey(
       profile: profile,
@@ -177,34 +184,19 @@ class _AiPanelState extends ConsumerState<AiPanel> {
     }
 
     try {
-      final title = widget.currentLine.text.length > 120
+      final lineTitle = widget.currentLine.text.length > 120
           ? widget.currentLine.text.substring(0, 120)
           : widget.currentLine.text;
+      final wordTitle = _usesSelectedWord(action) && widget.selectedWord != null
+          ? ' :: ${widget.selectedWord!.expression}'
+          : '';
       final threadId = await conversations.ensureThread(
         action: action,
-        title: title,
+        title: '$lineTitle$wordTitle',
       );
-      final history = await conversations.messages(threadId);
-      if (!regenerate && (question == null || question.isEmpty)) {
-        final previous = history.reversed
-            .where((message) => message.role == 'assistant')
-            .firstOrNull;
-        if (previous != null && previous.content.isNotEmpty && mounted) {
-          setState(() {
-            _answer = previous.content;
-            _streaming = false;
-            _cacheHit = false;
-          });
-          return;
-        }
-      }
-      final promptHistory = history.length > 6
-          ? history.sublist(history.length - 6)
-          : history;
       final messages = const PromptBuilder().build(
         context: aiContext,
         action: action,
-        history: promptHistory,
       );
       final userLine = question == null || question.isEmpty
           ? '[${action.value}] ${widget.currentLine.text}'
@@ -438,7 +430,7 @@ class _AiPanelState extends ConsumerState<AiPanel> {
                 ],
               ),
             ),
-            if (widget.selectedWord != null)
+            if (_usesSelectedWord(_action) && widget.selectedWord != null)
               Padding(
                 padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
                 child: Align(

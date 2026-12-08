@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.1 — 2026-12-08
+
+- OpenCode Go: wysyłany jest stabilny `x-opencode-session` i własny User-Agent.
+- „Wyjaśnij kwestię” nie dokleja już zaznaczonego słowa z poprzedniej akcji.
+- Usunięto ryzyko pokazywania starej odpowiedzi z historii; cache nadal działa
+  tylko dla identycznego kontekstu.
+
 ## 1.2.0 — 2026-12-08
 
 - Miniatury odcinków: losowa klatka z wideo zapisywana jako WebP.

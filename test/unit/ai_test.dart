@@ -69,6 +69,30 @@ void main() {
       expect(messages.first.content, contains('Polish'));
     });
 
+    test('explain line ignores a selected word from a previous action', () {
+      const context = AiContext(
+        locale: 'en',
+        currentLine: AiLine(text: '映画を見ました。'),
+        selectedWord: AiWordContext(
+          expression: '映画',
+          matchedForm: '映画',
+          definitions: [
+            AiDefinition(
+              source: 'Jitendex',
+              expression: '映画',
+              definitions: ['movie'],
+            ),
+          ],
+        ),
+      );
+      final messages = const PromptBuilder().build(
+        context: context,
+        action: AiAction.explainLine,
+      );
+      expect(messages.last.content, isNot(contains('selectedWord')));
+      expect(messages.last.content, contains('currentLine'));
+    });
+
     test('truncates long definitions', () {
       final context = AiContext(
         locale: 'en',
@@ -118,6 +142,30 @@ void main() {
         keyOverride: 'secret',
       );
       expect(models, ['model-a', 'model-b']);
+    });
+
+    test('sends OpenCode session and client headers', () async {
+      final server = await MockHttpServer.start((request) async {
+        expect(request.headers.value('x-opencode-session'), 'thread-1');
+        expect(request.headers.value('user-agent'), contains('Andillo'));
+        await MockHttpServer.respondSse(
+          request,
+          'data: {"choices":[{"delta":{"content":"ok"}}]}\n\n'
+          'data: [DONE]\n\n',
+        );
+      });
+      addTearDown(server.close);
+      final client = OpenAiCompatibleClient(http.Client(), MemorySecretStore());
+      await client
+          .streamChat(
+            profile: profile
+                .withBase('${server.baseUri}/v1')
+                .copyWith(provider: AiProvider.opencodeGo),
+            messages: const [AiMessage(role: 'user', content: 'hi')],
+            keyOverride: 'secret',
+            sessionId: 'thread-1',
+          )
+          .toList();
     });
 
     test('streams SSE deltas and done', () async {

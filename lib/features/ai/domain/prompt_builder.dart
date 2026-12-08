@@ -20,7 +20,10 @@ class PromptBuilder {
           ? context.previousLines.sublist(context.previousLines.length - 3)
           : context.previousLines,
       currentLine: context.currentLine,
-      selectedWord: _trimWord(context.selectedWord),
+      selectedWord:
+          action == AiAction.explainLine || action == AiAction.translate
+          ? null
+          : _trimWord(context.selectedWord),
       userQuestion: context.userQuestion,
     );
     final payload = const JsonEncoder.withIndent('  ').convert({
