@@ -167,6 +167,7 @@ class _AiCardDraftDialogState extends ConsumerState<AiCardDraftDialog> {
                           ),
                         ),
                         IconButton(
+                          tooltip: l10n.dictionaryClose,
                           onPressed: () => Navigator.of(context).pop(),
                           icon: const Icon(Icons.close),
                         ),
