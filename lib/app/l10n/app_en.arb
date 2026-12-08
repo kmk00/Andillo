@@ -279,6 +279,77 @@
   "@playerLoopOff": {
     "description": "Confirmation and tooltip for disabling line loop"
   },
+  "playerHeatmapTitle": "Unknown words",
+  "@playerHeatmapTitle": {
+    "description": "Title of the per-episode unknown-word heatmap strip"
+  },
+  "playerHeatmapSummary": "{unknown} of {total} words unknown",
+  "@playerHeatmapSummary": {
+    "description": "Total unknown-word count in the current subtitle track",
+    "placeholders": {
+      "unknown": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "playerHeatmapLoading": "Analyzing subtitles…",
+  "@playerHeatmapLoading": {
+    "description": "Shown while the unknown-word heatmap is computed"
+  },
+  "playerHeatmapNoDictionary": "Install a dictionary to see unknown words in this episode.",
+  "@playerHeatmapNoDictionary": {
+    "description": "Heatmap empty state when no dictionary is enabled"
+  },
+  "playerHeatmapUnavailable": "No dictionary matches in this subtitle track.",
+  "@playerHeatmapUnavailable": {
+    "description": "Heatmap empty state when dictionary lookups found no words"
+  },
+  "playerHeatmapFailed": "Could not analyze this subtitle track.",
+  "@playerHeatmapFailed": {
+    "description": "Heatmap failure state"
+  },
+  "playerHeatmapIPlusOne": "i+1 line",
+  "@playerHeatmapIPlusOne": {
+    "description": "Suggestion label for a nearby line with exactly one unknown word"
+  },
+  "playerHeatmapLowUnknown": "Low-unknown line",
+  "@playerHeatmapLowUnknown": {
+    "description": "Suggestion label when no exact i+1 line is available"
+  },
+  "playerHeatmapSuggestionHint": "Jump to a nearby line with one unknown word.",
+  "@playerHeatmapSuggestionHint": {
+    "description": "Tooltip for the i+1 suggestion chip"
+  },
+  "playerHeatmapBucketTooltip": "{time} · {unknown}/{total} unknown",
+  "@playerHeatmapBucketTooltip": {
+    "description": "Tooltip for one heatmap time bucket",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "unknown": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "playerTranslationSubtitles": "Translation subtitles",
+  "@playerTranslationSubtitles": {
+    "description": "Label for the optional secondary translation subtitle track"
+  },
+  "playerTranslationOpen": "Open translation subtitles",
+  "@playerTranslationOpen": {
+    "description": "Open a second subtitle file used as a translation track"
+  },
+  "playerTranslationClear": "Clear translation subtitles",
+  "@playerTranslationClear": {
+    "description": "Unload the secondary translation subtitle track"
+  },
   "playerShortcutLoopLine": "Loop current line",
   "@playerShortcutLoopLine": {
     "description": "Keyboard shortcut action"

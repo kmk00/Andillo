@@ -234,6 +234,53 @@ class AppLocalizationsPl extends AppLocalizations {
   String get playerLoopOff => 'Pętla kwestii wyłączona';
 
   @override
+  String get playerHeatmapTitle => 'Nieznane słowa';
+
+  @override
+  String playerHeatmapSummary(int unknown, int total) {
+    return '$unknown z $total słów nieznanych';
+  }
+
+  @override
+  String get playerHeatmapLoading => 'Analizowanie napisów…';
+
+  @override
+  String get playerHeatmapNoDictionary =>
+      'Zainstaluj słownik, aby zobaczyć nieznane słowa w tym odcinku.';
+
+  @override
+  String get playerHeatmapUnavailable =>
+      'Brak dopasowań słownika w tych napisach.';
+
+  @override
+  String get playerHeatmapFailed =>
+      'Nie udało się przeanalizować tych napisów.';
+
+  @override
+  String get playerHeatmapIPlusOne => 'kwestia i+1';
+
+  @override
+  String get playerHeatmapLowUnknown => 'Kwestia z małą liczbą nieznanych';
+
+  @override
+  String get playerHeatmapSuggestionHint =>
+      'Przejdź do pobliskiej kwestii z jednym nieznanym słowem.';
+
+  @override
+  String playerHeatmapBucketTooltip(String time, int unknown, int total) {
+    return '$time · $unknown/$total nieznanych';
+  }
+
+  @override
+  String get playerTranslationSubtitles => 'Napisy tłumaczenia';
+
+  @override
+  String get playerTranslationOpen => 'Otwórz napisy tłumaczenia';
+
+  @override
+  String get playerTranslationClear => 'Wyłącz napisy tłumaczenia';
+
+  @override
   String get playerShortcutLoopLine => 'Zapętl bieżącą kwestię';
 
   @override

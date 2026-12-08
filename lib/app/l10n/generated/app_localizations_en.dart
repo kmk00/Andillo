@@ -230,6 +230,52 @@ class AppLocalizationsEn extends AppLocalizations {
   String get playerLoopOff => 'Line loop off';
 
   @override
+  String get playerHeatmapTitle => 'Unknown words';
+
+  @override
+  String playerHeatmapSummary(int unknown, int total) {
+    return '$unknown of $total words unknown';
+  }
+
+  @override
+  String get playerHeatmapLoading => 'Analyzing subtitles…';
+
+  @override
+  String get playerHeatmapNoDictionary =>
+      'Install a dictionary to see unknown words in this episode.';
+
+  @override
+  String get playerHeatmapUnavailable =>
+      'No dictionary matches in this subtitle track.';
+
+  @override
+  String get playerHeatmapFailed => 'Could not analyze this subtitle track.';
+
+  @override
+  String get playerHeatmapIPlusOne => 'i+1 line';
+
+  @override
+  String get playerHeatmapLowUnknown => 'Low-unknown line';
+
+  @override
+  String get playerHeatmapSuggestionHint =>
+      'Jump to a nearby line with one unknown word.';
+
+  @override
+  String playerHeatmapBucketTooltip(String time, int unknown, int total) {
+    return '$time · $unknown/$total unknown';
+  }
+
+  @override
+  String get playerTranslationSubtitles => 'Translation subtitles';
+
+  @override
+  String get playerTranslationOpen => 'Open translation subtitles';
+
+  @override
+  String get playerTranslationClear => 'Clear translation subtitles';
+
+  @override
   String get playerShortcutLoopLine => 'Loop current line';
 
   @override

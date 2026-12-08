@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:andillo/app/l10n/generated/app_localizations.dart';
 import 'package:andillo/app/theme/theme_extensions.dart';
+import 'package:andillo/core/dictionary/dictionary_service.dart';
 import 'package:andillo/core/dictionary/models.dart';
 import 'package:andillo/core/media/embedded_subtitle_extractor.dart';
 import 'package:andillo/core/media/ffmpeg_locator.dart';
@@ -12,6 +13,8 @@ import 'package:andillo/core/media/media_probe.dart';
 import 'package:andillo/core/playback/line_loop.dart';
 import 'package:andillo/core/playback/lookup_pause.dart';
 import 'package:andillo/core/playback/playback_clock.dart';
+import 'package:andillo/core/playback/unknown_word_heatmap.dart';
+import 'package:andillo/core/subtitles/dual_subtitles.dart';
 import 'package:andillo/core/subtitles/models.dart';
 import 'package:andillo/core/subtitles/subtitle_loader.dart';
 import 'package:andillo/core/subtitles/subtitle_navigation.dart';
@@ -23,6 +26,7 @@ import 'package:andillo/features/library/data/library_repository.dart';
 import 'package:andillo/features/library/domain/library_models.dart'
     show LibraryPlayback;
 import 'package:andillo/features/mining/domain/mining_models.dart';
+import 'package:andillo/features/player/presentation/unknown_heatmap_strip.dart';
 import 'package:andillo/features/settings/data/preferences_repository.dart';
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/services.dart';
@@ -81,8 +85,19 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
   SubtitleLine? _activeSubtitle;
   int _subtitleOffsetMs = 0;
   String _subtitleKey = '';
+  SubtitleTimeline? _translationTimeline;
+  String? _translationPath;
+  String? _translationSource;
+  SubtitleLine? _activeTranslation;
+  int _translationOffsetMs = 0;
   LineLoop? _lineLoop;
   bool _loopSeeking = false;
+  final _heatmapCache = UnknownWordHeatmapCache();
+  UnknownWordHeatmap? _heatmap;
+  String? _heatmapKey;
+  bool _heatmapLoading = false;
+  bool _heatmapFailed = false;
+  int _heatmapGeneration = 0;
   bool _showAiPanel = false;
   AiWordContext? _aiSelectedWord;
   bool _aiAutoRun = false;
@@ -151,6 +166,10 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
           Platform.environment['ANDILLO_SPIKE_SUBTITLE'];
       if (autoSubtitle != null && autoSubtitle.isNotEmpty) {
         unawaited(_loadSubtitles(autoSubtitle));
+      }
+      final autoTranslation = Platform.environment['ANDILLO_SPIKE_TRANSLATION'];
+      if (autoTranslation != null && autoTranslation.isNotEmpty) {
+        unawaited(_loadTranslationSubtitles(autoTranslation));
       }
     });
   }
@@ -268,6 +287,59 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
     }
   }
 
+  Future<void> _pickTranslationSubtitle() async {
+    const typeGroup = XTypeGroup(
+      label: 'Translation subtitles',
+      extensions: ['ass', 'ssa', 'srt', 'vtt'],
+    );
+    final file = await openFile(acceptedTypeGroups: [typeGroup]);
+    if (file != null) {
+      await _loadTranslationSubtitles(file.path);
+    }
+  }
+
+  Future<void> _loadTranslationSubtitles(String path) async {
+    try {
+      final document = await SubtitleLoader.load(path);
+      if (!mounted) {
+        return;
+      }
+      setState(() {
+        _translationTimeline = SubtitleTimeline(document.lines);
+        _translationPath = path;
+        _translationSource = p.basename(path);
+        _translationOffsetMs = 0;
+        _activeTranslation = null;
+        _subtitleKey = '';
+      });
+      _updateSubtitle();
+    } on Object catch (error) {
+      if (mounted) {
+        setState(() => _error = error.toString());
+      }
+    }
+  }
+
+  void _clearTranslationSubtitles() {
+    setState(() {
+      _translationTimeline = null;
+      _translationPath = null;
+      _translationSource = null;
+      _translationOffsetMs = 0;
+      _activeTranslation = null;
+      _subtitleKey = '';
+    });
+    _updateSubtitle();
+  }
+
+  void _changeTranslationOffset(int deltaMs) {
+    setState(() {
+      _translationOffsetMs += deltaMs;
+      _subtitleKey = '';
+    });
+    _updateSubtitle();
+  }
+
   Future<void> _loadSubtitles(String path, {String? sourceLabel}) async {
     if (sourceLabel == null) {
       _cleanupExtractedSubtitle();
@@ -287,6 +359,7 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
         _activeSubtitle = null;
         _subtitleKey = '';
         _lineLoop = null;
+        _resetHeatmap();
         _error = null;
       });
       _updateSubtitle();
@@ -376,7 +449,13 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
       _activeSubtitle = null;
       _subtitleKey = '';
       _subtitleOffsetMs = 0;
+      _translationTimeline = null;
+      _translationPath = null;
+      _translationSource = null;
+      _activeTranslation = null;
+      _translationOffsetMs = 0;
       _lineLoop = null;
+      _resetHeatmap();
     });
   }
 
@@ -420,9 +499,16 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
     if (!mounted || timeline == null) {
       return;
     }
-    final positionMs = _clock.position.inMilliseconds + _subtitleOffsetMs;
-    final active = timeline.activeAt(positionMs);
-    final key = '${active?.index ?? -1}';
+    final positionMs = _clock.position.inMilliseconds;
+    final activePair = DualSubtitleTimeline(
+      primary: timeline,
+      translation: _translationTimeline,
+      primaryOffsetMs: _subtitleOffsetMs,
+      translationOffsetMs: _translationOffsetMs,
+    ).activeAt(positionMs);
+    final active = activePair.primary;
+    final translation = activePair.translation;
+    final key = '${active?.index ?? -1}|${translation?.index ?? -1}';
     if (key == _subtitleKey) {
       return;
     }
@@ -438,8 +524,106 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
         _aiAutoRun = true;
       }
       _activeSubtitle = active;
+      _activeTranslation = translation;
       _subtitleKey = key;
     });
+  }
+
+  void _resetHeatmap() {
+    _heatmapGeneration++;
+    _heatmap = null;
+    _heatmapKey = null;
+    _heatmapLoading = false;
+    _heatmapFailed = false;
+  }
+
+  /// Starts an asynchronous annotation pass for the loaded subtitle timeline.
+  ///
+  /// Called from [build] so a dictionary that finishes loading after the
+  /// subtitles is picked up automatically. It only mutates cheap state during
+  /// build; the actual work runs off the frame path and rebuilds when complete.
+  void _maybeRequestHeatmap(DictionaryService? service) {
+    final timeline = _timeline;
+    final path = _path;
+    if (timeline == null || timeline.lines.isEmpty || path == null) {
+      return;
+    }
+    if (service == null) {
+      return;
+    }
+
+    if (!service.hasEnabledSources) {
+      final key =
+          'no-dictionary|$path|${timeline.lines.length}|'
+          '${timeline.lines.last.endMs}';
+      if (_heatmapKey != key) {
+        _resetHeatmap();
+        _heatmapKey = key;
+      }
+      return;
+    }
+
+    final durationMs = _duration.inMilliseconds;
+    final key = [
+      path,
+      timeline.lines.length,
+      timeline.lines.first.startMs,
+      timeline.lines.last.endMs,
+      durationMs,
+      service.revision,
+      identityHashCode(service),
+    ].join('|');
+    if (key == _heatmapKey) {
+      return;
+    }
+
+    _resetHeatmap();
+    _heatmapKey = key;
+    _heatmapLoading = true;
+    final generation = _heatmapGeneration;
+    unawaited(
+      _loadHeatmap(
+        timeline: timeline,
+        service: service,
+        key: key,
+        durationMs: durationMs,
+        generation: generation,
+      ),
+    );
+  }
+
+  Future<void> _loadHeatmap({
+    required SubtitleTimeline timeline,
+    required DictionaryService service,
+    required String key,
+    required int durationMs,
+    required int generation,
+  }) async {
+    try {
+      final heatmap = await _heatmapCache.load(
+        key: key,
+        compute: () => buildUnknownWordHeatmap(
+          timeline: timeline,
+          annotate: service.annotate,
+          durationMs: durationMs,
+        ),
+      );
+      if (!mounted || generation != _heatmapGeneration) {
+        return;
+      }
+      setState(() {
+        _heatmap = heatmap;
+        _heatmapLoading = false;
+      });
+    } on Object {
+      if (!mounted || generation != _heatmapGeneration) {
+        return;
+      }
+      setState(() {
+        _heatmapFailed = true;
+        _heatmapLoading = false;
+      });
+    }
   }
 
   void _changeSubtitleOffset(int deltaMs) {
@@ -472,7 +656,13 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
       _activeSubtitle = null;
       _subtitleKey = '';
       _subtitleOffsetMs = 0;
+      _translationTimeline = null;
+      _translationPath = null;
+      _translationSource = null;
+      _activeTranslation = null;
+      _translationOffsetMs = 0;
       _lineLoop = null;
+      _resetHeatmap();
     });
 
     try {
@@ -1077,6 +1267,18 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
     final colors = context.andillo;
     final prefs = ref.watch(appPreferencesProvider).value;
     final autoPauseLookup = prefs?.autoPauseOnLookup ?? true;
+    final dictionary = ref.watch(dictionaryServiceProvider);
+    final dictionaryService = dictionary.value;
+    _maybeRequestHeatmap(dictionaryService);
+    final timeline = _timeline;
+    final positionMs = _position.inMilliseconds + _subtitleOffsetMs;
+    final suggestion = timeline != null && _heatmap != null
+        ? findIPlusOneSuggestion(
+            heatmap: _heatmap!,
+            timeline: timeline,
+            positionMs: positionMs,
+          )
+        : null;
 
     return ListenableBuilder(
       listenable: _playerFocusNode,
@@ -1170,6 +1372,20 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
                                       onEarlier: () =>
                                           _changeSubtitleOffset(-100),
                                       onLater: () => _changeSubtitleOffset(100),
+                                      translationName:
+                                          _translationSource ??
+                                          (_translationPath == null
+                                              ? null
+                                              : p.basename(_translationPath!)),
+                                      translationOffsetMs: _translationOffsetMs,
+                                      onOpenTranslation:
+                                          _pickTranslationSubtitle,
+                                      onClearTranslation:
+                                          _clearTranslationSubtitles,
+                                      onTranslationEarlier: () =>
+                                          _changeTranslationOffset(-100),
+                                      onTranslationLater: () =>
+                                          _changeTranslationOffset(100),
                                       l10n: l10n,
                                     ),
                                   ),
@@ -1180,6 +1396,8 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
                                     bottom: 16,
                                     child: _SubtitleOverlay(
                                       line: _activeSubtitle!,
+                                      translation: _activeTranslation?.text
+                                          .trim(),
                                       fontSize: prefs?.subtitleFontSize ?? 30,
                                       fontFamily:
                                           prefs?.subtitleFontFamily ??
@@ -1237,6 +1455,25 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
                   ],
                 ),
               ),
+              if (_path != null &&
+                  timeline != null &&
+                  timeline.lines.isNotEmpty)
+                UnknownHeatmapStrip(
+                  heatmap: _heatmap,
+                  suggestion: suggestion,
+                  positionMs: positionMs,
+                  loading: dictionary.isLoading || _heatmapLoading,
+                  hasDictionary: dictionaryService?.hasEnabledSources ?? false,
+                  failed: dictionary.hasError || _heatmapFailed,
+                  onSeekMs: (targetMs) {
+                    final videoMs = targetMs - _subtitleOffsetMs;
+                    unawaited(
+                      _seekTo(
+                        Duration(milliseconds: videoMs < 0 ? 0 : videoMs),
+                      ),
+                    );
+                  },
+                ),
               if (_path != null)
                 _PlayerControls(
                   player: _player,
@@ -1283,6 +1520,12 @@ class _SubtitleToolbar extends StatelessWidget {
     required this.onOpen,
     required this.onEarlier,
     required this.onLater,
+    required this.translationName,
+    required this.translationOffsetMs,
+    required this.onOpenTranslation,
+    required this.onClearTranslation,
+    required this.onTranslationEarlier,
+    required this.onTranslationLater,
     required this.l10n,
   });
 
@@ -1291,13 +1534,20 @@ class _SubtitleToolbar extends StatelessWidget {
   final VoidCallback onOpen;
   final VoidCallback onEarlier;
   final VoidCallback onLater;
+  final String? translationName;
+  final int translationOffsetMs;
+  final VoidCallback onOpenTranslation;
+  final VoidCallback onClearTranslation;
+  final VoidCallback onTranslationEarlier;
+  final VoidCallback onTranslationLater;
   final AppLocalizations l10n;
+
+  String _offsetLabel(int value) => value > 0 ? '+$value ms' : '$value ms';
 
   @override
   Widget build(BuildContext context) {
     final colors = context.andillo;
     final theme = Theme.of(context);
-    final offsetLabel = offsetMs > 0 ? '+$offsetMs ms' : '$offsetMs ms';
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
@@ -1306,63 +1556,125 @@ class _SubtitleToolbar extends StatelessWidget {
         borderRadius: BorderRadius.circular(AndilloRadii.pill),
         border: Border.all(color: colors.primary.withValues(alpha: 0.35)),
       ),
-      child: Row(
+      child: Column(
         mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          IconButton(
-            tooltip: l10n.playerOpenSubtitles,
-            onPressed: onOpen,
-            icon: const Icon(Icons.subtitles_outlined, size: 18),
-            color: colors.primarySoft,
-            visualDensity: VisualDensity.compact,
-            constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
-            padding: EdgeInsets.zero,
-          ),
-          IconButton(
-            tooltip: l10n.playerSubtitlesEarlier,
-            onPressed: onEarlier,
-            icon: const Icon(Icons.remove, size: 16),
-            color: colors.primarySoft,
-            visualDensity: VisualDensity.compact,
-            constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
-            padding: EdgeInsets.zero,
-          ),
-          Text(
-            offsetLabel,
-            style: theme.textTheme.bodySmall?.copyWith(
+          _row(
+            colors: colors,
+            theme: theme,
+            icon: Icons.subtitles_outlined,
+            iconTooltip: l10n.playerOpenSubtitles,
+            onIcon: onOpen,
+            offsetMs: offsetMs,
+            onEarlier: onEarlier,
+            onLater: onLater,
+            fileName: fileName,
+            extraAction: IconButton(
+              tooltip: l10n.playerTranslationOpen,
+              onPressed: onOpenTranslation,
+              icon: const Icon(Icons.translate, size: 16),
               color: colors.primarySoft,
-              fontFeatures: const [FontFeature.tabularFigures()],
+              visualDensity: VisualDensity.compact,
+              constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
+              padding: EdgeInsets.zero,
             ),
           ),
-          IconButton(
-            tooltip: l10n.playerSubtitlesLater,
-            onPressed: onLater,
-            icon: const Icon(Icons.add, size: 16),
-            color: colors.primarySoft,
-            visualDensity: VisualDensity.compact,
-            constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
-            padding: EdgeInsets.zero,
-          ),
-          Container(
-            width: 1,
-            height: 16,
-            margin: const EdgeInsets.symmetric(horizontal: 6),
-            color: colors.primary.withValues(alpha: 0.3),
-          ),
-          ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 180),
-            child: Text(
-              fileName,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: theme.textTheme.bodySmall?.copyWith(
+          if (translationName != null) ...[
+            const SizedBox(height: 2),
+            _row(
+              colors: colors,
+              theme: theme,
+              icon: Icons.translate,
+              iconTooltip: l10n.playerTranslationSubtitles,
+              onIcon: onOpenTranslation,
+              offsetMs: translationOffsetMs,
+              onEarlier: onTranslationEarlier,
+              onLater: onTranslationLater,
+              fileName: translationName!,
+              extraAction: IconButton(
+                tooltip: l10n.playerTranslationClear,
+                onPressed: onClearTranslation,
+                icon: const Icon(Icons.close, size: 15),
                 color: colors.textMuted,
+                visualDensity: VisualDensity.compact,
+                constraints: const BoxConstraints(minWidth: 26, minHeight: 26),
+                padding: EdgeInsets.zero,
               ),
             ),
-          ),
-          const SizedBox(width: 6),
+          ],
         ],
       ),
+    );
+  }
+
+  Widget _row({
+    required AndilloColors colors,
+    required ThemeData theme,
+    required IconData icon,
+    required String iconTooltip,
+    required VoidCallback onIcon,
+    required int offsetMs,
+    required VoidCallback onEarlier,
+    required VoidCallback onLater,
+    required String fileName,
+    required Widget extraAction,
+  }) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        IconButton(
+          tooltip: iconTooltip,
+          onPressed: onIcon,
+          icon: Icon(icon, size: 18),
+          color: colors.primarySoft,
+          visualDensity: VisualDensity.compact,
+          constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
+          padding: EdgeInsets.zero,
+        ),
+        IconButton(
+          tooltip: l10n.playerSubtitlesEarlier,
+          onPressed: onEarlier,
+          icon: const Icon(Icons.remove, size: 16),
+          color: colors.primarySoft,
+          visualDensity: VisualDensity.compact,
+          constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
+          padding: EdgeInsets.zero,
+        ),
+        Text(
+          _offsetLabel(offsetMs),
+          style: theme.textTheme.bodySmall?.copyWith(
+            color: colors.primarySoft,
+            fontFeatures: const [FontFeature.tabularFigures()],
+          ),
+        ),
+        IconButton(
+          tooltip: l10n.playerSubtitlesLater,
+          onPressed: onLater,
+          icon: const Icon(Icons.add, size: 16),
+          color: colors.primarySoft,
+          visualDensity: VisualDensity.compact,
+          constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
+          padding: EdgeInsets.zero,
+        ),
+        Container(
+          width: 1,
+          height: 16,
+          margin: const EdgeInsets.symmetric(horizontal: 6),
+          color: colors.primary.withValues(alpha: 0.3),
+        ),
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 180),
+          child: Text(
+            fileName,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.bodySmall?.copyWith(color: colors.textMuted),
+          ),
+        ),
+        const SizedBox(width: 4),
+        extraAction,
+      ],
     );
   }
 }
@@ -1434,6 +1746,7 @@ class _SubtitleOverlay extends StatelessWidget {
     required this.showFurigana,
     required this.hoverEnabled,
     required this.requireShift,
+    this.translation,
     this.hint,
     this.onPopupOpened,
     this.onAddToDeck,
@@ -1441,6 +1754,7 @@ class _SubtitleOverlay extends StatelessWidget {
   });
 
   final SubtitleLine line;
+  final String? translation;
   final double fontSize;
   final String fontFamily;
   final bool showFurigana;
@@ -1453,6 +1767,7 @@ class _SubtitleOverlay extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final translationText = translation?.trim();
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
       decoration: BoxDecoration(
@@ -1492,6 +1807,20 @@ class _SubtitleOverlay extends StatelessWidget {
               shadows: const [Shadow(blurRadius: 6)],
             ),
           ),
+          if (translationText != null && translationText.isNotEmpty) ...[
+            const SizedBox(height: 4),
+            Text(
+              translationText,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontFamily: fontFamily,
+                fontSize: fontSize * 0.6,
+                height: 1.3,
+                color: Colors.white.withValues(alpha: 0.78),
+                shadows: const [Shadow(blurRadius: 5)],
+              ),
+            ),
+          ],
         ],
       ),
     );

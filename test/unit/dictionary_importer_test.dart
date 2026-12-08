@@ -109,6 +109,22 @@ void main() {
     expect(kanji.map((entry) => entry.character), contains('映'));
   });
 
+  test('reports enabled sources and bumps the revision on changes', () async {
+    expect(service.hasEnabledSources, isFalse);
+    final beforeImport = service.revision;
+
+    await importMini();
+
+    expect(service.hasEnabledSources, isTrue);
+    expect(service.revision, greaterThan(beforeImport));
+    final afterImport = service.revision;
+
+    final annotated = await service.annotate('映画');
+    await service.markKnown(annotated.tokens.first.match!);
+
+    expect(service.revision, greaterThan(afterImport));
+  });
+
   test('replaces the same-named dictionary on re-import', () async {
     await importMini();
     await importMini();
