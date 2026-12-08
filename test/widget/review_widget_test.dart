@@ -96,11 +96,12 @@ void main() {
 
     expect(find.textContaining('映画', findRichText: true), findsWidgets);
     expect(find.text('Show answer'), findsOneWidget);
-    expect(find.text('movie; film'), findsNothing);
+    expect(find.textContaining('movie', findRichText: true), findsNothing);
 
     await tester.tap(find.text('Show answer'));
     await tester.pumpAndSettle();
-    expect(find.text('movie; film'), findsOneWidget);
+    expect(find.textContaining('movie', findRichText: true), findsWidgets);
+    expect(find.textContaining('film', findRichText: true), findsWidgets);
     expect(find.text('Good'), findsOneWidget);
 
     await tester.tap(find.text('Good'));

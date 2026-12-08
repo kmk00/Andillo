@@ -8,6 +8,7 @@ import 'package:andillo/features/dictionary/presentation/dictionary_hover_text.d
 import 'package:andillo/features/mining/domain/mining_models.dart';
 import 'package:andillo/features/mining/presentation/mining_labels.dart';
 import 'package:andillo/features/review/data/review_repository.dart';
+import 'package:markdown_widget/markdown_widget.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:media_kit_video/media_kit_video.dart';
@@ -32,6 +33,15 @@ class ReviewCardView extends StatelessWidget {
     final cardType = CardType.fromValue(item.card.cardType);
     final note = item.note;
     final definitions = _definitions(note.definitionJson);
+    final markdownConfig = MarkdownConfig.darkConfig.copy(
+      configs: [
+        PConfig(
+          textStyle:
+              (theme.textTheme.bodyMedium ?? const TextStyle(fontSize: 14))
+                  .copyWith(color: colors.text, height: 1.45),
+        ),
+      ],
+    );
 
     final showSentence =
         revealed ||
@@ -210,30 +220,17 @@ class ReviewCardView extends StatelessWidget {
               ),
               const SizedBox(height: 12),
               if (definitions.isNotEmpty)
-                for (final definition in definitions) ...[
-                  Text(
-                    definition.source,
-                    style: theme.textTheme.labelSmall?.copyWith(
-                      color: colors.primary,
-                      letterSpacing: 0.4,
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    definition.definitions.join('; '),
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: colors.text,
-                      height: 1.4,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                ],
+                MarkdownBlock(
+                  data: _definitionsMarkdown(definitions),
+                  config: markdownConfig,
+                  selectable: false,
+                ),
               if (note.notes != null && note.notes!.isNotEmpty) ...[
-                Text(
-                  note.notes!,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: colors.textMuted,
-                  ),
+                const SizedBox(height: 4),
+                MarkdownBlock(
+                  data: note.notes!,
+                  config: markdownConfig,
+                  selectable: false,
                 ),
                 const SizedBox(height: 8),
               ],
@@ -258,6 +255,47 @@ class ReviewCardView extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+
+  static String _definitionsMarkdown(List<MiningDefinition> definitions) {
+    final buffer = StringBuffer();
+    for (final definition in definitions) {
+      if (definition.source.trim().isNotEmpty) {
+        buffer
+          ..writeln('**${_escapeMarkdown(definition.source)}**')
+          ..writeln();
+      }
+      final items = <String>[];
+      for (final entry in definition.definitions) {
+        items.addAll(_definitionSegments(entry));
+      }
+      for (final item in items) {
+        buffer.writeln('- ${_escapeMarkdown(item)}');
+      }
+      buffer.writeln();
+    }
+    return buffer.toString().trim();
+  }
+
+  /// Splits Yomitan-style definitions on numbered senses such as `[1]`, `[2]`
+  /// so they render as separate bullet points instead of one long paragraph.
+  static List<String> _definitionSegments(String value) {
+    final clean = value.replaceAll(RegExp(r'\s+'), ' ').trim();
+    if (clean.isEmpty) {
+      return const [];
+    }
+    return clean
+        .split(RegExp(r'(?=\[\d+\])'))
+        .map((part) => part.trim())
+        .where((part) => part.isNotEmpty)
+        .toList(growable: false);
+  }
+
+  static String _escapeMarkdown(String value) {
+    return value.replaceAllMapped(
+      RegExp(r'([\\`*_{}\[\]()#+\-.!|>~])'),
+      (match) => '\\${match[1]}',
     );
   }
 
