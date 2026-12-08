@@ -61,12 +61,16 @@ if [[ -z "$wid" ]]; then
   exit 1
 fi
 
+# Let window_manager apply its initial size before we override it.
+sleep 2
+
 if [[ -n "$WIDTH" && -n "$HEIGHT" ]]; then
   xdotool windowsize "$wid" "$WIDTH" "$HEIGHT"
   sleep 0.8
 fi
 
-sleep 0.5
+# Give Flutter time to decode the large PNG assets and paint the first frame.
+sleep 3
 import -window "$wid" "$OUT"
 identify "$OUT"
 echo "screenshot: $OUT"
