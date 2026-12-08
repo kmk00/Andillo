@@ -13,6 +13,7 @@ import 'package:andillo/features/library/presentation/show_detail_screen.dart';
 import 'package:andillo/features/settings/presentation/settings_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
@@ -43,6 +44,22 @@ void main() {
         supportedLocales: AppLocalizations.supportedLocales,
         theme: AndilloTheme.dark(),
         home: child,
+      ),
+    );
+  }
+
+  Widget wrapRouter(GoRouter router) {
+    return ProviderScope(
+      overrides: [
+        appDatabaseProvider.overrideWithValue(database),
+        mediaStoreProvider.overrideWithValue(MediaStore(mediaRoot)),
+      ],
+      child: MaterialApp.router(
+        locale: const Locale('en'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        theme: AndilloTheme.dark(),
+        routerConfig: router,
       ),
     );
   }
@@ -88,6 +105,42 @@ void main() {
 
     expect(find.text('Frieren'), findsOneWidget);
     expect(find.textContaining('0/1'), findsOneWidget);
+  });
+
+  testWidgets('deleting a show refreshes the library on return', (
+    tester,
+  ) async {
+    useDesktop(tester);
+    await tester.runAsync(seedShow);
+    final router = GoRouter(
+      initialLocation: '/library',
+      routes: [
+        GoRoute(
+          path: '/library',
+          builder: (context, state) => const LibraryScreen(),
+        ),
+        GoRoute(
+          path: '/library/:showId',
+          builder: (context, state) =>
+              ShowDetailScreen(showId: state.pathParameters['showId']!),
+        ),
+      ],
+    );
+    addTearDown(router.dispose);
+
+    await tester.pumpWidget(wrapRouter(router));
+    await tester.pumpAndSettle();
+    expect(find.text('Frieren'), findsOneWidget);
+
+    await tester.tap(find.text('Frieren'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Delete show'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Delete'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Your library is empty'), findsOneWidget);
+    expect(find.text('Frieren'), findsNothing);
   });
 
   testWidgets('show detail lists episodes and missing state', (tester) async {

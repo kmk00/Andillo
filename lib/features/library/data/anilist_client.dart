@@ -29,9 +29,9 @@ final Provider<CoverCache> coverCacheProvider = Provider<CoverCache>((ref) {
 });
 
 const _searchQuery = r'''
-query Search(\$search: String) {
+query Search($search: String) {
   Page(page: 1, perPage: 10) {
-    media(search: \$search, type: ANIME, sort: SEARCH_MATCH) {
+    media(search: $search, type: ANIME, sort: SEARCH_MATCH) {
       id
       title { romaji native english }
       coverImage { large extraLarge }

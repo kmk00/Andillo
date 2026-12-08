@@ -53,6 +53,13 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     }
   }
 
+  Future<void> _openShow(String id) async {
+    await context.push('/library/$id');
+    if (mounted) {
+      await _load();
+    }
+  }
+
   Future<void> _addShow() async {
     final show = await showDialog<Show>(
       context: context,
@@ -272,9 +279,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                                     final summary = visible[index];
                                     return _ShowTile(
                                       summary: summary,
-                                      onTap: () => context.push(
-                                        '/library/${summary.show.id}',
-                                      ),
+                                      onTap: () => _openShow(summary.show.id),
                                     );
                                   },
                                 );

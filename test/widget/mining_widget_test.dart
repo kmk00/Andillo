@@ -168,6 +168,41 @@ void main() {
     expect(find.text('映画'), findsNWidgets(2));
   });
 
+  testWidgets('deleting a note removes it from the deck list', (tester) async {
+    useDesktopSurface(tester);
+    final deckId = (await tester.runAsync(repository.ensureDefaultDeck))!;
+    await tester.runAsync(
+      () => repository.createNote(
+        NoteInput(
+          deckId: deckId,
+          draft: const MiningDraft(expression: '映画', sentence: '映画を見ました。'),
+        ),
+      ),
+    );
+    final router = GoRouter(
+      initialLocation: '/decks',
+      routes: [
+        GoRoute(
+          path: '/decks',
+          builder: (context, state) => const DecksScreen(),
+        ),
+      ],
+    );
+    addTearDown(router.dispose);
+
+    await tester.pumpWidget(wrap(router));
+    await tester.pumpAndSettle();
+    expect(find.text('映画'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Delete note'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Delete'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('映画'), findsNothing);
+    expect(find.text('No cards in this deck yet.'), findsOneWidget);
+  });
+
   testWidgets('composer enqueues audio, image and video for a player draft', (
     tester,
   ) async {

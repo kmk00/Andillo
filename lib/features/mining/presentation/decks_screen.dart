@@ -266,8 +266,23 @@ class _DecksScreenState extends ConsumerState<DecksScreen> {
     if (confirmed != true) {
       return;
     }
-    await ref.read(miningRepositoryProvider).deleteNote(note.id);
-    await _loadAll();
+    final repository = ref.read(miningRepositoryProvider);
+    try {
+      await repository.deleteNote(note.id);
+      if (mounted) {
+        setState(() {
+          _notes = _notes
+              .where((item) => item.id != note.id)
+              .toList(growable: false);
+        });
+      }
+      await _loadAll();
+    } on Object catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.maybeOf(context)
+            ?.showSnackBar(SnackBar(content: Text('$error')));
+      }
+    }
   }
 
   Future<void> _saveFilter() async {
@@ -347,9 +362,16 @@ class _DecksScreenState extends ConsumerState<DecksScreen> {
         actions: [
           const HomeButton(),
           TextButton.icon(
-            onPressed: _selectedDeckId == null
-                ? () => context.push('/review/all')
-                : () => context.push('/review/deck-$_selectedDeckId'),
+            onPressed: () async {
+              await context.push(
+                _selectedDeckId == null
+                    ? '/review/all'
+                    : '/review/deck-$_selectedDeckId',
+              );
+              if (mounted) {
+                await _loadAll();
+              }
+            },
             icon: const Icon(Icons.play_circle_outline, size: 18),
             label: Text(l10n.reviewStart),
           ),

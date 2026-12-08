@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2 — 2026-12-08
+
+- Biblioteka odświeża się po powrocie z ekranu serialu, więc usunięty show znika od razu.
+- Usuwanie notatki natychmiast usuwa ją z listy (optymistycznie) i pokazuje błąd, jeśli DB odmówi.
+- Talie odświeżają liczniki po powrocie z sesji powtórek.
+
 ## 1.0.1 — 2026-12-08
 
 - Home „Study” otwiera menu talii zamiast od razu sesji powtórek.

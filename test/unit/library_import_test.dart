@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:andillo/core/database/app_database.dart';
@@ -98,6 +99,13 @@ void main() {
     final body = File('test/fixtures/anilist/search.json').readAsStringSync();
     final server = await MockHttpServer.start((request) async {
       expect(request.uri.path, '/');
+      final payload = jsonDecode(
+        await utf8.decoder.bind(request).join(),
+      ) as Map<String, dynamic>;
+      final query = payload['query'] as String;
+      expect(query, contains(r'$search'));
+      expect(query, isNot(contains(r'\$search')));
+      expect(payload['variables'], {'search': 'Frieren'});
       request.response.headers.contentType = ContentType.json;
       request.response.write(body);
       await request.response.close();
