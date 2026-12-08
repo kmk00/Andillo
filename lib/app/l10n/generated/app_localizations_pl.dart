@@ -222,6 +222,21 @@ class AppLocalizationsPl extends AppLocalizations {
   String get playerFuriganaOff => 'Furigana wyłączona';
 
   @override
+  String get playerLoopLine => 'Zapętl bieżącą kwestię';
+
+  @override
+  String get playerLoopActive => 'Pętla kwestii';
+
+  @override
+  String get playerLoopOn => 'Zapętlono bieżącą kwestię';
+
+  @override
+  String get playerLoopOff => 'Pętla kwestii wyłączona';
+
+  @override
+  String get playerShortcutLoopLine => 'Zapętl bieżącą kwestię';
+
+  @override
   String get playerShortcutSpeedDownUp => 'Zwolnij / przyspiesz';
 
   @override
@@ -1286,6 +1301,13 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get settingsAutoplayAudio => 'Autoodtwarzanie audio';
+
+  @override
+  String get settingsAutoPauseOnLookup => 'Pauza przy sprawdzaniu słowa';
+
+  @override
+  String get settingsAutoPauseOnLookupDesc =>
+      'Wstrzymaj odtwarzanie, gdy w trakcie odtwarzania otworzy się słownik. Odtwarzanie nie wznawia się automatycznie.';
 
   @override
   String get settingsSubtitleSize => 'Rozmiar napisów';

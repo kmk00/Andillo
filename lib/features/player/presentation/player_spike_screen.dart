@@ -9,6 +9,8 @@ import 'package:andillo/core/media/ffmpeg_locator.dart';
 import 'package:andillo/core/media/media_job_service.dart';
 import 'package:andillo/core/media/media_models.dart';
 import 'package:andillo/core/media/media_probe.dart';
+import 'package:andillo/core/playback/line_loop.dart';
+import 'package:andillo/core/playback/lookup_pause.dart';
 import 'package:andillo/core/playback/playback_clock.dart';
 import 'package:andillo/core/subtitles/models.dart';
 import 'package:andillo/core/subtitles/subtitle_loader.dart';
@@ -79,6 +81,8 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
   SubtitleLine? _activeSubtitle;
   int _subtitleOffsetMs = 0;
   String _subtitleKey = '';
+  LineLoop? _lineLoop;
+  bool _loopSeeking = false;
   bool _showAiPanel = false;
   AiWordContext? _aiSelectedWord;
   bool _aiAutoRun = false;
@@ -167,6 +171,7 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
           if (mounted) {
             setState(() => _position = position);
           }
+          _maybeWrapLineLoop(position);
         }),
       )
       ..add(
@@ -281,6 +286,7 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
         }
         _activeSubtitle = null;
         _subtitleKey = '';
+        _lineLoop = null;
         _error = null;
       });
       _updateSubtitle();
@@ -370,6 +376,7 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
       _activeSubtitle = null;
       _subtitleKey = '';
       _subtitleOffsetMs = 0;
+      _lineLoop = null;
     });
   }
 
@@ -439,6 +446,7 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
     setState(() {
       _subtitleOffsetMs += deltaMs;
       _subtitleKey = '';
+      _lineLoop = null;
     });
     _updateSubtitle();
   }
@@ -464,6 +472,7 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
       _activeSubtitle = null;
       _subtitleKey = '';
       _subtitleOffsetMs = 0;
+      _lineLoop = null;
     });
 
     try {
@@ -585,9 +594,84 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
     await _seekTo(clamped);
   }
 
-  Future<void> _seekTo(Duration target) async {
+  Future<void> _seekTo(Duration target, {bool exitLoop = true}) async {
+    if (exitLoop && _lineLoop != null) {
+      setState(() => _lineLoop = null);
+    }
     _clock.onSeek(target);
     await _player.seek(target);
+  }
+
+  /// Wraps playback back to the loop start when the current position reaches
+  /// the loop end. Manual seeks exit loop mode first, so this never fights the
+  /// user's own seeking.
+  void _maybeWrapLineLoop(Duration position) {
+    final loop = _lineLoop;
+    if (loop == null || _loopSeeking) {
+      return;
+    }
+    if (!_playing && !_player.state.playing) {
+      return;
+    }
+    if (!loop.isFinishedAt(position.inMilliseconds)) {
+      return;
+    }
+    _loopSeeking = true;
+    unawaited(
+      _seekTo(
+        Duration(milliseconds: loop.startMs),
+        exitLoop: false,
+      ).whenComplete(() => _loopSeeking = false),
+    );
+  }
+
+  void _toggleLineLoop() {
+    final l10n = AppLocalizations.of(context);
+    if (_lineLoop != null) {
+      setState(() => _lineLoop = null);
+      _showPlayerToast(l10n.playerLoopOff);
+      return;
+    }
+    final positionMs = _clock.position.inMilliseconds;
+    final loop = LineLoop.fromLine(
+      _activeSubtitle,
+      positionMs: positionMs,
+      offsetMs: _subtitleOffsetMs,
+    );
+    setState(() => _lineLoop = loop);
+    if (!loop.contains(positionMs)) {
+      unawaited(_seekTo(Duration(milliseconds: loop.startMs), exitLoop: false));
+    }
+    _showPlayerToast(l10n.playerLoopOn);
+  }
+
+  void _showPlayerToast(String message) {
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    if (messenger == null) {
+      return;
+    }
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(message),
+          duration: const Duration(milliseconds: 1100),
+        ),
+      );
+  }
+
+  /// Optional auto-pause for dictionary lookups. It only pauses when the user
+  /// enabled the preference, playback is running, and the popup opened.
+  void _handleLookupOpened() {
+    final autoPause =
+        ref.read(appPreferencesProvider).value?.autoPauseOnLookup ?? true;
+    if (shouldAutoPauseForLookup(
+      autoPauseEnabled: autoPause,
+      playing: _player.state.playing || _playing,
+      popupOpened: true,
+    )) {
+      unawaited(_player.pause());
+    }
   }
 
   Future<void> _selectAudio(String? id) async {
@@ -766,6 +850,7 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
           unawaited(_seekBy(const Duration(seconds: 10))),
       const SingleActivator(LogicalKeyboardKey.keyA): () => _seekSubtitle(-1),
       const SingleActivator(LogicalKeyboardKey.keyD): () => _seekSubtitle(1),
+      const SingleActivator(LogicalKeyboardKey.keyS): _toggleLineLoop,
       const SingleActivator(LogicalKeyboardKey.comma): () => _seekSubtitle(-1),
       const SingleActivator(LogicalKeyboardKey.period): () => _seekSubtitle(1),
       const SingleActivator(LogicalKeyboardKey.arrowUp): () =>
@@ -991,6 +1076,7 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
     final l10n = AppLocalizations.of(context);
     final colors = context.andillo;
     final prefs = ref.watch(appPreferencesProvider).value;
+    final autoPauseLookup = prefs?.autoPauseOnLookup ?? true;
 
     return ListenableBuilder(
       listenable: _playerFocusNode,
@@ -1099,14 +1185,26 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
                                           prefs?.subtitleFontFamily ??
                                           'NotoSansJP',
                                       showFurigana: prefs?.showFurigana ?? true,
-                                      hoverEnabled: !_playing,
+                                      hoverEnabled:
+                                          !_playing || autoPauseLookup,
                                       requireShift: true,
                                       hint: _playing
                                           ? null
                                           : l10n.playerPausedLookupHint,
+                                      onPopupOpened: _handleLookupOpened,
                                       onAddToDeck: _openComposer,
                                       onAskAi: (match) =>
                                           _openAiPanel(word: match),
+                                    ),
+                                  ),
+                                if (_lineLoop != null)
+                                  Positioned(
+                                    top: 12,
+                                    right: 12,
+                                    child: _LoopIndicator(
+                                      loop: _lineLoop!,
+                                      onExit: _toggleLineLoop,
+                                      l10n: l10n,
                                     ),
                                   ),
                               ],
@@ -1156,6 +1254,8 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
                   onRateChanged: (value) => _player.setRate(value),
                   isFullscreen: _isFullscreen,
                   onToggleFullscreen: _toggleFullscreen,
+                  loopActive: _lineLoop != null,
+                  onToggleLoop: _toggleLineLoop,
                   subtitleStatus: _subtitleStatus(l10n),
                   formatDuration: _formatDuration,
                   colors: colors,
@@ -1267,6 +1367,65 @@ class _SubtitleToolbar extends StatelessWidget {
   }
 }
 
+class _LoopIndicator extends StatelessWidget {
+  const _LoopIndicator({
+    required this.loop,
+    required this.onExit,
+    required this.l10n,
+  });
+
+  final LineLoop loop;
+  final VoidCallback onExit;
+  final AppLocalizations l10n;
+
+  String _format(int milliseconds) {
+    final duration = Duration(milliseconds: milliseconds);
+    final minutes = duration.inMinutes.remainder(60).toString().padLeft(2, '0');
+    final seconds = duration.inSeconds.remainder(60).toString().padLeft(2, '0');
+    final tenths = (duration.inMilliseconds.remainder(1000) ~/ 100).toString();
+    return '$minutes:$seconds.$tenths';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.andillo;
+    final theme = Theme.of(context);
+
+    return Container(
+      padding: const EdgeInsets.fromLTRB(8, 2, 2, 2),
+      decoration: BoxDecoration(
+        color: Colors.black.withValues(alpha: 0.62),
+        borderRadius: BorderRadius.circular(AndilloRadii.pill),
+        border: Border.all(color: colors.primary.withValues(alpha: 0.45)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.repeat_one, size: 16, color: colors.primarySoft),
+          const SizedBox(width: 6),
+          Text(
+            '${l10n.playerLoopActive} · '
+            '${_format(loop.startMs)}–${_format(loop.endMs)}',
+            style: theme.textTheme.labelSmall?.copyWith(
+              color: colors.primarySoft,
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
+          ),
+          IconButton(
+            tooltip: l10n.playerLoopOff,
+            onPressed: onExit,
+            icon: const Icon(Icons.close, size: 15),
+            color: colors.textMuted,
+            visualDensity: VisualDensity.compact,
+            constraints: const BoxConstraints(minWidth: 26, minHeight: 26),
+            padding: EdgeInsets.zero,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _SubtitleOverlay extends StatelessWidget {
   const _SubtitleOverlay({
     required this.line,
@@ -1276,6 +1435,7 @@ class _SubtitleOverlay extends StatelessWidget {
     required this.hoverEnabled,
     required this.requireShift,
     this.hint,
+    this.onPopupOpened,
     this.onAddToDeck,
     this.onAskAi,
   });
@@ -1287,6 +1447,7 @@ class _SubtitleOverlay extends StatelessWidget {
   final bool hoverEnabled;
   final bool requireShift;
   final String? hint;
+  final VoidCallback? onPopupOpened;
   final ValueChanged<DictionaryMatch>? onAddToDeck;
   final ValueChanged<DictionaryMatch>? onAskAi;
 
@@ -1319,6 +1480,7 @@ class _SubtitleOverlay extends StatelessWidget {
             textAlign: TextAlign.center,
             onAddToDeck: onAddToDeck,
             onAskAi: onAskAi,
+            onPopupOpened: onPopupOpened,
             showFurigana: showFurigana,
             hoverEnabled: hoverEnabled,
             requireShift: requireShift,
@@ -1500,6 +1662,8 @@ class _PlayerControls extends StatelessWidget {
     required this.onRateChanged,
     required this.isFullscreen,
     required this.onToggleFullscreen,
+    required this.loopActive,
+    required this.onToggleLoop,
     required this.subtitleStatus,
     required this.formatDuration,
     required this.colors,
@@ -1520,6 +1684,8 @@ class _PlayerControls extends StatelessWidget {
   final ValueChanged<double> onRateChanged;
   final bool isFullscreen;
   final VoidCallback onToggleFullscreen;
+  final bool loopActive;
+  final VoidCallback onToggleLoop;
   final String subtitleStatus;
   final String Function(Duration) formatDuration;
   final AndilloColors colors;
@@ -1562,6 +1728,12 @@ class _PlayerControls extends StatelessWidget {
                 tooltip: l10n.playerForward10,
                 onPressed: () => onSeekBy(const Duration(seconds: 10)),
                 icon: const Icon(Icons.forward_10),
+              ),
+              IconButton(
+                tooltip: loopActive ? l10n.playerLoopOff : l10n.playerLoopLine,
+                onPressed: onToggleLoop,
+                icon: const Icon(Icons.repeat_one),
+                color: loopActive ? colors.primary : null,
               ),
               const SizedBox(width: 8),
               Text(
@@ -1966,6 +2138,7 @@ class _ShortcutHelpDialog extends StatelessWidget {
       ('L', l10n.playerShortcutSeekForward10),
       ('A / ,', l10n.playerShortcutPreviousLine),
       ('D / .', l10n.playerShortcutNextLine),
+      ('S', l10n.playerShortcutLoopLine),
       ('↑ / ↓', l10n.playerShortcutVolumeUpDown),
       ('M', l10n.playerShortcutMute),
       ('R', l10n.playerShortcutToggleFurigana),

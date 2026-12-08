@@ -160,6 +160,65 @@ void main() {
     expect(find.text('Kanji'), findsOneWidget);
   });
 
+  testWidgets('reports when the lookup popup actually opens', (tester) async {
+    useDesktopSurface(tester);
+    final service = (await tester.runAsync(importAndLoad))!;
+    var opened = 0;
+
+    await tester.pumpWidget(
+      wrap(
+        Scaffold(
+          body: Center(
+            child: DictionaryHoverText(
+              text: '映画',
+              style: const TextStyle(fontSize: 28),
+              onPopupOpened: () => opened++,
+            ),
+          ),
+        ),
+        service: service,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('映画'));
+    await tester.pumpAndSettle();
+
+    expect(opened, 1);
+    expect(find.text('Mini Test Dictionary'), findsWidgets);
+  });
+
+  testWidgets('does not report popup opens when lookup is gated', (
+    tester,
+  ) async {
+    useDesktopSurface(tester);
+    final service = (await tester.runAsync(importAndLoad))!;
+    var opened = 0;
+
+    await tester.pumpWidget(
+      wrap(
+        Scaffold(
+          body: Center(
+            child: DictionaryHoverText(
+              text: '映画',
+              style: const TextStyle(fontSize: 28),
+              hoverEnabled: false,
+              onPopupOpened: () => opened++,
+            ),
+          ),
+        ),
+        service: service,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('映画'));
+    await tester.pumpAndSettle();
+
+    expect(opened, 0);
+    expect(find.text('Mini Test Dictionary'), findsNothing);
+  });
+
   testWidgets('tapping a token respects hoverEnabled gating', (tester) async {
     useDesktopSurface(tester);
     final service = (await tester.runAsync(importAndLoad))!;

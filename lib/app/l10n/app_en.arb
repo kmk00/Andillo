@@ -263,6 +263,26 @@
   "@playerFuriganaOff": {
     "description": "Confirmation shown after disabling furigana"
   },
+  "playerLoopLine": "Loop current line",
+  "@playerLoopLine": {
+    "description": "Tooltip for enabling line loop / shadowing mode"
+  },
+  "playerLoopActive": "Looping line",
+  "@playerLoopActive": {
+    "description": "Visible indicator while line loop mode is active"
+  },
+  "playerLoopOn": "Looping current line",
+  "@playerLoopOn": {
+    "description": "Confirmation shown after enabling line loop"
+  },
+  "playerLoopOff": "Line loop off",
+  "@playerLoopOff": {
+    "description": "Confirmation and tooltip for disabling line loop"
+  },
+  "playerShortcutLoopLine": "Loop current line",
+  "@playerShortcutLoopLine": {
+    "description": "Keyboard shortcut action"
+  },
   "playerShortcutSpeedDownUp": "Speed down / up",
   "@playerShortcutSpeedDownUp": {
     "description": "Keyboard shortcut action"
@@ -1706,6 +1726,14 @@
   "settingsAutoplayAudio": "Autoplay audio",
   "@settingsAutoplayAudio": {
     "description": "settingsAutoplayAudio"
+  },
+  "settingsAutoPauseOnLookup": "Pause on dictionary lookup",
+  "@settingsAutoPauseOnLookup": {
+    "description": "Toggle for pausing playback when a dictionary popup opens"
+  },
+  "settingsAutoPauseOnLookupDesc": "Pause when a lookup opens while the video is playing. Playback does not resume automatically.",
+  "@settingsAutoPauseOnLookupDesc": {
+    "description": "Description of the auto-pause-on-lookup toggle"
   },
   "settingsSubtitleSize": "Subtitle size",
   "@settingsSubtitleSize": {
