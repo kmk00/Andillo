@@ -69,7 +69,7 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 6;
+  int get schemaVersion => 7;
 
   @override
   MigrationStrategy get migration {
@@ -129,6 +129,19 @@ class AppDatabase extends _$AppDatabase {
           if (!hasThumbnail) {
             await customStatement(
               'ALTER TABLE library_episodes ADD COLUMN thumbnail_path TEXT',
+            );
+          }
+        }
+        if (from < 7) {
+          final columns = await customSelect(
+            'PRAGMA table_info(subtitle_tracks)',
+          ).get();
+          final hasMeta = columns.any(
+            (row) => row.read<String>('name') == 'meta_json',
+          );
+          if (!hasMeta) {
+            await customStatement(
+              'ALTER TABLE subtitle_tracks ADD COLUMN meta_json TEXT',
             );
           }
         }

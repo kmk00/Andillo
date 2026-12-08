@@ -279,6 +279,9 @@ LIMIT ?
             offsetMs: Value(track.offset.inMilliseconds),
             isPrimary: Value(track.isPrimary),
             encoding: Value(track.encoding.name),
+            metaJson: Value(
+              track.metadata.isEmpty ? null : jsonEncode(track.metadata),
+            ),
             createdAt: _ms(track.createdAt),
           ),
         );
@@ -380,6 +383,7 @@ LIMIT ?
       offset: Duration(milliseconds: row.offsetMs),
       isPrimary: row.isPrimary,
       encoding: SubtitleEncoding.fromName(row.encoding),
+      metadata: _jsonMap(row.metaJson),
       createdAt: _date(row.createdAt),
     );
   }

@@ -11,6 +11,8 @@ class AppPreferences {
     this.dayCutoverHour = 4,
     this.userFontPath,
     this.userFontFamily,
+    this.asrWhisperExecutable,
+    this.asrWhisperModelPath,
   });
 
   final double subtitleFontSize;
@@ -24,4 +26,6 @@ class AppPreferences {
   final int dayCutoverHour;
   final String? userFontPath;
   final String? userFontFamily;
+  final String? asrWhisperExecutable;
+  final String? asrWhisperModelPath;
 }

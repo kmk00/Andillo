@@ -3,13 +3,16 @@ import 'dart:io';
 
 import 'package:andillo/app/l10n/generated/app_localizations.dart';
 import 'package:andillo/app/theme/theme_extensions.dart';
+import 'package:andillo/core/asr/asr_models.dart';
 import 'package:andillo/core/subtitles/models.dart';
 import 'package:andillo/features/library/data/anilist_client.dart';
+import 'package:andillo/features/library/data/asr_subtitle_service.dart';
 import 'package:andillo/features/library/data/episode_thumbnail_service.dart';
 import 'package:andillo/features/library/data/library_repository.dart';
 import 'package:andillo/features/library/domain/library_models.dart';
 import 'package:andillo/features/library/presentation/add_episode_dialog.dart';
 import 'package:andillo/features/library/presentation/show_cover.dart';
+import 'package:andillo/features/settings/data/preferences_repository.dart';
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -279,6 +282,107 @@ class _ShowDetailScreenState extends ConsumerState<ShowDetailScreen> {
     if (mounted) {
       await _load();
     }
+  }
+
+  Future<void> _generateSubtitles(Episode episode) async {
+    final l10n = AppLocalizations.of(context);
+    final prefs = await ref.read(preferencesRepositoryProvider).load();
+    final service = ref.read(asrSubtitleServiceProvider);
+    final availability = await service.availability(
+      executable: prefs.asrWhisperExecutable,
+      modelPath: prefs.asrWhisperModelPath,
+    );
+    if (!mounted) {
+      return;
+    }
+    if (!availability.available) {
+      await showDialog<void>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: Text(l10n.asrNotInstalledTitle),
+          content: SizedBox(
+            width: 520,
+            child: Text(l10n.asrNotInstalledBody(availability.label)),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: Text(l10n.commonClose),
+            ),
+            FilledButton(
+              onPressed: () {
+                Navigator.of(context).pop();
+                unawaited(context.push('/settings'));
+              },
+              child: Text(l10n.asrOpenSettings),
+            ),
+          ],
+        ),
+      );
+      return;
+    }
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.asrConfirmTitle),
+        content: SizedBox(
+          width: 520,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(availability.label),
+              const SizedBox(height: 8),
+              Text(l10n.asrConfirmBody),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(l10n.commonCancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(l10n.asrGenerate),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) {
+      return;
+    }
+    final outcome = await showDialog<_AsrOutcome>(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => _AsrGenerationDialog(
+        l10n: l10n,
+        run: (cancellation, onProgress) => service.generateForEpisode(
+          episodeId: episode.id,
+          executable: prefs.asrWhisperExecutable,
+          modelPath: prefs.asrWhisperModelPath,
+          cancellation: cancellation,
+          onProgress: onProgress,
+        ),
+      ),
+    );
+    if (!mounted || outcome == null) {
+      return;
+    }
+    if (outcome.track != null) {
+      final segments = outcome.track!.metadata['segments'];
+      _snack(l10n.asrDone(segments is int ? segments : 0));
+      await _load();
+    } else if (outcome.cancelled) {
+      _snack(l10n.asrCancelled);
+    } else if (outcome.error != null) {
+      _snack(l10n.asrFailed('${outcome.error}'));
+    }
+  }
+
+  void _snack(String message) {
+    ScaffoldMessenger.maybeOf(context)
+        ?.showSnackBar(SnackBar(content: Text(message)));
   }
 
   Future<void> _relink(Episode episode) async {
@@ -706,6 +810,8 @@ class _ShowDetailScreenState extends ConsumerState<ShowDetailScreen> {
                           onRemove: () => _removeEpisode(episode),
                           onReset: () => _resetProgress(episode),
                           onThumbnail: () => _generateThumbnail(episode),
+                          onGenerateSubtitles: () =>
+                              _generateSubtitles(episode),
                         ),
                   ],
                 ),
@@ -739,6 +845,7 @@ class _EpisodeRow extends StatelessWidget {
     required this.onRemove,
     required this.onReset,
     required this.onThumbnail,
+    required this.onGenerateSubtitles,
   });
 
   final Episode episode;
@@ -749,6 +856,7 @@ class _EpisodeRow extends StatelessWidget {
   final VoidCallback onRemove;
   final VoidCallback onReset;
   final VoidCallback onThumbnail;
+  final VoidCallback onGenerateSubtitles;
 
   @override
   Widget build(BuildContext context) {
@@ -851,6 +959,8 @@ class _EpisodeRow extends StatelessWidget {
                   onReset();
                 case 'thumbnail':
                   onThumbnail();
+                case 'asr':
+                  onGenerateSubtitles();
                 case 'remove':
                   onRemove();
               }
@@ -864,6 +974,10 @@ class _EpisodeRow extends StatelessWidget {
               PopupMenuItem(
                 value: 'thumbnail',
                 child: Text(l10n.libraryGenerateThumbnail),
+              ),
+              PopupMenuItem(
+                value: 'asr',
+                child: Text(l10n.libraryGenerateSubtitles),
               ),
               PopupMenuItem(
                 value: 'remove',
@@ -938,6 +1052,97 @@ class _EpisodeThumbnail extends StatelessWidget {
                 ),
               ),
       ),
+    );
+  }
+}
+
+class _AsrOutcome {
+  const _AsrOutcome({this.track, this.error, this.cancelled = false});
+
+  final SubtitleTrack? track;
+  final Object? error;
+  final bool cancelled;
+}
+
+class _AsrGenerationDialog extends StatefulWidget {
+  const _AsrGenerationDialog({required this.l10n, required this.run});
+
+  final AppLocalizations l10n;
+  final Future<SubtitleTrack> Function(
+    AsrCancellation cancellation,
+    void Function(AsrProgress progress) onProgress,
+  )
+  run;
+
+  @override
+  State<_AsrGenerationDialog> createState() => _AsrGenerationDialogState();
+}
+
+class _AsrGenerationDialogState extends State<_AsrGenerationDialog> {
+  final _cancellation = AsrCancellation();
+  AsrProgress? _progress;
+  var _cancelling = false;
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_run());
+  }
+
+  Future<void> _run() async {
+    try {
+      final track = await widget.run(_cancellation, (progress) {
+        if (mounted) {
+          setState(() => _progress = progress);
+        }
+      });
+      if (mounted) {
+        Navigator.of(context).pop(_AsrOutcome(track: track));
+      }
+    } on AsrCancelledException {
+      if (mounted) {
+        Navigator.of(context).pop(const _AsrOutcome(cancelled: true));
+      }
+    } on Object catch (error) {
+      if (mounted) {
+        Navigator.of(context).pop(_AsrOutcome(error: error));
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final progress = _progress;
+    return AlertDialog(
+      title: Text(widget.l10n.asrGenerating),
+      content: SizedBox(
+        width: 520,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const LinearProgressIndicator(),
+            const SizedBox(height: 12),
+            Text(progress?.message ?? widget.l10n.asrGenerating),
+            const SizedBox(height: 6),
+            Text(
+              widget.l10n.asrConfirmBody,
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: _cancelling
+              ? null
+              : () {
+                  setState(() => _cancelling = true);
+                  _cancellation.cancel();
+                },
+          child: Text(widget.l10n.commonCancel),
+        ),
+      ],
     );
   }
 }

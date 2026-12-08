@@ -21,6 +21,9 @@ class SubtitleTracks extends Table {
 
   TextColumn get encoding => text().withDefault(const Constant('utf8'))();
 
+  /// JSON metadata for generated tracks (origin, provider, model, language).
+  TextColumn get metaJson => text().nullable()();
+
   IntColumn get createdAt => integer()();
 
   @override
