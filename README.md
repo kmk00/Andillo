@@ -1,9 +1,16 @@
-# Andillo
+<p align="center">
+  <img src="assets/images/app_icon.png" alt="Andillo logo" width="148" height="148">
+</p>
 
-**Local-first desktop app for immersive Japanese learning.** Watch anime with
-Japanese subtitles, hover words for dictionary lookups, mine sentences into
-media-rich flashcards, review them with FSRS, and ask an optional AI tutor for
-context-aware explanations.
+<h1 align="center">Andillo</h1>
+
+<p align="center">
+  <strong>Local-first desktop app for immersive Japanese learning.</strong>
+</p>
+
+Watch anime with Japanese subtitles, hover words for dictionary lookups, mine
+sentences into media-rich flashcards, review them with FSRS, and ask an optional
+AI tutor for context-aware explanations.
 
 <p align="center">
   <img src="docs/screenshots/04-player-dictionary.png" alt="Andillo player with Japanese subtitles and Yomitan dictionary popup" width="920">
