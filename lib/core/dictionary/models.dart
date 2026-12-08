@@ -24,6 +24,21 @@ class GlossaryElement extends GlossaryNode {
   final Map<String, String> style;
 }
 
+String glossaryPlainText(List<GlossaryNode> nodes) {
+  final buffer = StringBuffer();
+  for (final node in nodes) {
+    if (node is GlossaryText) {
+      buffer.write(node.text);
+    } else if (node is GlossaryElement) {
+      buffer.write(glossaryPlainText(node.children));
+      if (const {'div', 'p', 'li', 'tr'}.contains(node.tag.toLowerCase())) {
+        buffer.write(' ');
+      }
+    }
+  }
+  return buffer.toString().trim();
+}
+
 List<GlossaryNode> parseGlossaryJson(String? raw) {
   if (raw == null || raw.isEmpty) {
     return const [];

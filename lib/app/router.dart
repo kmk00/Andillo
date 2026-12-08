@@ -4,6 +4,9 @@ import 'package:andillo/app/l10n/generated/app_localizations.dart';
 import 'package:andillo/features/debug/presentation/hover_spike_screen.dart';
 import 'package:andillo/features/dictionary/presentation/dictionary_screen.dart';
 import 'package:andillo/features/home/presentation/home_screen.dart';
+import 'package:andillo/features/mining/domain/mining_models.dart';
+import 'package:andillo/features/mining/presentation/composer_screen.dart';
+import 'package:andillo/features/mining/presentation/decks_screen.dart';
 import 'package:andillo/features/player/presentation/player_spike_screen.dart';
 import 'package:andillo/shared/widgets/placeholder_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -29,14 +32,29 @@ GoRouter createAppRouter() {
           );
         },
       ),
+      GoRoute(path: '/decks', builder: (context, state) => const DecksScreen()),
       GoRoute(
-        path: '/decks',
+        path: '/mining/compose',
         builder: (context, state) {
-          final l10n = AppLocalizations.of(context);
-          return PlaceholderScreen(
-            title: l10n.navDecks,
-            body: l10n.placeholderBody,
-          );
+          final demo = Platform.environment['ANDILLO_COMPOSE_DEMO'] == '1';
+          final draft = state.extra is MiningDraft
+              ? state.extra! as MiningDraft
+              : demo
+              ? const MiningDraft(
+                  expression: '映画',
+                  reading: 'えいが',
+                  sentence: '昨日は友達と新しい映画を見ました。',
+                  definitions: [
+                    MiningDefinition(
+                      source: 'Mini Test Dictionary',
+                      expression: '映画',
+                      reading: 'えいが',
+                      definitions: ['movie', 'film'],
+                    ),
+                  ],
+                )
+              : const MiningDraft(expression: '', sentence: '');
+          return ComposerScreen(draft: draft);
         },
       ),
       GoRoute(

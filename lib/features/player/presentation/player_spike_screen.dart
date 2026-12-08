@@ -3,11 +3,13 @@ import 'dart:io';
 
 import 'package:andillo/app/l10n/generated/app_localizations.dart';
 import 'package:andillo/app/theme/theme_extensions.dart';
+import 'package:andillo/core/dictionary/models.dart';
 import 'package:andillo/core/playback/playback_clock.dart';
 import 'package:andillo/core/subtitles/models.dart';
 import 'package:andillo/core/subtitles/subtitle_loader.dart';
 import 'package:andillo/core/subtitles/subtitle_timeline.dart';
 import 'package:andillo/features/dictionary/presentation/dictionary_hover_text.dart';
+import 'package:andillo/features/mining/domain/mining_models.dart';
 import 'package:file_selector/file_selector.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -338,6 +340,38 @@ class _PlayerSpikeScreenState extends State<PlayerSpikeScreen> {
     await _player.playOrPause();
   }
 
+  void _openComposer(DictionaryMatch match) {
+    final line = _activeSubtitle;
+    final path = _path;
+    if (line == null || path == null) {
+      return;
+    }
+    final audioIndex = _audioTracks.indexWhere(
+      (track) => track.id == _selectedAudioId,
+    );
+    final definitions = [
+      for (final entry in match.entries)
+        MiningDefinition(
+          source: entry.sourceName,
+          expression: entry.expression,
+          reading: entry.reading,
+          definitions: [glossaryPlainText(entry.definitions)],
+        ),
+    ];
+    final draft = MiningDraft(
+      expression: match.matchedForm,
+      reading: match.reading,
+      sentence: line.text,
+      definitions: definitions,
+      sourcePath: path,
+      sourceTimestampMs: line.startMs,
+      sentenceEndMs: line.endMs,
+      sourceTitle: p.basename(path),
+      audioTrack: audioIndex < 0 ? 0 : audioIndex,
+    );
+    unawaited(context.push('/mining/compose', extra: draft));
+  }
+
   String _formatDuration(Duration value) {
     final hours = value.inHours;
     final minutes = value.inMinutes.remainder(60).toString().padLeft(2, '0');
@@ -431,7 +465,10 @@ class _PlayerSpikeScreenState extends State<PlayerSpikeScreen> {
                           left: 16,
                           right: 16,
                           bottom: 16,
-                          child: _SubtitleOverlay(line: _activeSubtitle!),
+                          child: _SubtitleOverlay(
+                            line: _activeSubtitle!,
+                            onAddToDeck: _openComposer,
+                          ),
                         ),
                     ],
                   ),
@@ -621,9 +658,10 @@ class _UpcomingSubtitles extends StatelessWidget {
 }
 
 class _SubtitleOverlay extends StatelessWidget {
-  const _SubtitleOverlay({required this.line});
+  const _SubtitleOverlay({required this.line, this.onAddToDeck});
 
   final SubtitleLine line;
+  final ValueChanged<DictionaryMatch>? onAddToDeck;
 
   @override
   Widget build(BuildContext context) {
@@ -636,6 +674,7 @@ class _SubtitleOverlay extends StatelessWidget {
       child: DictionaryHoverText(
         text: line.text,
         textAlign: TextAlign.center,
+        onAddToDeck: onAddToDeck,
         style: const TextStyle(
           fontFamily: 'NotoSansJP',
           fontSize: 30,

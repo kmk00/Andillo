@@ -5325,6 +5325,6644 @@ class KnownWordsCompanion extends UpdateCompanion<KnownWordRow> {
   }
 }
 
+class $DeckOptionsTable extends DeckOptions
+    with TableInfo<$DeckOptionsTable, DeckOptionsRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $DeckOptionsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _newPerDayMeta = const VerificationMeta(
+    'newPerDay',
+  );
+  @override
+  late final GeneratedColumn<int> newPerDay = GeneratedColumn<int>(
+    'new_per_day',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(20),
+  );
+  static const VerificationMeta _reviewsPerDayMeta = const VerificationMeta(
+    'reviewsPerDay',
+  );
+  @override
+  late final GeneratedColumn<int> reviewsPerDay = GeneratedColumn<int>(
+    'reviews_per_day',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(200),
+  );
+  static const VerificationMeta _learningStepsMeta = const VerificationMeta(
+    'learningSteps',
+  );
+  @override
+  late final GeneratedColumn<String> learningSteps = GeneratedColumn<String>(
+    'learning_steps',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('1m,10m'),
+  );
+  static const VerificationMeta _relearningStepsMeta = const VerificationMeta(
+    'relearningSteps',
+  );
+  @override
+  late final GeneratedColumn<String> relearningSteps = GeneratedColumn<String>(
+    'relearning_steps',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('10m'),
+  );
+  static const VerificationMeta _desiredRetentionMeta = const VerificationMeta(
+    'desiredRetention',
+  );
+  @override
+  late final GeneratedColumn<double> desiredRetention = GeneratedColumn<double>(
+    'desired_retention',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0.90),
+  );
+  static const VerificationMeta _maximumIntervalDaysMeta =
+      const VerificationMeta('maximumIntervalDays');
+  @override
+  late final GeneratedColumn<int> maximumIntervalDays = GeneratedColumn<int>(
+    'maximum_interval_days',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(36500),
+  );
+  static const VerificationMeta _fsrsParamsJsonMeta = const VerificationMeta(
+    'fsrsParamsJson',
+  );
+  @override
+  late final GeneratedColumn<String> fsrsParamsJson = GeneratedColumn<String>(
+    'fsrs_params_json',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _leechThresholdMeta = const VerificationMeta(
+    'leechThreshold',
+  );
+  @override
+  late final GeneratedColumn<int> leechThreshold = GeneratedColumn<int>(
+    'leech_threshold',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(8),
+  );
+  static const VerificationMeta _burySiblingsMeta = const VerificationMeta(
+    'burySiblings',
+  );
+  @override
+  late final GeneratedColumn<bool> burySiblings = GeneratedColumn<bool>(
+    'bury_siblings',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("bury_siblings" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _newOrderMeta = const VerificationMeta(
+    'newOrder',
+  );
+  @override
+  late final GeneratedColumn<String> newOrder = GeneratedColumn<String>(
+    'new_order',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('source'),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    name,
+    newPerDay,
+    reviewsPerDay,
+    learningSteps,
+    relearningSteps,
+    desiredRetention,
+    maximumIntervalDays,
+    fsrsParamsJson,
+    leechThreshold,
+    burySiblings,
+    newOrder,
+    createdAt,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'deck_options';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<DeckOptionsRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('new_per_day')) {
+      context.handle(
+        _newPerDayMeta,
+        newPerDay.isAcceptableOrUnknown(data['new_per_day']!, _newPerDayMeta),
+      );
+    }
+    if (data.containsKey('reviews_per_day')) {
+      context.handle(
+        _reviewsPerDayMeta,
+        reviewsPerDay.isAcceptableOrUnknown(
+          data['reviews_per_day']!,
+          _reviewsPerDayMeta,
+        ),
+      );
+    }
+    if (data.containsKey('learning_steps')) {
+      context.handle(
+        _learningStepsMeta,
+        learningSteps.isAcceptableOrUnknown(
+          data['learning_steps']!,
+          _learningStepsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('relearning_steps')) {
+      context.handle(
+        _relearningStepsMeta,
+        relearningSteps.isAcceptableOrUnknown(
+          data['relearning_steps']!,
+          _relearningStepsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('desired_retention')) {
+      context.handle(
+        _desiredRetentionMeta,
+        desiredRetention.isAcceptableOrUnknown(
+          data['desired_retention']!,
+          _desiredRetentionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('maximum_interval_days')) {
+      context.handle(
+        _maximumIntervalDaysMeta,
+        maximumIntervalDays.isAcceptableOrUnknown(
+          data['maximum_interval_days']!,
+          _maximumIntervalDaysMeta,
+        ),
+      );
+    }
+    if (data.containsKey('fsrs_params_json')) {
+      context.handle(
+        _fsrsParamsJsonMeta,
+        fsrsParamsJson.isAcceptableOrUnknown(
+          data['fsrs_params_json']!,
+          _fsrsParamsJsonMeta,
+        ),
+      );
+    }
+    if (data.containsKey('leech_threshold')) {
+      context.handle(
+        _leechThresholdMeta,
+        leechThreshold.isAcceptableOrUnknown(
+          data['leech_threshold']!,
+          _leechThresholdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('bury_siblings')) {
+      context.handle(
+        _burySiblingsMeta,
+        burySiblings.isAcceptableOrUnknown(
+          data['bury_siblings']!,
+          _burySiblingsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('new_order')) {
+      context.handle(
+        _newOrderMeta,
+        newOrder.isAcceptableOrUnknown(data['new_order']!, _newOrderMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  DeckOptionsRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return DeckOptionsRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      newPerDay: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}new_per_day'],
+      )!,
+      reviewsPerDay: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}reviews_per_day'],
+      )!,
+      learningSteps: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}learning_steps'],
+      )!,
+      relearningSteps: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}relearning_steps'],
+      )!,
+      desiredRetention: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}desired_retention'],
+      )!,
+      maximumIntervalDays: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}maximum_interval_days'],
+      )!,
+      fsrsParamsJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}fsrs_params_json'],
+      ),
+      leechThreshold: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}leech_threshold'],
+      )!,
+      burySiblings: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}bury_siblings'],
+      )!,
+      newOrder: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}new_order'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $DeckOptionsTable createAlias(String alias) {
+    return $DeckOptionsTable(attachedDatabase, alias);
+  }
+}
+
+class DeckOptionsRow extends DataClass implements Insertable<DeckOptionsRow> {
+  final String id;
+  final String name;
+  final int newPerDay;
+  final int reviewsPerDay;
+  final String learningSteps;
+  final String relearningSteps;
+  final double desiredRetention;
+  final int maximumIntervalDays;
+  final String? fsrsParamsJson;
+  final int leechThreshold;
+  final bool burySiblings;
+  final String newOrder;
+  final int createdAt;
+  final int updatedAt;
+  const DeckOptionsRow({
+    required this.id,
+    required this.name,
+    required this.newPerDay,
+    required this.reviewsPerDay,
+    required this.learningSteps,
+    required this.relearningSteps,
+    required this.desiredRetention,
+    required this.maximumIntervalDays,
+    this.fsrsParamsJson,
+    required this.leechThreshold,
+    required this.burySiblings,
+    required this.newOrder,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['name'] = Variable<String>(name);
+    map['new_per_day'] = Variable<int>(newPerDay);
+    map['reviews_per_day'] = Variable<int>(reviewsPerDay);
+    map['learning_steps'] = Variable<String>(learningSteps);
+    map['relearning_steps'] = Variable<String>(relearningSteps);
+    map['desired_retention'] = Variable<double>(desiredRetention);
+    map['maximum_interval_days'] = Variable<int>(maximumIntervalDays);
+    if (!nullToAbsent || fsrsParamsJson != null) {
+      map['fsrs_params_json'] = Variable<String>(fsrsParamsJson);
+    }
+    map['leech_threshold'] = Variable<int>(leechThreshold);
+    map['bury_siblings'] = Variable<bool>(burySiblings);
+    map['new_order'] = Variable<String>(newOrder);
+    map['created_at'] = Variable<int>(createdAt);
+    map['updated_at'] = Variable<int>(updatedAt);
+    return map;
+  }
+
+  DeckOptionsCompanion toCompanion(bool nullToAbsent) {
+    return DeckOptionsCompanion(
+      id: Value(id),
+      name: Value(name),
+      newPerDay: Value(newPerDay),
+      reviewsPerDay: Value(reviewsPerDay),
+      learningSteps: Value(learningSteps),
+      relearningSteps: Value(relearningSteps),
+      desiredRetention: Value(desiredRetention),
+      maximumIntervalDays: Value(maximumIntervalDays),
+      fsrsParamsJson: fsrsParamsJson == null && nullToAbsent
+          ? const Value.absent()
+          : Value(fsrsParamsJson),
+      leechThreshold: Value(leechThreshold),
+      burySiblings: Value(burySiblings),
+      newOrder: Value(newOrder),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory DeckOptionsRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return DeckOptionsRow(
+      id: serializer.fromJson<String>(json['id']),
+      name: serializer.fromJson<String>(json['name']),
+      newPerDay: serializer.fromJson<int>(json['newPerDay']),
+      reviewsPerDay: serializer.fromJson<int>(json['reviewsPerDay']),
+      learningSteps: serializer.fromJson<String>(json['learningSteps']),
+      relearningSteps: serializer.fromJson<String>(json['relearningSteps']),
+      desiredRetention: serializer.fromJson<double>(json['desiredRetention']),
+      maximumIntervalDays: serializer.fromJson<int>(
+        json['maximumIntervalDays'],
+      ),
+      fsrsParamsJson: serializer.fromJson<String?>(json['fsrsParamsJson']),
+      leechThreshold: serializer.fromJson<int>(json['leechThreshold']),
+      burySiblings: serializer.fromJson<bool>(json['burySiblings']),
+      newOrder: serializer.fromJson<String>(json['newOrder']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'name': serializer.toJson<String>(name),
+      'newPerDay': serializer.toJson<int>(newPerDay),
+      'reviewsPerDay': serializer.toJson<int>(reviewsPerDay),
+      'learningSteps': serializer.toJson<String>(learningSteps),
+      'relearningSteps': serializer.toJson<String>(relearningSteps),
+      'desiredRetention': serializer.toJson<double>(desiredRetention),
+      'maximumIntervalDays': serializer.toJson<int>(maximumIntervalDays),
+      'fsrsParamsJson': serializer.toJson<String?>(fsrsParamsJson),
+      'leechThreshold': serializer.toJson<int>(leechThreshold),
+      'burySiblings': serializer.toJson<bool>(burySiblings),
+      'newOrder': serializer.toJson<String>(newOrder),
+      'createdAt': serializer.toJson<int>(createdAt),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+    };
+  }
+
+  DeckOptionsRow copyWith({
+    String? id,
+    String? name,
+    int? newPerDay,
+    int? reviewsPerDay,
+    String? learningSteps,
+    String? relearningSteps,
+    double? desiredRetention,
+    int? maximumIntervalDays,
+    Value<String?> fsrsParamsJson = const Value.absent(),
+    int? leechThreshold,
+    bool? burySiblings,
+    String? newOrder,
+    int? createdAt,
+    int? updatedAt,
+  }) => DeckOptionsRow(
+    id: id ?? this.id,
+    name: name ?? this.name,
+    newPerDay: newPerDay ?? this.newPerDay,
+    reviewsPerDay: reviewsPerDay ?? this.reviewsPerDay,
+    learningSteps: learningSteps ?? this.learningSteps,
+    relearningSteps: relearningSteps ?? this.relearningSteps,
+    desiredRetention: desiredRetention ?? this.desiredRetention,
+    maximumIntervalDays: maximumIntervalDays ?? this.maximumIntervalDays,
+    fsrsParamsJson: fsrsParamsJson.present
+        ? fsrsParamsJson.value
+        : this.fsrsParamsJson,
+    leechThreshold: leechThreshold ?? this.leechThreshold,
+    burySiblings: burySiblings ?? this.burySiblings,
+    newOrder: newOrder ?? this.newOrder,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  DeckOptionsRow copyWithCompanion(DeckOptionsCompanion data) {
+    return DeckOptionsRow(
+      id: data.id.present ? data.id.value : this.id,
+      name: data.name.present ? data.name.value : this.name,
+      newPerDay: data.newPerDay.present ? data.newPerDay.value : this.newPerDay,
+      reviewsPerDay: data.reviewsPerDay.present
+          ? data.reviewsPerDay.value
+          : this.reviewsPerDay,
+      learningSteps: data.learningSteps.present
+          ? data.learningSteps.value
+          : this.learningSteps,
+      relearningSteps: data.relearningSteps.present
+          ? data.relearningSteps.value
+          : this.relearningSteps,
+      desiredRetention: data.desiredRetention.present
+          ? data.desiredRetention.value
+          : this.desiredRetention,
+      maximumIntervalDays: data.maximumIntervalDays.present
+          ? data.maximumIntervalDays.value
+          : this.maximumIntervalDays,
+      fsrsParamsJson: data.fsrsParamsJson.present
+          ? data.fsrsParamsJson.value
+          : this.fsrsParamsJson,
+      leechThreshold: data.leechThreshold.present
+          ? data.leechThreshold.value
+          : this.leechThreshold,
+      burySiblings: data.burySiblings.present
+          ? data.burySiblings.value
+          : this.burySiblings,
+      newOrder: data.newOrder.present ? data.newOrder.value : this.newOrder,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DeckOptionsRow(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('newPerDay: $newPerDay, ')
+          ..write('reviewsPerDay: $reviewsPerDay, ')
+          ..write('learningSteps: $learningSteps, ')
+          ..write('relearningSteps: $relearningSteps, ')
+          ..write('desiredRetention: $desiredRetention, ')
+          ..write('maximumIntervalDays: $maximumIntervalDays, ')
+          ..write('fsrsParamsJson: $fsrsParamsJson, ')
+          ..write('leechThreshold: $leechThreshold, ')
+          ..write('burySiblings: $burySiblings, ')
+          ..write('newOrder: $newOrder, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    name,
+    newPerDay,
+    reviewsPerDay,
+    learningSteps,
+    relearningSteps,
+    desiredRetention,
+    maximumIntervalDays,
+    fsrsParamsJson,
+    leechThreshold,
+    burySiblings,
+    newOrder,
+    createdAt,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is DeckOptionsRow &&
+          other.id == this.id &&
+          other.name == this.name &&
+          other.newPerDay == this.newPerDay &&
+          other.reviewsPerDay == this.reviewsPerDay &&
+          other.learningSteps == this.learningSteps &&
+          other.relearningSteps == this.relearningSteps &&
+          other.desiredRetention == this.desiredRetention &&
+          other.maximumIntervalDays == this.maximumIntervalDays &&
+          other.fsrsParamsJson == this.fsrsParamsJson &&
+          other.leechThreshold == this.leechThreshold &&
+          other.burySiblings == this.burySiblings &&
+          other.newOrder == this.newOrder &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class DeckOptionsCompanion extends UpdateCompanion<DeckOptionsRow> {
+  final Value<String> id;
+  final Value<String> name;
+  final Value<int> newPerDay;
+  final Value<int> reviewsPerDay;
+  final Value<String> learningSteps;
+  final Value<String> relearningSteps;
+  final Value<double> desiredRetention;
+  final Value<int> maximumIntervalDays;
+  final Value<String?> fsrsParamsJson;
+  final Value<int> leechThreshold;
+  final Value<bool> burySiblings;
+  final Value<String> newOrder;
+  final Value<int> createdAt;
+  final Value<int> updatedAt;
+  final Value<int> rowid;
+  const DeckOptionsCompanion({
+    this.id = const Value.absent(),
+    this.name = const Value.absent(),
+    this.newPerDay = const Value.absent(),
+    this.reviewsPerDay = const Value.absent(),
+    this.learningSteps = const Value.absent(),
+    this.relearningSteps = const Value.absent(),
+    this.desiredRetention = const Value.absent(),
+    this.maximumIntervalDays = const Value.absent(),
+    this.fsrsParamsJson = const Value.absent(),
+    this.leechThreshold = const Value.absent(),
+    this.burySiblings = const Value.absent(),
+    this.newOrder = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  DeckOptionsCompanion.insert({
+    required String id,
+    required String name,
+    this.newPerDay = const Value.absent(),
+    this.reviewsPerDay = const Value.absent(),
+    this.learningSteps = const Value.absent(),
+    this.relearningSteps = const Value.absent(),
+    this.desiredRetention = const Value.absent(),
+    this.maximumIntervalDays = const Value.absent(),
+    this.fsrsParamsJson = const Value.absent(),
+    this.leechThreshold = const Value.absent(),
+    this.burySiblings = const Value.absent(),
+    this.newOrder = const Value.absent(),
+    required int createdAt,
+    required int updatedAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       name = Value(name),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<DeckOptionsRow> custom({
+    Expression<String>? id,
+    Expression<String>? name,
+    Expression<int>? newPerDay,
+    Expression<int>? reviewsPerDay,
+    Expression<String>? learningSteps,
+    Expression<String>? relearningSteps,
+    Expression<double>? desiredRetention,
+    Expression<int>? maximumIntervalDays,
+    Expression<String>? fsrsParamsJson,
+    Expression<int>? leechThreshold,
+    Expression<bool>? burySiblings,
+    Expression<String>? newOrder,
+    Expression<int>? createdAt,
+    Expression<int>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (newPerDay != null) 'new_per_day': newPerDay,
+      if (reviewsPerDay != null) 'reviews_per_day': reviewsPerDay,
+      if (learningSteps != null) 'learning_steps': learningSteps,
+      if (relearningSteps != null) 'relearning_steps': relearningSteps,
+      if (desiredRetention != null) 'desired_retention': desiredRetention,
+      if (maximumIntervalDays != null)
+        'maximum_interval_days': maximumIntervalDays,
+      if (fsrsParamsJson != null) 'fsrs_params_json': fsrsParamsJson,
+      if (leechThreshold != null) 'leech_threshold': leechThreshold,
+      if (burySiblings != null) 'bury_siblings': burySiblings,
+      if (newOrder != null) 'new_order': newOrder,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  DeckOptionsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? name,
+    Value<int>? newPerDay,
+    Value<int>? reviewsPerDay,
+    Value<String>? learningSteps,
+    Value<String>? relearningSteps,
+    Value<double>? desiredRetention,
+    Value<int>? maximumIntervalDays,
+    Value<String?>? fsrsParamsJson,
+    Value<int>? leechThreshold,
+    Value<bool>? burySiblings,
+    Value<String>? newOrder,
+    Value<int>? createdAt,
+    Value<int>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return DeckOptionsCompanion(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      newPerDay: newPerDay ?? this.newPerDay,
+      reviewsPerDay: reviewsPerDay ?? this.reviewsPerDay,
+      learningSteps: learningSteps ?? this.learningSteps,
+      relearningSteps: relearningSteps ?? this.relearningSteps,
+      desiredRetention: desiredRetention ?? this.desiredRetention,
+      maximumIntervalDays: maximumIntervalDays ?? this.maximumIntervalDays,
+      fsrsParamsJson: fsrsParamsJson ?? this.fsrsParamsJson,
+      leechThreshold: leechThreshold ?? this.leechThreshold,
+      burySiblings: burySiblings ?? this.burySiblings,
+      newOrder: newOrder ?? this.newOrder,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (newPerDay.present) {
+      map['new_per_day'] = Variable<int>(newPerDay.value);
+    }
+    if (reviewsPerDay.present) {
+      map['reviews_per_day'] = Variable<int>(reviewsPerDay.value);
+    }
+    if (learningSteps.present) {
+      map['learning_steps'] = Variable<String>(learningSteps.value);
+    }
+    if (relearningSteps.present) {
+      map['relearning_steps'] = Variable<String>(relearningSteps.value);
+    }
+    if (desiredRetention.present) {
+      map['desired_retention'] = Variable<double>(desiredRetention.value);
+    }
+    if (maximumIntervalDays.present) {
+      map['maximum_interval_days'] = Variable<int>(maximumIntervalDays.value);
+    }
+    if (fsrsParamsJson.present) {
+      map['fsrs_params_json'] = Variable<String>(fsrsParamsJson.value);
+    }
+    if (leechThreshold.present) {
+      map['leech_threshold'] = Variable<int>(leechThreshold.value);
+    }
+    if (burySiblings.present) {
+      map['bury_siblings'] = Variable<bool>(burySiblings.value);
+    }
+    if (newOrder.present) {
+      map['new_order'] = Variable<String>(newOrder.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DeckOptionsCompanion(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('newPerDay: $newPerDay, ')
+          ..write('reviewsPerDay: $reviewsPerDay, ')
+          ..write('learningSteps: $learningSteps, ')
+          ..write('relearningSteps: $relearningSteps, ')
+          ..write('desiredRetention: $desiredRetention, ')
+          ..write('maximumIntervalDays: $maximumIntervalDays, ')
+          ..write('fsrsParamsJson: $fsrsParamsJson, ')
+          ..write('leechThreshold: $leechThreshold, ')
+          ..write('burySiblings: $burySiblings, ')
+          ..write('newOrder: $newOrder, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $DecksTable extends Decks with TableInfo<$DecksTable, DeckRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $DecksTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _parentIdMeta = const VerificationMeta(
+    'parentId',
+  );
+  @override
+  late final GeneratedColumn<String> parentId = GeneratedColumn<String>(
+    'parent_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES decks (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _pathMeta = const VerificationMeta('path');
+  @override
+  late final GeneratedColumn<String> path = GeneratedColumn<String>(
+    'path',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _optionsIdMeta = const VerificationMeta(
+    'optionsId',
+  );
+  @override
+  late final GeneratedColumn<String> optionsId = GeneratedColumn<String>(
+    'options_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES deck_options (id)',
+    ),
+  );
+  static const VerificationMeta _sortOrderMeta = const VerificationMeta(
+    'sortOrder',
+  );
+  @override
+  late final GeneratedColumn<int> sortOrder = GeneratedColumn<int>(
+    'sort_order',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    parentId,
+    name,
+    path,
+    optionsId,
+    sortOrder,
+    createdAt,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'decks';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<DeckRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('parent_id')) {
+      context.handle(
+        _parentIdMeta,
+        parentId.isAcceptableOrUnknown(data['parent_id']!, _parentIdMeta),
+      );
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('path')) {
+      context.handle(
+        _pathMeta,
+        path.isAcceptableOrUnknown(data['path']!, _pathMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_pathMeta);
+    }
+    if (data.containsKey('options_id')) {
+      context.handle(
+        _optionsIdMeta,
+        optionsId.isAcceptableOrUnknown(data['options_id']!, _optionsIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_optionsIdMeta);
+    }
+    if (data.containsKey('sort_order')) {
+      context.handle(
+        _sortOrderMeta,
+        sortOrder.isAcceptableOrUnknown(data['sort_order']!, _sortOrderMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  DeckRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return DeckRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      parentId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}parent_id'],
+      ),
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      path: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}path'],
+      )!,
+      optionsId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}options_id'],
+      )!,
+      sortOrder: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sort_order'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $DecksTable createAlias(String alias) {
+    return $DecksTable(attachedDatabase, alias);
+  }
+}
+
+class DeckRow extends DataClass implements Insertable<DeckRow> {
+  final String id;
+  final String? parentId;
+  final String name;
+  final String path;
+  final String optionsId;
+  final int sortOrder;
+  final int createdAt;
+  final int updatedAt;
+  const DeckRow({
+    required this.id,
+    this.parentId,
+    required this.name,
+    required this.path,
+    required this.optionsId,
+    required this.sortOrder,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    if (!nullToAbsent || parentId != null) {
+      map['parent_id'] = Variable<String>(parentId);
+    }
+    map['name'] = Variable<String>(name);
+    map['path'] = Variable<String>(path);
+    map['options_id'] = Variable<String>(optionsId);
+    map['sort_order'] = Variable<int>(sortOrder);
+    map['created_at'] = Variable<int>(createdAt);
+    map['updated_at'] = Variable<int>(updatedAt);
+    return map;
+  }
+
+  DecksCompanion toCompanion(bool nullToAbsent) {
+    return DecksCompanion(
+      id: Value(id),
+      parentId: parentId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(parentId),
+      name: Value(name),
+      path: Value(path),
+      optionsId: Value(optionsId),
+      sortOrder: Value(sortOrder),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory DeckRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return DeckRow(
+      id: serializer.fromJson<String>(json['id']),
+      parentId: serializer.fromJson<String?>(json['parentId']),
+      name: serializer.fromJson<String>(json['name']),
+      path: serializer.fromJson<String>(json['path']),
+      optionsId: serializer.fromJson<String>(json['optionsId']),
+      sortOrder: serializer.fromJson<int>(json['sortOrder']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'parentId': serializer.toJson<String?>(parentId),
+      'name': serializer.toJson<String>(name),
+      'path': serializer.toJson<String>(path),
+      'optionsId': serializer.toJson<String>(optionsId),
+      'sortOrder': serializer.toJson<int>(sortOrder),
+      'createdAt': serializer.toJson<int>(createdAt),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+    };
+  }
+
+  DeckRow copyWith({
+    String? id,
+    Value<String?> parentId = const Value.absent(),
+    String? name,
+    String? path,
+    String? optionsId,
+    int? sortOrder,
+    int? createdAt,
+    int? updatedAt,
+  }) => DeckRow(
+    id: id ?? this.id,
+    parentId: parentId.present ? parentId.value : this.parentId,
+    name: name ?? this.name,
+    path: path ?? this.path,
+    optionsId: optionsId ?? this.optionsId,
+    sortOrder: sortOrder ?? this.sortOrder,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  DeckRow copyWithCompanion(DecksCompanion data) {
+    return DeckRow(
+      id: data.id.present ? data.id.value : this.id,
+      parentId: data.parentId.present ? data.parentId.value : this.parentId,
+      name: data.name.present ? data.name.value : this.name,
+      path: data.path.present ? data.path.value : this.path,
+      optionsId: data.optionsId.present ? data.optionsId.value : this.optionsId,
+      sortOrder: data.sortOrder.present ? data.sortOrder.value : this.sortOrder,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DeckRow(')
+          ..write('id: $id, ')
+          ..write('parentId: $parentId, ')
+          ..write('name: $name, ')
+          ..write('path: $path, ')
+          ..write('optionsId: $optionsId, ')
+          ..write('sortOrder: $sortOrder, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    parentId,
+    name,
+    path,
+    optionsId,
+    sortOrder,
+    createdAt,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is DeckRow &&
+          other.id == this.id &&
+          other.parentId == this.parentId &&
+          other.name == this.name &&
+          other.path == this.path &&
+          other.optionsId == this.optionsId &&
+          other.sortOrder == this.sortOrder &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class DecksCompanion extends UpdateCompanion<DeckRow> {
+  final Value<String> id;
+  final Value<String?> parentId;
+  final Value<String> name;
+  final Value<String> path;
+  final Value<String> optionsId;
+  final Value<int> sortOrder;
+  final Value<int> createdAt;
+  final Value<int> updatedAt;
+  final Value<int> rowid;
+  const DecksCompanion({
+    this.id = const Value.absent(),
+    this.parentId = const Value.absent(),
+    this.name = const Value.absent(),
+    this.path = const Value.absent(),
+    this.optionsId = const Value.absent(),
+    this.sortOrder = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  DecksCompanion.insert({
+    required String id,
+    this.parentId = const Value.absent(),
+    required String name,
+    required String path,
+    required String optionsId,
+    this.sortOrder = const Value.absent(),
+    required int createdAt,
+    required int updatedAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       name = Value(name),
+       path = Value(path),
+       optionsId = Value(optionsId),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<DeckRow> custom({
+    Expression<String>? id,
+    Expression<String>? parentId,
+    Expression<String>? name,
+    Expression<String>? path,
+    Expression<String>? optionsId,
+    Expression<int>? sortOrder,
+    Expression<int>? createdAt,
+    Expression<int>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (parentId != null) 'parent_id': parentId,
+      if (name != null) 'name': name,
+      if (path != null) 'path': path,
+      if (optionsId != null) 'options_id': optionsId,
+      if (sortOrder != null) 'sort_order': sortOrder,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  DecksCompanion copyWith({
+    Value<String>? id,
+    Value<String?>? parentId,
+    Value<String>? name,
+    Value<String>? path,
+    Value<String>? optionsId,
+    Value<int>? sortOrder,
+    Value<int>? createdAt,
+    Value<int>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return DecksCompanion(
+      id: id ?? this.id,
+      parentId: parentId ?? this.parentId,
+      name: name ?? this.name,
+      path: path ?? this.path,
+      optionsId: optionsId ?? this.optionsId,
+      sortOrder: sortOrder ?? this.sortOrder,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (parentId.present) {
+      map['parent_id'] = Variable<String>(parentId.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (path.present) {
+      map['path'] = Variable<String>(path.value);
+    }
+    if (optionsId.present) {
+      map['options_id'] = Variable<String>(optionsId.value);
+    }
+    if (sortOrder.present) {
+      map['sort_order'] = Variable<int>(sortOrder.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DecksCompanion(')
+          ..write('id: $id, ')
+          ..write('parentId: $parentId, ')
+          ..write('name: $name, ')
+          ..write('path: $path, ')
+          ..write('optionsId: $optionsId, ')
+          ..write('sortOrder: $sortOrder, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $TagsTable extends Tags with TableInfo<$TagsTable, TagRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $TagsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, name, createdAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'tags';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<TagRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  TagRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return TagRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $TagsTable createAlias(String alias) {
+    return $TagsTable(attachedDatabase, alias);
+  }
+}
+
+class TagRow extends DataClass implements Insertable<TagRow> {
+  final String id;
+  final String name;
+  final int createdAt;
+  const TagRow({required this.id, required this.name, required this.createdAt});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['name'] = Variable<String>(name);
+    map['created_at'] = Variable<int>(createdAt);
+    return map;
+  }
+
+  TagsCompanion toCompanion(bool nullToAbsent) {
+    return TagsCompanion(
+      id: Value(id),
+      name: Value(name),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory TagRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return TagRow(
+      id: serializer.fromJson<String>(json['id']),
+      name: serializer.fromJson<String>(json['name']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'name': serializer.toJson<String>(name),
+      'createdAt': serializer.toJson<int>(createdAt),
+    };
+  }
+
+  TagRow copyWith({String? id, String? name, int? createdAt}) => TagRow(
+    id: id ?? this.id,
+    name: name ?? this.name,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  TagRow copyWithCompanion(TagsCompanion data) {
+    return TagRow(
+      id: data.id.present ? data.id.value : this.id,
+      name: data.name.present ? data.name.value : this.name,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TagRow(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, name, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is TagRow &&
+          other.id == this.id &&
+          other.name == this.name &&
+          other.createdAt == this.createdAt);
+}
+
+class TagsCompanion extends UpdateCompanion<TagRow> {
+  final Value<String> id;
+  final Value<String> name;
+  final Value<int> createdAt;
+  final Value<int> rowid;
+  const TagsCompanion({
+    this.id = const Value.absent(),
+    this.name = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  TagsCompanion.insert({
+    required String id,
+    required String name,
+    required int createdAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       name = Value(name),
+       createdAt = Value(createdAt);
+  static Insertable<TagRow> custom({
+    Expression<String>? id,
+    Expression<String>? name,
+    Expression<int>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  TagsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? name,
+    Value<int>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return TagsCompanion(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TagsCompanion(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $NotesTable extends Notes with TableInfo<$NotesTable, NoteRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $NotesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deckIdMeta = const VerificationMeta('deckId');
+  @override
+  late final GeneratedColumn<String> deckId = GeneratedColumn<String>(
+    'deck_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES decks (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _expressionMeta = const VerificationMeta(
+    'expression',
+  );
+  @override
+  late final GeneratedColumn<String> expression = GeneratedColumn<String>(
+    'expression',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _readingMeta = const VerificationMeta(
+    'reading',
+  );
+  @override
+  late final GeneratedColumn<String> reading = GeneratedColumn<String>(
+    'reading',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _sentenceMeta = const VerificationMeta(
+    'sentence',
+  );
+  @override
+  late final GeneratedColumn<String> sentence = GeneratedColumn<String>(
+    'sentence',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sentenceFuriganaJsonMeta =
+      const VerificationMeta('sentenceFuriganaJson');
+  @override
+  late final GeneratedColumn<String> sentenceFuriganaJson =
+      GeneratedColumn<String>(
+        'sentence_furigana_json',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _translationMeta = const VerificationMeta(
+    'translation',
+  );
+  @override
+  late final GeneratedColumn<String> translation = GeneratedColumn<String>(
+    'translation',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _definitionJsonMeta = const VerificationMeta(
+    'definitionJson',
+  );
+  @override
+  late final GeneratedColumn<String> definitionJson = GeneratedColumn<String>(
+    'definition_json',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+    'notes',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _cardConfigJsonMeta = const VerificationMeta(
+    'cardConfigJson',
+  );
+  @override
+  late final GeneratedColumn<String> cardConfigJson = GeneratedColumn<String>(
+    'card_config_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('{}'),
+  );
+  static const VerificationMeta _sourceShowIdMeta = const VerificationMeta(
+    'sourceShowId',
+  );
+  @override
+  late final GeneratedColumn<String> sourceShowId = GeneratedColumn<String>(
+    'source_show_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES library_shows (id) ON DELETE SET NULL',
+    ),
+  );
+  static const VerificationMeta _sourceEpisodeIdMeta = const VerificationMeta(
+    'sourceEpisodeId',
+  );
+  @override
+  late final GeneratedColumn<String> sourceEpisodeId = GeneratedColumn<String>(
+    'source_episode_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES library_episodes (id) ON DELETE SET NULL',
+    ),
+  );
+  static const VerificationMeta _sourceTimestampMsMeta = const VerificationMeta(
+    'sourceTimestampMs',
+  );
+  @override
+  late final GeneratedColumn<int> sourceTimestampMs = GeneratedColumn<int>(
+    'source_timestamp_ms',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _sourceTitleMeta = const VerificationMeta(
+    'sourceTitle',
+  );
+  @override
+  late final GeneratedColumn<String> sourceTitle = GeneratedColumn<String>(
+    'source_title',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _sourceEpisodeLabelMeta =
+      const VerificationMeta('sourceEpisodeLabel');
+  @override
+  late final GeneratedColumn<String> sourceEpisodeLabel =
+      GeneratedColumn<String>(
+        'source_episode_label',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _guidMeta = const VerificationMeta('guid');
+  @override
+  late final GeneratedColumn<String> guid = GeneratedColumn<String>(
+    'guid',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    deckId,
+    expression,
+    reading,
+    sentence,
+    sentenceFuriganaJson,
+    translation,
+    definitionJson,
+    notes,
+    cardConfigJson,
+    sourceShowId,
+    sourceEpisodeId,
+    sourceTimestampMs,
+    sourceTitle,
+    sourceEpisodeLabel,
+    guid,
+    createdAt,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'notes';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<NoteRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('deck_id')) {
+      context.handle(
+        _deckIdMeta,
+        deckId.isAcceptableOrUnknown(data['deck_id']!, _deckIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_deckIdMeta);
+    }
+    if (data.containsKey('expression')) {
+      context.handle(
+        _expressionMeta,
+        expression.isAcceptableOrUnknown(data['expression']!, _expressionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_expressionMeta);
+    }
+    if (data.containsKey('reading')) {
+      context.handle(
+        _readingMeta,
+        reading.isAcceptableOrUnknown(data['reading']!, _readingMeta),
+      );
+    }
+    if (data.containsKey('sentence')) {
+      context.handle(
+        _sentenceMeta,
+        sentence.isAcceptableOrUnknown(data['sentence']!, _sentenceMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sentenceMeta);
+    }
+    if (data.containsKey('sentence_furigana_json')) {
+      context.handle(
+        _sentenceFuriganaJsonMeta,
+        sentenceFuriganaJson.isAcceptableOrUnknown(
+          data['sentence_furigana_json']!,
+          _sentenceFuriganaJsonMeta,
+        ),
+      );
+    }
+    if (data.containsKey('translation')) {
+      context.handle(
+        _translationMeta,
+        translation.isAcceptableOrUnknown(
+          data['translation']!,
+          _translationMeta,
+        ),
+      );
+    }
+    if (data.containsKey('definition_json')) {
+      context.handle(
+        _definitionJsonMeta,
+        definitionJson.isAcceptableOrUnknown(
+          data['definition_json']!,
+          _definitionJsonMeta,
+        ),
+      );
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
+      );
+    }
+    if (data.containsKey('card_config_json')) {
+      context.handle(
+        _cardConfigJsonMeta,
+        cardConfigJson.isAcceptableOrUnknown(
+          data['card_config_json']!,
+          _cardConfigJsonMeta,
+        ),
+      );
+    }
+    if (data.containsKey('source_show_id')) {
+      context.handle(
+        _sourceShowIdMeta,
+        sourceShowId.isAcceptableOrUnknown(
+          data['source_show_id']!,
+          _sourceShowIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('source_episode_id')) {
+      context.handle(
+        _sourceEpisodeIdMeta,
+        sourceEpisodeId.isAcceptableOrUnknown(
+          data['source_episode_id']!,
+          _sourceEpisodeIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('source_timestamp_ms')) {
+      context.handle(
+        _sourceTimestampMsMeta,
+        sourceTimestampMs.isAcceptableOrUnknown(
+          data['source_timestamp_ms']!,
+          _sourceTimestampMsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('source_title')) {
+      context.handle(
+        _sourceTitleMeta,
+        sourceTitle.isAcceptableOrUnknown(
+          data['source_title']!,
+          _sourceTitleMeta,
+        ),
+      );
+    }
+    if (data.containsKey('source_episode_label')) {
+      context.handle(
+        _sourceEpisodeLabelMeta,
+        sourceEpisodeLabel.isAcceptableOrUnknown(
+          data['source_episode_label']!,
+          _sourceEpisodeLabelMeta,
+        ),
+      );
+    }
+    if (data.containsKey('guid')) {
+      context.handle(
+        _guidMeta,
+        guid.isAcceptableOrUnknown(data['guid']!, _guidMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_guidMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  NoteRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return NoteRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      deckId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}deck_id'],
+      )!,
+      expression: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}expression'],
+      )!,
+      reading: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reading'],
+      ),
+      sentence: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sentence'],
+      )!,
+      sentenceFuriganaJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sentence_furigana_json'],
+      ),
+      translation: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}translation'],
+      ),
+      definitionJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}definition_json'],
+      ),
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
+      ),
+      cardConfigJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}card_config_json'],
+      )!,
+      sourceShowId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source_show_id'],
+      ),
+      sourceEpisodeId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source_episode_id'],
+      ),
+      sourceTimestampMs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}source_timestamp_ms'],
+      ),
+      sourceTitle: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source_title'],
+      ),
+      sourceEpisodeLabel: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source_episode_label'],
+      ),
+      guid: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}guid'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $NotesTable createAlias(String alias) {
+    return $NotesTable(attachedDatabase, alias);
+  }
+}
+
+class NoteRow extends DataClass implements Insertable<NoteRow> {
+  final String id;
+  final String deckId;
+  final String expression;
+  final String? reading;
+  final String sentence;
+  final String? sentenceFuriganaJson;
+  final String? translation;
+  final String? definitionJson;
+  final String? notes;
+  final String cardConfigJson;
+  final String? sourceShowId;
+  final String? sourceEpisodeId;
+  final int? sourceTimestampMs;
+  final String? sourceTitle;
+  final String? sourceEpisodeLabel;
+  final String guid;
+  final int createdAt;
+  final int updatedAt;
+  const NoteRow({
+    required this.id,
+    required this.deckId,
+    required this.expression,
+    this.reading,
+    required this.sentence,
+    this.sentenceFuriganaJson,
+    this.translation,
+    this.definitionJson,
+    this.notes,
+    required this.cardConfigJson,
+    this.sourceShowId,
+    this.sourceEpisodeId,
+    this.sourceTimestampMs,
+    this.sourceTitle,
+    this.sourceEpisodeLabel,
+    required this.guid,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['deck_id'] = Variable<String>(deckId);
+    map['expression'] = Variable<String>(expression);
+    if (!nullToAbsent || reading != null) {
+      map['reading'] = Variable<String>(reading);
+    }
+    map['sentence'] = Variable<String>(sentence);
+    if (!nullToAbsent || sentenceFuriganaJson != null) {
+      map['sentence_furigana_json'] = Variable<String>(sentenceFuriganaJson);
+    }
+    if (!nullToAbsent || translation != null) {
+      map['translation'] = Variable<String>(translation);
+    }
+    if (!nullToAbsent || definitionJson != null) {
+      map['definition_json'] = Variable<String>(definitionJson);
+    }
+    if (!nullToAbsent || notes != null) {
+      map['notes'] = Variable<String>(notes);
+    }
+    map['card_config_json'] = Variable<String>(cardConfigJson);
+    if (!nullToAbsent || sourceShowId != null) {
+      map['source_show_id'] = Variable<String>(sourceShowId);
+    }
+    if (!nullToAbsent || sourceEpisodeId != null) {
+      map['source_episode_id'] = Variable<String>(sourceEpisodeId);
+    }
+    if (!nullToAbsent || sourceTimestampMs != null) {
+      map['source_timestamp_ms'] = Variable<int>(sourceTimestampMs);
+    }
+    if (!nullToAbsent || sourceTitle != null) {
+      map['source_title'] = Variable<String>(sourceTitle);
+    }
+    if (!nullToAbsent || sourceEpisodeLabel != null) {
+      map['source_episode_label'] = Variable<String>(sourceEpisodeLabel);
+    }
+    map['guid'] = Variable<String>(guid);
+    map['created_at'] = Variable<int>(createdAt);
+    map['updated_at'] = Variable<int>(updatedAt);
+    return map;
+  }
+
+  NotesCompanion toCompanion(bool nullToAbsent) {
+    return NotesCompanion(
+      id: Value(id),
+      deckId: Value(deckId),
+      expression: Value(expression),
+      reading: reading == null && nullToAbsent
+          ? const Value.absent()
+          : Value(reading),
+      sentence: Value(sentence),
+      sentenceFuriganaJson: sentenceFuriganaJson == null && nullToAbsent
+          ? const Value.absent()
+          : Value(sentenceFuriganaJson),
+      translation: translation == null && nullToAbsent
+          ? const Value.absent()
+          : Value(translation),
+      definitionJson: definitionJson == null && nullToAbsent
+          ? const Value.absent()
+          : Value(definitionJson),
+      notes: notes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(notes),
+      cardConfigJson: Value(cardConfigJson),
+      sourceShowId: sourceShowId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(sourceShowId),
+      sourceEpisodeId: sourceEpisodeId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(sourceEpisodeId),
+      sourceTimestampMs: sourceTimestampMs == null && nullToAbsent
+          ? const Value.absent()
+          : Value(sourceTimestampMs),
+      sourceTitle: sourceTitle == null && nullToAbsent
+          ? const Value.absent()
+          : Value(sourceTitle),
+      sourceEpisodeLabel: sourceEpisodeLabel == null && nullToAbsent
+          ? const Value.absent()
+          : Value(sourceEpisodeLabel),
+      guid: Value(guid),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory NoteRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return NoteRow(
+      id: serializer.fromJson<String>(json['id']),
+      deckId: serializer.fromJson<String>(json['deckId']),
+      expression: serializer.fromJson<String>(json['expression']),
+      reading: serializer.fromJson<String?>(json['reading']),
+      sentence: serializer.fromJson<String>(json['sentence']),
+      sentenceFuriganaJson: serializer.fromJson<String?>(
+        json['sentenceFuriganaJson'],
+      ),
+      translation: serializer.fromJson<String?>(json['translation']),
+      definitionJson: serializer.fromJson<String?>(json['definitionJson']),
+      notes: serializer.fromJson<String?>(json['notes']),
+      cardConfigJson: serializer.fromJson<String>(json['cardConfigJson']),
+      sourceShowId: serializer.fromJson<String?>(json['sourceShowId']),
+      sourceEpisodeId: serializer.fromJson<String?>(json['sourceEpisodeId']),
+      sourceTimestampMs: serializer.fromJson<int?>(json['sourceTimestampMs']),
+      sourceTitle: serializer.fromJson<String?>(json['sourceTitle']),
+      sourceEpisodeLabel: serializer.fromJson<String?>(
+        json['sourceEpisodeLabel'],
+      ),
+      guid: serializer.fromJson<String>(json['guid']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'deckId': serializer.toJson<String>(deckId),
+      'expression': serializer.toJson<String>(expression),
+      'reading': serializer.toJson<String?>(reading),
+      'sentence': serializer.toJson<String>(sentence),
+      'sentenceFuriganaJson': serializer.toJson<String?>(sentenceFuriganaJson),
+      'translation': serializer.toJson<String?>(translation),
+      'definitionJson': serializer.toJson<String?>(definitionJson),
+      'notes': serializer.toJson<String?>(notes),
+      'cardConfigJson': serializer.toJson<String>(cardConfigJson),
+      'sourceShowId': serializer.toJson<String?>(sourceShowId),
+      'sourceEpisodeId': serializer.toJson<String?>(sourceEpisodeId),
+      'sourceTimestampMs': serializer.toJson<int?>(sourceTimestampMs),
+      'sourceTitle': serializer.toJson<String?>(sourceTitle),
+      'sourceEpisodeLabel': serializer.toJson<String?>(sourceEpisodeLabel),
+      'guid': serializer.toJson<String>(guid),
+      'createdAt': serializer.toJson<int>(createdAt),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+    };
+  }
+
+  NoteRow copyWith({
+    String? id,
+    String? deckId,
+    String? expression,
+    Value<String?> reading = const Value.absent(),
+    String? sentence,
+    Value<String?> sentenceFuriganaJson = const Value.absent(),
+    Value<String?> translation = const Value.absent(),
+    Value<String?> definitionJson = const Value.absent(),
+    Value<String?> notes = const Value.absent(),
+    String? cardConfigJson,
+    Value<String?> sourceShowId = const Value.absent(),
+    Value<String?> sourceEpisodeId = const Value.absent(),
+    Value<int?> sourceTimestampMs = const Value.absent(),
+    Value<String?> sourceTitle = const Value.absent(),
+    Value<String?> sourceEpisodeLabel = const Value.absent(),
+    String? guid,
+    int? createdAt,
+    int? updatedAt,
+  }) => NoteRow(
+    id: id ?? this.id,
+    deckId: deckId ?? this.deckId,
+    expression: expression ?? this.expression,
+    reading: reading.present ? reading.value : this.reading,
+    sentence: sentence ?? this.sentence,
+    sentenceFuriganaJson: sentenceFuriganaJson.present
+        ? sentenceFuriganaJson.value
+        : this.sentenceFuriganaJson,
+    translation: translation.present ? translation.value : this.translation,
+    definitionJson: definitionJson.present
+        ? definitionJson.value
+        : this.definitionJson,
+    notes: notes.present ? notes.value : this.notes,
+    cardConfigJson: cardConfigJson ?? this.cardConfigJson,
+    sourceShowId: sourceShowId.present ? sourceShowId.value : this.sourceShowId,
+    sourceEpisodeId: sourceEpisodeId.present
+        ? sourceEpisodeId.value
+        : this.sourceEpisodeId,
+    sourceTimestampMs: sourceTimestampMs.present
+        ? sourceTimestampMs.value
+        : this.sourceTimestampMs,
+    sourceTitle: sourceTitle.present ? sourceTitle.value : this.sourceTitle,
+    sourceEpisodeLabel: sourceEpisodeLabel.present
+        ? sourceEpisodeLabel.value
+        : this.sourceEpisodeLabel,
+    guid: guid ?? this.guid,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  NoteRow copyWithCompanion(NotesCompanion data) {
+    return NoteRow(
+      id: data.id.present ? data.id.value : this.id,
+      deckId: data.deckId.present ? data.deckId.value : this.deckId,
+      expression: data.expression.present
+          ? data.expression.value
+          : this.expression,
+      reading: data.reading.present ? data.reading.value : this.reading,
+      sentence: data.sentence.present ? data.sentence.value : this.sentence,
+      sentenceFuriganaJson: data.sentenceFuriganaJson.present
+          ? data.sentenceFuriganaJson.value
+          : this.sentenceFuriganaJson,
+      translation: data.translation.present
+          ? data.translation.value
+          : this.translation,
+      definitionJson: data.definitionJson.present
+          ? data.definitionJson.value
+          : this.definitionJson,
+      notes: data.notes.present ? data.notes.value : this.notes,
+      cardConfigJson: data.cardConfigJson.present
+          ? data.cardConfigJson.value
+          : this.cardConfigJson,
+      sourceShowId: data.sourceShowId.present
+          ? data.sourceShowId.value
+          : this.sourceShowId,
+      sourceEpisodeId: data.sourceEpisodeId.present
+          ? data.sourceEpisodeId.value
+          : this.sourceEpisodeId,
+      sourceTimestampMs: data.sourceTimestampMs.present
+          ? data.sourceTimestampMs.value
+          : this.sourceTimestampMs,
+      sourceTitle: data.sourceTitle.present
+          ? data.sourceTitle.value
+          : this.sourceTitle,
+      sourceEpisodeLabel: data.sourceEpisodeLabel.present
+          ? data.sourceEpisodeLabel.value
+          : this.sourceEpisodeLabel,
+      guid: data.guid.present ? data.guid.value : this.guid,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('NoteRow(')
+          ..write('id: $id, ')
+          ..write('deckId: $deckId, ')
+          ..write('expression: $expression, ')
+          ..write('reading: $reading, ')
+          ..write('sentence: $sentence, ')
+          ..write('sentenceFuriganaJson: $sentenceFuriganaJson, ')
+          ..write('translation: $translation, ')
+          ..write('definitionJson: $definitionJson, ')
+          ..write('notes: $notes, ')
+          ..write('cardConfigJson: $cardConfigJson, ')
+          ..write('sourceShowId: $sourceShowId, ')
+          ..write('sourceEpisodeId: $sourceEpisodeId, ')
+          ..write('sourceTimestampMs: $sourceTimestampMs, ')
+          ..write('sourceTitle: $sourceTitle, ')
+          ..write('sourceEpisodeLabel: $sourceEpisodeLabel, ')
+          ..write('guid: $guid, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    deckId,
+    expression,
+    reading,
+    sentence,
+    sentenceFuriganaJson,
+    translation,
+    definitionJson,
+    notes,
+    cardConfigJson,
+    sourceShowId,
+    sourceEpisodeId,
+    sourceTimestampMs,
+    sourceTitle,
+    sourceEpisodeLabel,
+    guid,
+    createdAt,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is NoteRow &&
+          other.id == this.id &&
+          other.deckId == this.deckId &&
+          other.expression == this.expression &&
+          other.reading == this.reading &&
+          other.sentence == this.sentence &&
+          other.sentenceFuriganaJson == this.sentenceFuriganaJson &&
+          other.translation == this.translation &&
+          other.definitionJson == this.definitionJson &&
+          other.notes == this.notes &&
+          other.cardConfigJson == this.cardConfigJson &&
+          other.sourceShowId == this.sourceShowId &&
+          other.sourceEpisodeId == this.sourceEpisodeId &&
+          other.sourceTimestampMs == this.sourceTimestampMs &&
+          other.sourceTitle == this.sourceTitle &&
+          other.sourceEpisodeLabel == this.sourceEpisodeLabel &&
+          other.guid == this.guid &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class NotesCompanion extends UpdateCompanion<NoteRow> {
+  final Value<String> id;
+  final Value<String> deckId;
+  final Value<String> expression;
+  final Value<String?> reading;
+  final Value<String> sentence;
+  final Value<String?> sentenceFuriganaJson;
+  final Value<String?> translation;
+  final Value<String?> definitionJson;
+  final Value<String?> notes;
+  final Value<String> cardConfigJson;
+  final Value<String?> sourceShowId;
+  final Value<String?> sourceEpisodeId;
+  final Value<int?> sourceTimestampMs;
+  final Value<String?> sourceTitle;
+  final Value<String?> sourceEpisodeLabel;
+  final Value<String> guid;
+  final Value<int> createdAt;
+  final Value<int> updatedAt;
+  final Value<int> rowid;
+  const NotesCompanion({
+    this.id = const Value.absent(),
+    this.deckId = const Value.absent(),
+    this.expression = const Value.absent(),
+    this.reading = const Value.absent(),
+    this.sentence = const Value.absent(),
+    this.sentenceFuriganaJson = const Value.absent(),
+    this.translation = const Value.absent(),
+    this.definitionJson = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.cardConfigJson = const Value.absent(),
+    this.sourceShowId = const Value.absent(),
+    this.sourceEpisodeId = const Value.absent(),
+    this.sourceTimestampMs = const Value.absent(),
+    this.sourceTitle = const Value.absent(),
+    this.sourceEpisodeLabel = const Value.absent(),
+    this.guid = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  NotesCompanion.insert({
+    required String id,
+    required String deckId,
+    required String expression,
+    this.reading = const Value.absent(),
+    required String sentence,
+    this.sentenceFuriganaJson = const Value.absent(),
+    this.translation = const Value.absent(),
+    this.definitionJson = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.cardConfigJson = const Value.absent(),
+    this.sourceShowId = const Value.absent(),
+    this.sourceEpisodeId = const Value.absent(),
+    this.sourceTimestampMs = const Value.absent(),
+    this.sourceTitle = const Value.absent(),
+    this.sourceEpisodeLabel = const Value.absent(),
+    required String guid,
+    required int createdAt,
+    required int updatedAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       deckId = Value(deckId),
+       expression = Value(expression),
+       sentence = Value(sentence),
+       guid = Value(guid),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<NoteRow> custom({
+    Expression<String>? id,
+    Expression<String>? deckId,
+    Expression<String>? expression,
+    Expression<String>? reading,
+    Expression<String>? sentence,
+    Expression<String>? sentenceFuriganaJson,
+    Expression<String>? translation,
+    Expression<String>? definitionJson,
+    Expression<String>? notes,
+    Expression<String>? cardConfigJson,
+    Expression<String>? sourceShowId,
+    Expression<String>? sourceEpisodeId,
+    Expression<int>? sourceTimestampMs,
+    Expression<String>? sourceTitle,
+    Expression<String>? sourceEpisodeLabel,
+    Expression<String>? guid,
+    Expression<int>? createdAt,
+    Expression<int>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (deckId != null) 'deck_id': deckId,
+      if (expression != null) 'expression': expression,
+      if (reading != null) 'reading': reading,
+      if (sentence != null) 'sentence': sentence,
+      if (sentenceFuriganaJson != null)
+        'sentence_furigana_json': sentenceFuriganaJson,
+      if (translation != null) 'translation': translation,
+      if (definitionJson != null) 'definition_json': definitionJson,
+      if (notes != null) 'notes': notes,
+      if (cardConfigJson != null) 'card_config_json': cardConfigJson,
+      if (sourceShowId != null) 'source_show_id': sourceShowId,
+      if (sourceEpisodeId != null) 'source_episode_id': sourceEpisodeId,
+      if (sourceTimestampMs != null) 'source_timestamp_ms': sourceTimestampMs,
+      if (sourceTitle != null) 'source_title': sourceTitle,
+      if (sourceEpisodeLabel != null)
+        'source_episode_label': sourceEpisodeLabel,
+      if (guid != null) 'guid': guid,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  NotesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? deckId,
+    Value<String>? expression,
+    Value<String?>? reading,
+    Value<String>? sentence,
+    Value<String?>? sentenceFuriganaJson,
+    Value<String?>? translation,
+    Value<String?>? definitionJson,
+    Value<String?>? notes,
+    Value<String>? cardConfigJson,
+    Value<String?>? sourceShowId,
+    Value<String?>? sourceEpisodeId,
+    Value<int?>? sourceTimestampMs,
+    Value<String?>? sourceTitle,
+    Value<String?>? sourceEpisodeLabel,
+    Value<String>? guid,
+    Value<int>? createdAt,
+    Value<int>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return NotesCompanion(
+      id: id ?? this.id,
+      deckId: deckId ?? this.deckId,
+      expression: expression ?? this.expression,
+      reading: reading ?? this.reading,
+      sentence: sentence ?? this.sentence,
+      sentenceFuriganaJson: sentenceFuriganaJson ?? this.sentenceFuriganaJson,
+      translation: translation ?? this.translation,
+      definitionJson: definitionJson ?? this.definitionJson,
+      notes: notes ?? this.notes,
+      cardConfigJson: cardConfigJson ?? this.cardConfigJson,
+      sourceShowId: sourceShowId ?? this.sourceShowId,
+      sourceEpisodeId: sourceEpisodeId ?? this.sourceEpisodeId,
+      sourceTimestampMs: sourceTimestampMs ?? this.sourceTimestampMs,
+      sourceTitle: sourceTitle ?? this.sourceTitle,
+      sourceEpisodeLabel: sourceEpisodeLabel ?? this.sourceEpisodeLabel,
+      guid: guid ?? this.guid,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (deckId.present) {
+      map['deck_id'] = Variable<String>(deckId.value);
+    }
+    if (expression.present) {
+      map['expression'] = Variable<String>(expression.value);
+    }
+    if (reading.present) {
+      map['reading'] = Variable<String>(reading.value);
+    }
+    if (sentence.present) {
+      map['sentence'] = Variable<String>(sentence.value);
+    }
+    if (sentenceFuriganaJson.present) {
+      map['sentence_furigana_json'] = Variable<String>(
+        sentenceFuriganaJson.value,
+      );
+    }
+    if (translation.present) {
+      map['translation'] = Variable<String>(translation.value);
+    }
+    if (definitionJson.present) {
+      map['definition_json'] = Variable<String>(definitionJson.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    if (cardConfigJson.present) {
+      map['card_config_json'] = Variable<String>(cardConfigJson.value);
+    }
+    if (sourceShowId.present) {
+      map['source_show_id'] = Variable<String>(sourceShowId.value);
+    }
+    if (sourceEpisodeId.present) {
+      map['source_episode_id'] = Variable<String>(sourceEpisodeId.value);
+    }
+    if (sourceTimestampMs.present) {
+      map['source_timestamp_ms'] = Variable<int>(sourceTimestampMs.value);
+    }
+    if (sourceTitle.present) {
+      map['source_title'] = Variable<String>(sourceTitle.value);
+    }
+    if (sourceEpisodeLabel.present) {
+      map['source_episode_label'] = Variable<String>(sourceEpisodeLabel.value);
+    }
+    if (guid.present) {
+      map['guid'] = Variable<String>(guid.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('NotesCompanion(')
+          ..write('id: $id, ')
+          ..write('deckId: $deckId, ')
+          ..write('expression: $expression, ')
+          ..write('reading: $reading, ')
+          ..write('sentence: $sentence, ')
+          ..write('sentenceFuriganaJson: $sentenceFuriganaJson, ')
+          ..write('translation: $translation, ')
+          ..write('definitionJson: $definitionJson, ')
+          ..write('notes: $notes, ')
+          ..write('cardConfigJson: $cardConfigJson, ')
+          ..write('sourceShowId: $sourceShowId, ')
+          ..write('sourceEpisodeId: $sourceEpisodeId, ')
+          ..write('sourceTimestampMs: $sourceTimestampMs, ')
+          ..write('sourceTitle: $sourceTitle, ')
+          ..write('sourceEpisodeLabel: $sourceEpisodeLabel, ')
+          ..write('guid: $guid, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $NoteTagsTable extends NoteTags
+    with TableInfo<$NoteTagsTable, NoteTagRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $NoteTagsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _noteIdMeta = const VerificationMeta('noteId');
+  @override
+  late final GeneratedColumn<String> noteId = GeneratedColumn<String>(
+    'note_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES notes (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _tagIdMeta = const VerificationMeta('tagId');
+  @override
+  late final GeneratedColumn<String> tagId = GeneratedColumn<String>(
+    'tag_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES tags (id) ON DELETE CASCADE',
+    ),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [noteId, tagId];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'note_tags';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<NoteTagRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('note_id')) {
+      context.handle(
+        _noteIdMeta,
+        noteId.isAcceptableOrUnknown(data['note_id']!, _noteIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_noteIdMeta);
+    }
+    if (data.containsKey('tag_id')) {
+      context.handle(
+        _tagIdMeta,
+        tagId.isAcceptableOrUnknown(data['tag_id']!, _tagIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_tagIdMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {noteId, tagId};
+  @override
+  NoteTagRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return NoteTagRow(
+      noteId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note_id'],
+      )!,
+      tagId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}tag_id'],
+      )!,
+    );
+  }
+
+  @override
+  $NoteTagsTable createAlias(String alias) {
+    return $NoteTagsTable(attachedDatabase, alias);
+  }
+}
+
+class NoteTagRow extends DataClass implements Insertable<NoteTagRow> {
+  final String noteId;
+  final String tagId;
+  const NoteTagRow({required this.noteId, required this.tagId});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['note_id'] = Variable<String>(noteId);
+    map['tag_id'] = Variable<String>(tagId);
+    return map;
+  }
+
+  NoteTagsCompanion toCompanion(bool nullToAbsent) {
+    return NoteTagsCompanion(noteId: Value(noteId), tagId: Value(tagId));
+  }
+
+  factory NoteTagRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return NoteTagRow(
+      noteId: serializer.fromJson<String>(json['noteId']),
+      tagId: serializer.fromJson<String>(json['tagId']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'noteId': serializer.toJson<String>(noteId),
+      'tagId': serializer.toJson<String>(tagId),
+    };
+  }
+
+  NoteTagRow copyWith({String? noteId, String? tagId}) =>
+      NoteTagRow(noteId: noteId ?? this.noteId, tagId: tagId ?? this.tagId);
+  NoteTagRow copyWithCompanion(NoteTagsCompanion data) {
+    return NoteTagRow(
+      noteId: data.noteId.present ? data.noteId.value : this.noteId,
+      tagId: data.tagId.present ? data.tagId.value : this.tagId,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('NoteTagRow(')
+          ..write('noteId: $noteId, ')
+          ..write('tagId: $tagId')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(noteId, tagId);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is NoteTagRow &&
+          other.noteId == this.noteId &&
+          other.tagId == this.tagId);
+}
+
+class NoteTagsCompanion extends UpdateCompanion<NoteTagRow> {
+  final Value<String> noteId;
+  final Value<String> tagId;
+  final Value<int> rowid;
+  const NoteTagsCompanion({
+    this.noteId = const Value.absent(),
+    this.tagId = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  NoteTagsCompanion.insert({
+    required String noteId,
+    required String tagId,
+    this.rowid = const Value.absent(),
+  }) : noteId = Value(noteId),
+       tagId = Value(tagId);
+  static Insertable<NoteTagRow> custom({
+    Expression<String>? noteId,
+    Expression<String>? tagId,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (noteId != null) 'note_id': noteId,
+      if (tagId != null) 'tag_id': tagId,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  NoteTagsCompanion copyWith({
+    Value<String>? noteId,
+    Value<String>? tagId,
+    Value<int>? rowid,
+  }) {
+    return NoteTagsCompanion(
+      noteId: noteId ?? this.noteId,
+      tagId: tagId ?? this.tagId,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (noteId.present) {
+      map['note_id'] = Variable<String>(noteId.value);
+    }
+    if (tagId.present) {
+      map['tag_id'] = Variable<String>(tagId.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('NoteTagsCompanion(')
+          ..write('noteId: $noteId, ')
+          ..write('tagId: $tagId, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $CardsTable extends Cards with TableInfo<$CardsTable, CardRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CardsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _noteIdMeta = const VerificationMeta('noteId');
+  @override
+  late final GeneratedColumn<String> noteId = GeneratedColumn<String>(
+    'note_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES notes (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _cardTypeMeta = const VerificationMeta(
+    'cardType',
+  );
+  @override
+  late final GeneratedColumn<String> cardType = GeneratedColumn<String>(
+    'card_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _stateMeta = const VerificationMeta('state');
+  @override
+  late final GeneratedColumn<String> state = GeneratedColumn<String>(
+    'state',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('new'),
+  );
+  static const VerificationMeta _dueAtMeta = const VerificationMeta('dueAt');
+  @override
+  late final GeneratedColumn<int> dueAt = GeneratedColumn<int>(
+    'due_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _stabilityMeta = const VerificationMeta(
+    'stability',
+  );
+  @override
+  late final GeneratedColumn<double> stability = GeneratedColumn<double>(
+    'stability',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _difficultyMeta = const VerificationMeta(
+    'difficulty',
+  );
+  @override
+  late final GeneratedColumn<double> difficulty = GeneratedColumn<double>(
+    'difficulty',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _elapsedDaysMeta = const VerificationMeta(
+    'elapsedDays',
+  );
+  @override
+  late final GeneratedColumn<int> elapsedDays = GeneratedColumn<int>(
+    'elapsed_days',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _scheduledDaysMeta = const VerificationMeta(
+    'scheduledDays',
+  );
+  @override
+  late final GeneratedColumn<int> scheduledDays = GeneratedColumn<int>(
+    'scheduled_days',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _stepIndexMeta = const VerificationMeta(
+    'stepIndex',
+  );
+  @override
+  late final GeneratedColumn<int> stepIndex = GeneratedColumn<int>(
+    'step_index',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _repsMeta = const VerificationMeta('reps');
+  @override
+  late final GeneratedColumn<int> reps = GeneratedColumn<int>(
+    'reps',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _lapsesMeta = const VerificationMeta('lapses');
+  @override
+  late final GeneratedColumn<int> lapses = GeneratedColumn<int>(
+    'lapses',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _lastReviewAtMeta = const VerificationMeta(
+    'lastReviewAt',
+  );
+  @override
+  late final GeneratedColumn<int> lastReviewAt = GeneratedColumn<int>(
+    'last_review_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _suspendedMeta = const VerificationMeta(
+    'suspended',
+  );
+  @override
+  late final GeneratedColumn<bool> suspended = GeneratedColumn<bool>(
+    'suspended',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("suspended" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _buriedUntilMeta = const VerificationMeta(
+    'buriedUntil',
+  );
+  @override
+  late final GeneratedColumn<int> buriedUntil = GeneratedColumn<int>(
+    'buried_until',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    noteId,
+    cardType,
+    state,
+    dueAt,
+    stability,
+    difficulty,
+    elapsedDays,
+    scheduledDays,
+    stepIndex,
+    reps,
+    lapses,
+    lastReviewAt,
+    suspended,
+    buriedUntil,
+    createdAt,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'cards';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CardRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('note_id')) {
+      context.handle(
+        _noteIdMeta,
+        noteId.isAcceptableOrUnknown(data['note_id']!, _noteIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_noteIdMeta);
+    }
+    if (data.containsKey('card_type')) {
+      context.handle(
+        _cardTypeMeta,
+        cardType.isAcceptableOrUnknown(data['card_type']!, _cardTypeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_cardTypeMeta);
+    }
+    if (data.containsKey('state')) {
+      context.handle(
+        _stateMeta,
+        state.isAcceptableOrUnknown(data['state']!, _stateMeta),
+      );
+    }
+    if (data.containsKey('due_at')) {
+      context.handle(
+        _dueAtMeta,
+        dueAt.isAcceptableOrUnknown(data['due_at']!, _dueAtMeta),
+      );
+    }
+    if (data.containsKey('stability')) {
+      context.handle(
+        _stabilityMeta,
+        stability.isAcceptableOrUnknown(data['stability']!, _stabilityMeta),
+      );
+    }
+    if (data.containsKey('difficulty')) {
+      context.handle(
+        _difficultyMeta,
+        difficulty.isAcceptableOrUnknown(data['difficulty']!, _difficultyMeta),
+      );
+    }
+    if (data.containsKey('elapsed_days')) {
+      context.handle(
+        _elapsedDaysMeta,
+        elapsedDays.isAcceptableOrUnknown(
+          data['elapsed_days']!,
+          _elapsedDaysMeta,
+        ),
+      );
+    }
+    if (data.containsKey('scheduled_days')) {
+      context.handle(
+        _scheduledDaysMeta,
+        scheduledDays.isAcceptableOrUnknown(
+          data['scheduled_days']!,
+          _scheduledDaysMeta,
+        ),
+      );
+    }
+    if (data.containsKey('step_index')) {
+      context.handle(
+        _stepIndexMeta,
+        stepIndex.isAcceptableOrUnknown(data['step_index']!, _stepIndexMeta),
+      );
+    }
+    if (data.containsKey('reps')) {
+      context.handle(
+        _repsMeta,
+        reps.isAcceptableOrUnknown(data['reps']!, _repsMeta),
+      );
+    }
+    if (data.containsKey('lapses')) {
+      context.handle(
+        _lapsesMeta,
+        lapses.isAcceptableOrUnknown(data['lapses']!, _lapsesMeta),
+      );
+    }
+    if (data.containsKey('last_review_at')) {
+      context.handle(
+        _lastReviewAtMeta,
+        lastReviewAt.isAcceptableOrUnknown(
+          data['last_review_at']!,
+          _lastReviewAtMeta,
+        ),
+      );
+    }
+    if (data.containsKey('suspended')) {
+      context.handle(
+        _suspendedMeta,
+        suspended.isAcceptableOrUnknown(data['suspended']!, _suspendedMeta),
+      );
+    }
+    if (data.containsKey('buried_until')) {
+      context.handle(
+        _buriedUntilMeta,
+        buriedUntil.isAcceptableOrUnknown(
+          data['buried_until']!,
+          _buriedUntilMeta,
+        ),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {noteId, cardType},
+  ];
+  @override
+  CardRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CardRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      noteId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note_id'],
+      )!,
+      cardType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}card_type'],
+      )!,
+      state: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}state'],
+      )!,
+      dueAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}due_at'],
+      ),
+      stability: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}stability'],
+      ),
+      difficulty: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}difficulty'],
+      ),
+      elapsedDays: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}elapsed_days'],
+      )!,
+      scheduledDays: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}scheduled_days'],
+      )!,
+      stepIndex: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}step_index'],
+      )!,
+      reps: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}reps'],
+      )!,
+      lapses: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}lapses'],
+      )!,
+      lastReviewAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}last_review_at'],
+      ),
+      suspended: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}suspended'],
+      )!,
+      buriedUntil: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}buried_until'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $CardsTable createAlias(String alias) {
+    return $CardsTable(attachedDatabase, alias);
+  }
+}
+
+class CardRow extends DataClass implements Insertable<CardRow> {
+  final String id;
+  final String noteId;
+  final String cardType;
+  final String state;
+  final int? dueAt;
+  final double? stability;
+  final double? difficulty;
+  final int elapsedDays;
+  final int scheduledDays;
+  final int stepIndex;
+  final int reps;
+  final int lapses;
+  final int? lastReviewAt;
+  final bool suspended;
+  final int? buriedUntil;
+  final int createdAt;
+  final int updatedAt;
+  const CardRow({
+    required this.id,
+    required this.noteId,
+    required this.cardType,
+    required this.state,
+    this.dueAt,
+    this.stability,
+    this.difficulty,
+    required this.elapsedDays,
+    required this.scheduledDays,
+    required this.stepIndex,
+    required this.reps,
+    required this.lapses,
+    this.lastReviewAt,
+    required this.suspended,
+    this.buriedUntil,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['note_id'] = Variable<String>(noteId);
+    map['card_type'] = Variable<String>(cardType);
+    map['state'] = Variable<String>(state);
+    if (!nullToAbsent || dueAt != null) {
+      map['due_at'] = Variable<int>(dueAt);
+    }
+    if (!nullToAbsent || stability != null) {
+      map['stability'] = Variable<double>(stability);
+    }
+    if (!nullToAbsent || difficulty != null) {
+      map['difficulty'] = Variable<double>(difficulty);
+    }
+    map['elapsed_days'] = Variable<int>(elapsedDays);
+    map['scheduled_days'] = Variable<int>(scheduledDays);
+    map['step_index'] = Variable<int>(stepIndex);
+    map['reps'] = Variable<int>(reps);
+    map['lapses'] = Variable<int>(lapses);
+    if (!nullToAbsent || lastReviewAt != null) {
+      map['last_review_at'] = Variable<int>(lastReviewAt);
+    }
+    map['suspended'] = Variable<bool>(suspended);
+    if (!nullToAbsent || buriedUntil != null) {
+      map['buried_until'] = Variable<int>(buriedUntil);
+    }
+    map['created_at'] = Variable<int>(createdAt);
+    map['updated_at'] = Variable<int>(updatedAt);
+    return map;
+  }
+
+  CardsCompanion toCompanion(bool nullToAbsent) {
+    return CardsCompanion(
+      id: Value(id),
+      noteId: Value(noteId),
+      cardType: Value(cardType),
+      state: Value(state),
+      dueAt: dueAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(dueAt),
+      stability: stability == null && nullToAbsent
+          ? const Value.absent()
+          : Value(stability),
+      difficulty: difficulty == null && nullToAbsent
+          ? const Value.absent()
+          : Value(difficulty),
+      elapsedDays: Value(elapsedDays),
+      scheduledDays: Value(scheduledDays),
+      stepIndex: Value(stepIndex),
+      reps: Value(reps),
+      lapses: Value(lapses),
+      lastReviewAt: lastReviewAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastReviewAt),
+      suspended: Value(suspended),
+      buriedUntil: buriedUntil == null && nullToAbsent
+          ? const Value.absent()
+          : Value(buriedUntil),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory CardRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CardRow(
+      id: serializer.fromJson<String>(json['id']),
+      noteId: serializer.fromJson<String>(json['noteId']),
+      cardType: serializer.fromJson<String>(json['cardType']),
+      state: serializer.fromJson<String>(json['state']),
+      dueAt: serializer.fromJson<int?>(json['dueAt']),
+      stability: serializer.fromJson<double?>(json['stability']),
+      difficulty: serializer.fromJson<double?>(json['difficulty']),
+      elapsedDays: serializer.fromJson<int>(json['elapsedDays']),
+      scheduledDays: serializer.fromJson<int>(json['scheduledDays']),
+      stepIndex: serializer.fromJson<int>(json['stepIndex']),
+      reps: serializer.fromJson<int>(json['reps']),
+      lapses: serializer.fromJson<int>(json['lapses']),
+      lastReviewAt: serializer.fromJson<int?>(json['lastReviewAt']),
+      suspended: serializer.fromJson<bool>(json['suspended']),
+      buriedUntil: serializer.fromJson<int?>(json['buriedUntil']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'noteId': serializer.toJson<String>(noteId),
+      'cardType': serializer.toJson<String>(cardType),
+      'state': serializer.toJson<String>(state),
+      'dueAt': serializer.toJson<int?>(dueAt),
+      'stability': serializer.toJson<double?>(stability),
+      'difficulty': serializer.toJson<double?>(difficulty),
+      'elapsedDays': serializer.toJson<int>(elapsedDays),
+      'scheduledDays': serializer.toJson<int>(scheduledDays),
+      'stepIndex': serializer.toJson<int>(stepIndex),
+      'reps': serializer.toJson<int>(reps),
+      'lapses': serializer.toJson<int>(lapses),
+      'lastReviewAt': serializer.toJson<int?>(lastReviewAt),
+      'suspended': serializer.toJson<bool>(suspended),
+      'buriedUntil': serializer.toJson<int?>(buriedUntil),
+      'createdAt': serializer.toJson<int>(createdAt),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+    };
+  }
+
+  CardRow copyWith({
+    String? id,
+    String? noteId,
+    String? cardType,
+    String? state,
+    Value<int?> dueAt = const Value.absent(),
+    Value<double?> stability = const Value.absent(),
+    Value<double?> difficulty = const Value.absent(),
+    int? elapsedDays,
+    int? scheduledDays,
+    int? stepIndex,
+    int? reps,
+    int? lapses,
+    Value<int?> lastReviewAt = const Value.absent(),
+    bool? suspended,
+    Value<int?> buriedUntil = const Value.absent(),
+    int? createdAt,
+    int? updatedAt,
+  }) => CardRow(
+    id: id ?? this.id,
+    noteId: noteId ?? this.noteId,
+    cardType: cardType ?? this.cardType,
+    state: state ?? this.state,
+    dueAt: dueAt.present ? dueAt.value : this.dueAt,
+    stability: stability.present ? stability.value : this.stability,
+    difficulty: difficulty.present ? difficulty.value : this.difficulty,
+    elapsedDays: elapsedDays ?? this.elapsedDays,
+    scheduledDays: scheduledDays ?? this.scheduledDays,
+    stepIndex: stepIndex ?? this.stepIndex,
+    reps: reps ?? this.reps,
+    lapses: lapses ?? this.lapses,
+    lastReviewAt: lastReviewAt.present ? lastReviewAt.value : this.lastReviewAt,
+    suspended: suspended ?? this.suspended,
+    buriedUntil: buriedUntil.present ? buriedUntil.value : this.buriedUntil,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  CardRow copyWithCompanion(CardsCompanion data) {
+    return CardRow(
+      id: data.id.present ? data.id.value : this.id,
+      noteId: data.noteId.present ? data.noteId.value : this.noteId,
+      cardType: data.cardType.present ? data.cardType.value : this.cardType,
+      state: data.state.present ? data.state.value : this.state,
+      dueAt: data.dueAt.present ? data.dueAt.value : this.dueAt,
+      stability: data.stability.present ? data.stability.value : this.stability,
+      difficulty: data.difficulty.present
+          ? data.difficulty.value
+          : this.difficulty,
+      elapsedDays: data.elapsedDays.present
+          ? data.elapsedDays.value
+          : this.elapsedDays,
+      scheduledDays: data.scheduledDays.present
+          ? data.scheduledDays.value
+          : this.scheduledDays,
+      stepIndex: data.stepIndex.present ? data.stepIndex.value : this.stepIndex,
+      reps: data.reps.present ? data.reps.value : this.reps,
+      lapses: data.lapses.present ? data.lapses.value : this.lapses,
+      lastReviewAt: data.lastReviewAt.present
+          ? data.lastReviewAt.value
+          : this.lastReviewAt,
+      suspended: data.suspended.present ? data.suspended.value : this.suspended,
+      buriedUntil: data.buriedUntil.present
+          ? data.buriedUntil.value
+          : this.buriedUntil,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CardRow(')
+          ..write('id: $id, ')
+          ..write('noteId: $noteId, ')
+          ..write('cardType: $cardType, ')
+          ..write('state: $state, ')
+          ..write('dueAt: $dueAt, ')
+          ..write('stability: $stability, ')
+          ..write('difficulty: $difficulty, ')
+          ..write('elapsedDays: $elapsedDays, ')
+          ..write('scheduledDays: $scheduledDays, ')
+          ..write('stepIndex: $stepIndex, ')
+          ..write('reps: $reps, ')
+          ..write('lapses: $lapses, ')
+          ..write('lastReviewAt: $lastReviewAt, ')
+          ..write('suspended: $suspended, ')
+          ..write('buriedUntil: $buriedUntil, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    noteId,
+    cardType,
+    state,
+    dueAt,
+    stability,
+    difficulty,
+    elapsedDays,
+    scheduledDays,
+    stepIndex,
+    reps,
+    lapses,
+    lastReviewAt,
+    suspended,
+    buriedUntil,
+    createdAt,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CardRow &&
+          other.id == this.id &&
+          other.noteId == this.noteId &&
+          other.cardType == this.cardType &&
+          other.state == this.state &&
+          other.dueAt == this.dueAt &&
+          other.stability == this.stability &&
+          other.difficulty == this.difficulty &&
+          other.elapsedDays == this.elapsedDays &&
+          other.scheduledDays == this.scheduledDays &&
+          other.stepIndex == this.stepIndex &&
+          other.reps == this.reps &&
+          other.lapses == this.lapses &&
+          other.lastReviewAt == this.lastReviewAt &&
+          other.suspended == this.suspended &&
+          other.buriedUntil == this.buriedUntil &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class CardsCompanion extends UpdateCompanion<CardRow> {
+  final Value<String> id;
+  final Value<String> noteId;
+  final Value<String> cardType;
+  final Value<String> state;
+  final Value<int?> dueAt;
+  final Value<double?> stability;
+  final Value<double?> difficulty;
+  final Value<int> elapsedDays;
+  final Value<int> scheduledDays;
+  final Value<int> stepIndex;
+  final Value<int> reps;
+  final Value<int> lapses;
+  final Value<int?> lastReviewAt;
+  final Value<bool> suspended;
+  final Value<int?> buriedUntil;
+  final Value<int> createdAt;
+  final Value<int> updatedAt;
+  final Value<int> rowid;
+  const CardsCompanion({
+    this.id = const Value.absent(),
+    this.noteId = const Value.absent(),
+    this.cardType = const Value.absent(),
+    this.state = const Value.absent(),
+    this.dueAt = const Value.absent(),
+    this.stability = const Value.absent(),
+    this.difficulty = const Value.absent(),
+    this.elapsedDays = const Value.absent(),
+    this.scheduledDays = const Value.absent(),
+    this.stepIndex = const Value.absent(),
+    this.reps = const Value.absent(),
+    this.lapses = const Value.absent(),
+    this.lastReviewAt = const Value.absent(),
+    this.suspended = const Value.absent(),
+    this.buriedUntil = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  CardsCompanion.insert({
+    required String id,
+    required String noteId,
+    required String cardType,
+    this.state = const Value.absent(),
+    this.dueAt = const Value.absent(),
+    this.stability = const Value.absent(),
+    this.difficulty = const Value.absent(),
+    this.elapsedDays = const Value.absent(),
+    this.scheduledDays = const Value.absent(),
+    this.stepIndex = const Value.absent(),
+    this.reps = const Value.absent(),
+    this.lapses = const Value.absent(),
+    this.lastReviewAt = const Value.absent(),
+    this.suspended = const Value.absent(),
+    this.buriedUntil = const Value.absent(),
+    required int createdAt,
+    required int updatedAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       noteId = Value(noteId),
+       cardType = Value(cardType),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<CardRow> custom({
+    Expression<String>? id,
+    Expression<String>? noteId,
+    Expression<String>? cardType,
+    Expression<String>? state,
+    Expression<int>? dueAt,
+    Expression<double>? stability,
+    Expression<double>? difficulty,
+    Expression<int>? elapsedDays,
+    Expression<int>? scheduledDays,
+    Expression<int>? stepIndex,
+    Expression<int>? reps,
+    Expression<int>? lapses,
+    Expression<int>? lastReviewAt,
+    Expression<bool>? suspended,
+    Expression<int>? buriedUntil,
+    Expression<int>? createdAt,
+    Expression<int>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (noteId != null) 'note_id': noteId,
+      if (cardType != null) 'card_type': cardType,
+      if (state != null) 'state': state,
+      if (dueAt != null) 'due_at': dueAt,
+      if (stability != null) 'stability': stability,
+      if (difficulty != null) 'difficulty': difficulty,
+      if (elapsedDays != null) 'elapsed_days': elapsedDays,
+      if (scheduledDays != null) 'scheduled_days': scheduledDays,
+      if (stepIndex != null) 'step_index': stepIndex,
+      if (reps != null) 'reps': reps,
+      if (lapses != null) 'lapses': lapses,
+      if (lastReviewAt != null) 'last_review_at': lastReviewAt,
+      if (suspended != null) 'suspended': suspended,
+      if (buriedUntil != null) 'buried_until': buriedUntil,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  CardsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? noteId,
+    Value<String>? cardType,
+    Value<String>? state,
+    Value<int?>? dueAt,
+    Value<double?>? stability,
+    Value<double?>? difficulty,
+    Value<int>? elapsedDays,
+    Value<int>? scheduledDays,
+    Value<int>? stepIndex,
+    Value<int>? reps,
+    Value<int>? lapses,
+    Value<int?>? lastReviewAt,
+    Value<bool>? suspended,
+    Value<int?>? buriedUntil,
+    Value<int>? createdAt,
+    Value<int>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return CardsCompanion(
+      id: id ?? this.id,
+      noteId: noteId ?? this.noteId,
+      cardType: cardType ?? this.cardType,
+      state: state ?? this.state,
+      dueAt: dueAt ?? this.dueAt,
+      stability: stability ?? this.stability,
+      difficulty: difficulty ?? this.difficulty,
+      elapsedDays: elapsedDays ?? this.elapsedDays,
+      scheduledDays: scheduledDays ?? this.scheduledDays,
+      stepIndex: stepIndex ?? this.stepIndex,
+      reps: reps ?? this.reps,
+      lapses: lapses ?? this.lapses,
+      lastReviewAt: lastReviewAt ?? this.lastReviewAt,
+      suspended: suspended ?? this.suspended,
+      buriedUntil: buriedUntil ?? this.buriedUntil,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (noteId.present) {
+      map['note_id'] = Variable<String>(noteId.value);
+    }
+    if (cardType.present) {
+      map['card_type'] = Variable<String>(cardType.value);
+    }
+    if (state.present) {
+      map['state'] = Variable<String>(state.value);
+    }
+    if (dueAt.present) {
+      map['due_at'] = Variable<int>(dueAt.value);
+    }
+    if (stability.present) {
+      map['stability'] = Variable<double>(stability.value);
+    }
+    if (difficulty.present) {
+      map['difficulty'] = Variable<double>(difficulty.value);
+    }
+    if (elapsedDays.present) {
+      map['elapsed_days'] = Variable<int>(elapsedDays.value);
+    }
+    if (scheduledDays.present) {
+      map['scheduled_days'] = Variable<int>(scheduledDays.value);
+    }
+    if (stepIndex.present) {
+      map['step_index'] = Variable<int>(stepIndex.value);
+    }
+    if (reps.present) {
+      map['reps'] = Variable<int>(reps.value);
+    }
+    if (lapses.present) {
+      map['lapses'] = Variable<int>(lapses.value);
+    }
+    if (lastReviewAt.present) {
+      map['last_review_at'] = Variable<int>(lastReviewAt.value);
+    }
+    if (suspended.present) {
+      map['suspended'] = Variable<bool>(suspended.value);
+    }
+    if (buriedUntil.present) {
+      map['buried_until'] = Variable<int>(buriedUntil.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CardsCompanion(')
+          ..write('id: $id, ')
+          ..write('noteId: $noteId, ')
+          ..write('cardType: $cardType, ')
+          ..write('state: $state, ')
+          ..write('dueAt: $dueAt, ')
+          ..write('stability: $stability, ')
+          ..write('difficulty: $difficulty, ')
+          ..write('elapsedDays: $elapsedDays, ')
+          ..write('scheduledDays: $scheduledDays, ')
+          ..write('stepIndex: $stepIndex, ')
+          ..write('reps: $reps, ')
+          ..write('lapses: $lapses, ')
+          ..write('lastReviewAt: $lastReviewAt, ')
+          ..write('suspended: $suspended, ')
+          ..write('buriedUntil: $buriedUntil, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ReviewsTable extends Reviews with TableInfo<$ReviewsTable, ReviewRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ReviewsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _cardIdMeta = const VerificationMeta('cardId');
+  @override
+  late final GeneratedColumn<String> cardId = GeneratedColumn<String>(
+    'card_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES cards (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _ratingMeta = const VerificationMeta('rating');
+  @override
+  late final GeneratedColumn<int> rating = GeneratedColumn<int>(
+    'rating',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _stateBeforeMeta = const VerificationMeta(
+    'stateBefore',
+  );
+  @override
+  late final GeneratedColumn<String> stateBefore = GeneratedColumn<String>(
+    'state_before',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _stateAfterMeta = const VerificationMeta(
+    'stateAfter',
+  );
+  @override
+  late final GeneratedColumn<String> stateAfter = GeneratedColumn<String>(
+    'state_after',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _dueBeforeMeta = const VerificationMeta(
+    'dueBefore',
+  );
+  @override
+  late final GeneratedColumn<int> dueBefore = GeneratedColumn<int>(
+    'due_before',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _dueAfterMeta = const VerificationMeta(
+    'dueAfter',
+  );
+  @override
+  late final GeneratedColumn<int> dueAfter = GeneratedColumn<int>(
+    'due_after',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _reviewedAtMeta = const VerificationMeta(
+    'reviewedAt',
+  );
+  @override
+  late final GeneratedColumn<int> reviewedAt = GeneratedColumn<int>(
+    'reviewed_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _durationMsMeta = const VerificationMeta(
+    'durationMs',
+  );
+  @override
+  late final GeneratedColumn<int> durationMs = GeneratedColumn<int>(
+    'duration_ms',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _scheduledDaysMeta = const VerificationMeta(
+    'scheduledDays',
+  );
+  @override
+  late final GeneratedColumn<int> scheduledDays = GeneratedColumn<int>(
+    'scheduled_days',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _elapsedDaysMeta = const VerificationMeta(
+    'elapsedDays',
+  );
+  @override
+  late final GeneratedColumn<int> elapsedDays = GeneratedColumn<int>(
+    'elapsed_days',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _stabilityMeta = const VerificationMeta(
+    'stability',
+  );
+  @override
+  late final GeneratedColumn<double> stability = GeneratedColumn<double>(
+    'stability',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _difficultyMeta = const VerificationMeta(
+    'difficulty',
+  );
+  @override
+  late final GeneratedColumn<double> difficulty = GeneratedColumn<double>(
+    'difficulty',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _fsrsJsonMeta = const VerificationMeta(
+    'fsrsJson',
+  );
+  @override
+  late final GeneratedColumn<String> fsrsJson = GeneratedColumn<String>(
+    'fsrs_json',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    cardId,
+    rating,
+    stateBefore,
+    stateAfter,
+    dueBefore,
+    dueAfter,
+    reviewedAt,
+    durationMs,
+    scheduledDays,
+    elapsedDays,
+    stability,
+    difficulty,
+    fsrsJson,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'reviews';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ReviewRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('card_id')) {
+      context.handle(
+        _cardIdMeta,
+        cardId.isAcceptableOrUnknown(data['card_id']!, _cardIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_cardIdMeta);
+    }
+    if (data.containsKey('rating')) {
+      context.handle(
+        _ratingMeta,
+        rating.isAcceptableOrUnknown(data['rating']!, _ratingMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_ratingMeta);
+    }
+    if (data.containsKey('state_before')) {
+      context.handle(
+        _stateBeforeMeta,
+        stateBefore.isAcceptableOrUnknown(
+          data['state_before']!,
+          _stateBeforeMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_stateBeforeMeta);
+    }
+    if (data.containsKey('state_after')) {
+      context.handle(
+        _stateAfterMeta,
+        stateAfter.isAcceptableOrUnknown(data['state_after']!, _stateAfterMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_stateAfterMeta);
+    }
+    if (data.containsKey('due_before')) {
+      context.handle(
+        _dueBeforeMeta,
+        dueBefore.isAcceptableOrUnknown(data['due_before']!, _dueBeforeMeta),
+      );
+    }
+    if (data.containsKey('due_after')) {
+      context.handle(
+        _dueAfterMeta,
+        dueAfter.isAcceptableOrUnknown(data['due_after']!, _dueAfterMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_dueAfterMeta);
+    }
+    if (data.containsKey('reviewed_at')) {
+      context.handle(
+        _reviewedAtMeta,
+        reviewedAt.isAcceptableOrUnknown(data['reviewed_at']!, _reviewedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_reviewedAtMeta);
+    }
+    if (data.containsKey('duration_ms')) {
+      context.handle(
+        _durationMsMeta,
+        durationMs.isAcceptableOrUnknown(data['duration_ms']!, _durationMsMeta),
+      );
+    }
+    if (data.containsKey('scheduled_days')) {
+      context.handle(
+        _scheduledDaysMeta,
+        scheduledDays.isAcceptableOrUnknown(
+          data['scheduled_days']!,
+          _scheduledDaysMeta,
+        ),
+      );
+    }
+    if (data.containsKey('elapsed_days')) {
+      context.handle(
+        _elapsedDaysMeta,
+        elapsedDays.isAcceptableOrUnknown(
+          data['elapsed_days']!,
+          _elapsedDaysMeta,
+        ),
+      );
+    }
+    if (data.containsKey('stability')) {
+      context.handle(
+        _stabilityMeta,
+        stability.isAcceptableOrUnknown(data['stability']!, _stabilityMeta),
+      );
+    }
+    if (data.containsKey('difficulty')) {
+      context.handle(
+        _difficultyMeta,
+        difficulty.isAcceptableOrUnknown(data['difficulty']!, _difficultyMeta),
+      );
+    }
+    if (data.containsKey('fsrs_json')) {
+      context.handle(
+        _fsrsJsonMeta,
+        fsrsJson.isAcceptableOrUnknown(data['fsrs_json']!, _fsrsJsonMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ReviewRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ReviewRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      cardId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}card_id'],
+      )!,
+      rating: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}rating'],
+      )!,
+      stateBefore: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}state_before'],
+      )!,
+      stateAfter: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}state_after'],
+      )!,
+      dueBefore: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}due_before'],
+      ),
+      dueAfter: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}due_after'],
+      )!,
+      reviewedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}reviewed_at'],
+      )!,
+      durationMs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}duration_ms'],
+      ),
+      scheduledDays: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}scheduled_days'],
+      )!,
+      elapsedDays: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}elapsed_days'],
+      )!,
+      stability: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}stability'],
+      ),
+      difficulty: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}difficulty'],
+      ),
+      fsrsJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}fsrs_json'],
+      ),
+    );
+  }
+
+  @override
+  $ReviewsTable createAlias(String alias) {
+    return $ReviewsTable(attachedDatabase, alias);
+  }
+}
+
+class ReviewRow extends DataClass implements Insertable<ReviewRow> {
+  final String id;
+  final String cardId;
+  final int rating;
+  final String stateBefore;
+  final String stateAfter;
+  final int? dueBefore;
+  final int dueAfter;
+  final int reviewedAt;
+  final int? durationMs;
+  final int scheduledDays;
+  final int elapsedDays;
+  final double? stability;
+  final double? difficulty;
+  final String? fsrsJson;
+  const ReviewRow({
+    required this.id,
+    required this.cardId,
+    required this.rating,
+    required this.stateBefore,
+    required this.stateAfter,
+    this.dueBefore,
+    required this.dueAfter,
+    required this.reviewedAt,
+    this.durationMs,
+    required this.scheduledDays,
+    required this.elapsedDays,
+    this.stability,
+    this.difficulty,
+    this.fsrsJson,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['card_id'] = Variable<String>(cardId);
+    map['rating'] = Variable<int>(rating);
+    map['state_before'] = Variable<String>(stateBefore);
+    map['state_after'] = Variable<String>(stateAfter);
+    if (!nullToAbsent || dueBefore != null) {
+      map['due_before'] = Variable<int>(dueBefore);
+    }
+    map['due_after'] = Variable<int>(dueAfter);
+    map['reviewed_at'] = Variable<int>(reviewedAt);
+    if (!nullToAbsent || durationMs != null) {
+      map['duration_ms'] = Variable<int>(durationMs);
+    }
+    map['scheduled_days'] = Variable<int>(scheduledDays);
+    map['elapsed_days'] = Variable<int>(elapsedDays);
+    if (!nullToAbsent || stability != null) {
+      map['stability'] = Variable<double>(stability);
+    }
+    if (!nullToAbsent || difficulty != null) {
+      map['difficulty'] = Variable<double>(difficulty);
+    }
+    if (!nullToAbsent || fsrsJson != null) {
+      map['fsrs_json'] = Variable<String>(fsrsJson);
+    }
+    return map;
+  }
+
+  ReviewsCompanion toCompanion(bool nullToAbsent) {
+    return ReviewsCompanion(
+      id: Value(id),
+      cardId: Value(cardId),
+      rating: Value(rating),
+      stateBefore: Value(stateBefore),
+      stateAfter: Value(stateAfter),
+      dueBefore: dueBefore == null && nullToAbsent
+          ? const Value.absent()
+          : Value(dueBefore),
+      dueAfter: Value(dueAfter),
+      reviewedAt: Value(reviewedAt),
+      durationMs: durationMs == null && nullToAbsent
+          ? const Value.absent()
+          : Value(durationMs),
+      scheduledDays: Value(scheduledDays),
+      elapsedDays: Value(elapsedDays),
+      stability: stability == null && nullToAbsent
+          ? const Value.absent()
+          : Value(stability),
+      difficulty: difficulty == null && nullToAbsent
+          ? const Value.absent()
+          : Value(difficulty),
+      fsrsJson: fsrsJson == null && nullToAbsent
+          ? const Value.absent()
+          : Value(fsrsJson),
+    );
+  }
+
+  factory ReviewRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ReviewRow(
+      id: serializer.fromJson<String>(json['id']),
+      cardId: serializer.fromJson<String>(json['cardId']),
+      rating: serializer.fromJson<int>(json['rating']),
+      stateBefore: serializer.fromJson<String>(json['stateBefore']),
+      stateAfter: serializer.fromJson<String>(json['stateAfter']),
+      dueBefore: serializer.fromJson<int?>(json['dueBefore']),
+      dueAfter: serializer.fromJson<int>(json['dueAfter']),
+      reviewedAt: serializer.fromJson<int>(json['reviewedAt']),
+      durationMs: serializer.fromJson<int?>(json['durationMs']),
+      scheduledDays: serializer.fromJson<int>(json['scheduledDays']),
+      elapsedDays: serializer.fromJson<int>(json['elapsedDays']),
+      stability: serializer.fromJson<double?>(json['stability']),
+      difficulty: serializer.fromJson<double?>(json['difficulty']),
+      fsrsJson: serializer.fromJson<String?>(json['fsrsJson']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'cardId': serializer.toJson<String>(cardId),
+      'rating': serializer.toJson<int>(rating),
+      'stateBefore': serializer.toJson<String>(stateBefore),
+      'stateAfter': serializer.toJson<String>(stateAfter),
+      'dueBefore': serializer.toJson<int?>(dueBefore),
+      'dueAfter': serializer.toJson<int>(dueAfter),
+      'reviewedAt': serializer.toJson<int>(reviewedAt),
+      'durationMs': serializer.toJson<int?>(durationMs),
+      'scheduledDays': serializer.toJson<int>(scheduledDays),
+      'elapsedDays': serializer.toJson<int>(elapsedDays),
+      'stability': serializer.toJson<double?>(stability),
+      'difficulty': serializer.toJson<double?>(difficulty),
+      'fsrsJson': serializer.toJson<String?>(fsrsJson),
+    };
+  }
+
+  ReviewRow copyWith({
+    String? id,
+    String? cardId,
+    int? rating,
+    String? stateBefore,
+    String? stateAfter,
+    Value<int?> dueBefore = const Value.absent(),
+    int? dueAfter,
+    int? reviewedAt,
+    Value<int?> durationMs = const Value.absent(),
+    int? scheduledDays,
+    int? elapsedDays,
+    Value<double?> stability = const Value.absent(),
+    Value<double?> difficulty = const Value.absent(),
+    Value<String?> fsrsJson = const Value.absent(),
+  }) => ReviewRow(
+    id: id ?? this.id,
+    cardId: cardId ?? this.cardId,
+    rating: rating ?? this.rating,
+    stateBefore: stateBefore ?? this.stateBefore,
+    stateAfter: stateAfter ?? this.stateAfter,
+    dueBefore: dueBefore.present ? dueBefore.value : this.dueBefore,
+    dueAfter: dueAfter ?? this.dueAfter,
+    reviewedAt: reviewedAt ?? this.reviewedAt,
+    durationMs: durationMs.present ? durationMs.value : this.durationMs,
+    scheduledDays: scheduledDays ?? this.scheduledDays,
+    elapsedDays: elapsedDays ?? this.elapsedDays,
+    stability: stability.present ? stability.value : this.stability,
+    difficulty: difficulty.present ? difficulty.value : this.difficulty,
+    fsrsJson: fsrsJson.present ? fsrsJson.value : this.fsrsJson,
+  );
+  ReviewRow copyWithCompanion(ReviewsCompanion data) {
+    return ReviewRow(
+      id: data.id.present ? data.id.value : this.id,
+      cardId: data.cardId.present ? data.cardId.value : this.cardId,
+      rating: data.rating.present ? data.rating.value : this.rating,
+      stateBefore: data.stateBefore.present
+          ? data.stateBefore.value
+          : this.stateBefore,
+      stateAfter: data.stateAfter.present
+          ? data.stateAfter.value
+          : this.stateAfter,
+      dueBefore: data.dueBefore.present ? data.dueBefore.value : this.dueBefore,
+      dueAfter: data.dueAfter.present ? data.dueAfter.value : this.dueAfter,
+      reviewedAt: data.reviewedAt.present
+          ? data.reviewedAt.value
+          : this.reviewedAt,
+      durationMs: data.durationMs.present
+          ? data.durationMs.value
+          : this.durationMs,
+      scheduledDays: data.scheduledDays.present
+          ? data.scheduledDays.value
+          : this.scheduledDays,
+      elapsedDays: data.elapsedDays.present
+          ? data.elapsedDays.value
+          : this.elapsedDays,
+      stability: data.stability.present ? data.stability.value : this.stability,
+      difficulty: data.difficulty.present
+          ? data.difficulty.value
+          : this.difficulty,
+      fsrsJson: data.fsrsJson.present ? data.fsrsJson.value : this.fsrsJson,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ReviewRow(')
+          ..write('id: $id, ')
+          ..write('cardId: $cardId, ')
+          ..write('rating: $rating, ')
+          ..write('stateBefore: $stateBefore, ')
+          ..write('stateAfter: $stateAfter, ')
+          ..write('dueBefore: $dueBefore, ')
+          ..write('dueAfter: $dueAfter, ')
+          ..write('reviewedAt: $reviewedAt, ')
+          ..write('durationMs: $durationMs, ')
+          ..write('scheduledDays: $scheduledDays, ')
+          ..write('elapsedDays: $elapsedDays, ')
+          ..write('stability: $stability, ')
+          ..write('difficulty: $difficulty, ')
+          ..write('fsrsJson: $fsrsJson')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    cardId,
+    rating,
+    stateBefore,
+    stateAfter,
+    dueBefore,
+    dueAfter,
+    reviewedAt,
+    durationMs,
+    scheduledDays,
+    elapsedDays,
+    stability,
+    difficulty,
+    fsrsJson,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ReviewRow &&
+          other.id == this.id &&
+          other.cardId == this.cardId &&
+          other.rating == this.rating &&
+          other.stateBefore == this.stateBefore &&
+          other.stateAfter == this.stateAfter &&
+          other.dueBefore == this.dueBefore &&
+          other.dueAfter == this.dueAfter &&
+          other.reviewedAt == this.reviewedAt &&
+          other.durationMs == this.durationMs &&
+          other.scheduledDays == this.scheduledDays &&
+          other.elapsedDays == this.elapsedDays &&
+          other.stability == this.stability &&
+          other.difficulty == this.difficulty &&
+          other.fsrsJson == this.fsrsJson);
+}
+
+class ReviewsCompanion extends UpdateCompanion<ReviewRow> {
+  final Value<String> id;
+  final Value<String> cardId;
+  final Value<int> rating;
+  final Value<String> stateBefore;
+  final Value<String> stateAfter;
+  final Value<int?> dueBefore;
+  final Value<int> dueAfter;
+  final Value<int> reviewedAt;
+  final Value<int?> durationMs;
+  final Value<int> scheduledDays;
+  final Value<int> elapsedDays;
+  final Value<double?> stability;
+  final Value<double?> difficulty;
+  final Value<String?> fsrsJson;
+  final Value<int> rowid;
+  const ReviewsCompanion({
+    this.id = const Value.absent(),
+    this.cardId = const Value.absent(),
+    this.rating = const Value.absent(),
+    this.stateBefore = const Value.absent(),
+    this.stateAfter = const Value.absent(),
+    this.dueBefore = const Value.absent(),
+    this.dueAfter = const Value.absent(),
+    this.reviewedAt = const Value.absent(),
+    this.durationMs = const Value.absent(),
+    this.scheduledDays = const Value.absent(),
+    this.elapsedDays = const Value.absent(),
+    this.stability = const Value.absent(),
+    this.difficulty = const Value.absent(),
+    this.fsrsJson = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ReviewsCompanion.insert({
+    required String id,
+    required String cardId,
+    required int rating,
+    required String stateBefore,
+    required String stateAfter,
+    this.dueBefore = const Value.absent(),
+    required int dueAfter,
+    required int reviewedAt,
+    this.durationMs = const Value.absent(),
+    this.scheduledDays = const Value.absent(),
+    this.elapsedDays = const Value.absent(),
+    this.stability = const Value.absent(),
+    this.difficulty = const Value.absent(),
+    this.fsrsJson = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       cardId = Value(cardId),
+       rating = Value(rating),
+       stateBefore = Value(stateBefore),
+       stateAfter = Value(stateAfter),
+       dueAfter = Value(dueAfter),
+       reviewedAt = Value(reviewedAt);
+  static Insertable<ReviewRow> custom({
+    Expression<String>? id,
+    Expression<String>? cardId,
+    Expression<int>? rating,
+    Expression<String>? stateBefore,
+    Expression<String>? stateAfter,
+    Expression<int>? dueBefore,
+    Expression<int>? dueAfter,
+    Expression<int>? reviewedAt,
+    Expression<int>? durationMs,
+    Expression<int>? scheduledDays,
+    Expression<int>? elapsedDays,
+    Expression<double>? stability,
+    Expression<double>? difficulty,
+    Expression<String>? fsrsJson,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (cardId != null) 'card_id': cardId,
+      if (rating != null) 'rating': rating,
+      if (stateBefore != null) 'state_before': stateBefore,
+      if (stateAfter != null) 'state_after': stateAfter,
+      if (dueBefore != null) 'due_before': dueBefore,
+      if (dueAfter != null) 'due_after': dueAfter,
+      if (reviewedAt != null) 'reviewed_at': reviewedAt,
+      if (durationMs != null) 'duration_ms': durationMs,
+      if (scheduledDays != null) 'scheduled_days': scheduledDays,
+      if (elapsedDays != null) 'elapsed_days': elapsedDays,
+      if (stability != null) 'stability': stability,
+      if (difficulty != null) 'difficulty': difficulty,
+      if (fsrsJson != null) 'fsrs_json': fsrsJson,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ReviewsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? cardId,
+    Value<int>? rating,
+    Value<String>? stateBefore,
+    Value<String>? stateAfter,
+    Value<int?>? dueBefore,
+    Value<int>? dueAfter,
+    Value<int>? reviewedAt,
+    Value<int?>? durationMs,
+    Value<int>? scheduledDays,
+    Value<int>? elapsedDays,
+    Value<double?>? stability,
+    Value<double?>? difficulty,
+    Value<String?>? fsrsJson,
+    Value<int>? rowid,
+  }) {
+    return ReviewsCompanion(
+      id: id ?? this.id,
+      cardId: cardId ?? this.cardId,
+      rating: rating ?? this.rating,
+      stateBefore: stateBefore ?? this.stateBefore,
+      stateAfter: stateAfter ?? this.stateAfter,
+      dueBefore: dueBefore ?? this.dueBefore,
+      dueAfter: dueAfter ?? this.dueAfter,
+      reviewedAt: reviewedAt ?? this.reviewedAt,
+      durationMs: durationMs ?? this.durationMs,
+      scheduledDays: scheduledDays ?? this.scheduledDays,
+      elapsedDays: elapsedDays ?? this.elapsedDays,
+      stability: stability ?? this.stability,
+      difficulty: difficulty ?? this.difficulty,
+      fsrsJson: fsrsJson ?? this.fsrsJson,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (cardId.present) {
+      map['card_id'] = Variable<String>(cardId.value);
+    }
+    if (rating.present) {
+      map['rating'] = Variable<int>(rating.value);
+    }
+    if (stateBefore.present) {
+      map['state_before'] = Variable<String>(stateBefore.value);
+    }
+    if (stateAfter.present) {
+      map['state_after'] = Variable<String>(stateAfter.value);
+    }
+    if (dueBefore.present) {
+      map['due_before'] = Variable<int>(dueBefore.value);
+    }
+    if (dueAfter.present) {
+      map['due_after'] = Variable<int>(dueAfter.value);
+    }
+    if (reviewedAt.present) {
+      map['reviewed_at'] = Variable<int>(reviewedAt.value);
+    }
+    if (durationMs.present) {
+      map['duration_ms'] = Variable<int>(durationMs.value);
+    }
+    if (scheduledDays.present) {
+      map['scheduled_days'] = Variable<int>(scheduledDays.value);
+    }
+    if (elapsedDays.present) {
+      map['elapsed_days'] = Variable<int>(elapsedDays.value);
+    }
+    if (stability.present) {
+      map['stability'] = Variable<double>(stability.value);
+    }
+    if (difficulty.present) {
+      map['difficulty'] = Variable<double>(difficulty.value);
+    }
+    if (fsrsJson.present) {
+      map['fsrs_json'] = Variable<String>(fsrsJson.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ReviewsCompanion(')
+          ..write('id: $id, ')
+          ..write('cardId: $cardId, ')
+          ..write('rating: $rating, ')
+          ..write('stateBefore: $stateBefore, ')
+          ..write('stateAfter: $stateAfter, ')
+          ..write('dueBefore: $dueBefore, ')
+          ..write('dueAfter: $dueAfter, ')
+          ..write('reviewedAt: $reviewedAt, ')
+          ..write('durationMs: $durationMs, ')
+          ..write('scheduledDays: $scheduledDays, ')
+          ..write('elapsedDays: $elapsedDays, ')
+          ..write('stability: $stability, ')
+          ..write('difficulty: $difficulty, ')
+          ..write('fsrsJson: $fsrsJson, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $MediaAssetsTable extends MediaAssets
+    with TableInfo<$MediaAssetsTable, MediaAssetRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $MediaAssetsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sha256Meta = const VerificationMeta('sha256');
+  @override
+  late final GeneratedColumn<String> sha256 = GeneratedColumn<String>(
+    'sha256',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
+  );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _mimeMeta = const VerificationMeta('mime');
+  @override
+  late final GeneratedColumn<String> mime = GeneratedColumn<String>(
+    'mime',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _relativePathMeta = const VerificationMeta(
+    'relativePath',
+  );
+  @override
+  late final GeneratedColumn<String> relativePath = GeneratedColumn<String>(
+    'relative_path',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _bytesMeta = const VerificationMeta('bytes');
+  @override
+  late final GeneratedColumn<int> bytes = GeneratedColumn<int>(
+    'bytes',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _widthMeta = const VerificationMeta('width');
+  @override
+  late final GeneratedColumn<int> width = GeneratedColumn<int>(
+    'width',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _heightMeta = const VerificationMeta('height');
+  @override
+  late final GeneratedColumn<int> height = GeneratedColumn<int>(
+    'height',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _durationMsMeta = const VerificationMeta(
+    'durationMs',
+  );
+  @override
+  late final GeneratedColumn<int> durationMs = GeneratedColumn<int>(
+    'duration_ms',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _refCountMeta = const VerificationMeta(
+    'refCount',
+  );
+  @override
+  late final GeneratedColumn<int> refCount = GeneratedColumn<int>(
+    'ref_count',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    sha256,
+    kind,
+    mime,
+    relativePath,
+    bytes,
+    width,
+    height,
+    durationMs,
+    refCount,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'media_assets';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<MediaAssetRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('sha256')) {
+      context.handle(
+        _sha256Meta,
+        sha256.isAcceptableOrUnknown(data['sha256']!, _sha256Meta),
+      );
+    } else if (isInserting) {
+      context.missing(_sha256Meta);
+    }
+    if (data.containsKey('kind')) {
+      context.handle(
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_kindMeta);
+    }
+    if (data.containsKey('mime')) {
+      context.handle(
+        _mimeMeta,
+        mime.isAcceptableOrUnknown(data['mime']!, _mimeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_mimeMeta);
+    }
+    if (data.containsKey('relative_path')) {
+      context.handle(
+        _relativePathMeta,
+        relativePath.isAcceptableOrUnknown(
+          data['relative_path']!,
+          _relativePathMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_relativePathMeta);
+    }
+    if (data.containsKey('bytes')) {
+      context.handle(
+        _bytesMeta,
+        bytes.isAcceptableOrUnknown(data['bytes']!, _bytesMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_bytesMeta);
+    }
+    if (data.containsKey('width')) {
+      context.handle(
+        _widthMeta,
+        width.isAcceptableOrUnknown(data['width']!, _widthMeta),
+      );
+    }
+    if (data.containsKey('height')) {
+      context.handle(
+        _heightMeta,
+        height.isAcceptableOrUnknown(data['height']!, _heightMeta),
+      );
+    }
+    if (data.containsKey('duration_ms')) {
+      context.handle(
+        _durationMsMeta,
+        durationMs.isAcceptableOrUnknown(data['duration_ms']!, _durationMsMeta),
+      );
+    }
+    if (data.containsKey('ref_count')) {
+      context.handle(
+        _refCountMeta,
+        refCount.isAcceptableOrUnknown(data['ref_count']!, _refCountMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  MediaAssetRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return MediaAssetRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      sha256: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sha256'],
+      )!,
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      mime: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}mime'],
+      )!,
+      relativePath: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}relative_path'],
+      )!,
+      bytes: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}bytes'],
+      )!,
+      width: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}width'],
+      ),
+      height: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}height'],
+      ),
+      durationMs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}duration_ms'],
+      ),
+      refCount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}ref_count'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $MediaAssetsTable createAlias(String alias) {
+    return $MediaAssetsTable(attachedDatabase, alias);
+  }
+}
+
+class MediaAssetRow extends DataClass implements Insertable<MediaAssetRow> {
+  final String id;
+  final String sha256;
+  final String kind;
+  final String mime;
+  final String relativePath;
+  final int bytes;
+  final int? width;
+  final int? height;
+  final int? durationMs;
+  final int refCount;
+  final int createdAt;
+  const MediaAssetRow({
+    required this.id,
+    required this.sha256,
+    required this.kind,
+    required this.mime,
+    required this.relativePath,
+    required this.bytes,
+    this.width,
+    this.height,
+    this.durationMs,
+    required this.refCount,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['sha256'] = Variable<String>(sha256);
+    map['kind'] = Variable<String>(kind);
+    map['mime'] = Variable<String>(mime);
+    map['relative_path'] = Variable<String>(relativePath);
+    map['bytes'] = Variable<int>(bytes);
+    if (!nullToAbsent || width != null) {
+      map['width'] = Variable<int>(width);
+    }
+    if (!nullToAbsent || height != null) {
+      map['height'] = Variable<int>(height);
+    }
+    if (!nullToAbsent || durationMs != null) {
+      map['duration_ms'] = Variable<int>(durationMs);
+    }
+    map['ref_count'] = Variable<int>(refCount);
+    map['created_at'] = Variable<int>(createdAt);
+    return map;
+  }
+
+  MediaAssetsCompanion toCompanion(bool nullToAbsent) {
+    return MediaAssetsCompanion(
+      id: Value(id),
+      sha256: Value(sha256),
+      kind: Value(kind),
+      mime: Value(mime),
+      relativePath: Value(relativePath),
+      bytes: Value(bytes),
+      width: width == null && nullToAbsent
+          ? const Value.absent()
+          : Value(width),
+      height: height == null && nullToAbsent
+          ? const Value.absent()
+          : Value(height),
+      durationMs: durationMs == null && nullToAbsent
+          ? const Value.absent()
+          : Value(durationMs),
+      refCount: Value(refCount),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory MediaAssetRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return MediaAssetRow(
+      id: serializer.fromJson<String>(json['id']),
+      sha256: serializer.fromJson<String>(json['sha256']),
+      kind: serializer.fromJson<String>(json['kind']),
+      mime: serializer.fromJson<String>(json['mime']),
+      relativePath: serializer.fromJson<String>(json['relativePath']),
+      bytes: serializer.fromJson<int>(json['bytes']),
+      width: serializer.fromJson<int?>(json['width']),
+      height: serializer.fromJson<int?>(json['height']),
+      durationMs: serializer.fromJson<int?>(json['durationMs']),
+      refCount: serializer.fromJson<int>(json['refCount']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'sha256': serializer.toJson<String>(sha256),
+      'kind': serializer.toJson<String>(kind),
+      'mime': serializer.toJson<String>(mime),
+      'relativePath': serializer.toJson<String>(relativePath),
+      'bytes': serializer.toJson<int>(bytes),
+      'width': serializer.toJson<int?>(width),
+      'height': serializer.toJson<int?>(height),
+      'durationMs': serializer.toJson<int?>(durationMs),
+      'refCount': serializer.toJson<int>(refCount),
+      'createdAt': serializer.toJson<int>(createdAt),
+    };
+  }
+
+  MediaAssetRow copyWith({
+    String? id,
+    String? sha256,
+    String? kind,
+    String? mime,
+    String? relativePath,
+    int? bytes,
+    Value<int?> width = const Value.absent(),
+    Value<int?> height = const Value.absent(),
+    Value<int?> durationMs = const Value.absent(),
+    int? refCount,
+    int? createdAt,
+  }) => MediaAssetRow(
+    id: id ?? this.id,
+    sha256: sha256 ?? this.sha256,
+    kind: kind ?? this.kind,
+    mime: mime ?? this.mime,
+    relativePath: relativePath ?? this.relativePath,
+    bytes: bytes ?? this.bytes,
+    width: width.present ? width.value : this.width,
+    height: height.present ? height.value : this.height,
+    durationMs: durationMs.present ? durationMs.value : this.durationMs,
+    refCount: refCount ?? this.refCount,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  MediaAssetRow copyWithCompanion(MediaAssetsCompanion data) {
+    return MediaAssetRow(
+      id: data.id.present ? data.id.value : this.id,
+      sha256: data.sha256.present ? data.sha256.value : this.sha256,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      mime: data.mime.present ? data.mime.value : this.mime,
+      relativePath: data.relativePath.present
+          ? data.relativePath.value
+          : this.relativePath,
+      bytes: data.bytes.present ? data.bytes.value : this.bytes,
+      width: data.width.present ? data.width.value : this.width,
+      height: data.height.present ? data.height.value : this.height,
+      durationMs: data.durationMs.present
+          ? data.durationMs.value
+          : this.durationMs,
+      refCount: data.refCount.present ? data.refCount.value : this.refCount,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MediaAssetRow(')
+          ..write('id: $id, ')
+          ..write('sha256: $sha256, ')
+          ..write('kind: $kind, ')
+          ..write('mime: $mime, ')
+          ..write('relativePath: $relativePath, ')
+          ..write('bytes: $bytes, ')
+          ..write('width: $width, ')
+          ..write('height: $height, ')
+          ..write('durationMs: $durationMs, ')
+          ..write('refCount: $refCount, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    sha256,
+    kind,
+    mime,
+    relativePath,
+    bytes,
+    width,
+    height,
+    durationMs,
+    refCount,
+    createdAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is MediaAssetRow &&
+          other.id == this.id &&
+          other.sha256 == this.sha256 &&
+          other.kind == this.kind &&
+          other.mime == this.mime &&
+          other.relativePath == this.relativePath &&
+          other.bytes == this.bytes &&
+          other.width == this.width &&
+          other.height == this.height &&
+          other.durationMs == this.durationMs &&
+          other.refCount == this.refCount &&
+          other.createdAt == this.createdAt);
+}
+
+class MediaAssetsCompanion extends UpdateCompanion<MediaAssetRow> {
+  final Value<String> id;
+  final Value<String> sha256;
+  final Value<String> kind;
+  final Value<String> mime;
+  final Value<String> relativePath;
+  final Value<int> bytes;
+  final Value<int?> width;
+  final Value<int?> height;
+  final Value<int?> durationMs;
+  final Value<int> refCount;
+  final Value<int> createdAt;
+  final Value<int> rowid;
+  const MediaAssetsCompanion({
+    this.id = const Value.absent(),
+    this.sha256 = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.mime = const Value.absent(),
+    this.relativePath = const Value.absent(),
+    this.bytes = const Value.absent(),
+    this.width = const Value.absent(),
+    this.height = const Value.absent(),
+    this.durationMs = const Value.absent(),
+    this.refCount = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  MediaAssetsCompanion.insert({
+    required String id,
+    required String sha256,
+    required String kind,
+    required String mime,
+    required String relativePath,
+    required int bytes,
+    this.width = const Value.absent(),
+    this.height = const Value.absent(),
+    this.durationMs = const Value.absent(),
+    this.refCount = const Value.absent(),
+    required int createdAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       sha256 = Value(sha256),
+       kind = Value(kind),
+       mime = Value(mime),
+       relativePath = Value(relativePath),
+       bytes = Value(bytes),
+       createdAt = Value(createdAt);
+  static Insertable<MediaAssetRow> custom({
+    Expression<String>? id,
+    Expression<String>? sha256,
+    Expression<String>? kind,
+    Expression<String>? mime,
+    Expression<String>? relativePath,
+    Expression<int>? bytes,
+    Expression<int>? width,
+    Expression<int>? height,
+    Expression<int>? durationMs,
+    Expression<int>? refCount,
+    Expression<int>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (sha256 != null) 'sha256': sha256,
+      if (kind != null) 'kind': kind,
+      if (mime != null) 'mime': mime,
+      if (relativePath != null) 'relative_path': relativePath,
+      if (bytes != null) 'bytes': bytes,
+      if (width != null) 'width': width,
+      if (height != null) 'height': height,
+      if (durationMs != null) 'duration_ms': durationMs,
+      if (refCount != null) 'ref_count': refCount,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  MediaAssetsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? sha256,
+    Value<String>? kind,
+    Value<String>? mime,
+    Value<String>? relativePath,
+    Value<int>? bytes,
+    Value<int?>? width,
+    Value<int?>? height,
+    Value<int?>? durationMs,
+    Value<int>? refCount,
+    Value<int>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return MediaAssetsCompanion(
+      id: id ?? this.id,
+      sha256: sha256 ?? this.sha256,
+      kind: kind ?? this.kind,
+      mime: mime ?? this.mime,
+      relativePath: relativePath ?? this.relativePath,
+      bytes: bytes ?? this.bytes,
+      width: width ?? this.width,
+      height: height ?? this.height,
+      durationMs: durationMs ?? this.durationMs,
+      refCount: refCount ?? this.refCount,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (sha256.present) {
+      map['sha256'] = Variable<String>(sha256.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (mime.present) {
+      map['mime'] = Variable<String>(mime.value);
+    }
+    if (relativePath.present) {
+      map['relative_path'] = Variable<String>(relativePath.value);
+    }
+    if (bytes.present) {
+      map['bytes'] = Variable<int>(bytes.value);
+    }
+    if (width.present) {
+      map['width'] = Variable<int>(width.value);
+    }
+    if (height.present) {
+      map['height'] = Variable<int>(height.value);
+    }
+    if (durationMs.present) {
+      map['duration_ms'] = Variable<int>(durationMs.value);
+    }
+    if (refCount.present) {
+      map['ref_count'] = Variable<int>(refCount.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MediaAssetsCompanion(')
+          ..write('id: $id, ')
+          ..write('sha256: $sha256, ')
+          ..write('kind: $kind, ')
+          ..write('mime: $mime, ')
+          ..write('relativePath: $relativePath, ')
+          ..write('bytes: $bytes, ')
+          ..write('width: $width, ')
+          ..write('height: $height, ')
+          ..write('durationMs: $durationMs, ')
+          ..write('refCount: $refCount, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $NoteMediaTable extends NoteMedia
+    with TableInfo<$NoteMediaTable, NoteMediaRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $NoteMediaTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _noteIdMeta = const VerificationMeta('noteId');
+  @override
+  late final GeneratedColumn<String> noteId = GeneratedColumn<String>(
+    'note_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES notes (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _mediaIdMeta = const VerificationMeta(
+    'mediaId',
+  );
+  @override
+  late final GeneratedColumn<String> mediaId = GeneratedColumn<String>(
+    'media_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES media_assets (id) ON DELETE RESTRICT',
+    ),
+  );
+  static const VerificationMeta _roleMeta = const VerificationMeta('role');
+  @override
+  late final GeneratedColumn<String> role = GeneratedColumn<String>(
+    'role',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [noteId, mediaId, role, createdAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'note_media';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<NoteMediaRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('note_id')) {
+      context.handle(
+        _noteIdMeta,
+        noteId.isAcceptableOrUnknown(data['note_id']!, _noteIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_noteIdMeta);
+    }
+    if (data.containsKey('media_id')) {
+      context.handle(
+        _mediaIdMeta,
+        mediaId.isAcceptableOrUnknown(data['media_id']!, _mediaIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_mediaIdMeta);
+    }
+    if (data.containsKey('role')) {
+      context.handle(
+        _roleMeta,
+        role.isAcceptableOrUnknown(data['role']!, _roleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_roleMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {noteId, role};
+  @override
+  NoteMediaRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return NoteMediaRow(
+      noteId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note_id'],
+      )!,
+      mediaId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}media_id'],
+      )!,
+      role: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}role'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $NoteMediaTable createAlias(String alias) {
+    return $NoteMediaTable(attachedDatabase, alias);
+  }
+}
+
+class NoteMediaRow extends DataClass implements Insertable<NoteMediaRow> {
+  final String noteId;
+  final String mediaId;
+  final String role;
+  final int createdAt;
+  const NoteMediaRow({
+    required this.noteId,
+    required this.mediaId,
+    required this.role,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['note_id'] = Variable<String>(noteId);
+    map['media_id'] = Variable<String>(mediaId);
+    map['role'] = Variable<String>(role);
+    map['created_at'] = Variable<int>(createdAt);
+    return map;
+  }
+
+  NoteMediaCompanion toCompanion(bool nullToAbsent) {
+    return NoteMediaCompanion(
+      noteId: Value(noteId),
+      mediaId: Value(mediaId),
+      role: Value(role),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory NoteMediaRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return NoteMediaRow(
+      noteId: serializer.fromJson<String>(json['noteId']),
+      mediaId: serializer.fromJson<String>(json['mediaId']),
+      role: serializer.fromJson<String>(json['role']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'noteId': serializer.toJson<String>(noteId),
+      'mediaId': serializer.toJson<String>(mediaId),
+      'role': serializer.toJson<String>(role),
+      'createdAt': serializer.toJson<int>(createdAt),
+    };
+  }
+
+  NoteMediaRow copyWith({
+    String? noteId,
+    String? mediaId,
+    String? role,
+    int? createdAt,
+  }) => NoteMediaRow(
+    noteId: noteId ?? this.noteId,
+    mediaId: mediaId ?? this.mediaId,
+    role: role ?? this.role,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  NoteMediaRow copyWithCompanion(NoteMediaCompanion data) {
+    return NoteMediaRow(
+      noteId: data.noteId.present ? data.noteId.value : this.noteId,
+      mediaId: data.mediaId.present ? data.mediaId.value : this.mediaId,
+      role: data.role.present ? data.role.value : this.role,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('NoteMediaRow(')
+          ..write('noteId: $noteId, ')
+          ..write('mediaId: $mediaId, ')
+          ..write('role: $role, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(noteId, mediaId, role, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is NoteMediaRow &&
+          other.noteId == this.noteId &&
+          other.mediaId == this.mediaId &&
+          other.role == this.role &&
+          other.createdAt == this.createdAt);
+}
+
+class NoteMediaCompanion extends UpdateCompanion<NoteMediaRow> {
+  final Value<String> noteId;
+  final Value<String> mediaId;
+  final Value<String> role;
+  final Value<int> createdAt;
+  final Value<int> rowid;
+  const NoteMediaCompanion({
+    this.noteId = const Value.absent(),
+    this.mediaId = const Value.absent(),
+    this.role = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  NoteMediaCompanion.insert({
+    required String noteId,
+    required String mediaId,
+    required String role,
+    required int createdAt,
+    this.rowid = const Value.absent(),
+  }) : noteId = Value(noteId),
+       mediaId = Value(mediaId),
+       role = Value(role),
+       createdAt = Value(createdAt);
+  static Insertable<NoteMediaRow> custom({
+    Expression<String>? noteId,
+    Expression<String>? mediaId,
+    Expression<String>? role,
+    Expression<int>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (noteId != null) 'note_id': noteId,
+      if (mediaId != null) 'media_id': mediaId,
+      if (role != null) 'role': role,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  NoteMediaCompanion copyWith({
+    Value<String>? noteId,
+    Value<String>? mediaId,
+    Value<String>? role,
+    Value<int>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return NoteMediaCompanion(
+      noteId: noteId ?? this.noteId,
+      mediaId: mediaId ?? this.mediaId,
+      role: role ?? this.role,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (noteId.present) {
+      map['note_id'] = Variable<String>(noteId.value);
+    }
+    if (mediaId.present) {
+      map['media_id'] = Variable<String>(mediaId.value);
+    }
+    if (role.present) {
+      map['role'] = Variable<String>(role.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('NoteMediaCompanion(')
+          ..write('noteId: $noteId, ')
+          ..write('mediaId: $mediaId, ')
+          ..write('role: $role, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $MediaJobsTable extends MediaJobs
+    with TableInfo<$MediaJobsTable, MediaJobRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $MediaJobsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _noteIdMeta = const VerificationMeta('noteId');
+  @override
+  late final GeneratedColumn<String> noteId = GeneratedColumn<String>(
+    'note_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES notes (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('pending'),
+  );
+  static const VerificationMeta _progressMeta = const VerificationMeta(
+    'progress',
+  );
+  @override
+  late final GeneratedColumn<double> progress = GeneratedColumn<double>(
+    'progress',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _attemptsMeta = const VerificationMeta(
+    'attempts',
+  );
+  @override
+  late final GeneratedColumn<int> attempts = GeneratedColumn<int>(
+    'attempts',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _errorMeta = const VerificationMeta('error');
+  @override
+  late final GeneratedColumn<String> error = GeneratedColumn<String>(
+    'error',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _payloadJsonMeta = const VerificationMeta(
+    'payloadJson',
+  );
+  @override
+  late final GeneratedColumn<String> payloadJson = GeneratedColumn<String>(
+    'payload_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _startedAtMeta = const VerificationMeta(
+    'startedAt',
+  );
+  @override
+  late final GeneratedColumn<int> startedAt = GeneratedColumn<int>(
+    'started_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _finishedAtMeta = const VerificationMeta(
+    'finishedAt',
+  );
+  @override
+  late final GeneratedColumn<int> finishedAt = GeneratedColumn<int>(
+    'finished_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    noteId,
+    kind,
+    status,
+    progress,
+    attempts,
+    error,
+    payloadJson,
+    createdAt,
+    startedAt,
+    finishedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'media_jobs';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<MediaJobRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('note_id')) {
+      context.handle(
+        _noteIdMeta,
+        noteId.isAcceptableOrUnknown(data['note_id']!, _noteIdMeta),
+      );
+    }
+    if (data.containsKey('kind')) {
+      context.handle(
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_kindMeta);
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    }
+    if (data.containsKey('progress')) {
+      context.handle(
+        _progressMeta,
+        progress.isAcceptableOrUnknown(data['progress']!, _progressMeta),
+      );
+    }
+    if (data.containsKey('attempts')) {
+      context.handle(
+        _attemptsMeta,
+        attempts.isAcceptableOrUnknown(data['attempts']!, _attemptsMeta),
+      );
+    }
+    if (data.containsKey('error')) {
+      context.handle(
+        _errorMeta,
+        error.isAcceptableOrUnknown(data['error']!, _errorMeta),
+      );
+    }
+    if (data.containsKey('payload_json')) {
+      context.handle(
+        _payloadJsonMeta,
+        payloadJson.isAcceptableOrUnknown(
+          data['payload_json']!,
+          _payloadJsonMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_payloadJsonMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('started_at')) {
+      context.handle(
+        _startedAtMeta,
+        startedAt.isAcceptableOrUnknown(data['started_at']!, _startedAtMeta),
+      );
+    }
+    if (data.containsKey('finished_at')) {
+      context.handle(
+        _finishedAtMeta,
+        finishedAt.isAcceptableOrUnknown(data['finished_at']!, _finishedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  MediaJobRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return MediaJobRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      noteId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note_id'],
+      ),
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+      progress: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}progress'],
+      )!,
+      attempts: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}attempts'],
+      )!,
+      error: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}error'],
+      ),
+      payloadJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payload_json'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+      startedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}started_at'],
+      ),
+      finishedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}finished_at'],
+      ),
+    );
+  }
+
+  @override
+  $MediaJobsTable createAlias(String alias) {
+    return $MediaJobsTable(attachedDatabase, alias);
+  }
+}
+
+class MediaJobRow extends DataClass implements Insertable<MediaJobRow> {
+  final String id;
+  final String? noteId;
+  final String kind;
+  final String status;
+  final double progress;
+  final int attempts;
+  final String? error;
+  final String payloadJson;
+  final int createdAt;
+  final int? startedAt;
+  final int? finishedAt;
+  const MediaJobRow({
+    required this.id,
+    this.noteId,
+    required this.kind,
+    required this.status,
+    required this.progress,
+    required this.attempts,
+    this.error,
+    required this.payloadJson,
+    required this.createdAt,
+    this.startedAt,
+    this.finishedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    if (!nullToAbsent || noteId != null) {
+      map['note_id'] = Variable<String>(noteId);
+    }
+    map['kind'] = Variable<String>(kind);
+    map['status'] = Variable<String>(status);
+    map['progress'] = Variable<double>(progress);
+    map['attempts'] = Variable<int>(attempts);
+    if (!nullToAbsent || error != null) {
+      map['error'] = Variable<String>(error);
+    }
+    map['payload_json'] = Variable<String>(payloadJson);
+    map['created_at'] = Variable<int>(createdAt);
+    if (!nullToAbsent || startedAt != null) {
+      map['started_at'] = Variable<int>(startedAt);
+    }
+    if (!nullToAbsent || finishedAt != null) {
+      map['finished_at'] = Variable<int>(finishedAt);
+    }
+    return map;
+  }
+
+  MediaJobsCompanion toCompanion(bool nullToAbsent) {
+    return MediaJobsCompanion(
+      id: Value(id),
+      noteId: noteId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(noteId),
+      kind: Value(kind),
+      status: Value(status),
+      progress: Value(progress),
+      attempts: Value(attempts),
+      error: error == null && nullToAbsent
+          ? const Value.absent()
+          : Value(error),
+      payloadJson: Value(payloadJson),
+      createdAt: Value(createdAt),
+      startedAt: startedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(startedAt),
+      finishedAt: finishedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(finishedAt),
+    );
+  }
+
+  factory MediaJobRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return MediaJobRow(
+      id: serializer.fromJson<String>(json['id']),
+      noteId: serializer.fromJson<String?>(json['noteId']),
+      kind: serializer.fromJson<String>(json['kind']),
+      status: serializer.fromJson<String>(json['status']),
+      progress: serializer.fromJson<double>(json['progress']),
+      attempts: serializer.fromJson<int>(json['attempts']),
+      error: serializer.fromJson<String?>(json['error']),
+      payloadJson: serializer.fromJson<String>(json['payloadJson']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+      startedAt: serializer.fromJson<int?>(json['startedAt']),
+      finishedAt: serializer.fromJson<int?>(json['finishedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'noteId': serializer.toJson<String?>(noteId),
+      'kind': serializer.toJson<String>(kind),
+      'status': serializer.toJson<String>(status),
+      'progress': serializer.toJson<double>(progress),
+      'attempts': serializer.toJson<int>(attempts),
+      'error': serializer.toJson<String?>(error),
+      'payloadJson': serializer.toJson<String>(payloadJson),
+      'createdAt': serializer.toJson<int>(createdAt),
+      'startedAt': serializer.toJson<int?>(startedAt),
+      'finishedAt': serializer.toJson<int?>(finishedAt),
+    };
+  }
+
+  MediaJobRow copyWith({
+    String? id,
+    Value<String?> noteId = const Value.absent(),
+    String? kind,
+    String? status,
+    double? progress,
+    int? attempts,
+    Value<String?> error = const Value.absent(),
+    String? payloadJson,
+    int? createdAt,
+    Value<int?> startedAt = const Value.absent(),
+    Value<int?> finishedAt = const Value.absent(),
+  }) => MediaJobRow(
+    id: id ?? this.id,
+    noteId: noteId.present ? noteId.value : this.noteId,
+    kind: kind ?? this.kind,
+    status: status ?? this.status,
+    progress: progress ?? this.progress,
+    attempts: attempts ?? this.attempts,
+    error: error.present ? error.value : this.error,
+    payloadJson: payloadJson ?? this.payloadJson,
+    createdAt: createdAt ?? this.createdAt,
+    startedAt: startedAt.present ? startedAt.value : this.startedAt,
+    finishedAt: finishedAt.present ? finishedAt.value : this.finishedAt,
+  );
+  MediaJobRow copyWithCompanion(MediaJobsCompanion data) {
+    return MediaJobRow(
+      id: data.id.present ? data.id.value : this.id,
+      noteId: data.noteId.present ? data.noteId.value : this.noteId,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      status: data.status.present ? data.status.value : this.status,
+      progress: data.progress.present ? data.progress.value : this.progress,
+      attempts: data.attempts.present ? data.attempts.value : this.attempts,
+      error: data.error.present ? data.error.value : this.error,
+      payloadJson: data.payloadJson.present
+          ? data.payloadJson.value
+          : this.payloadJson,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      startedAt: data.startedAt.present ? data.startedAt.value : this.startedAt,
+      finishedAt: data.finishedAt.present
+          ? data.finishedAt.value
+          : this.finishedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MediaJobRow(')
+          ..write('id: $id, ')
+          ..write('noteId: $noteId, ')
+          ..write('kind: $kind, ')
+          ..write('status: $status, ')
+          ..write('progress: $progress, ')
+          ..write('attempts: $attempts, ')
+          ..write('error: $error, ')
+          ..write('payloadJson: $payloadJson, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('startedAt: $startedAt, ')
+          ..write('finishedAt: $finishedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    noteId,
+    kind,
+    status,
+    progress,
+    attempts,
+    error,
+    payloadJson,
+    createdAt,
+    startedAt,
+    finishedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is MediaJobRow &&
+          other.id == this.id &&
+          other.noteId == this.noteId &&
+          other.kind == this.kind &&
+          other.status == this.status &&
+          other.progress == this.progress &&
+          other.attempts == this.attempts &&
+          other.error == this.error &&
+          other.payloadJson == this.payloadJson &&
+          other.createdAt == this.createdAt &&
+          other.startedAt == this.startedAt &&
+          other.finishedAt == this.finishedAt);
+}
+
+class MediaJobsCompanion extends UpdateCompanion<MediaJobRow> {
+  final Value<String> id;
+  final Value<String?> noteId;
+  final Value<String> kind;
+  final Value<String> status;
+  final Value<double> progress;
+  final Value<int> attempts;
+  final Value<String?> error;
+  final Value<String> payloadJson;
+  final Value<int> createdAt;
+  final Value<int?> startedAt;
+  final Value<int?> finishedAt;
+  final Value<int> rowid;
+  const MediaJobsCompanion({
+    this.id = const Value.absent(),
+    this.noteId = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.status = const Value.absent(),
+    this.progress = const Value.absent(),
+    this.attempts = const Value.absent(),
+    this.error = const Value.absent(),
+    this.payloadJson = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.startedAt = const Value.absent(),
+    this.finishedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  MediaJobsCompanion.insert({
+    required String id,
+    this.noteId = const Value.absent(),
+    required String kind,
+    this.status = const Value.absent(),
+    this.progress = const Value.absent(),
+    this.attempts = const Value.absent(),
+    this.error = const Value.absent(),
+    required String payloadJson,
+    required int createdAt,
+    this.startedAt = const Value.absent(),
+    this.finishedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       kind = Value(kind),
+       payloadJson = Value(payloadJson),
+       createdAt = Value(createdAt);
+  static Insertable<MediaJobRow> custom({
+    Expression<String>? id,
+    Expression<String>? noteId,
+    Expression<String>? kind,
+    Expression<String>? status,
+    Expression<double>? progress,
+    Expression<int>? attempts,
+    Expression<String>? error,
+    Expression<String>? payloadJson,
+    Expression<int>? createdAt,
+    Expression<int>? startedAt,
+    Expression<int>? finishedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (noteId != null) 'note_id': noteId,
+      if (kind != null) 'kind': kind,
+      if (status != null) 'status': status,
+      if (progress != null) 'progress': progress,
+      if (attempts != null) 'attempts': attempts,
+      if (error != null) 'error': error,
+      if (payloadJson != null) 'payload_json': payloadJson,
+      if (createdAt != null) 'created_at': createdAt,
+      if (startedAt != null) 'started_at': startedAt,
+      if (finishedAt != null) 'finished_at': finishedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  MediaJobsCompanion copyWith({
+    Value<String>? id,
+    Value<String?>? noteId,
+    Value<String>? kind,
+    Value<String>? status,
+    Value<double>? progress,
+    Value<int>? attempts,
+    Value<String?>? error,
+    Value<String>? payloadJson,
+    Value<int>? createdAt,
+    Value<int?>? startedAt,
+    Value<int?>? finishedAt,
+    Value<int>? rowid,
+  }) {
+    return MediaJobsCompanion(
+      id: id ?? this.id,
+      noteId: noteId ?? this.noteId,
+      kind: kind ?? this.kind,
+      status: status ?? this.status,
+      progress: progress ?? this.progress,
+      attempts: attempts ?? this.attempts,
+      error: error ?? this.error,
+      payloadJson: payloadJson ?? this.payloadJson,
+      createdAt: createdAt ?? this.createdAt,
+      startedAt: startedAt ?? this.startedAt,
+      finishedAt: finishedAt ?? this.finishedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (noteId.present) {
+      map['note_id'] = Variable<String>(noteId.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (progress.present) {
+      map['progress'] = Variable<double>(progress.value);
+    }
+    if (attempts.present) {
+      map['attempts'] = Variable<int>(attempts.value);
+    }
+    if (error.present) {
+      map['error'] = Variable<String>(error.value);
+    }
+    if (payloadJson.present) {
+      map['payload_json'] = Variable<String>(payloadJson.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (startedAt.present) {
+      map['started_at'] = Variable<int>(startedAt.value);
+    }
+    if (finishedAt.present) {
+      map['finished_at'] = Variable<int>(finishedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MediaJobsCompanion(')
+          ..write('id: $id, ')
+          ..write('noteId: $noteId, ')
+          ..write('kind: $kind, ')
+          ..write('status: $status, ')
+          ..write('progress: $progress, ')
+          ..write('attempts: $attempts, ')
+          ..write('error: $error, ')
+          ..write('payloadJson: $payloadJson, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('startedAt: $startedAt, ')
+          ..write('finishedAt: $finishedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SavedFiltersTable extends SavedFilters
+    with TableInfo<$SavedFiltersTable, SavedFilterRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SavedFiltersTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _queryJsonMeta = const VerificationMeta(
+    'queryJson',
+  );
+  @override
+  late final GeneratedColumn<String> queryJson = GeneratedColumn<String>(
+    'query_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sortOrderMeta = const VerificationMeta(
+    'sortOrder',
+  );
+  @override
+  late final GeneratedColumn<int> sortOrder = GeneratedColumn<int>(
+    'sort_order',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    name,
+    queryJson,
+    sortOrder,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'saved_filters';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SavedFilterRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('query_json')) {
+      context.handle(
+        _queryJsonMeta,
+        queryJson.isAcceptableOrUnknown(data['query_json']!, _queryJsonMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_queryJsonMeta);
+    }
+    if (data.containsKey('sort_order')) {
+      context.handle(
+        _sortOrderMeta,
+        sortOrder.isAcceptableOrUnknown(data['sort_order']!, _sortOrderMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  SavedFilterRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SavedFilterRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      queryJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}query_json'],
+      )!,
+      sortOrder: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sort_order'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $SavedFiltersTable createAlias(String alias) {
+    return $SavedFiltersTable(attachedDatabase, alias);
+  }
+}
+
+class SavedFilterRow extends DataClass implements Insertable<SavedFilterRow> {
+  final String id;
+  final String name;
+  final String queryJson;
+  final int sortOrder;
+  final int createdAt;
+  const SavedFilterRow({
+    required this.id,
+    required this.name,
+    required this.queryJson,
+    required this.sortOrder,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['name'] = Variable<String>(name);
+    map['query_json'] = Variable<String>(queryJson);
+    map['sort_order'] = Variable<int>(sortOrder);
+    map['created_at'] = Variable<int>(createdAt);
+    return map;
+  }
+
+  SavedFiltersCompanion toCompanion(bool nullToAbsent) {
+    return SavedFiltersCompanion(
+      id: Value(id),
+      name: Value(name),
+      queryJson: Value(queryJson),
+      sortOrder: Value(sortOrder),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory SavedFilterRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SavedFilterRow(
+      id: serializer.fromJson<String>(json['id']),
+      name: serializer.fromJson<String>(json['name']),
+      queryJson: serializer.fromJson<String>(json['queryJson']),
+      sortOrder: serializer.fromJson<int>(json['sortOrder']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'name': serializer.toJson<String>(name),
+      'queryJson': serializer.toJson<String>(queryJson),
+      'sortOrder': serializer.toJson<int>(sortOrder),
+      'createdAt': serializer.toJson<int>(createdAt),
+    };
+  }
+
+  SavedFilterRow copyWith({
+    String? id,
+    String? name,
+    String? queryJson,
+    int? sortOrder,
+    int? createdAt,
+  }) => SavedFilterRow(
+    id: id ?? this.id,
+    name: name ?? this.name,
+    queryJson: queryJson ?? this.queryJson,
+    sortOrder: sortOrder ?? this.sortOrder,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  SavedFilterRow copyWithCompanion(SavedFiltersCompanion data) {
+    return SavedFilterRow(
+      id: data.id.present ? data.id.value : this.id,
+      name: data.name.present ? data.name.value : this.name,
+      queryJson: data.queryJson.present ? data.queryJson.value : this.queryJson,
+      sortOrder: data.sortOrder.present ? data.sortOrder.value : this.sortOrder,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SavedFilterRow(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('queryJson: $queryJson, ')
+          ..write('sortOrder: $sortOrder, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, name, queryJson, sortOrder, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SavedFilterRow &&
+          other.id == this.id &&
+          other.name == this.name &&
+          other.queryJson == this.queryJson &&
+          other.sortOrder == this.sortOrder &&
+          other.createdAt == this.createdAt);
+}
+
+class SavedFiltersCompanion extends UpdateCompanion<SavedFilterRow> {
+  final Value<String> id;
+  final Value<String> name;
+  final Value<String> queryJson;
+  final Value<int> sortOrder;
+  final Value<int> createdAt;
+  final Value<int> rowid;
+  const SavedFiltersCompanion({
+    this.id = const Value.absent(),
+    this.name = const Value.absent(),
+    this.queryJson = const Value.absent(),
+    this.sortOrder = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  SavedFiltersCompanion.insert({
+    required String id,
+    required String name,
+    required String queryJson,
+    this.sortOrder = const Value.absent(),
+    required int createdAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       name = Value(name),
+       queryJson = Value(queryJson),
+       createdAt = Value(createdAt);
+  static Insertable<SavedFilterRow> custom({
+    Expression<String>? id,
+    Expression<String>? name,
+    Expression<String>? queryJson,
+    Expression<int>? sortOrder,
+    Expression<int>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (queryJson != null) 'query_json': queryJson,
+      if (sortOrder != null) 'sort_order': sortOrder,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  SavedFiltersCompanion copyWith({
+    Value<String>? id,
+    Value<String>? name,
+    Value<String>? queryJson,
+    Value<int>? sortOrder,
+    Value<int>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return SavedFiltersCompanion(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      queryJson: queryJson ?? this.queryJson,
+      sortOrder: sortOrder ?? this.sortOrder,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (queryJson.present) {
+      map['query_json'] = Variable<String>(queryJson.value);
+    }
+    if (sortOrder.present) {
+      map['sort_order'] = Variable<int>(sortOrder.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SavedFiltersCompanion(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('queryJson: $queryJson, ')
+          ..write('sortOrder: $sortOrder, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -5340,6 +11978,17 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $DictTermsTable dictTerms = $DictTermsTable(this);
   late final $DictKanjiTable dictKanji = $DictKanjiTable(this);
   late final $KnownWordsTable knownWords = $KnownWordsTable(this);
+  late final $DeckOptionsTable deckOptions = $DeckOptionsTable(this);
+  late final $DecksTable decks = $DecksTable(this);
+  late final $TagsTable tags = $TagsTable(this);
+  late final $NotesTable notes = $NotesTable(this);
+  late final $NoteTagsTable noteTags = $NoteTagsTable(this);
+  late final $CardsTable cards = $CardsTable(this);
+  late final $ReviewsTable reviews = $ReviewsTable(this);
+  late final $MediaAssetsTable mediaAssets = $MediaAssetsTable(this);
+  late final $NoteMediaTable noteMedia = $NoteMediaTable(this);
+  late final $MediaJobsTable mediaJobs = $MediaJobsTable(this);
+  late final $SavedFiltersTable savedFilters = $SavedFiltersTable(this);
   late final Index idxLibraryShowsAnilist = Index(
     'idx_library_shows_anilist',
     'CREATE UNIQUE INDEX idx_library_shows_anilist ON library_shows (anilist_id)',
@@ -5392,6 +12041,70 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     'idx_known_words_expression_reading',
     'CREATE UNIQUE INDEX idx_known_words_expression_reading ON known_words (expression, reading)',
   );
+  late final Index idxDecksParent = Index(
+    'idx_decks_parent',
+    'CREATE INDEX idx_decks_parent ON decks (parent_id)',
+  );
+  late final Index idxDecksPath = Index(
+    'idx_decks_path',
+    'CREATE UNIQUE INDEX idx_decks_path ON decks (path)',
+  );
+  late final Index idxNotesDeck = Index(
+    'idx_notes_deck',
+    'CREATE INDEX idx_notes_deck ON notes (deck_id)',
+  );
+  late final Index idxNotesSourceShow = Index(
+    'idx_notes_source_show',
+    'CREATE INDEX idx_notes_source_show ON notes (source_show_id)',
+  );
+  late final Index idxNotesExpression = Index(
+    'idx_notes_expression',
+    'CREATE INDEX idx_notes_expression ON notes (expression)',
+  );
+  late final Index idxNotesCreated = Index(
+    'idx_notes_created',
+    'CREATE INDEX idx_notes_created ON notes (created_at)',
+  );
+  late final Index idxNoteTagsTag = Index(
+    'idx_note_tags_tag',
+    'CREATE INDEX idx_note_tags_tag ON note_tags (tag_id)',
+  );
+  late final Index idxCardsNote = Index(
+    'idx_cards_note',
+    'CREATE INDEX idx_cards_note ON cards (note_id)',
+  );
+  late final Index idxCardsState = Index(
+    'idx_cards_state',
+    'CREATE INDEX idx_cards_state ON cards (state)',
+  );
+  late final Index idxCardsType = Index(
+    'idx_cards_type',
+    'CREATE INDEX idx_cards_type ON cards (card_type)',
+  );
+  late final Index idxCardsDue = Index(
+    'idx_cards_due',
+    'CREATE INDEX idx_cards_due ON cards (due_at)',
+  );
+  late final Index idxReviewsCard = Index(
+    'idx_reviews_card',
+    'CREATE INDEX idx_reviews_card ON reviews (card_id)',
+  );
+  late final Index idxReviewsReviewed = Index(
+    'idx_reviews_reviewed',
+    'CREATE INDEX idx_reviews_reviewed ON reviews (reviewed_at)',
+  );
+  late final Index idxMediaKind = Index(
+    'idx_media_kind',
+    'CREATE INDEX idx_media_kind ON media_assets (kind)',
+  );
+  late final Index idxNoteMediaMedia = Index(
+    'idx_note_media_media',
+    'CREATE INDEX idx_note_media_media ON note_media (media_id)',
+  );
+  late final Index idxMediaJobsStatus = Index(
+    'idx_media_jobs_status',
+    'CREATE INDEX idx_media_jobs_status ON media_jobs (status)',
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -5406,6 +12119,17 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     dictTerms,
     dictKanji,
     knownWords,
+    deckOptions,
+    decks,
+    tags,
+    notes,
+    noteTags,
+    cards,
+    reviews,
+    mediaAssets,
+    noteMedia,
+    mediaJobs,
+    savedFilters,
     idxLibraryShowsAnilist,
     idxLibraryEpisodesShow,
     idxLibraryEpisodesShowNumber,
@@ -5419,6 +12143,22 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     idxDictKanjiCharacter,
     idxDictKanjiSourceCharacter,
     idxKnownWordsExpressionReading,
+    idxDecksParent,
+    idxDecksPath,
+    idxNotesDeck,
+    idxNotesSourceShow,
+    idxNotesExpression,
+    idxNotesCreated,
+    idxNoteTagsTag,
+    idxCardsNote,
+    idxCardsState,
+    idxCardsType,
+    idxCardsDue,
+    idxReviewsCard,
+    idxReviewsReviewed,
+    idxMediaKind,
+    idxNoteMediaMedia,
+    idxMediaJobsStatus,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -5456,6 +12196,76 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('dict_kanji', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'decks',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('decks', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'decks',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('notes', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'library_shows',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('notes', kind: UpdateKind.update)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'library_episodes',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('notes', kind: UpdateKind.update)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'notes',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('note_tags', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'tags',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('note_tags', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'notes',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('cards', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'cards',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('reviews', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'notes',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('note_media', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'notes',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('media_jobs', kind: UpdateKind.delete)],
     ),
   ]);
 }
@@ -5695,6 +12505,25 @@ final class $$LibraryShowsTableReferences
       manager.$state.copyWith(prefetchedData: cache),
     );
   }
+
+  static MultiTypedResultKey<$NotesTable, List<NoteRow>> _notesRefsTable(
+    _$AppDatabase db,
+  ) => MultiTypedResultKey.fromTable(
+    db.notes,
+    aliasName: 'library_shows__id__notes__source_show_id',
+  );
+
+  $$NotesTableProcessedTableManager get notesRefs {
+    final manager = $$NotesTableTableManager(
+      $_db,
+      $_db.notes,
+    ).filter((f) => f.sourceShowId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_notesRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
 }
 
 class $$LibraryShowsTableFilterComposer
@@ -5802,6 +12631,31 @@ class $$LibraryShowsTableFilterComposer
           }) => $$LibraryEpisodesTableFilterComposer(
             $db: $db,
             $table: $db.libraryEpisodes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> notesRefs(
+    Expression<bool> Function($$NotesTableFilterComposer f) f,
+  ) {
+    final $$NotesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.notes,
+      getReferencedColumn: (t) => t.sourceShowId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NotesTableFilterComposer(
+            $db: $db,
+            $table: $db.notes,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -5999,6 +12853,31 @@ class $$LibraryShowsTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> notesRefs<T extends Object>(
+    Expression<T> Function($$NotesTableAnnotationComposer a) f,
+  ) {
+    final $$NotesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.notes,
+      getReferencedColumn: (t) => t.sourceShowId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NotesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.notes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$LibraryShowsTableTableManager
@@ -6014,7 +12893,7 @@ class $$LibraryShowsTableTableManager
           $$LibraryShowsTableUpdateCompanionBuilder,
           (LibraryShowRow, $$LibraryShowsTableReferences),
           LibraryShowRow,
-          PrefetchHooks Function({bool libraryEpisodesRefs})
+          PrefetchHooks Function({bool libraryEpisodesRefs, bool notesRefs})
         > {
   $$LibraryShowsTableTableManager(_$AppDatabase db, $LibraryShowsTable table)
     : super(
@@ -6111,39 +12990,61 @@ class $$LibraryShowsTableTableManager
                 ),
               )
               .toList(),
-          prefetchHooksCallback: ({libraryEpisodesRefs = false}) {
-            return PrefetchHooks(
-              db: db,
-              explicitlyWatchedTables: [
-                if (libraryEpisodesRefs) db.libraryEpisodes,
-              ],
-              addJoins: null,
-              getPrefetchedDataCallback: (items) async {
-                return [
-                  if (libraryEpisodesRefs)
-                    await $_getPrefetchedDataByColumns<
-                      LibraryShowRow,
-                      $LibraryShowsTable,
-                      LibraryEpisodeRow,
-                      $LibraryEpisodesTable
-                    >(
-                      currentTable: table,
-                      referencedTable: $$LibraryShowsTableReferences
-                          ._libraryEpisodesRefsTable(db),
-                      managerFromTypedResult: (p0) =>
-                          $$LibraryShowsTableReferences(
-                            db,
-                            table,
-                            p0,
-                          ).libraryEpisodesRefs,
-                      currentColumn: 'id',
-                      referencedColumn: 'show_id',
-                      typedResults: items,
-                    ),
-                ];
+          prefetchHooksCallback:
+              ({libraryEpisodesRefs = false, notesRefs = false}) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (libraryEpisodesRefs) db.libraryEpisodes,
+                    if (notesRefs) db.notes,
+                  ],
+                  addJoins: null,
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (libraryEpisodesRefs)
+                        await $_getPrefetchedDataByColumns<
+                          LibraryShowRow,
+                          $LibraryShowsTable,
+                          LibraryEpisodeRow,
+                          $LibraryEpisodesTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$LibraryShowsTableReferences
+                              ._libraryEpisodesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$LibraryShowsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).libraryEpisodesRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'show_id',
+                          typedResults: items,
+                        ),
+                      if (notesRefs)
+                        await $_getPrefetchedDataByColumns<
+                          LibraryShowRow,
+                          $LibraryShowsTable,
+                          NoteRow,
+                          $NotesTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$LibraryShowsTableReferences
+                              ._notesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$LibraryShowsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).notesRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'source_show_id',
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
               },
-            );
-          },
         ),
       );
 }
@@ -6160,7 +13061,7 @@ typedef $$LibraryShowsTableProcessedTableManager =
       $$LibraryShowsTableUpdateCompanionBuilder,
       (LibraryShowRow, $$LibraryShowsTableReferences),
       LibraryShowRow,
-      PrefetchHooks Function({bool libraryEpisodesRefs})
+      PrefetchHooks Function({bool libraryEpisodesRefs, bool notesRefs})
     >;
 typedef $$LibraryEpisodesTableCreateCompanionBuilder =
     LibraryEpisodesCompanion Function({
@@ -6238,6 +13139,24 @@ final class $$LibraryEpisodesTableReferences
     ).filter((f) => f.episodeId.id.sqlEquals($_itemColumn<String>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_subtitleTracksRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$NotesTable, List<NoteRow>> _notesRefsTable(
+    _$AppDatabase db,
+  ) => MultiTypedResultKey.fromTable(
+    db.notes,
+    aliasName: 'library_episodes__id__notes__source_episode_id',
+  );
+
+  $$NotesTableProcessedTableManager get notesRefs {
+    final manager = $$NotesTableTableManager($_db, $_db.notes).filter(
+      (f) => f.sourceEpisodeId.id.sqlEquals($_itemColumn<String>('id')!),
+    );
+
+    final cache = $_typedResult.readTableOrNull(_notesRefsTable($_db));
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
     );
@@ -6347,6 +13266,31 @@ class $$LibraryEpisodesTableFilterComposer
           }) => $$SubtitleTracksTableFilterComposer(
             $db: $db,
             $table: $db.subtitleTracks,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> notesRefs(
+    Expression<bool> Function($$NotesTableFilterComposer f) f,
+  ) {
+    final $$NotesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.notes,
+      getReferencedColumn: (t) => t.sourceEpisodeId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NotesTableFilterComposer(
+            $db: $db,
+            $table: $db.notes,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -6538,6 +13482,31 @@ class $$LibraryEpisodesTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> notesRefs<T extends Object>(
+    Expression<T> Function($$NotesTableAnnotationComposer a) f,
+  ) {
+    final $$NotesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.notes,
+      getReferencedColumn: (t) => t.sourceEpisodeId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NotesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.notes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$LibraryEpisodesTableTableManager
@@ -6553,7 +13522,11 @@ class $$LibraryEpisodesTableTableManager
           $$LibraryEpisodesTableUpdateCompanionBuilder,
           (LibraryEpisodeRow, $$LibraryEpisodesTableReferences),
           LibraryEpisodeRow,
-          PrefetchHooks Function({bool showId, bool subtitleTracksRefs})
+          PrefetchHooks Function({
+            bool showId,
+            bool subtitleTracksRefs,
+            bool notesRefs,
+          })
         > {
   $$LibraryEpisodesTableTableManager(
     _$AppDatabase db,
@@ -6637,11 +13610,16 @@ class $$LibraryEpisodesTableTableManager
               )
               .toList(),
           prefetchHooksCallback:
-              ({showId = false, subtitleTracksRefs = false}) {
+              ({
+                showId = false,
+                subtitleTracksRefs = false,
+                notesRefs = false,
+              }) {
                 return PrefetchHooks(
                   db: db,
                   explicitlyWatchedTables: [
                     if (subtitleTracksRefs) db.subtitleTracks,
+                    if (notesRefs) db.notes,
                   ],
                   addJoins:
                       <
@@ -6695,6 +13673,26 @@ class $$LibraryEpisodesTableTableManager
                           referencedColumn: 'episode_id',
                           typedResults: items,
                         ),
+                      if (notesRefs)
+                        await $_getPrefetchedDataByColumns<
+                          LibraryEpisodeRow,
+                          $LibraryEpisodesTable,
+                          NoteRow,
+                          $NotesTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$LibraryEpisodesTableReferences
+                              ._notesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$LibraryEpisodesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).notesRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'source_episode_id',
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -6715,7 +13713,11 @@ typedef $$LibraryEpisodesTableProcessedTableManager =
       $$LibraryEpisodesTableUpdateCompanionBuilder,
       (LibraryEpisodeRow, $$LibraryEpisodesTableReferences),
       LibraryEpisodeRow,
-      PrefetchHooks Function({bool showId, bool subtitleTracksRefs})
+      PrefetchHooks Function({
+        bool showId,
+        bool subtitleTracksRefs,
+        bool notesRefs,
+      })
     >;
 typedef $$SubtitleTracksTableCreateCompanionBuilder =
     SubtitleTracksCompanion Function({
@@ -9181,6 +16183,5329 @@ typedef $$KnownWordsTableProcessedTableManager =
       KnownWordRow,
       PrefetchHooks Function()
     >;
+typedef $$DeckOptionsTableCreateCompanionBuilder =
+    DeckOptionsCompanion Function({
+      required String id,
+      required String name,
+      Value<int> newPerDay,
+      Value<int> reviewsPerDay,
+      Value<String> learningSteps,
+      Value<String> relearningSteps,
+      Value<double> desiredRetention,
+      Value<int> maximumIntervalDays,
+      Value<String?> fsrsParamsJson,
+      Value<int> leechThreshold,
+      Value<bool> burySiblings,
+      Value<String> newOrder,
+      required int createdAt,
+      required int updatedAt,
+      Value<int> rowid,
+    });
+typedef $$DeckOptionsTableUpdateCompanionBuilder =
+    DeckOptionsCompanion Function({
+      Value<String> id,
+      Value<String> name,
+      Value<int> newPerDay,
+      Value<int> reviewsPerDay,
+      Value<String> learningSteps,
+      Value<String> relearningSteps,
+      Value<double> desiredRetention,
+      Value<int> maximumIntervalDays,
+      Value<String?> fsrsParamsJson,
+      Value<int> leechThreshold,
+      Value<bool> burySiblings,
+      Value<String> newOrder,
+      Value<int> createdAt,
+      Value<int> updatedAt,
+      Value<int> rowid,
+    });
+
+final class $$DeckOptionsTableReferences
+    extends BaseReferences<_$AppDatabase, $DeckOptionsTable, DeckOptionsRow> {
+  $$DeckOptionsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static MultiTypedResultKey<$DecksTable, List<DeckRow>> _decksRefsTable(
+    _$AppDatabase db,
+  ) => MultiTypedResultKey.fromTable(
+    db.decks,
+    aliasName: 'deck_options__id__decks__options_id',
+  );
+
+  $$DecksTableProcessedTableManager get decksRefs {
+    final manager = $$DecksTableTableManager(
+      $_db,
+      $_db.decks,
+    ).filter((f) => f.optionsId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_decksRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$DeckOptionsTableFilterComposer
+    extends Composer<_$AppDatabase, $DeckOptionsTable> {
+  $$DeckOptionsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get newPerDay => $composableBuilder(
+    column: $table.newPerDay,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get reviewsPerDay => $composableBuilder(
+    column: $table.reviewsPerDay,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get learningSteps => $composableBuilder(
+    column: $table.learningSteps,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get relearningSteps => $composableBuilder(
+    column: $table.relearningSteps,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get desiredRetention => $composableBuilder(
+    column: $table.desiredRetention,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get maximumIntervalDays => $composableBuilder(
+    column: $table.maximumIntervalDays,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get fsrsParamsJson => $composableBuilder(
+    column: $table.fsrsParamsJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get leechThreshold => $composableBuilder(
+    column: $table.leechThreshold,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get burySiblings => $composableBuilder(
+    column: $table.burySiblings,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get newOrder => $composableBuilder(
+    column: $table.newOrder,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  Expression<bool> decksRefs(
+    Expression<bool> Function($$DecksTableFilterComposer f) f,
+  ) {
+    final $$DecksTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.decks,
+      getReferencedColumn: (t) => t.optionsId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$DecksTableFilterComposer(
+            $db: $db,
+            $table: $db.decks,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$DeckOptionsTableOrderingComposer
+    extends Composer<_$AppDatabase, $DeckOptionsTable> {
+  $$DeckOptionsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get newPerDay => $composableBuilder(
+    column: $table.newPerDay,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get reviewsPerDay => $composableBuilder(
+    column: $table.reviewsPerDay,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get learningSteps => $composableBuilder(
+    column: $table.learningSteps,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get relearningSteps => $composableBuilder(
+    column: $table.relearningSteps,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get desiredRetention => $composableBuilder(
+    column: $table.desiredRetention,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get maximumIntervalDays => $composableBuilder(
+    column: $table.maximumIntervalDays,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get fsrsParamsJson => $composableBuilder(
+    column: $table.fsrsParamsJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get leechThreshold => $composableBuilder(
+    column: $table.leechThreshold,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get burySiblings => $composableBuilder(
+    column: $table.burySiblings,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get newOrder => $composableBuilder(
+    column: $table.newOrder,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$DeckOptionsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $DeckOptionsTable> {
+  $$DeckOptionsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<int> get newPerDay =>
+      $composableBuilder(column: $table.newPerDay, builder: (column) => column);
+
+  GeneratedColumn<int> get reviewsPerDay => $composableBuilder(
+    column: $table.reviewsPerDay,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get learningSteps => $composableBuilder(
+    column: $table.learningSteps,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get relearningSteps => $composableBuilder(
+    column: $table.relearningSteps,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get desiredRetention => $composableBuilder(
+    column: $table.desiredRetention,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get maximumIntervalDays => $composableBuilder(
+    column: $table.maximumIntervalDays,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get fsrsParamsJson => $composableBuilder(
+    column: $table.fsrsParamsJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get leechThreshold => $composableBuilder(
+    column: $table.leechThreshold,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get burySiblings => $composableBuilder(
+    column: $table.burySiblings,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get newOrder =>
+      $composableBuilder(column: $table.newOrder, builder: (column) => column);
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<int> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  Expression<T> decksRefs<T extends Object>(
+    Expression<T> Function($$DecksTableAnnotationComposer a) f,
+  ) {
+    final $$DecksTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.decks,
+      getReferencedColumn: (t) => t.optionsId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$DecksTableAnnotationComposer(
+            $db: $db,
+            $table: $db.decks,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$DeckOptionsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $DeckOptionsTable,
+          DeckOptionsRow,
+          $$DeckOptionsTableFilterComposer,
+          $$DeckOptionsTableOrderingComposer,
+          $$DeckOptionsTableAnnotationComposer,
+          $$DeckOptionsTableCreateCompanionBuilder,
+          $$DeckOptionsTableUpdateCompanionBuilder,
+          (DeckOptionsRow, $$DeckOptionsTableReferences),
+          DeckOptionsRow,
+          PrefetchHooks Function({bool decksRefs})
+        > {
+  $$DeckOptionsTableTableManager(_$AppDatabase db, $DeckOptionsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$DeckOptionsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$DeckOptionsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$DeckOptionsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<int> newPerDay = const Value.absent(),
+                Value<int> reviewsPerDay = const Value.absent(),
+                Value<String> learningSteps = const Value.absent(),
+                Value<String> relearningSteps = const Value.absent(),
+                Value<double> desiredRetention = const Value.absent(),
+                Value<int> maximumIntervalDays = const Value.absent(),
+                Value<String?> fsrsParamsJson = const Value.absent(),
+                Value<int> leechThreshold = const Value.absent(),
+                Value<bool> burySiblings = const Value.absent(),
+                Value<String> newOrder = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => DeckOptionsCompanion(
+                id: id,
+                name: name,
+                newPerDay: newPerDay,
+                reviewsPerDay: reviewsPerDay,
+                learningSteps: learningSteps,
+                relearningSteps: relearningSteps,
+                desiredRetention: desiredRetention,
+                maximumIntervalDays: maximumIntervalDays,
+                fsrsParamsJson: fsrsParamsJson,
+                leechThreshold: leechThreshold,
+                burySiblings: burySiblings,
+                newOrder: newOrder,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String name,
+                Value<int> newPerDay = const Value.absent(),
+                Value<int> reviewsPerDay = const Value.absent(),
+                Value<String> learningSteps = const Value.absent(),
+                Value<String> relearningSteps = const Value.absent(),
+                Value<double> desiredRetention = const Value.absent(),
+                Value<int> maximumIntervalDays = const Value.absent(),
+                Value<String?> fsrsParamsJson = const Value.absent(),
+                Value<int> leechThreshold = const Value.absent(),
+                Value<bool> burySiblings = const Value.absent(),
+                Value<String> newOrder = const Value.absent(),
+                required int createdAt,
+                required int updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => DeckOptionsCompanion.insert(
+                id: id,
+                name: name,
+                newPerDay: newPerDay,
+                reviewsPerDay: reviewsPerDay,
+                learningSteps: learningSteps,
+                relearningSteps: relearningSteps,
+                desiredRetention: desiredRetention,
+                maximumIntervalDays: maximumIntervalDays,
+                fsrsParamsJson: fsrsParamsJson,
+                leechThreshold: leechThreshold,
+                burySiblings: burySiblings,
+                newOrder: newOrder,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$DeckOptionsTable, DeckOptionsRow>(table),
+                  $$DeckOptionsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({decksRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [if (decksRefs) db.decks],
+              addJoins: null,
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (decksRefs)
+                    await $_getPrefetchedDataByColumns<
+                      DeckOptionsRow,
+                      $DeckOptionsTable,
+                      DeckRow,
+                      $DecksTable
+                    >(
+                      currentTable: table,
+                      referencedTable: $$DeckOptionsTableReferences
+                          ._decksRefsTable(db),
+                      managerFromTypedResult: (p0) =>
+                          $$DeckOptionsTableReferences(db, table, p0).decksRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'options_id',
+                      typedResults: items,
+                    ),
+                ];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$DeckOptionsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $DeckOptionsTable,
+      DeckOptionsRow,
+      $$DeckOptionsTableFilterComposer,
+      $$DeckOptionsTableOrderingComposer,
+      $$DeckOptionsTableAnnotationComposer,
+      $$DeckOptionsTableCreateCompanionBuilder,
+      $$DeckOptionsTableUpdateCompanionBuilder,
+      (DeckOptionsRow, $$DeckOptionsTableReferences),
+      DeckOptionsRow,
+      PrefetchHooks Function({bool decksRefs})
+    >;
+typedef $$DecksTableCreateCompanionBuilder = DecksCompanion Function({
+  required String id,
+  Value<String?> parentId,
+  required String name,
+  required String path,
+  required String optionsId,
+  Value<int> sortOrder,
+  required int createdAt,
+  required int updatedAt,
+  Value<int> rowid,
+});
+typedef $$DecksTableUpdateCompanionBuilder = DecksCompanion Function({
+  Value<String> id,
+  Value<String?> parentId,
+  Value<String> name,
+  Value<String> path,
+  Value<String> optionsId,
+  Value<int> sortOrder,
+  Value<int> createdAt,
+  Value<int> updatedAt,
+  Value<int> rowid,
+});
+
+final class $$DecksTableReferences
+    extends BaseReferences<_$AppDatabase, $DecksTable, DeckRow> {
+  $$DecksTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $DecksTable _parentIdTable(_$AppDatabase db) =>
+      db.decks.createAlias('decks__parent_id__decks__id');
+
+  $$DecksTableProcessedTableManager? get parentId {
+    final $_column = $_itemColumn<String>('parent_id');
+    if ($_column == null) return null;
+    final manager = $$DecksTableTableManager(
+      $_db,
+      $_db.decks,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_parentIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $DeckOptionsTable _optionsIdTable(_$AppDatabase db) =>
+      db.deckOptions.createAlias('decks__options_id__deck_options__id');
+
+  $$DeckOptionsTableProcessedTableManager get optionsId {
+    final $_column = $_itemColumn<String>('options_id')!;
+
+    final manager = $$DeckOptionsTableTableManager(
+      $_db,
+      $_db.deckOptions,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_optionsIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static MultiTypedResultKey<$NotesTable, List<NoteRow>> _notesRefsTable(
+    _$AppDatabase db,
+  ) => MultiTypedResultKey.fromTable(
+    db.notes,
+    aliasName: 'decks__id__notes__deck_id',
+  );
+
+  $$NotesTableProcessedTableManager get notesRefs {
+    final manager = $$NotesTableTableManager(
+      $_db,
+      $_db.notes,
+    ).filter((f) => f.deckId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_notesRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$DecksTableFilterComposer extends Composer<_$AppDatabase, $DecksTable> {
+  $$DecksTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get path => $composableBuilder(
+    column: $table.path,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get sortOrder => $composableBuilder(
+    column: $table.sortOrder,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$DecksTableFilterComposer get parentId {
+    final $$DecksTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.parentId,
+      referencedTable: $db.decks,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$DecksTableFilterComposer(
+            $db: $db,
+            $table: $db.decks,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$DeckOptionsTableFilterComposer get optionsId {
+    final $$DeckOptionsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.optionsId,
+      referencedTable: $db.deckOptions,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$DeckOptionsTableFilterComposer(
+            $db: $db,
+            $table: $db.deckOptions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<bool> notesRefs(
+    Expression<bool> Function($$NotesTableFilterComposer f) f,
+  ) {
+    final $$NotesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.notes,
+      getReferencedColumn: (t) => t.deckId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NotesTableFilterComposer(
+            $db: $db,
+            $table: $db.notes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$DecksTableOrderingComposer
+    extends Composer<_$AppDatabase, $DecksTable> {
+  $$DecksTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get path => $composableBuilder(
+    column: $table.path,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get sortOrder => $composableBuilder(
+    column: $table.sortOrder,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$DecksTableOrderingComposer get parentId {
+    final $$DecksTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.parentId,
+      referencedTable: $db.decks,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$DecksTableOrderingComposer(
+            $db: $db,
+            $table: $db.decks,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$DeckOptionsTableOrderingComposer get optionsId {
+    final $$DeckOptionsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.optionsId,
+      referencedTable: $db.deckOptions,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$DeckOptionsTableOrderingComposer(
+            $db: $db,
+            $table: $db.deckOptions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$DecksTableAnnotationComposer
+    extends Composer<_$AppDatabase, $DecksTable> {
+  $$DecksTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<String> get path =>
+      $composableBuilder(column: $table.path, builder: (column) => column);
+
+  GeneratedColumn<int> get sortOrder =>
+      $composableBuilder(column: $table.sortOrder, builder: (column) => column);
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<int> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  $$DecksTableAnnotationComposer get parentId {
+    final $$DecksTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.parentId,
+      referencedTable: $db.decks,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$DecksTableAnnotationComposer(
+            $db: $db,
+            $table: $db.decks,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$DeckOptionsTableAnnotationComposer get optionsId {
+    final $$DeckOptionsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.optionsId,
+      referencedTable: $db.deckOptions,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$DeckOptionsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.deckOptions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<T> notesRefs<T extends Object>(
+    Expression<T> Function($$NotesTableAnnotationComposer a) f,
+  ) {
+    final $$NotesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.notes,
+      getReferencedColumn: (t) => t.deckId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NotesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.notes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$DecksTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $DecksTable,
+          DeckRow,
+          $$DecksTableFilterComposer,
+          $$DecksTableOrderingComposer,
+          $$DecksTableAnnotationComposer,
+          $$DecksTableCreateCompanionBuilder,
+          $$DecksTableUpdateCompanionBuilder,
+          (DeckRow, $$DecksTableReferences),
+          DeckRow,
+          PrefetchHooks Function({
+            bool parentId,
+            bool optionsId,
+            bool notesRefs,
+          })
+        > {
+  $$DecksTableTableManager(_$AppDatabase db, $DecksTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$DecksTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$DecksTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$DecksTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String?> parentId = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<String> path = const Value.absent(),
+                Value<String> optionsId = const Value.absent(),
+                Value<int> sortOrder = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => DecksCompanion(
+                id: id,
+                parentId: parentId,
+                name: name,
+                path: path,
+                optionsId: optionsId,
+                sortOrder: sortOrder,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                Value<String?> parentId = const Value.absent(),
+                required String name,
+                required String path,
+                required String optionsId,
+                Value<int> sortOrder = const Value.absent(),
+                required int createdAt,
+                required int updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => DecksCompanion.insert(
+                id: id,
+                parentId: parentId,
+                name: name,
+                path: path,
+                optionsId: optionsId,
+                sortOrder: sortOrder,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$DecksTable, DeckRow>(table),
+                  $$DecksTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({parentId = false, optionsId = false, notesRefs = false}) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [if (notesRefs) db.notes],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (parentId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.parentId,
+                            referencedTable: $$DecksTableReferences
+                                ._parentIdTable(db),
+                            referencedColumn: $$DecksTableReferences
+                                ._parentIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+                        if (optionsId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.optionsId,
+                            referencedTable: $$DecksTableReferences
+                                ._optionsIdTable(db),
+                            referencedColumn: $$DecksTableReferences
+                                ._optionsIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (notesRefs)
+                        await $_getPrefetchedDataByColumns<
+                          DeckRow,
+                          $DecksTable,
+                          NoteRow,
+                          $NotesTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$DecksTableReferences
+                              ._notesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$DecksTableReferences(db, table, p0).notesRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'deck_id',
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$DecksTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $DecksTable,
+      DeckRow,
+      $$DecksTableFilterComposer,
+      $$DecksTableOrderingComposer,
+      $$DecksTableAnnotationComposer,
+      $$DecksTableCreateCompanionBuilder,
+      $$DecksTableUpdateCompanionBuilder,
+      (DeckRow, $$DecksTableReferences),
+      DeckRow,
+      PrefetchHooks Function({bool parentId, bool optionsId, bool notesRefs})
+    >;
+typedef $$TagsTableCreateCompanionBuilder = TagsCompanion Function({
+  required String id,
+  required String name,
+  required int createdAt,
+  Value<int> rowid,
+});
+typedef $$TagsTableUpdateCompanionBuilder = TagsCompanion Function({
+  Value<String> id,
+  Value<String> name,
+  Value<int> createdAt,
+  Value<int> rowid,
+});
+
+final class $$TagsTableReferences
+    extends BaseReferences<_$AppDatabase, $TagsTable, TagRow> {
+  $$TagsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static MultiTypedResultKey<$NoteTagsTable, List<NoteTagRow>>
+  _noteTagsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.noteTags,
+    aliasName: 'tags__id__note_tags__tag_id',
+  );
+
+  $$NoteTagsTableProcessedTableManager get noteTagsRefs {
+    final manager = $$NoteTagsTableTableManager(
+      $_db,
+      $_db.noteTags,
+    ).filter((f) => f.tagId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_noteTagsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$TagsTableFilterComposer extends Composer<_$AppDatabase, $TagsTable> {
+  $$TagsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  Expression<bool> noteTagsRefs(
+    Expression<bool> Function($$NoteTagsTableFilterComposer f) f,
+  ) {
+    final $$NoteTagsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.noteTags,
+      getReferencedColumn: (t) => t.tagId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NoteTagsTableFilterComposer(
+            $db: $db,
+            $table: $db.noteTags,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$TagsTableOrderingComposer extends Composer<_$AppDatabase, $TagsTable> {
+  $$TagsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$TagsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $TagsTable> {
+  $$TagsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  Expression<T> noteTagsRefs<T extends Object>(
+    Expression<T> Function($$NoteTagsTableAnnotationComposer a) f,
+  ) {
+    final $$NoteTagsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.noteTags,
+      getReferencedColumn: (t) => t.tagId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NoteTagsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.noteTags,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$TagsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $TagsTable,
+          TagRow,
+          $$TagsTableFilterComposer,
+          $$TagsTableOrderingComposer,
+          $$TagsTableAnnotationComposer,
+          $$TagsTableCreateCompanionBuilder,
+          $$TagsTableUpdateCompanionBuilder,
+          (TagRow, $$TagsTableReferences),
+          TagRow,
+          PrefetchHooks Function({bool noteTagsRefs})
+        > {
+  $$TagsTableTableManager(_$AppDatabase db, $TagsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$TagsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$TagsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$TagsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => TagsCompanion(
+                id: id,
+                name: name,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String name,
+                required int createdAt,
+                Value<int> rowid = const Value.absent(),
+              }) => TagsCompanion.insert(
+                id: id,
+                name: name,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$TagsTable, TagRow>(table),
+                  $$TagsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({noteTagsRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [if (noteTagsRefs) db.noteTags],
+              addJoins: null,
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (noteTagsRefs)
+                    await $_getPrefetchedDataByColumns<
+                      TagRow,
+                      $TagsTable,
+                      NoteTagRow,
+                      $NoteTagsTable
+                    >(
+                      currentTable: table,
+                      referencedTable: $$TagsTableReferences._noteTagsRefsTable(
+                        db,
+                      ),
+                      managerFromTypedResult: (p0) =>
+                          $$TagsTableReferences(db, table, p0).noteTagsRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'tag_id',
+                      typedResults: items,
+                    ),
+                ];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$TagsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $TagsTable,
+      TagRow,
+      $$TagsTableFilterComposer,
+      $$TagsTableOrderingComposer,
+      $$TagsTableAnnotationComposer,
+      $$TagsTableCreateCompanionBuilder,
+      $$TagsTableUpdateCompanionBuilder,
+      (TagRow, $$TagsTableReferences),
+      TagRow,
+      PrefetchHooks Function({bool noteTagsRefs})
+    >;
+typedef $$NotesTableCreateCompanionBuilder = NotesCompanion Function({
+  required String id,
+  required String deckId,
+  required String expression,
+  Value<String?> reading,
+  required String sentence,
+  Value<String?> sentenceFuriganaJson,
+  Value<String?> translation,
+  Value<String?> definitionJson,
+  Value<String?> notes,
+  Value<String> cardConfigJson,
+  Value<String?> sourceShowId,
+  Value<String?> sourceEpisodeId,
+  Value<int?> sourceTimestampMs,
+  Value<String?> sourceTitle,
+  Value<String?> sourceEpisodeLabel,
+  required String guid,
+  required int createdAt,
+  required int updatedAt,
+  Value<int> rowid,
+});
+typedef $$NotesTableUpdateCompanionBuilder = NotesCompanion Function({
+  Value<String> id,
+  Value<String> deckId,
+  Value<String> expression,
+  Value<String?> reading,
+  Value<String> sentence,
+  Value<String?> sentenceFuriganaJson,
+  Value<String?> translation,
+  Value<String?> definitionJson,
+  Value<String?> notes,
+  Value<String> cardConfigJson,
+  Value<String?> sourceShowId,
+  Value<String?> sourceEpisodeId,
+  Value<int?> sourceTimestampMs,
+  Value<String?> sourceTitle,
+  Value<String?> sourceEpisodeLabel,
+  Value<String> guid,
+  Value<int> createdAt,
+  Value<int> updatedAt,
+  Value<int> rowid,
+});
+
+final class $$NotesTableReferences
+    extends BaseReferences<_$AppDatabase, $NotesTable, NoteRow> {
+  $$NotesTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $DecksTable _deckIdTable(_$AppDatabase db) =>
+      db.decks.createAlias('notes__deck_id__decks__id');
+
+  $$DecksTableProcessedTableManager get deckId {
+    final $_column = $_itemColumn<String>('deck_id')!;
+
+    final manager = $$DecksTableTableManager(
+      $_db,
+      $_db.decks,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_deckIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $LibraryShowsTable _sourceShowIdTable(_$AppDatabase db) =>
+      db.libraryShows.createAlias('notes__source_show_id__library_shows__id');
+
+  $$LibraryShowsTableProcessedTableManager? get sourceShowId {
+    final $_column = $_itemColumn<String>('source_show_id');
+    if ($_column == null) return null;
+    final manager = $$LibraryShowsTableTableManager(
+      $_db,
+      $_db.libraryShows,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_sourceShowIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $LibraryEpisodesTable _sourceEpisodeIdTable(_$AppDatabase db) => db
+      .libraryEpisodes
+      .createAlias('notes__source_episode_id__library_episodes__id');
+
+  $$LibraryEpisodesTableProcessedTableManager? get sourceEpisodeId {
+    final $_column = $_itemColumn<String>('source_episode_id');
+    if ($_column == null) return null;
+    final manager = $$LibraryEpisodesTableTableManager(
+      $_db,
+      $_db.libraryEpisodes,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_sourceEpisodeIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static MultiTypedResultKey<$NoteTagsTable, List<NoteTagRow>>
+  _noteTagsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.noteTags,
+    aliasName: 'notes__id__note_tags__note_id',
+  );
+
+  $$NoteTagsTableProcessedTableManager get noteTagsRefs {
+    final manager = $$NoteTagsTableTableManager(
+      $_db,
+      $_db.noteTags,
+    ).filter((f) => f.noteId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_noteTagsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$CardsTable, List<CardRow>> _cardsRefsTable(
+    _$AppDatabase db,
+  ) => MultiTypedResultKey.fromTable(
+    db.cards,
+    aliasName: 'notes__id__cards__note_id',
+  );
+
+  $$CardsTableProcessedTableManager get cardsRefs {
+    final manager = $$CardsTableTableManager(
+      $_db,
+      $_db.cards,
+    ).filter((f) => f.noteId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_cardsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$NoteMediaTable, List<NoteMediaRow>>
+  _noteMediaRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.noteMedia,
+    aliasName: 'notes__id__note_media__note_id',
+  );
+
+  $$NoteMediaTableProcessedTableManager get noteMediaRefs {
+    final manager = $$NoteMediaTableTableManager(
+      $_db,
+      $_db.noteMedia,
+    ).filter((f) => f.noteId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_noteMediaRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$MediaJobsTable, List<MediaJobRow>>
+  _mediaJobsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.mediaJobs,
+    aliasName: 'notes__id__media_jobs__note_id',
+  );
+
+  $$MediaJobsTableProcessedTableManager get mediaJobsRefs {
+    final manager = $$MediaJobsTableTableManager(
+      $_db,
+      $_db.mediaJobs,
+    ).filter((f) => f.noteId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_mediaJobsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$NotesTableFilterComposer extends Composer<_$AppDatabase, $NotesTable> {
+  $$NotesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get expression => $composableBuilder(
+    column: $table.expression,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get reading => $composableBuilder(
+    column: $table.reading,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sentence => $composableBuilder(
+    column: $table.sentence,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sentenceFuriganaJson => $composableBuilder(
+    column: $table.sentenceFuriganaJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get translation => $composableBuilder(
+    column: $table.translation,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get definitionJson => $composableBuilder(
+    column: $table.definitionJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get cardConfigJson => $composableBuilder(
+    column: $table.cardConfigJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get sourceTimestampMs => $composableBuilder(
+    column: $table.sourceTimestampMs,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sourceTitle => $composableBuilder(
+    column: $table.sourceTitle,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sourceEpisodeLabel => $composableBuilder(
+    column: $table.sourceEpisodeLabel,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get guid => $composableBuilder(
+    column: $table.guid,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$DecksTableFilterComposer get deckId {
+    final $$DecksTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.deckId,
+      referencedTable: $db.decks,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$DecksTableFilterComposer(
+            $db: $db,
+            $table: $db.decks,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$LibraryShowsTableFilterComposer get sourceShowId {
+    final $$LibraryShowsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.sourceShowId,
+      referencedTable: $db.libraryShows,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$LibraryShowsTableFilterComposer(
+            $db: $db,
+            $table: $db.libraryShows,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$LibraryEpisodesTableFilterComposer get sourceEpisodeId {
+    final $$LibraryEpisodesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.sourceEpisodeId,
+      referencedTable: $db.libraryEpisodes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$LibraryEpisodesTableFilterComposer(
+            $db: $db,
+            $table: $db.libraryEpisodes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<bool> noteTagsRefs(
+    Expression<bool> Function($$NoteTagsTableFilterComposer f) f,
+  ) {
+    final $$NoteTagsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.noteTags,
+      getReferencedColumn: (t) => t.noteId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NoteTagsTableFilterComposer(
+            $db: $db,
+            $table: $db.noteTags,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> cardsRefs(
+    Expression<bool> Function($$CardsTableFilterComposer f) f,
+  ) {
+    final $$CardsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.cards,
+      getReferencedColumn: (t) => t.noteId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CardsTableFilterComposer(
+            $db: $db,
+            $table: $db.cards,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> noteMediaRefs(
+    Expression<bool> Function($$NoteMediaTableFilterComposer f) f,
+  ) {
+    final $$NoteMediaTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.noteMedia,
+      getReferencedColumn: (t) => t.noteId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NoteMediaTableFilterComposer(
+            $db: $db,
+            $table: $db.noteMedia,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> mediaJobsRefs(
+    Expression<bool> Function($$MediaJobsTableFilterComposer f) f,
+  ) {
+    final $$MediaJobsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.mediaJobs,
+      getReferencedColumn: (t) => t.noteId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MediaJobsTableFilterComposer(
+            $db: $db,
+            $table: $db.mediaJobs,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$NotesTableOrderingComposer
+    extends Composer<_$AppDatabase, $NotesTable> {
+  $$NotesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get expression => $composableBuilder(
+    column: $table.expression,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get reading => $composableBuilder(
+    column: $table.reading,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sentence => $composableBuilder(
+    column: $table.sentence,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sentenceFuriganaJson => $composableBuilder(
+    column: $table.sentenceFuriganaJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get translation => $composableBuilder(
+    column: $table.translation,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get definitionJson => $composableBuilder(
+    column: $table.definitionJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get cardConfigJson => $composableBuilder(
+    column: $table.cardConfigJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get sourceTimestampMs => $composableBuilder(
+    column: $table.sourceTimestampMs,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sourceTitle => $composableBuilder(
+    column: $table.sourceTitle,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sourceEpisodeLabel => $composableBuilder(
+    column: $table.sourceEpisodeLabel,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get guid => $composableBuilder(
+    column: $table.guid,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$DecksTableOrderingComposer get deckId {
+    final $$DecksTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.deckId,
+      referencedTable: $db.decks,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$DecksTableOrderingComposer(
+            $db: $db,
+            $table: $db.decks,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$LibraryShowsTableOrderingComposer get sourceShowId {
+    final $$LibraryShowsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.sourceShowId,
+      referencedTable: $db.libraryShows,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$LibraryShowsTableOrderingComposer(
+            $db: $db,
+            $table: $db.libraryShows,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$LibraryEpisodesTableOrderingComposer get sourceEpisodeId {
+    final $$LibraryEpisodesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.sourceEpisodeId,
+      referencedTable: $db.libraryEpisodes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$LibraryEpisodesTableOrderingComposer(
+            $db: $db,
+            $table: $db.libraryEpisodes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$NotesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $NotesTable> {
+  $$NotesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get expression => $composableBuilder(
+    column: $table.expression,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get reading =>
+      $composableBuilder(column: $table.reading, builder: (column) => column);
+
+  GeneratedColumn<String> get sentence =>
+      $composableBuilder(column: $table.sentence, builder: (column) => column);
+
+  GeneratedColumn<String> get sentenceFuriganaJson => $composableBuilder(
+    column: $table.sentenceFuriganaJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get translation => $composableBuilder(
+    column: $table.translation,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get definitionJson => $composableBuilder(
+    column: $table.definitionJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+
+  GeneratedColumn<String> get cardConfigJson => $composableBuilder(
+    column: $table.cardConfigJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get sourceTimestampMs => $composableBuilder(
+    column: $table.sourceTimestampMs,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get sourceTitle => $composableBuilder(
+    column: $table.sourceTitle,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get sourceEpisodeLabel => $composableBuilder(
+    column: $table.sourceEpisodeLabel,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get guid =>
+      $composableBuilder(column: $table.guid, builder: (column) => column);
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<int> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  $$DecksTableAnnotationComposer get deckId {
+    final $$DecksTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.deckId,
+      referencedTable: $db.decks,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$DecksTableAnnotationComposer(
+            $db: $db,
+            $table: $db.decks,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$LibraryShowsTableAnnotationComposer get sourceShowId {
+    final $$LibraryShowsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.sourceShowId,
+      referencedTable: $db.libraryShows,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$LibraryShowsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.libraryShows,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$LibraryEpisodesTableAnnotationComposer get sourceEpisodeId {
+    final $$LibraryEpisodesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.sourceEpisodeId,
+      referencedTable: $db.libraryEpisodes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$LibraryEpisodesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.libraryEpisodes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<T> noteTagsRefs<T extends Object>(
+    Expression<T> Function($$NoteTagsTableAnnotationComposer a) f,
+  ) {
+    final $$NoteTagsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.noteTags,
+      getReferencedColumn: (t) => t.noteId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NoteTagsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.noteTags,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> cardsRefs<T extends Object>(
+    Expression<T> Function($$CardsTableAnnotationComposer a) f,
+  ) {
+    final $$CardsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.cards,
+      getReferencedColumn: (t) => t.noteId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CardsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.cards,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> noteMediaRefs<T extends Object>(
+    Expression<T> Function($$NoteMediaTableAnnotationComposer a) f,
+  ) {
+    final $$NoteMediaTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.noteMedia,
+      getReferencedColumn: (t) => t.noteId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NoteMediaTableAnnotationComposer(
+            $db: $db,
+            $table: $db.noteMedia,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> mediaJobsRefs<T extends Object>(
+    Expression<T> Function($$MediaJobsTableAnnotationComposer a) f,
+  ) {
+    final $$MediaJobsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.mediaJobs,
+      getReferencedColumn: (t) => t.noteId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MediaJobsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.mediaJobs,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$NotesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $NotesTable,
+          NoteRow,
+          $$NotesTableFilterComposer,
+          $$NotesTableOrderingComposer,
+          $$NotesTableAnnotationComposer,
+          $$NotesTableCreateCompanionBuilder,
+          $$NotesTableUpdateCompanionBuilder,
+          (NoteRow, $$NotesTableReferences),
+          NoteRow,
+          PrefetchHooks Function({
+            bool deckId,
+            bool sourceShowId,
+            bool sourceEpisodeId,
+            bool noteTagsRefs,
+            bool cardsRefs,
+            bool noteMediaRefs,
+            bool mediaJobsRefs,
+          })
+        > {
+  $$NotesTableTableManager(_$AppDatabase db, $NotesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$NotesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$NotesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$NotesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> deckId = const Value.absent(),
+                Value<String> expression = const Value.absent(),
+                Value<String?> reading = const Value.absent(),
+                Value<String> sentence = const Value.absent(),
+                Value<String?> sentenceFuriganaJson = const Value.absent(),
+                Value<String?> translation = const Value.absent(),
+                Value<String?> definitionJson = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
+                Value<String> cardConfigJson = const Value.absent(),
+                Value<String?> sourceShowId = const Value.absent(),
+                Value<String?> sourceEpisodeId = const Value.absent(),
+                Value<int?> sourceTimestampMs = const Value.absent(),
+                Value<String?> sourceTitle = const Value.absent(),
+                Value<String?> sourceEpisodeLabel = const Value.absent(),
+                Value<String> guid = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => NotesCompanion(
+                id: id,
+                deckId: deckId,
+                expression: expression,
+                reading: reading,
+                sentence: sentence,
+                sentenceFuriganaJson: sentenceFuriganaJson,
+                translation: translation,
+                definitionJson: definitionJson,
+                notes: notes,
+                cardConfigJson: cardConfigJson,
+                sourceShowId: sourceShowId,
+                sourceEpisodeId: sourceEpisodeId,
+                sourceTimestampMs: sourceTimestampMs,
+                sourceTitle: sourceTitle,
+                sourceEpisodeLabel: sourceEpisodeLabel,
+                guid: guid,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String deckId,
+                required String expression,
+                Value<String?> reading = const Value.absent(),
+                required String sentence,
+                Value<String?> sentenceFuriganaJson = const Value.absent(),
+                Value<String?> translation = const Value.absent(),
+                Value<String?> definitionJson = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
+                Value<String> cardConfigJson = const Value.absent(),
+                Value<String?> sourceShowId = const Value.absent(),
+                Value<String?> sourceEpisodeId = const Value.absent(),
+                Value<int?> sourceTimestampMs = const Value.absent(),
+                Value<String?> sourceTitle = const Value.absent(),
+                Value<String?> sourceEpisodeLabel = const Value.absent(),
+                required String guid,
+                required int createdAt,
+                required int updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => NotesCompanion.insert(
+                id: id,
+                deckId: deckId,
+                expression: expression,
+                reading: reading,
+                sentence: sentence,
+                sentenceFuriganaJson: sentenceFuriganaJson,
+                translation: translation,
+                definitionJson: definitionJson,
+                notes: notes,
+                cardConfigJson: cardConfigJson,
+                sourceShowId: sourceShowId,
+                sourceEpisodeId: sourceEpisodeId,
+                sourceTimestampMs: sourceTimestampMs,
+                sourceTitle: sourceTitle,
+                sourceEpisodeLabel: sourceEpisodeLabel,
+                guid: guid,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$NotesTable, NoteRow>(table),
+                  $$NotesTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({
+                deckId = false,
+                sourceShowId = false,
+                sourceEpisodeId = false,
+                noteTagsRefs = false,
+                cardsRefs = false,
+                noteMediaRefs = false,
+                mediaJobsRefs = false,
+              }) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (noteTagsRefs) db.noteTags,
+                    if (cardsRefs) db.cards,
+                    if (noteMediaRefs) db.noteMedia,
+                    if (mediaJobsRefs) db.mediaJobs,
+                  ],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (deckId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.deckId,
+                            referencedTable: $$NotesTableReferences
+                                ._deckIdTable(db),
+                            referencedColumn: $$NotesTableReferences
+                                ._deckIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+                        if (sourceShowId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.sourceShowId,
+                            referencedTable: $$NotesTableReferences
+                                ._sourceShowIdTable(db),
+                            referencedColumn: $$NotesTableReferences
+                                ._sourceShowIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+                        if (sourceEpisodeId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.sourceEpisodeId,
+                            referencedTable: $$NotesTableReferences
+                                ._sourceEpisodeIdTable(db),
+                            referencedColumn: $$NotesTableReferences
+                                ._sourceEpisodeIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (noteTagsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          NoteRow,
+                          $NotesTable,
+                          NoteTagRow,
+                          $NoteTagsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$NotesTableReferences
+                              ._noteTagsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$NotesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).noteTagsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'note_id',
+                          typedResults: items,
+                        ),
+                      if (cardsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          NoteRow,
+                          $NotesTable,
+                          CardRow,
+                          $CardsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$NotesTableReferences
+                              ._cardsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$NotesTableReferences(db, table, p0).cardsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'note_id',
+                          typedResults: items,
+                        ),
+                      if (noteMediaRefs)
+                        await $_getPrefetchedDataByColumns<
+                          NoteRow,
+                          $NotesTable,
+                          NoteMediaRow,
+                          $NoteMediaTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$NotesTableReferences
+                              ._noteMediaRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$NotesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).noteMediaRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'note_id',
+                          typedResults: items,
+                        ),
+                      if (mediaJobsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          NoteRow,
+                          $NotesTable,
+                          MediaJobRow,
+                          $MediaJobsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$NotesTableReferences
+                              ._mediaJobsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$NotesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).mediaJobsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'note_id',
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$NotesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $NotesTable,
+      NoteRow,
+      $$NotesTableFilterComposer,
+      $$NotesTableOrderingComposer,
+      $$NotesTableAnnotationComposer,
+      $$NotesTableCreateCompanionBuilder,
+      $$NotesTableUpdateCompanionBuilder,
+      (NoteRow, $$NotesTableReferences),
+      NoteRow,
+      PrefetchHooks Function({
+        bool deckId,
+        bool sourceShowId,
+        bool sourceEpisodeId,
+        bool noteTagsRefs,
+        bool cardsRefs,
+        bool noteMediaRefs,
+        bool mediaJobsRefs,
+      })
+    >;
+typedef $$NoteTagsTableCreateCompanionBuilder = NoteTagsCompanion Function({
+  required String noteId,
+  required String tagId,
+  Value<int> rowid,
+});
+typedef $$NoteTagsTableUpdateCompanionBuilder = NoteTagsCompanion Function({
+  Value<String> noteId,
+  Value<String> tagId,
+  Value<int> rowid,
+});
+
+final class $$NoteTagsTableReferences
+    extends BaseReferences<_$AppDatabase, $NoteTagsTable, NoteTagRow> {
+  $$NoteTagsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $NotesTable _noteIdTable(_$AppDatabase db) =>
+      db.notes.createAlias('note_tags__note_id__notes__id');
+
+  $$NotesTableProcessedTableManager get noteId {
+    final $_column = $_itemColumn<String>('note_id')!;
+
+    final manager = $$NotesTableTableManager(
+      $_db,
+      $_db.notes,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_noteIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $TagsTable _tagIdTable(_$AppDatabase db) =>
+      db.tags.createAlias('note_tags__tag_id__tags__id');
+
+  $$TagsTableProcessedTableManager get tagId {
+    final $_column = $_itemColumn<String>('tag_id')!;
+
+    final manager = $$TagsTableTableManager(
+      $_db,
+      $_db.tags,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_tagIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$NoteTagsTableFilterComposer
+    extends Composer<_$AppDatabase, $NoteTagsTable> {
+  $$NoteTagsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  $$NotesTableFilterComposer get noteId {
+    final $$NotesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.noteId,
+      referencedTable: $db.notes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NotesTableFilterComposer(
+            $db: $db,
+            $table: $db.notes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$TagsTableFilterComposer get tagId {
+    final $$TagsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.tagId,
+      referencedTable: $db.tags,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$TagsTableFilterComposer(
+            $db: $db,
+            $table: $db.tags,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$NoteTagsTableOrderingComposer
+    extends Composer<_$AppDatabase, $NoteTagsTable> {
+  $$NoteTagsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  $$NotesTableOrderingComposer get noteId {
+    final $$NotesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.noteId,
+      referencedTable: $db.notes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NotesTableOrderingComposer(
+            $db: $db,
+            $table: $db.notes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$TagsTableOrderingComposer get tagId {
+    final $$TagsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.tagId,
+      referencedTable: $db.tags,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$TagsTableOrderingComposer(
+            $db: $db,
+            $table: $db.tags,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$NoteTagsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $NoteTagsTable> {
+  $$NoteTagsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  $$NotesTableAnnotationComposer get noteId {
+    final $$NotesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.noteId,
+      referencedTable: $db.notes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NotesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.notes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$TagsTableAnnotationComposer get tagId {
+    final $$TagsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.tagId,
+      referencedTable: $db.tags,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$TagsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.tags,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$NoteTagsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $NoteTagsTable,
+          NoteTagRow,
+          $$NoteTagsTableFilterComposer,
+          $$NoteTagsTableOrderingComposer,
+          $$NoteTagsTableAnnotationComposer,
+          $$NoteTagsTableCreateCompanionBuilder,
+          $$NoteTagsTableUpdateCompanionBuilder,
+          (NoteTagRow, $$NoteTagsTableReferences),
+          NoteTagRow,
+          PrefetchHooks Function({bool noteId, bool tagId})
+        > {
+  $$NoteTagsTableTableManager(_$AppDatabase db, $NoteTagsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$NoteTagsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$NoteTagsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$NoteTagsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> noteId = const Value.absent(),
+            Value<String> tagId = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) => NoteTagsCompanion(noteId: noteId, tagId: tagId, rowid: rowid),
+          createCompanionCallback:
+              ({
+                required String noteId,
+                required String tagId,
+                Value<int> rowid = const Value.absent(),
+              }) => NoteTagsCompanion.insert(
+                noteId: noteId,
+                tagId: tagId,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$NoteTagsTable, NoteTagRow>(table),
+                  $$NoteTagsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({noteId = false, tagId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (noteId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.noteId,
+                        referencedTable: $$NoteTagsTableReferences._noteIdTable(
+                          db,
+                        ),
+                        referencedColumn: $$NoteTagsTableReferences
+                            ._noteIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+                    if (tagId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.tagId,
+                        referencedTable: $$NoteTagsTableReferences._tagIdTable(
+                          db,
+                        ),
+                        referencedColumn: $$NoteTagsTableReferences
+                            ._tagIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$NoteTagsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $NoteTagsTable,
+      NoteTagRow,
+      $$NoteTagsTableFilterComposer,
+      $$NoteTagsTableOrderingComposer,
+      $$NoteTagsTableAnnotationComposer,
+      $$NoteTagsTableCreateCompanionBuilder,
+      $$NoteTagsTableUpdateCompanionBuilder,
+      (NoteTagRow, $$NoteTagsTableReferences),
+      NoteTagRow,
+      PrefetchHooks Function({bool noteId, bool tagId})
+    >;
+typedef $$CardsTableCreateCompanionBuilder = CardsCompanion Function({
+  required String id,
+  required String noteId,
+  required String cardType,
+  Value<String> state,
+  Value<int?> dueAt,
+  Value<double?> stability,
+  Value<double?> difficulty,
+  Value<int> elapsedDays,
+  Value<int> scheduledDays,
+  Value<int> stepIndex,
+  Value<int> reps,
+  Value<int> lapses,
+  Value<int?> lastReviewAt,
+  Value<bool> suspended,
+  Value<int?> buriedUntil,
+  required int createdAt,
+  required int updatedAt,
+  Value<int> rowid,
+});
+typedef $$CardsTableUpdateCompanionBuilder = CardsCompanion Function({
+  Value<String> id,
+  Value<String> noteId,
+  Value<String> cardType,
+  Value<String> state,
+  Value<int?> dueAt,
+  Value<double?> stability,
+  Value<double?> difficulty,
+  Value<int> elapsedDays,
+  Value<int> scheduledDays,
+  Value<int> stepIndex,
+  Value<int> reps,
+  Value<int> lapses,
+  Value<int?> lastReviewAt,
+  Value<bool> suspended,
+  Value<int?> buriedUntil,
+  Value<int> createdAt,
+  Value<int> updatedAt,
+  Value<int> rowid,
+});
+
+final class $$CardsTableReferences
+    extends BaseReferences<_$AppDatabase, $CardsTable, CardRow> {
+  $$CardsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $NotesTable _noteIdTable(_$AppDatabase db) =>
+      db.notes.createAlias('cards__note_id__notes__id');
+
+  $$NotesTableProcessedTableManager get noteId {
+    final $_column = $_itemColumn<String>('note_id')!;
+
+    final manager = $$NotesTableTableManager(
+      $_db,
+      $_db.notes,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_noteIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static MultiTypedResultKey<$ReviewsTable, List<ReviewRow>> _reviewsRefsTable(
+    _$AppDatabase db,
+  ) => MultiTypedResultKey.fromTable(
+    db.reviews,
+    aliasName: 'cards__id__reviews__card_id',
+  );
+
+  $$ReviewsTableProcessedTableManager get reviewsRefs {
+    final manager = $$ReviewsTableTableManager(
+      $_db,
+      $_db.reviews,
+    ).filter((f) => f.cardId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_reviewsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$CardsTableFilterComposer extends Composer<_$AppDatabase, $CardsTable> {
+  $$CardsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get cardType => $composableBuilder(
+    column: $table.cardType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get state => $composableBuilder(
+    column: $table.state,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get dueAt => $composableBuilder(
+    column: $table.dueAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get stability => $composableBuilder(
+    column: $table.stability,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get difficulty => $composableBuilder(
+    column: $table.difficulty,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get elapsedDays => $composableBuilder(
+    column: $table.elapsedDays,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get scheduledDays => $composableBuilder(
+    column: $table.scheduledDays,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get stepIndex => $composableBuilder(
+    column: $table.stepIndex,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get reps => $composableBuilder(
+    column: $table.reps,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get lapses => $composableBuilder(
+    column: $table.lapses,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get lastReviewAt => $composableBuilder(
+    column: $table.lastReviewAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get suspended => $composableBuilder(
+    column: $table.suspended,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get buriedUntil => $composableBuilder(
+    column: $table.buriedUntil,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$NotesTableFilterComposer get noteId {
+    final $$NotesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.noteId,
+      referencedTable: $db.notes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NotesTableFilterComposer(
+            $db: $db,
+            $table: $db.notes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<bool> reviewsRefs(
+    Expression<bool> Function($$ReviewsTableFilterComposer f) f,
+  ) {
+    final $$ReviewsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.reviews,
+      getReferencedColumn: (t) => t.cardId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ReviewsTableFilterComposer(
+            $db: $db,
+            $table: $db.reviews,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$CardsTableOrderingComposer
+    extends Composer<_$AppDatabase, $CardsTable> {
+  $$CardsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get cardType => $composableBuilder(
+    column: $table.cardType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get state => $composableBuilder(
+    column: $table.state,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get dueAt => $composableBuilder(
+    column: $table.dueAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get stability => $composableBuilder(
+    column: $table.stability,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get difficulty => $composableBuilder(
+    column: $table.difficulty,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get elapsedDays => $composableBuilder(
+    column: $table.elapsedDays,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get scheduledDays => $composableBuilder(
+    column: $table.scheduledDays,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get stepIndex => $composableBuilder(
+    column: $table.stepIndex,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get reps => $composableBuilder(
+    column: $table.reps,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get lapses => $composableBuilder(
+    column: $table.lapses,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get lastReviewAt => $composableBuilder(
+    column: $table.lastReviewAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get suspended => $composableBuilder(
+    column: $table.suspended,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get buriedUntil => $composableBuilder(
+    column: $table.buriedUntil,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$NotesTableOrderingComposer get noteId {
+    final $$NotesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.noteId,
+      referencedTable: $db.notes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NotesTableOrderingComposer(
+            $db: $db,
+            $table: $db.notes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$CardsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $CardsTable> {
+  $$CardsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get cardType =>
+      $composableBuilder(column: $table.cardType, builder: (column) => column);
+
+  GeneratedColumn<String> get state =>
+      $composableBuilder(column: $table.state, builder: (column) => column);
+
+  GeneratedColumn<int> get dueAt =>
+      $composableBuilder(column: $table.dueAt, builder: (column) => column);
+
+  GeneratedColumn<double> get stability =>
+      $composableBuilder(column: $table.stability, builder: (column) => column);
+
+  GeneratedColumn<double> get difficulty => $composableBuilder(
+    column: $table.difficulty,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get elapsedDays => $composableBuilder(
+    column: $table.elapsedDays,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get scheduledDays => $composableBuilder(
+    column: $table.scheduledDays,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get stepIndex =>
+      $composableBuilder(column: $table.stepIndex, builder: (column) => column);
+
+  GeneratedColumn<int> get reps =>
+      $composableBuilder(column: $table.reps, builder: (column) => column);
+
+  GeneratedColumn<int> get lapses =>
+      $composableBuilder(column: $table.lapses, builder: (column) => column);
+
+  GeneratedColumn<int> get lastReviewAt => $composableBuilder(
+    column: $table.lastReviewAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get suspended =>
+      $composableBuilder(column: $table.suspended, builder: (column) => column);
+
+  GeneratedColumn<int> get buriedUntil => $composableBuilder(
+    column: $table.buriedUntil,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<int> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  $$NotesTableAnnotationComposer get noteId {
+    final $$NotesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.noteId,
+      referencedTable: $db.notes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NotesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.notes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<T> reviewsRefs<T extends Object>(
+    Expression<T> Function($$ReviewsTableAnnotationComposer a) f,
+  ) {
+    final $$ReviewsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.reviews,
+      getReferencedColumn: (t) => t.cardId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ReviewsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.reviews,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$CardsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $CardsTable,
+          CardRow,
+          $$CardsTableFilterComposer,
+          $$CardsTableOrderingComposer,
+          $$CardsTableAnnotationComposer,
+          $$CardsTableCreateCompanionBuilder,
+          $$CardsTableUpdateCompanionBuilder,
+          (CardRow, $$CardsTableReferences),
+          CardRow,
+          PrefetchHooks Function({bool noteId, bool reviewsRefs})
+        > {
+  $$CardsTableTableManager(_$AppDatabase db, $CardsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CardsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CardsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CardsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> noteId = const Value.absent(),
+                Value<String> cardType = const Value.absent(),
+                Value<String> state = const Value.absent(),
+                Value<int?> dueAt = const Value.absent(),
+                Value<double?> stability = const Value.absent(),
+                Value<double?> difficulty = const Value.absent(),
+                Value<int> elapsedDays = const Value.absent(),
+                Value<int> scheduledDays = const Value.absent(),
+                Value<int> stepIndex = const Value.absent(),
+                Value<int> reps = const Value.absent(),
+                Value<int> lapses = const Value.absent(),
+                Value<int?> lastReviewAt = const Value.absent(),
+                Value<bool> suspended = const Value.absent(),
+                Value<int?> buriedUntil = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CardsCompanion(
+                id: id,
+                noteId: noteId,
+                cardType: cardType,
+                state: state,
+                dueAt: dueAt,
+                stability: stability,
+                difficulty: difficulty,
+                elapsedDays: elapsedDays,
+                scheduledDays: scheduledDays,
+                stepIndex: stepIndex,
+                reps: reps,
+                lapses: lapses,
+                lastReviewAt: lastReviewAt,
+                suspended: suspended,
+                buriedUntil: buriedUntil,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String noteId,
+                required String cardType,
+                Value<String> state = const Value.absent(),
+                Value<int?> dueAt = const Value.absent(),
+                Value<double?> stability = const Value.absent(),
+                Value<double?> difficulty = const Value.absent(),
+                Value<int> elapsedDays = const Value.absent(),
+                Value<int> scheduledDays = const Value.absent(),
+                Value<int> stepIndex = const Value.absent(),
+                Value<int> reps = const Value.absent(),
+                Value<int> lapses = const Value.absent(),
+                Value<int?> lastReviewAt = const Value.absent(),
+                Value<bool> suspended = const Value.absent(),
+                Value<int?> buriedUntil = const Value.absent(),
+                required int createdAt,
+                required int updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => CardsCompanion.insert(
+                id: id,
+                noteId: noteId,
+                cardType: cardType,
+                state: state,
+                dueAt: dueAt,
+                stability: stability,
+                difficulty: difficulty,
+                elapsedDays: elapsedDays,
+                scheduledDays: scheduledDays,
+                stepIndex: stepIndex,
+                reps: reps,
+                lapses: lapses,
+                lastReviewAt: lastReviewAt,
+                suspended: suspended,
+                buriedUntil: buriedUntil,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$CardsTable, CardRow>(table),
+                  $$CardsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({noteId = false, reviewsRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [if (reviewsRefs) db.reviews],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (noteId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.noteId,
+                        referencedTable: $$CardsTableReferences._noteIdTable(
+                          db,
+                        ),
+                        referencedColumn: $$CardsTableReferences
+                            ._noteIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (reviewsRefs)
+                    await $_getPrefetchedDataByColumns<
+                      CardRow,
+                      $CardsTable,
+                      ReviewRow,
+                      $ReviewsTable
+                    >(
+                      currentTable: table,
+                      referencedTable: $$CardsTableReferences._reviewsRefsTable(
+                        db,
+                      ),
+                      managerFromTypedResult: (p0) =>
+                          $$CardsTableReferences(db, table, p0).reviewsRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'card_id',
+                      typedResults: items,
+                    ),
+                ];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$CardsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $CardsTable,
+      CardRow,
+      $$CardsTableFilterComposer,
+      $$CardsTableOrderingComposer,
+      $$CardsTableAnnotationComposer,
+      $$CardsTableCreateCompanionBuilder,
+      $$CardsTableUpdateCompanionBuilder,
+      (CardRow, $$CardsTableReferences),
+      CardRow,
+      PrefetchHooks Function({bool noteId, bool reviewsRefs})
+    >;
+typedef $$ReviewsTableCreateCompanionBuilder = ReviewsCompanion Function({
+  required String id,
+  required String cardId,
+  required int rating,
+  required String stateBefore,
+  required String stateAfter,
+  Value<int?> dueBefore,
+  required int dueAfter,
+  required int reviewedAt,
+  Value<int?> durationMs,
+  Value<int> scheduledDays,
+  Value<int> elapsedDays,
+  Value<double?> stability,
+  Value<double?> difficulty,
+  Value<String?> fsrsJson,
+  Value<int> rowid,
+});
+typedef $$ReviewsTableUpdateCompanionBuilder = ReviewsCompanion Function({
+  Value<String> id,
+  Value<String> cardId,
+  Value<int> rating,
+  Value<String> stateBefore,
+  Value<String> stateAfter,
+  Value<int?> dueBefore,
+  Value<int> dueAfter,
+  Value<int> reviewedAt,
+  Value<int?> durationMs,
+  Value<int> scheduledDays,
+  Value<int> elapsedDays,
+  Value<double?> stability,
+  Value<double?> difficulty,
+  Value<String?> fsrsJson,
+  Value<int> rowid,
+});
+
+final class $$ReviewsTableReferences
+    extends BaseReferences<_$AppDatabase, $ReviewsTable, ReviewRow> {
+  $$ReviewsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $CardsTable _cardIdTable(_$AppDatabase db) =>
+      db.cards.createAlias('reviews__card_id__cards__id');
+
+  $$CardsTableProcessedTableManager get cardId {
+    final $_column = $_itemColumn<String>('card_id')!;
+
+    final manager = $$CardsTableTableManager(
+      $_db,
+      $_db.cards,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_cardIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$ReviewsTableFilterComposer
+    extends Composer<_$AppDatabase, $ReviewsTable> {
+  $$ReviewsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get rating => $composableBuilder(
+    column: $table.rating,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get stateBefore => $composableBuilder(
+    column: $table.stateBefore,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get stateAfter => $composableBuilder(
+    column: $table.stateAfter,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get dueBefore => $composableBuilder(
+    column: $table.dueBefore,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get dueAfter => $composableBuilder(
+    column: $table.dueAfter,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get reviewedAt => $composableBuilder(
+    column: $table.reviewedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get durationMs => $composableBuilder(
+    column: $table.durationMs,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get scheduledDays => $composableBuilder(
+    column: $table.scheduledDays,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get elapsedDays => $composableBuilder(
+    column: $table.elapsedDays,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get stability => $composableBuilder(
+    column: $table.stability,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get difficulty => $composableBuilder(
+    column: $table.difficulty,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get fsrsJson => $composableBuilder(
+    column: $table.fsrsJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$CardsTableFilterComposer get cardId {
+    final $$CardsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.cardId,
+      referencedTable: $db.cards,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CardsTableFilterComposer(
+            $db: $db,
+            $table: $db.cards,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ReviewsTableOrderingComposer
+    extends Composer<_$AppDatabase, $ReviewsTable> {
+  $$ReviewsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get rating => $composableBuilder(
+    column: $table.rating,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get stateBefore => $composableBuilder(
+    column: $table.stateBefore,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get stateAfter => $composableBuilder(
+    column: $table.stateAfter,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get dueBefore => $composableBuilder(
+    column: $table.dueBefore,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get dueAfter => $composableBuilder(
+    column: $table.dueAfter,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get reviewedAt => $composableBuilder(
+    column: $table.reviewedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get durationMs => $composableBuilder(
+    column: $table.durationMs,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get scheduledDays => $composableBuilder(
+    column: $table.scheduledDays,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get elapsedDays => $composableBuilder(
+    column: $table.elapsedDays,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get stability => $composableBuilder(
+    column: $table.stability,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get difficulty => $composableBuilder(
+    column: $table.difficulty,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get fsrsJson => $composableBuilder(
+    column: $table.fsrsJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$CardsTableOrderingComposer get cardId {
+    final $$CardsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.cardId,
+      referencedTable: $db.cards,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CardsTableOrderingComposer(
+            $db: $db,
+            $table: $db.cards,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ReviewsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ReviewsTable> {
+  $$ReviewsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get rating =>
+      $composableBuilder(column: $table.rating, builder: (column) => column);
+
+  GeneratedColumn<String> get stateBefore => $composableBuilder(
+    column: $table.stateBefore,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get stateAfter => $composableBuilder(
+    column: $table.stateAfter,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get dueBefore =>
+      $composableBuilder(column: $table.dueBefore, builder: (column) => column);
+
+  GeneratedColumn<int> get dueAfter =>
+      $composableBuilder(column: $table.dueAfter, builder: (column) => column);
+
+  GeneratedColumn<int> get reviewedAt => $composableBuilder(
+    column: $table.reviewedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get durationMs => $composableBuilder(
+    column: $table.durationMs,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get scheduledDays => $composableBuilder(
+    column: $table.scheduledDays,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get elapsedDays => $composableBuilder(
+    column: $table.elapsedDays,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get stability =>
+      $composableBuilder(column: $table.stability, builder: (column) => column);
+
+  GeneratedColumn<double> get difficulty => $composableBuilder(
+    column: $table.difficulty,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get fsrsJson =>
+      $composableBuilder(column: $table.fsrsJson, builder: (column) => column);
+
+  $$CardsTableAnnotationComposer get cardId {
+    final $$CardsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.cardId,
+      referencedTable: $db.cards,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CardsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.cards,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ReviewsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ReviewsTable,
+          ReviewRow,
+          $$ReviewsTableFilterComposer,
+          $$ReviewsTableOrderingComposer,
+          $$ReviewsTableAnnotationComposer,
+          $$ReviewsTableCreateCompanionBuilder,
+          $$ReviewsTableUpdateCompanionBuilder,
+          (ReviewRow, $$ReviewsTableReferences),
+          ReviewRow,
+          PrefetchHooks Function({bool cardId})
+        > {
+  $$ReviewsTableTableManager(_$AppDatabase db, $ReviewsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ReviewsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ReviewsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ReviewsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> cardId = const Value.absent(),
+                Value<int> rating = const Value.absent(),
+                Value<String> stateBefore = const Value.absent(),
+                Value<String> stateAfter = const Value.absent(),
+                Value<int?> dueBefore = const Value.absent(),
+                Value<int> dueAfter = const Value.absent(),
+                Value<int> reviewedAt = const Value.absent(),
+                Value<int?> durationMs = const Value.absent(),
+                Value<int> scheduledDays = const Value.absent(),
+                Value<int> elapsedDays = const Value.absent(),
+                Value<double?> stability = const Value.absent(),
+                Value<double?> difficulty = const Value.absent(),
+                Value<String?> fsrsJson = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ReviewsCompanion(
+                id: id,
+                cardId: cardId,
+                rating: rating,
+                stateBefore: stateBefore,
+                stateAfter: stateAfter,
+                dueBefore: dueBefore,
+                dueAfter: dueAfter,
+                reviewedAt: reviewedAt,
+                durationMs: durationMs,
+                scheduledDays: scheduledDays,
+                elapsedDays: elapsedDays,
+                stability: stability,
+                difficulty: difficulty,
+                fsrsJson: fsrsJson,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String cardId,
+                required int rating,
+                required String stateBefore,
+                required String stateAfter,
+                Value<int?> dueBefore = const Value.absent(),
+                required int dueAfter,
+                required int reviewedAt,
+                Value<int?> durationMs = const Value.absent(),
+                Value<int> scheduledDays = const Value.absent(),
+                Value<int> elapsedDays = const Value.absent(),
+                Value<double?> stability = const Value.absent(),
+                Value<double?> difficulty = const Value.absent(),
+                Value<String?> fsrsJson = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ReviewsCompanion.insert(
+                id: id,
+                cardId: cardId,
+                rating: rating,
+                stateBefore: stateBefore,
+                stateAfter: stateAfter,
+                dueBefore: dueBefore,
+                dueAfter: dueAfter,
+                reviewedAt: reviewedAt,
+                durationMs: durationMs,
+                scheduledDays: scheduledDays,
+                elapsedDays: elapsedDays,
+                stability: stability,
+                difficulty: difficulty,
+                fsrsJson: fsrsJson,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ReviewsTable, ReviewRow>(table),
+                  $$ReviewsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({cardId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (cardId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.cardId,
+                        referencedTable: $$ReviewsTableReferences._cardIdTable(
+                          db,
+                        ),
+                        referencedColumn: $$ReviewsTableReferences
+                            ._cardIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$ReviewsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ReviewsTable,
+      ReviewRow,
+      $$ReviewsTableFilterComposer,
+      $$ReviewsTableOrderingComposer,
+      $$ReviewsTableAnnotationComposer,
+      $$ReviewsTableCreateCompanionBuilder,
+      $$ReviewsTableUpdateCompanionBuilder,
+      (ReviewRow, $$ReviewsTableReferences),
+      ReviewRow,
+      PrefetchHooks Function({bool cardId})
+    >;
+typedef $$MediaAssetsTableCreateCompanionBuilder =
+    MediaAssetsCompanion Function({
+      required String id,
+      required String sha256,
+      required String kind,
+      required String mime,
+      required String relativePath,
+      required int bytes,
+      Value<int?> width,
+      Value<int?> height,
+      Value<int?> durationMs,
+      Value<int> refCount,
+      required int createdAt,
+      Value<int> rowid,
+    });
+typedef $$MediaAssetsTableUpdateCompanionBuilder =
+    MediaAssetsCompanion Function({
+      Value<String> id,
+      Value<String> sha256,
+      Value<String> kind,
+      Value<String> mime,
+      Value<String> relativePath,
+      Value<int> bytes,
+      Value<int?> width,
+      Value<int?> height,
+      Value<int?> durationMs,
+      Value<int> refCount,
+      Value<int> createdAt,
+      Value<int> rowid,
+    });
+
+final class $$MediaAssetsTableReferences
+    extends BaseReferences<_$AppDatabase, $MediaAssetsTable, MediaAssetRow> {
+  $$MediaAssetsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static MultiTypedResultKey<$NoteMediaTable, List<NoteMediaRow>>
+  _noteMediaRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.noteMedia,
+    aliasName: 'media_assets__id__note_media__media_id',
+  );
+
+  $$NoteMediaTableProcessedTableManager get noteMediaRefs {
+    final manager = $$NoteMediaTableTableManager(
+      $_db,
+      $_db.noteMedia,
+    ).filter((f) => f.mediaId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_noteMediaRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$MediaAssetsTableFilterComposer
+    extends Composer<_$AppDatabase, $MediaAssetsTable> {
+  $$MediaAssetsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sha256 => $composableBuilder(
+    column: $table.sha256,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get mime => $composableBuilder(
+    column: $table.mime,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get relativePath => $composableBuilder(
+    column: $table.relativePath,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get bytes => $composableBuilder(
+    column: $table.bytes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get width => $composableBuilder(
+    column: $table.width,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get height => $composableBuilder(
+    column: $table.height,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get durationMs => $composableBuilder(
+    column: $table.durationMs,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get refCount => $composableBuilder(
+    column: $table.refCount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  Expression<bool> noteMediaRefs(
+    Expression<bool> Function($$NoteMediaTableFilterComposer f) f,
+  ) {
+    final $$NoteMediaTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.noteMedia,
+      getReferencedColumn: (t) => t.mediaId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NoteMediaTableFilterComposer(
+            $db: $db,
+            $table: $db.noteMedia,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$MediaAssetsTableOrderingComposer
+    extends Composer<_$AppDatabase, $MediaAssetsTable> {
+  $$MediaAssetsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sha256 => $composableBuilder(
+    column: $table.sha256,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get mime => $composableBuilder(
+    column: $table.mime,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get relativePath => $composableBuilder(
+    column: $table.relativePath,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get bytes => $composableBuilder(
+    column: $table.bytes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get width => $composableBuilder(
+    column: $table.width,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get height => $composableBuilder(
+    column: $table.height,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get durationMs => $composableBuilder(
+    column: $table.durationMs,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get refCount => $composableBuilder(
+    column: $table.refCount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$MediaAssetsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $MediaAssetsTable> {
+  $$MediaAssetsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get sha256 =>
+      $composableBuilder(column: $table.sha256, builder: (column) => column);
+
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<String> get mime =>
+      $composableBuilder(column: $table.mime, builder: (column) => column);
+
+  GeneratedColumn<String> get relativePath => $composableBuilder(
+    column: $table.relativePath,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get bytes =>
+      $composableBuilder(column: $table.bytes, builder: (column) => column);
+
+  GeneratedColumn<int> get width =>
+      $composableBuilder(column: $table.width, builder: (column) => column);
+
+  GeneratedColumn<int> get height =>
+      $composableBuilder(column: $table.height, builder: (column) => column);
+
+  GeneratedColumn<int> get durationMs => $composableBuilder(
+    column: $table.durationMs,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get refCount =>
+      $composableBuilder(column: $table.refCount, builder: (column) => column);
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  Expression<T> noteMediaRefs<T extends Object>(
+    Expression<T> Function($$NoteMediaTableAnnotationComposer a) f,
+  ) {
+    final $$NoteMediaTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.noteMedia,
+      getReferencedColumn: (t) => t.mediaId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NoteMediaTableAnnotationComposer(
+            $db: $db,
+            $table: $db.noteMedia,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$MediaAssetsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $MediaAssetsTable,
+          MediaAssetRow,
+          $$MediaAssetsTableFilterComposer,
+          $$MediaAssetsTableOrderingComposer,
+          $$MediaAssetsTableAnnotationComposer,
+          $$MediaAssetsTableCreateCompanionBuilder,
+          $$MediaAssetsTableUpdateCompanionBuilder,
+          (MediaAssetRow, $$MediaAssetsTableReferences),
+          MediaAssetRow,
+          PrefetchHooks Function({bool noteMediaRefs})
+        > {
+  $$MediaAssetsTableTableManager(_$AppDatabase db, $MediaAssetsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$MediaAssetsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$MediaAssetsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$MediaAssetsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> sha256 = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<String> mime = const Value.absent(),
+                Value<String> relativePath = const Value.absent(),
+                Value<int> bytes = const Value.absent(),
+                Value<int?> width = const Value.absent(),
+                Value<int?> height = const Value.absent(),
+                Value<int?> durationMs = const Value.absent(),
+                Value<int> refCount = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => MediaAssetsCompanion(
+                id: id,
+                sha256: sha256,
+                kind: kind,
+                mime: mime,
+                relativePath: relativePath,
+                bytes: bytes,
+                width: width,
+                height: height,
+                durationMs: durationMs,
+                refCount: refCount,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String sha256,
+                required String kind,
+                required String mime,
+                required String relativePath,
+                required int bytes,
+                Value<int?> width = const Value.absent(),
+                Value<int?> height = const Value.absent(),
+                Value<int?> durationMs = const Value.absent(),
+                Value<int> refCount = const Value.absent(),
+                required int createdAt,
+                Value<int> rowid = const Value.absent(),
+              }) => MediaAssetsCompanion.insert(
+                id: id,
+                sha256: sha256,
+                kind: kind,
+                mime: mime,
+                relativePath: relativePath,
+                bytes: bytes,
+                width: width,
+                height: height,
+                durationMs: durationMs,
+                refCount: refCount,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$MediaAssetsTable, MediaAssetRow>(table),
+                  $$MediaAssetsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({noteMediaRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [if (noteMediaRefs) db.noteMedia],
+              addJoins: null,
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (noteMediaRefs)
+                    await $_getPrefetchedDataByColumns<
+                      MediaAssetRow,
+                      $MediaAssetsTable,
+                      NoteMediaRow,
+                      $NoteMediaTable
+                    >(
+                      currentTable: table,
+                      referencedTable: $$MediaAssetsTableReferences
+                          ._noteMediaRefsTable(db),
+                      managerFromTypedResult: (p0) =>
+                          $$MediaAssetsTableReferences(
+                            db,
+                            table,
+                            p0,
+                          ).noteMediaRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'media_id',
+                      typedResults: items,
+                    ),
+                ];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$MediaAssetsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $MediaAssetsTable,
+      MediaAssetRow,
+      $$MediaAssetsTableFilterComposer,
+      $$MediaAssetsTableOrderingComposer,
+      $$MediaAssetsTableAnnotationComposer,
+      $$MediaAssetsTableCreateCompanionBuilder,
+      $$MediaAssetsTableUpdateCompanionBuilder,
+      (MediaAssetRow, $$MediaAssetsTableReferences),
+      MediaAssetRow,
+      PrefetchHooks Function({bool noteMediaRefs})
+    >;
+typedef $$NoteMediaTableCreateCompanionBuilder = NoteMediaCompanion Function({
+  required String noteId,
+  required String mediaId,
+  required String role,
+  required int createdAt,
+  Value<int> rowid,
+});
+typedef $$NoteMediaTableUpdateCompanionBuilder = NoteMediaCompanion Function({
+  Value<String> noteId,
+  Value<String> mediaId,
+  Value<String> role,
+  Value<int> createdAt,
+  Value<int> rowid,
+});
+
+final class $$NoteMediaTableReferences
+    extends BaseReferences<_$AppDatabase, $NoteMediaTable, NoteMediaRow> {
+  $$NoteMediaTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $NotesTable _noteIdTable(_$AppDatabase db) =>
+      db.notes.createAlias('note_media__note_id__notes__id');
+
+  $$NotesTableProcessedTableManager get noteId {
+    final $_column = $_itemColumn<String>('note_id')!;
+
+    final manager = $$NotesTableTableManager(
+      $_db,
+      $_db.notes,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_noteIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $MediaAssetsTable _mediaIdTable(_$AppDatabase db) =>
+      db.mediaAssets.createAlias('note_media__media_id__media_assets__id');
+
+  $$MediaAssetsTableProcessedTableManager get mediaId {
+    final $_column = $_itemColumn<String>('media_id')!;
+
+    final manager = $$MediaAssetsTableTableManager(
+      $_db,
+      $_db.mediaAssets,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_mediaIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$NoteMediaTableFilterComposer
+    extends Composer<_$AppDatabase, $NoteMediaTable> {
+  $$NoteMediaTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get role => $composableBuilder(
+    column: $table.role,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$NotesTableFilterComposer get noteId {
+    final $$NotesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.noteId,
+      referencedTable: $db.notes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NotesTableFilterComposer(
+            $db: $db,
+            $table: $db.notes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$MediaAssetsTableFilterComposer get mediaId {
+    final $$MediaAssetsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.mediaId,
+      referencedTable: $db.mediaAssets,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MediaAssetsTableFilterComposer(
+            $db: $db,
+            $table: $db.mediaAssets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$NoteMediaTableOrderingComposer
+    extends Composer<_$AppDatabase, $NoteMediaTable> {
+  $$NoteMediaTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get role => $composableBuilder(
+    column: $table.role,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$NotesTableOrderingComposer get noteId {
+    final $$NotesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.noteId,
+      referencedTable: $db.notes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NotesTableOrderingComposer(
+            $db: $db,
+            $table: $db.notes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$MediaAssetsTableOrderingComposer get mediaId {
+    final $$MediaAssetsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.mediaId,
+      referencedTable: $db.mediaAssets,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MediaAssetsTableOrderingComposer(
+            $db: $db,
+            $table: $db.mediaAssets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$NoteMediaTableAnnotationComposer
+    extends Composer<_$AppDatabase, $NoteMediaTable> {
+  $$NoteMediaTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get role =>
+      $composableBuilder(column: $table.role, builder: (column) => column);
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  $$NotesTableAnnotationComposer get noteId {
+    final $$NotesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.noteId,
+      referencedTable: $db.notes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NotesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.notes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$MediaAssetsTableAnnotationComposer get mediaId {
+    final $$MediaAssetsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.mediaId,
+      referencedTable: $db.mediaAssets,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MediaAssetsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.mediaAssets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$NoteMediaTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $NoteMediaTable,
+          NoteMediaRow,
+          $$NoteMediaTableFilterComposer,
+          $$NoteMediaTableOrderingComposer,
+          $$NoteMediaTableAnnotationComposer,
+          $$NoteMediaTableCreateCompanionBuilder,
+          $$NoteMediaTableUpdateCompanionBuilder,
+          (NoteMediaRow, $$NoteMediaTableReferences),
+          NoteMediaRow,
+          PrefetchHooks Function({bool noteId, bool mediaId})
+        > {
+  $$NoteMediaTableTableManager(_$AppDatabase db, $NoteMediaTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$NoteMediaTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$NoteMediaTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$NoteMediaTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> noteId = const Value.absent(),
+                Value<String> mediaId = const Value.absent(),
+                Value<String> role = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => NoteMediaCompanion(
+                noteId: noteId,
+                mediaId: mediaId,
+                role: role,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String noteId,
+                required String mediaId,
+                required String role,
+                required int createdAt,
+                Value<int> rowid = const Value.absent(),
+              }) => NoteMediaCompanion.insert(
+                noteId: noteId,
+                mediaId: mediaId,
+                role: role,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$NoteMediaTable, NoteMediaRow>(table),
+                  $$NoteMediaTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({noteId = false, mediaId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (noteId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.noteId,
+                        referencedTable: $$NoteMediaTableReferences
+                            ._noteIdTable(db),
+                        referencedColumn: $$NoteMediaTableReferences
+                            ._noteIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+                    if (mediaId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.mediaId,
+                        referencedTable: $$NoteMediaTableReferences
+                            ._mediaIdTable(db),
+                        referencedColumn: $$NoteMediaTableReferences
+                            ._mediaIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$NoteMediaTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $NoteMediaTable,
+      NoteMediaRow,
+      $$NoteMediaTableFilterComposer,
+      $$NoteMediaTableOrderingComposer,
+      $$NoteMediaTableAnnotationComposer,
+      $$NoteMediaTableCreateCompanionBuilder,
+      $$NoteMediaTableUpdateCompanionBuilder,
+      (NoteMediaRow, $$NoteMediaTableReferences),
+      NoteMediaRow,
+      PrefetchHooks Function({bool noteId, bool mediaId})
+    >;
+typedef $$MediaJobsTableCreateCompanionBuilder = MediaJobsCompanion Function({
+  required String id,
+  Value<String?> noteId,
+  required String kind,
+  Value<String> status,
+  Value<double> progress,
+  Value<int> attempts,
+  Value<String?> error,
+  required String payloadJson,
+  required int createdAt,
+  Value<int?> startedAt,
+  Value<int?> finishedAt,
+  Value<int> rowid,
+});
+typedef $$MediaJobsTableUpdateCompanionBuilder = MediaJobsCompanion Function({
+  Value<String> id,
+  Value<String?> noteId,
+  Value<String> kind,
+  Value<String> status,
+  Value<double> progress,
+  Value<int> attempts,
+  Value<String?> error,
+  Value<String> payloadJson,
+  Value<int> createdAt,
+  Value<int?> startedAt,
+  Value<int?> finishedAt,
+  Value<int> rowid,
+});
+
+final class $$MediaJobsTableReferences
+    extends BaseReferences<_$AppDatabase, $MediaJobsTable, MediaJobRow> {
+  $$MediaJobsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $NotesTable _noteIdTable(_$AppDatabase db) =>
+      db.notes.createAlias('media_jobs__note_id__notes__id');
+
+  $$NotesTableProcessedTableManager? get noteId {
+    final $_column = $_itemColumn<String>('note_id');
+    if ($_column == null) return null;
+    final manager = $$NotesTableTableManager(
+      $_db,
+      $_db.notes,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_noteIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$MediaJobsTableFilterComposer
+    extends Composer<_$AppDatabase, $MediaJobsTable> {
+  $$MediaJobsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get progress => $composableBuilder(
+    column: $table.progress,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get attempts => $composableBuilder(
+    column: $table.attempts,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get error => $composableBuilder(
+    column: $table.error,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get payloadJson => $composableBuilder(
+    column: $table.payloadJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get startedAt => $composableBuilder(
+    column: $table.startedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get finishedAt => $composableBuilder(
+    column: $table.finishedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$NotesTableFilterComposer get noteId {
+    final $$NotesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.noteId,
+      referencedTable: $db.notes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NotesTableFilterComposer(
+            $db: $db,
+            $table: $db.notes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$MediaJobsTableOrderingComposer
+    extends Composer<_$AppDatabase, $MediaJobsTable> {
+  $$MediaJobsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get progress => $composableBuilder(
+    column: $table.progress,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get attempts => $composableBuilder(
+    column: $table.attempts,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get error => $composableBuilder(
+    column: $table.error,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get payloadJson => $composableBuilder(
+    column: $table.payloadJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get startedAt => $composableBuilder(
+    column: $table.startedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get finishedAt => $composableBuilder(
+    column: $table.finishedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$NotesTableOrderingComposer get noteId {
+    final $$NotesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.noteId,
+      referencedTable: $db.notes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NotesTableOrderingComposer(
+            $db: $db,
+            $table: $db.notes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$MediaJobsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $MediaJobsTable> {
+  $$MediaJobsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<double> get progress =>
+      $composableBuilder(column: $table.progress, builder: (column) => column);
+
+  GeneratedColumn<int> get attempts =>
+      $composableBuilder(column: $table.attempts, builder: (column) => column);
+
+  GeneratedColumn<String> get error =>
+      $composableBuilder(column: $table.error, builder: (column) => column);
+
+  GeneratedColumn<String> get payloadJson => $composableBuilder(
+    column: $table.payloadJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<int> get startedAt =>
+      $composableBuilder(column: $table.startedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get finishedAt => $composableBuilder(
+    column: $table.finishedAt,
+    builder: (column) => column,
+  );
+
+  $$NotesTableAnnotationComposer get noteId {
+    final $$NotesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.noteId,
+      referencedTable: $db.notes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NotesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.notes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$MediaJobsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $MediaJobsTable,
+          MediaJobRow,
+          $$MediaJobsTableFilterComposer,
+          $$MediaJobsTableOrderingComposer,
+          $$MediaJobsTableAnnotationComposer,
+          $$MediaJobsTableCreateCompanionBuilder,
+          $$MediaJobsTableUpdateCompanionBuilder,
+          (MediaJobRow, $$MediaJobsTableReferences),
+          MediaJobRow,
+          PrefetchHooks Function({bool noteId})
+        > {
+  $$MediaJobsTableTableManager(_$AppDatabase db, $MediaJobsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$MediaJobsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$MediaJobsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$MediaJobsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String?> noteId = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<double> progress = const Value.absent(),
+                Value<int> attempts = const Value.absent(),
+                Value<String?> error = const Value.absent(),
+                Value<String> payloadJson = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int?> startedAt = const Value.absent(),
+                Value<int?> finishedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => MediaJobsCompanion(
+                id: id,
+                noteId: noteId,
+                kind: kind,
+                status: status,
+                progress: progress,
+                attempts: attempts,
+                error: error,
+                payloadJson: payloadJson,
+                createdAt: createdAt,
+                startedAt: startedAt,
+                finishedAt: finishedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                Value<String?> noteId = const Value.absent(),
+                required String kind,
+                Value<String> status = const Value.absent(),
+                Value<double> progress = const Value.absent(),
+                Value<int> attempts = const Value.absent(),
+                Value<String?> error = const Value.absent(),
+                required String payloadJson,
+                required int createdAt,
+                Value<int?> startedAt = const Value.absent(),
+                Value<int?> finishedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => MediaJobsCompanion.insert(
+                id: id,
+                noteId: noteId,
+                kind: kind,
+                status: status,
+                progress: progress,
+                attempts: attempts,
+                error: error,
+                payloadJson: payloadJson,
+                createdAt: createdAt,
+                startedAt: startedAt,
+                finishedAt: finishedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$MediaJobsTable, MediaJobRow>(table),
+                  $$MediaJobsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({noteId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (noteId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.noteId,
+                        referencedTable: $$MediaJobsTableReferences
+                            ._noteIdTable(db),
+                        referencedColumn: $$MediaJobsTableReferences
+                            ._noteIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$MediaJobsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $MediaJobsTable,
+      MediaJobRow,
+      $$MediaJobsTableFilterComposer,
+      $$MediaJobsTableOrderingComposer,
+      $$MediaJobsTableAnnotationComposer,
+      $$MediaJobsTableCreateCompanionBuilder,
+      $$MediaJobsTableUpdateCompanionBuilder,
+      (MediaJobRow, $$MediaJobsTableReferences),
+      MediaJobRow,
+      PrefetchHooks Function({bool noteId})
+    >;
+typedef $$SavedFiltersTableCreateCompanionBuilder =
+    SavedFiltersCompanion Function({
+      required String id,
+      required String name,
+      required String queryJson,
+      Value<int> sortOrder,
+      required int createdAt,
+      Value<int> rowid,
+    });
+typedef $$SavedFiltersTableUpdateCompanionBuilder =
+    SavedFiltersCompanion Function({
+      Value<String> id,
+      Value<String> name,
+      Value<String> queryJson,
+      Value<int> sortOrder,
+      Value<int> createdAt,
+      Value<int> rowid,
+    });
+
+class $$SavedFiltersTableFilterComposer
+    extends Composer<_$AppDatabase, $SavedFiltersTable> {
+  $$SavedFiltersTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get queryJson => $composableBuilder(
+    column: $table.queryJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get sortOrder => $composableBuilder(
+    column: $table.sortOrder,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$SavedFiltersTableOrderingComposer
+    extends Composer<_$AppDatabase, $SavedFiltersTable> {
+  $$SavedFiltersTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get queryJson => $composableBuilder(
+    column: $table.queryJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get sortOrder => $composableBuilder(
+    column: $table.sortOrder,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SavedFiltersTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SavedFiltersTable> {
+  $$SavedFiltersTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<String> get queryJson =>
+      $composableBuilder(column: $table.queryJson, builder: (column) => column);
+
+  GeneratedColumn<int> get sortOrder =>
+      $composableBuilder(column: $table.sortOrder, builder: (column) => column);
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+}
+
+class $$SavedFiltersTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SavedFiltersTable,
+          SavedFilterRow,
+          $$SavedFiltersTableFilterComposer,
+          $$SavedFiltersTableOrderingComposer,
+          $$SavedFiltersTableAnnotationComposer,
+          $$SavedFiltersTableCreateCompanionBuilder,
+          $$SavedFiltersTableUpdateCompanionBuilder,
+          (
+            SavedFilterRow,
+            BaseReferences<_$AppDatabase, $SavedFiltersTable, SavedFilterRow>,
+          ),
+          SavedFilterRow,
+          PrefetchHooks Function()
+        > {
+  $$SavedFiltersTableTableManager(_$AppDatabase db, $SavedFiltersTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SavedFiltersTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SavedFiltersTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SavedFiltersTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<String> queryJson = const Value.absent(),
+                Value<int> sortOrder = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SavedFiltersCompanion(
+                id: id,
+                name: name,
+                queryJson: queryJson,
+                sortOrder: sortOrder,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String name,
+                required String queryJson,
+                Value<int> sortOrder = const Value.absent(),
+                required int createdAt,
+                Value<int> rowid = const Value.absent(),
+              }) => SavedFiltersCompanion.insert(
+                id: id,
+                name: name,
+                queryJson: queryJson,
+                sortOrder: sortOrder,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$SavedFiltersTable, SavedFilterRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $SavedFiltersTable,
+                    SavedFilterRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SavedFiltersTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SavedFiltersTable,
+      SavedFilterRow,
+      $$SavedFiltersTableFilterComposer,
+      $$SavedFiltersTableOrderingComposer,
+      $$SavedFiltersTableAnnotationComposer,
+      $$SavedFiltersTableCreateCompanionBuilder,
+      $$SavedFiltersTableUpdateCompanionBuilder,
+      (
+        SavedFilterRow,
+        BaseReferences<_$AppDatabase, $SavedFiltersTable, SavedFilterRow>,
+      ),
+      SavedFilterRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -9203,4 +21528,25 @@ class $AppDatabaseManager {
       $$DictKanjiTableTableManager(_db, _db.dictKanji);
   $$KnownWordsTableTableManager get knownWords =>
       $$KnownWordsTableTableManager(_db, _db.knownWords);
+  $$DeckOptionsTableTableManager get deckOptions =>
+      $$DeckOptionsTableTableManager(_db, _db.deckOptions);
+  $$DecksTableTableManager get decks =>
+      $$DecksTableTableManager(_db, _db.decks);
+  $$TagsTableTableManager get tags => $$TagsTableTableManager(_db, _db.tags);
+  $$NotesTableTableManager get notes =>
+      $$NotesTableTableManager(_db, _db.notes);
+  $$NoteTagsTableTableManager get noteTags =>
+      $$NoteTagsTableTableManager(_db, _db.noteTags);
+  $$CardsTableTableManager get cards =>
+      $$CardsTableTableManager(_db, _db.cards);
+  $$ReviewsTableTableManager get reviews =>
+      $$ReviewsTableTableManager(_db, _db.reviews);
+  $$MediaAssetsTableTableManager get mediaAssets =>
+      $$MediaAssetsTableTableManager(_db, _db.mediaAssets);
+  $$NoteMediaTableTableManager get noteMedia =>
+      $$NoteMediaTableTableManager(_db, _db.noteMedia);
+  $$MediaJobsTableTableManager get mediaJobs =>
+      $$MediaJobsTableTableManager(_db, _db.mediaJobs);
+  $$SavedFiltersTableTableManager get savedFilters =>
+      $$SavedFiltersTableTableManager(_db, _db.savedFilters);
 }

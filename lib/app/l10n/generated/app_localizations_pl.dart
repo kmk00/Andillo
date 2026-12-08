@@ -264,7 +264,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get dictionaryKanji => 'Kanji';
 
   @override
-  String get dictionaryAddToDeck => 'Dodaj do talii (P3)';
+  String get dictionaryAddToDeck => 'Dodaj do talii';
 
   @override
   String get dictionaryMarkUnknown => 'Oznacz jako nieznane';
@@ -346,4 +346,223 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get dictionaryKnownHint =>
       'Znane słowa są przygaszone w napisach i podglądzie.';
+
+  @override
+  String get miningComposeTitle => 'Nowa karta';
+
+  @override
+  String get miningComposeHint => 'Edytuj kartę przed zapisaniem.';
+
+  @override
+  String get miningExpression => 'Słowo';
+
+  @override
+  String get miningReading => 'Czytanie';
+
+  @override
+  String get miningSentence => 'Zdanie';
+
+  @override
+  String get miningTranslation => 'Tłumaczenie';
+
+  @override
+  String get miningDefinition => 'Definicja';
+
+  @override
+  String get miningNotes => 'Notatki';
+
+  @override
+  String get miningDeck => 'Talia';
+
+  @override
+  String get miningTags => 'Tagi';
+
+  @override
+  String get miningTagsHint => 'Tagi oddzielone przecinkami';
+
+  @override
+  String get miningCardTypes => 'Typy kart';
+
+  @override
+  String get miningMedia => 'Media';
+
+  @override
+  String get miningAudio => 'Audio';
+
+  @override
+  String get miningImage => 'Obrazek';
+
+  @override
+  String get miningVideo => 'Wideo';
+
+  @override
+  String get miningVideoHeight => 'Wysokość wideo';
+
+  @override
+  String get miningSave => 'Zapisz kartę';
+
+  @override
+  String get miningSaved => 'Karta zapisana';
+
+  @override
+  String get miningSaveError => 'Nie udało się zapisać karty';
+
+  @override
+  String get miningRequired => 'Słowo i zdanie są wymagane';
+
+  @override
+  String get miningNoDecks => 'Najpierw utwórz talię';
+
+  @override
+  String get miningCreateDeck => 'Utwórz talię';
+
+  @override
+  String get miningPreview => 'Podgląd';
+
+  @override
+  String get miningSource => 'Źródło';
+
+  @override
+  String get miningMediaQueued => 'Generowanie mediów w kolejce';
+
+  @override
+  String get miningAudioAlways => 'Audio jest generowane domyślnie.';
+
+  @override
+  String get miningAddToDeck => 'Dodaj do talii';
+
+  @override
+  String get miningTagSuggestions => 'Istniejące tagi';
+
+  @override
+  String get miningNoDefinitions => 'Brak dołączonej definicji słownikowej.';
+
+  @override
+  String get miningMediaUnavailable =>
+      'Otwórz odtwarzacz, aby wygenerować audio, obrazek i wideo.';
+
+  @override
+  String get cardSentenceRecognition => 'Rozpoznawanie zdania';
+
+  @override
+  String get cardListening => 'Słuchanie';
+
+  @override
+  String get cardWordRecognition => 'Rozpoznawanie słowa';
+
+  @override
+  String get cardCloze => 'Cloze';
+
+  @override
+  String get decksCreateTitle => 'Nowa talia';
+
+  @override
+  String get decksName => 'Nazwa talii';
+
+  @override
+  String get decksParent => 'Talia nadrzędna';
+
+  @override
+  String get decksNoNotes => 'Brak kart w tej talii.';
+
+  @override
+  String get decksSearchHint => 'Szukaj słowa lub zdania';
+
+  @override
+  String get decksAllNotes => 'Wszystkie notatki';
+
+  @override
+  String decksNewCount(int count) {
+    return '$count nowych';
+  }
+
+  @override
+  String decksDueCount(int count) {
+    return '$count do powtórki';
+  }
+
+  @override
+  String get decksNoDecks => 'Brak talii';
+
+  @override
+  String get commonCancel => 'Anuluj';
+
+  @override
+  String get commonCreate => 'Utwórz';
+
+  @override
+  String get commonDelete => 'Usuń';
+
+  @override
+  String get commonSave => 'Zapisz';
+
+  @override
+  String decksDeleteConfirm(String name) {
+    return 'Usunąć $name i wszystkie jej notatki?';
+  }
+
+  @override
+  String get commonRename => 'Zmień nazwę';
+
+  @override
+  String get decksRenameTitle => 'Zmień nazwę talii';
+
+  @override
+  String get decksDeleteNote => 'Usuń notatkę';
+
+  @override
+  String get decksDeleteNoteConfirm => 'Usunąć tę notatkę i jej karty?';
+
+  @override
+  String get decksAllTags => 'Wszystkie tagi';
+
+  @override
+  String decksCardsCount(int count) {
+    return '$count kart';
+  }
+
+  @override
+  String get decksSaveFilter => 'Zapisz filtr';
+
+  @override
+  String get decksFilterName => 'Nazwa filtra';
+
+  @override
+  String get decksFilters => 'Zapisane filtry';
+
+  @override
+  String get noteMedia => 'Media karty';
+
+  @override
+  String get noteMediaEmpty => 'Nie wygenerowano jeszcze mediów.';
+
+  @override
+  String get mediaRegenerate => 'Wygeneruj ponownie';
+
+  @override
+  String get mediaDelete => 'Usuń medium';
+
+  @override
+  String get mediaMissing => 'Brak pliku';
+
+  @override
+  String get mediaNoSource => 'Źródłowe wideo nie jest już dostępne.';
+
+  @override
+  String get mediaPending => 'Oczekuje';
+
+  @override
+  String get mediaRunning => 'Generowanie';
+
+  @override
+  String get mediaDone => 'Gotowe';
+
+  @override
+  String get mediaError => 'Błąd';
+
+  @override
+  String get mediaCancelled => 'Anulowano';
+
+  @override
+  String get decksDeleteTitle => 'Usuń talię';
 }

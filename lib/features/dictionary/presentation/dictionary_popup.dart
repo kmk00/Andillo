@@ -13,6 +13,7 @@ class DictionaryPopup extends StatefulWidget {
     required this.service,
     required this.onClose,
     this.onKnownChanged,
+    this.onAddToDeck,
     this.maxHeight = 560,
     super.key,
   });
@@ -21,6 +22,7 @@ class DictionaryPopup extends StatefulWidget {
   final DictionaryService service;
   final VoidCallback onClose;
   final VoidCallback? onKnownChanged;
+  final VoidCallback? onAddToDeck;
   final double maxHeight;
 
   @override
@@ -74,7 +76,7 @@ class _DictionaryPopupState extends State<DictionaryPopup> {
       buffer
         ..writeln()
         ..write('${entry.sourceName}: ')
-        ..write(_glossaryText(entry.definitions));
+        ..write(glossaryPlainText(entry.definitions));
     }
     await Clipboard.setData(ClipboardData(text: buffer.toString()));
     if (!mounted) {
@@ -178,27 +180,17 @@ class _DictionaryPopupState extends State<DictionaryPopup> {
                   ),
                 ),
               ),
-              _Footer(known: _known, onToggleKnown: _toggleKnown, l10n: l10n),
+              _Footer(
+                known: _known,
+                onToggleKnown: _toggleKnown,
+                onAddToDeck: widget.onAddToDeck,
+                l10n: l10n,
+              ),
             ],
           ),
         ),
       ),
     );
-  }
-
-  static String _glossaryText(List<GlossaryNode> nodes) {
-    final buffer = StringBuffer();
-    for (final node in nodes) {
-      if (node is GlossaryText) {
-        buffer.write(node.text);
-      } else if (node is GlossaryElement) {
-        buffer.write(_glossaryText(node.children));
-        if (const {'div', 'p', 'li', 'tr'}.contains(node.tag.toLowerCase())) {
-          buffer.write(' ');
-        }
-      }
-    }
-    return buffer.toString().trim();
   }
 }
 
@@ -697,10 +689,12 @@ class _Footer extends StatelessWidget {
     required this.known,
     required this.onToggleKnown,
     required this.l10n,
+    this.onAddToDeck,
   });
 
   final bool known;
   final VoidCallback onToggleKnown;
+  final VoidCallback? onAddToDeck;
   final AppLocalizations l10n;
 
   @override

@@ -1,14 +1,25 @@
 import 'dart:io';
 
 import 'package:andillo/core/database/tables/app_settings.dart';
+import 'package:andillo/core/database/tables/cards.dart';
+import 'package:andillo/core/database/tables/deck_options.dart';
+import 'package:andillo/core/database/tables/decks.dart';
 import 'package:andillo/core/database/tables/dict_kanji.dart';
 import 'package:andillo/core/database/tables/dict_terms.dart';
 import 'package:andillo/core/database/tables/dictionary_sources.dart';
 import 'package:andillo/core/database/tables/known_words.dart';
 import 'package:andillo/core/database/tables/library_episodes.dart';
 import 'package:andillo/core/database/tables/library_shows.dart';
+import 'package:andillo/core/database/tables/media_assets.dart';
+import 'package:andillo/core/database/tables/media_jobs.dart';
+import 'package:andillo/core/database/tables/note_media.dart';
+import 'package:andillo/core/database/tables/note_tags.dart';
+import 'package:andillo/core/database/tables/notes.dart';
+import 'package:andillo/core/database/tables/reviews.dart';
+import 'package:andillo/core/database/tables/saved_filters.dart';
 import 'package:andillo/core/database/tables/subtitle_lines.dart';
 import 'package:andillo/core/database/tables/subtitle_tracks.dart';
+import 'package:andillo/core/database/tables/tags.dart';
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 
@@ -25,6 +36,17 @@ part 'app_database.g.dart';
     DictTerms,
     DictKanji,
     KnownWords,
+    DeckOptions,
+    Decks,
+    Tags,
+    Notes,
+    NoteTags,
+    Cards,
+    Reviews,
+    MediaAssets,
+    NoteMedia,
+    MediaJobs,
+    SavedFilters,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -39,7 +61,7 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration {
@@ -61,6 +83,22 @@ class AppDatabase extends _$AppDatabase {
           await migrator.createTable(dictKanji);
           await migrator.createTable(knownWords);
           for (final statement in _v3Indexes) {
+            await customStatement(statement);
+          }
+        }
+        if (from < 4) {
+          await migrator.createTable(deckOptions);
+          await migrator.createTable(decks);
+          await migrator.createTable(tags);
+          await migrator.createTable(notes);
+          await migrator.createTable(noteTags);
+          await migrator.createTable(cards);
+          await migrator.createTable(reviews);
+          await migrator.createTable(mediaAssets);
+          await migrator.createTable(noteMedia);
+          await migrator.createTable(mediaJobs);
+          await migrator.createTable(savedFilters);
+          for (final statement in _v4Indexes) {
             await customStatement(statement);
           }
         }
@@ -89,5 +127,24 @@ class AppDatabase extends _$AppDatabase {
     'CREATE INDEX IF NOT EXISTS idx_dict_kanji_character ON dict_kanji (character)',
     'CREATE UNIQUE INDEX IF NOT EXISTS idx_dict_kanji_source_character ON dict_kanji (source_id, character)',
     'CREATE UNIQUE INDEX IF NOT EXISTS idx_known_words_expression_reading ON known_words (expression, reading)',
+  ];
+
+  static const _v4Indexes = <String>[
+    'CREATE UNIQUE INDEX IF NOT EXISTS idx_decks_path ON decks (path)',
+    'CREATE INDEX IF NOT EXISTS idx_decks_parent ON decks (parent_id)',
+    'CREATE INDEX IF NOT EXISTS idx_notes_deck ON notes (deck_id)',
+    'CREATE INDEX IF NOT EXISTS idx_notes_source_show ON notes (source_show_id)',
+    'CREATE INDEX IF NOT EXISTS idx_notes_expression ON notes (expression)',
+    'CREATE INDEX IF NOT EXISTS idx_notes_created ON notes (created_at)',
+    'CREATE INDEX IF NOT EXISTS idx_note_tags_tag ON note_tags (tag_id)',
+    'CREATE INDEX IF NOT EXISTS idx_cards_due ON cards (due_at)',
+    'CREATE INDEX IF NOT EXISTS idx_cards_note ON cards (note_id)',
+    'CREATE INDEX IF NOT EXISTS idx_cards_state ON cards (state)',
+    'CREATE INDEX IF NOT EXISTS idx_cards_type ON cards (card_type)',
+    'CREATE INDEX IF NOT EXISTS idx_reviews_card ON reviews (card_id)',
+    'CREATE INDEX IF NOT EXISTS idx_reviews_reviewed ON reviews (reviewed_at)',
+    'CREATE INDEX IF NOT EXISTS idx_media_kind ON media_assets (kind)',
+    'CREATE INDEX IF NOT EXISTS idx_note_media_media ON note_media (media_id)',
+    'CREATE INDEX IF NOT EXISTS idx_media_jobs_status ON media_jobs (status)',
   ];
 }

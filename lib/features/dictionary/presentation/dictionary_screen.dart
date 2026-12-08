@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:andillo/app/l10n/generated/app_localizations.dart';
@@ -8,8 +9,10 @@ import 'package:andillo/core/dictionary/models.dart';
 import 'package:andillo/core/dictionary/yomitan_importer.dart';
 import 'package:andillo/core/settings/settings_repository.dart';
 import 'package:andillo/features/dictionary/presentation/dictionary_hover_text.dart';
+import 'package:andillo/features/mining/domain/mining_models.dart';
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -339,10 +342,11 @@ class _PreviewCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 14),
-          const DictionaryHoverText(
+          DictionaryHoverText(
             text: sample,
             textAlign: TextAlign.center,
-            style: TextStyle(
+            onAddToDeck: (match) => _openComposer(context, match, sample),
+            style: const TextStyle(
               fontFamily: 'NotoSansJP',
               fontSize: 26,
               height: 1.5,
@@ -432,6 +436,7 @@ class _LookupResultState extends ConsumerState<_LookupResult> {
         }
         return DictionaryHoverText(
           text: widget.query,
+          onAddToDeck: (match) => _openComposer(context, match, widget.query),
           style: const TextStyle(
             fontFamily: 'NotoSansJP',
             fontSize: 22,
@@ -442,6 +447,33 @@ class _LookupResultState extends ConsumerState<_LookupResult> {
       },
     );
   }
+}
+
+void _openComposer(
+  BuildContext context,
+  DictionaryMatch match,
+  String sentence,
+) {
+  final definitions = [
+    for (final entry in match.entries)
+      MiningDefinition(
+        source: entry.sourceName,
+        expression: entry.expression,
+        reading: entry.reading,
+        definitions: [glossaryPlainText(entry.definitions)],
+      ),
+  ];
+  unawaited(
+    context.push(
+      '/mining/compose',
+      extra: MiningDraft(
+        expression: match.matchedForm,
+        reading: match.reading,
+        sentence: sentence,
+        definitions: definitions,
+      ),
+    ),
+  );
 }
 
 class _SourceCard extends StatelessWidget {

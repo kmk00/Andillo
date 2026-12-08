@@ -1,0 +1,737 @@
+import 'dart:async';
+import 'dart:io';
+
+import 'package:andillo/app/l10n/generated/app_localizations.dart';
+import 'package:andillo/app/theme/theme_extensions.dart';
+import 'package:andillo/features/mining/data/mining_repository.dart';
+import 'package:andillo/features/mining/domain/mining_models.dart';
+import 'package:andillo/features/mining/presentation/mining_labels.dart';
+import 'package:andillo/features/mining/presentation/note_media_dialog.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+class DecksScreen extends ConsumerStatefulWidget {
+  const DecksScreen({super.key});
+
+  @override
+  ConsumerState<DecksScreen> createState() => _DecksScreenState();
+}
+
+class _DecksScreenState extends ConsumerState<DecksScreen> {
+  List<DeckNode> _decks = const [];
+  List<NoteSummary> _notes = const [];
+  List<String> _tags = const [];
+  List<SavedFilter> _savedFilters = const [];
+  String? _selectedDeckId;
+  String? _tagFilter;
+  bool _loading = true;
+  Timer? _searchDebounce;
+  final _searchController = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _loadAll());
+  }
+
+  @override
+  void dispose() {
+    _searchDebounce?.cancel();
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _loadAll() async {
+    final repository = ref.read(miningRepositoryProvider);
+    await repository.ensureDefaultDeck();
+    final decks = await repository.getDecks();
+    final tags = await repository.getTags();
+    final filters = await repository.getSavedFilters();
+    if (!mounted) {
+      return;
+    }
+    final selected = decks.any((deck) => deck.id == _selectedDeckId)
+        ? _selectedDeckId
+        : (decks.isEmpty ? null : decks.first.id);
+    setState(() {
+      _decks = decks;
+      _tags = tags;
+      _savedFilters = filters;
+      _selectedDeckId = selected;
+      _loading = false;
+    });
+    await _loadNotes();
+    if (Platform.environment['ANDILLO_OPEN_FIRST_NOTE'] == '1' &&
+        _notes.isNotEmpty) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          unawaited(_openNote(_notes.first));
+        }
+      });
+    }
+  }
+
+  Future<void> _loadNotes() async {
+    final repository = ref.read(miningRepositoryProvider);
+    final notes = await repository.getNotes(
+      deckId: _selectedDeckId,
+      search: _searchController.text,
+      tag: _tagFilter,
+    );
+    if (!mounted) {
+      return;
+    }
+    setState(() => _notes = notes);
+  }
+
+  void _selectDeck(String? id) {
+    setState(() => _selectedDeckId = id);
+    unawaited(_loadNotes());
+  }
+
+  Future<void> _createDeck() async {
+    final l10n = AppLocalizations.of(context);
+    final nameController = TextEditingController();
+    var parentId = _selectedDeckId ?? (_decks.isEmpty ? null : _decks.first.id);
+    final created = await showDialog<bool>(
+      context: context,
+      builder: (context) => StatefulBuilder(
+        builder: (context, setDialogState) => AlertDialog(
+          title: Text(l10n.decksCreateTitle),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(
+                controller: nameController,
+                autofocus: true,
+                decoration: InputDecoration(
+                  labelText: l10n.decksName,
+                  border: const OutlineInputBorder(),
+                ),
+              ),
+              const SizedBox(height: 12),
+              DropdownButtonFormField<String?>(
+                initialValue: parentId,
+                decoration: InputDecoration(
+                  labelText: l10n.decksParent,
+                  border: const OutlineInputBorder(),
+                ),
+                items: [
+                  DropdownMenuItem<String?>(child: Text(l10n.decksAllNotes)),
+                  for (final deck in _decks)
+                    DropdownMenuItem<String?>(
+                      value: deck.id,
+                      child: Text(deck.displayPath),
+                    ),
+                ],
+                onChanged: (value) => setDialogState(() => parentId = value),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(false),
+              child: Text(l10n.commonCancel),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.of(context).pop(true),
+              child: Text(l10n.commonCreate),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (created != true) {
+      nameController.dispose();
+      return;
+    }
+    final name = nameController.text.trim();
+    nameController.dispose();
+    if (name.isEmpty) {
+      return;
+    }
+    final id = await ref
+        .read(miningRepositoryProvider)
+        .createDeck(name, parentId: parentId);
+    await _loadAll();
+    _selectDeck(id);
+  }
+
+  Future<void> _renameDeck(DeckNode deck) async {
+    final l10n = AppLocalizations.of(context);
+    final controller = TextEditingController(text: deck.name);
+    final renamed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.decksRenameTitle),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          decoration: InputDecoration(
+            labelText: l10n.decksName,
+            border: const OutlineInputBorder(),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(l10n.commonCancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(l10n.commonSave),
+          ),
+        ],
+      ),
+    );
+    final name = controller.text.trim();
+    controller.dispose();
+    if (renamed != true || name.isEmpty) {
+      return;
+    }
+    await ref.read(miningRepositoryProvider).renameDeck(deck.id, name);
+    await _loadAll();
+  }
+
+  Future<void> _deleteDeck(DeckNode deck) async {
+    final l10n = AppLocalizations.of(context);
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.decksDeleteTitle),
+        content: Text(l10n.decksDeleteConfirm(deck.name)),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(l10n.commonCancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(l10n.commonDelete),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) {
+      return;
+    }
+    await ref.read(miningRepositoryProvider).deleteDeck(deck.id);
+    if (_selectedDeckId == deck.id) {
+      _selectedDeckId = null;
+    }
+    await _loadAll();
+  }
+
+  Future<void> _openNote(NoteSummary note) async {
+    final row = await ref.read(miningRepositoryProvider).getNote(note.id);
+    if (!mounted || row == null) {
+      return;
+    }
+    await showDialog<void>(
+      context: context,
+      builder: (context) => NoteMediaDialog(note: row, summary: note),
+    );
+  }
+
+  Future<void> _deleteNote(NoteSummary note) async {
+    final l10n = AppLocalizations.of(context);
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.decksDeleteNote),
+        content: Text(l10n.decksDeleteNoteConfirm),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(l10n.commonCancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(l10n.commonDelete),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) {
+      return;
+    }
+    await ref.read(miningRepositoryProvider).deleteNote(note.id);
+    await _loadAll();
+  }
+
+  Future<void> _saveFilter() async {
+    final l10n = AppLocalizations.of(context);
+    final controller = TextEditingController(
+      text: _tagFilter ?? _searchController.text,
+    );
+    final saved = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.decksSaveFilter),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          decoration: InputDecoration(
+            labelText: l10n.decksFilterName,
+            border: const OutlineInputBorder(),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(l10n.commonCancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(l10n.commonSave),
+          ),
+        ],
+      ),
+    );
+    final name = controller.text.trim();
+    controller.dispose();
+    if (saved != true || name.isEmpty) {
+      return;
+    }
+    await ref.read(miningRepositoryProvider).saveFilter(name, {
+      'deckId': _selectedDeckId,
+      'tag': _tagFilter,
+      'search': _searchController.text.trim(),
+    });
+    await _loadAll();
+  }
+
+  Future<void> _applyFilter(SavedFilter filter) async {
+    final deckId = filter.query['deckId'];
+    final tag = filter.query['tag'];
+    final search = filter.query['search'];
+    setState(() {
+      if (deckId is String && _decks.any((deck) => deck.id == deckId)) {
+        _selectedDeckId = deckId;
+      }
+      _tagFilter = tag is String ? tag : null;
+      _searchController.text = search is String ? search : '';
+    });
+    await _loadNotes();
+  }
+
+  Future<void> _deleteFilter(SavedFilter filter) async {
+    await ref.read(miningRepositoryProvider).deleteFilter(filter.id);
+    await _loadAll();
+  }
+
+  void _onSearchChanged(String value) {
+    _searchDebounce?.cancel();
+    _searchDebounce = Timer(const Duration(milliseconds: 250), _loadNotes);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final colors = context.andillo;
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(l10n.navDecks),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 12),
+            child: FilledButton.icon(
+              onPressed: _createDeck,
+              icon: const Icon(Icons.create_new_folder_outlined, size: 18),
+              label: Text(l10n.miningCreateDeck),
+            ),
+          ),
+        ],
+      ),
+      body: DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [colors.bgDeep, colors.bg, colors.surfaceAlt],
+          ),
+        ),
+        child: _loading
+            ? const Center(child: CircularProgressIndicator())
+            : Padding(
+                padding: const EdgeInsets.all(20),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(
+                      width: 340,
+                      child: _DeckList(
+                        decks: _decks,
+                        selectedId: _selectedDeckId,
+                        l10n: l10n,
+                        onSelect: _selectDeck,
+                        onRename: _renameDeck,
+                        onDelete: _deleteDeck,
+                        onCreate: _createDeck,
+                      ),
+                    ),
+                    const SizedBox(width: 16),
+                    Expanded(child: _buildNotes(l10n)),
+                  ],
+                ),
+              ),
+      ),
+    );
+  }
+
+  Widget _buildNotes(AppLocalizations l10n) {
+    final colors = context.andillo;
+    final theme = Theme.of(context);
+    final selected = _decks
+        .where((deck) => deck.id == _selectedDeckId)
+        .firstOrNull;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: TextField(
+                controller: _searchController,
+                onChanged: _onSearchChanged,
+                decoration: InputDecoration(
+                  prefixIcon: const Icon(Icons.search, size: 20),
+                  hintText: l10n.decksSearchHint,
+                  border: const OutlineInputBorder(),
+                  isDense: true,
+                ),
+              ),
+            ),
+            const SizedBox(width: 10),
+            DropdownButton<String?>(
+              value: _tagFilter,
+              hint: Text(l10n.decksAllTags),
+              items: [
+                DropdownMenuItem<String?>(child: Text(l10n.decksAllTags)),
+                for (final tag in _tags)
+                  DropdownMenuItem<String?>(value: tag, child: Text(tag)),
+              ],
+              onChanged: (value) {
+                setState(() => _tagFilter = value);
+                unawaited(_loadNotes());
+              },
+            ),
+          ],
+        ),
+        Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              for (final filter in _savedFilters)
+                InputChip(
+                  label: Text(filter.name),
+                  onPressed: () => _applyFilter(filter),
+                  onDeleted: () => _deleteFilter(filter),
+                ),
+              TextButton.icon(
+                onPressed: _saveFilter,
+                icon: const Icon(Icons.filter_alt_outlined, size: 16),
+                label: Text(l10n.decksSaveFilter),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 10),
+        Row(
+          children: [
+            Text(
+              selected?.displayPath ?? l10n.decksAllNotes,
+              style: theme.textTheme.titleMedium,
+            ),
+            const SizedBox(width: 8),
+            Text(
+              l10n.decksCardsCount(_notes.length),
+              style: theme.textTheme.labelMedium?.copyWith(
+                color: colors.textFaint,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        Expanded(
+          child: _notes.isEmpty
+              ? Center(
+                  child: Text(
+                    l10n.decksNoNotes,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: colors.textMuted,
+                    ),
+                  ),
+                )
+              : ListView.separated(
+                  itemCount: _notes.length,
+                  separatorBuilder: (context, index) =>
+                      const SizedBox(height: 8),
+                  itemBuilder: (context, index) {
+                    final note = _notes[index];
+                    return _NoteCard(
+                      note: note,
+                      l10n: l10n,
+                      onDelete: () => _deleteNote(note),
+                      onOpen: () => _openNote(note),
+                    );
+                  },
+                ),
+        ),
+      ],
+    );
+  }
+}
+
+class _DeckList extends StatelessWidget {
+  const _DeckList({
+    required this.decks,
+    required this.selectedId,
+    required this.l10n,
+    required this.onSelect,
+    required this.onRename,
+    required this.onDelete,
+    required this.onCreate,
+  });
+
+  final List<DeckNode> decks;
+  final String? selectedId;
+  final AppLocalizations l10n;
+  final ValueChanged<String?> onSelect;
+  final ValueChanged<DeckNode> onRename;
+  final ValueChanged<DeckNode> onDelete;
+  final VoidCallback onCreate;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.andillo;
+    return Container(
+      decoration: BoxDecoration(
+        color: colors.surface.withValues(alpha: 0.82),
+        borderRadius: BorderRadius.circular(AndilloRadii.lg),
+        border: Border.all(color: colors.border),
+      ),
+      child: Column(
+        children: [
+          Material(
+            color: Colors.transparent,
+            child: ListTile(
+              contentPadding: const EdgeInsets.symmetric(horizontal: 12),
+              leading: Icon(Icons.all_inbox_outlined, color: colors.primary),
+              title: Text(l10n.decksAllNotes),
+              selected: selectedId == null,
+              selectedTileColor: colors.primary.withValues(alpha: 0.12),
+              onTap: () => onSelect(null),
+            ),
+          ),
+          const Divider(height: 1),
+          Expanded(
+            child: decks.isEmpty
+                ? Center(
+                    child: Text(
+                      l10n.decksNoDecks,
+                      style: TextStyle(color: colors.textMuted),
+                    ),
+                  )
+                : ListView.builder(
+                    itemCount: decks.length,
+                    itemBuilder: (context, index) {
+                      final deck = decks[index];
+                      final selected = deck.id == selectedId;
+                      return Padding(
+                        padding: EdgeInsets.only(left: deck.depth * 12.0),
+                        child: Material(
+                          color: Colors.transparent,
+                          child: ListTile(
+                            dense: true,
+                            selected: selected,
+                            selectedTileColor: colors.primary.withValues(
+                              alpha: 0.12,
+                            ),
+                            leading: Icon(
+                              deck.depth == 0
+                                  ? Icons.folder_outlined
+                                  : Icons.subdirectory_arrow_right,
+                              size: 18,
+                              color: selected
+                                  ? colors.primary
+                                  : colors.textMuted,
+                            ),
+                            title: Text(deck.name),
+                            subtitle: Text(
+                              '${l10n.decksNewCount(deck.newCount)} · '
+                              '${l10n.decksDueCount(deck.dueCount)} · '
+                              '${l10n.decksCardsCount(deck.noteCount)}',
+                              style: TextStyle(color: colors.textFaint),
+                            ),
+                            onTap: () => onSelect(deck.id),
+                            trailing: PopupMenuButton<String>(
+                              tooltip: l10n.commonRename,
+                              onSelected: (value) {
+                                if (value == 'rename') {
+                                  onRename(deck);
+                                } else {
+                                  onDelete(deck);
+                                }
+                              },
+                              itemBuilder: (context) => [
+                                PopupMenuItem(
+                                  value: 'rename',
+                                  child: Text(l10n.commonRename),
+                                ),
+                                PopupMenuItem(
+                                  value: 'delete',
+                                  child: Text(l10n.commonDelete),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+          ),
+          const Divider(height: 1),
+          TextButton.icon(
+            onPressed: onCreate,
+            icon: const Icon(Icons.add, size: 18),
+            label: Text(l10n.miningCreateDeck),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _NoteCard extends StatelessWidget {
+  const _NoteCard({
+    required this.note,
+    required this.l10n,
+    required this.onDelete,
+    required this.onOpen,
+  });
+
+  final NoteSummary note;
+  final AppLocalizations l10n;
+  final VoidCallback onDelete;
+  final VoidCallback onOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.andillo;
+    final theme = Theme.of(context);
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onOpen,
+        child: Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: colors.surface,
+            borderRadius: BorderRadius.circular(AndilloRadii.md),
+            border: Border.all(color: colors.border),
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Text(
+                          note.expression,
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            fontFamily: 'NotoSansJP',
+                            color: colors.primarySoft,
+                          ),
+                        ),
+                        if (note.reading != null) ...[
+                          const SizedBox(width: 8),
+                          Text(
+                            note.reading!,
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: colors.textMuted,
+                            ),
+                          ),
+                        ],
+                        const SizedBox(width: 10),
+                        for (final type in note.cardTypes.take(2))
+                          Padding(
+                            padding: const EdgeInsets.only(right: 4),
+                            child: _Chip(
+                              label: cardTypeLabel(
+                                l10n,
+                                CardType.fromValue(type),
+                              ),
+                              color: colors.primary,
+                            ),
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      note.sentence,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        fontFamily: 'NotoSansJP',
+                      ),
+                    ),
+                    if (note.tags.isNotEmpty) ...[
+                      const SizedBox(height: 6),
+                      Wrap(
+                        spacing: 4,
+                        runSpacing: 4,
+                        children: [
+                          for (final tag in note.tags)
+                            _Chip(label: tag, color: colors.sky),
+                        ],
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+              IconButton(
+                tooltip: l10n.decksDeleteNote,
+                onPressed: onDelete,
+                icon: const Icon(Icons.delete_outline, size: 18),
+                color: colors.coral,
+                visualDensity: VisualDensity.compact,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Chip extends StatelessWidget {
+  const _Chip({required this.label, required this.color});
+
+  final String label;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(AndilloRadii.pill),
+      ),
+      child: Text(
+        label,
+        style: Theme.of(context).textTheme.labelSmall?.copyWith(color: color),
+      ),
+    );
+  }
+}

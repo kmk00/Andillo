@@ -121,3 +121,35 @@ tool/                    # skrypty pomocnicze (np. generator fixture'ów)
 
 `.docs/` zawiera plan produktu, architekturę, schemat bazy, plan implementacji
 (P0–P8) i dziennik decyzji. Katalog jest wpisany do `.gitignore`.
+
+
+## Mining, karty i media (P3)
+
+Talie i notatki:
+
+```bash
+ANDILLO_START_ROUTE=/decks flutter run -d linux
+```
+
+Kompozytor karty (z podglądem słownika i wyborem typów kart):
+
+```bash
+ANDILLO_START_ROUTE=/mining/compose ANDILLO_COMPOSE_DEMO=1 flutter run -d linux
+```
+
+W realnym odcinku: najedź na napis, kliknij „Add to deck”, popraw pola i zapisz.
+Karta powstaje natychmiast; audio, obrazek i wideo 540p są kolejkowane i
+generowane w tle przez `ffmpeg`/`ffprobe` (lokalizator: `ANDILLO_FFMPEG` /
+`ANDILLO_FFPROBE`, potem `PATH`, potem `/usr/bin`). Media są zapisywane jako
+`<appSupport>/media/<xx>/<sha256>.<ext>`, deduplikowane po SHA-256 i podpinane
+przez `ref_count`.
+
+Podgląd mediów karty (gotowe pliki, statusy, regeneracja, usuwanie/GC):
+
+```bash
+ANDILLO_START_ROUTE=/decks ANDILLO_OPEN_FIRST_NOTE=1 flutter run -d linux
+```
+
+Testy P3 obejmują magazyn mediów, probe/generator ffmpeg na fixture, kolejkę
+jobów, repozytorium talii/notatek/kart/tagów oraz widgety kompozytora i ekranu
+talii.

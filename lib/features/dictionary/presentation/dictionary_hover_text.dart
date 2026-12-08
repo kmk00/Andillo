@@ -21,6 +21,7 @@ class DictionaryHoverText extends ConsumerStatefulWidget {
     this.textAlign = TextAlign.start,
     this.showFurigana = true,
     this.demo = false,
+    this.onAddToDeck,
     super.key,
   });
 
@@ -29,6 +30,7 @@ class DictionaryHoverText extends ConsumerStatefulWidget {
   final TextAlign textAlign;
   final bool showFurigana;
   final bool demo;
+  final ValueChanged<DictionaryMatch>? onAddToDeck;
 
   @override
   ConsumerState<DictionaryHoverText> createState() =>
@@ -217,6 +219,15 @@ class _DictionaryHoverTextState extends ConsumerState<DictionaryHoverText> {
                     onKnownChanged: () {
                       _refreshAfterClose = true;
                     },
+                    onAddToDeck: widget.onAddToDeck == null
+                        ? null
+                        : () {
+                            final match = _activeMatch;
+                            _closePopup(refresh: false);
+                            if (match != null) {
+                              widget.onAddToDeck!(match);
+                            }
+                          },
                   ),
                 ),
               ),
