@@ -143,6 +143,11 @@ text context.
 ### Settings, data and release
 
 - English/Polish UI, dark crocodile theme and bundled Japanese fonts.
+- First-run onboarding wizard, resumable from Settings.
+- Cloud-folder snapshot sync: upload a full backup to a user-managed cloud
+  folder, check status and stage a restore on the next start.
+- Read-only mobile card export: one self-contained HTML file with search, card
+  detail, definitions, tags and embedded images.
 - Subtitle size/font, custom font import, furigana and playback preferences.
 - SRS, dictionary, AI and library settings in one place.
 - Review shortcut editor with conflict detection.

@@ -2,6 +2,28 @@
 
 ## Unreleased
 
+### Onboarding and study workflow
+- Resumable first-run setup wizard: language, dictionary, library, AI and ready
+  steps; skippable and reopenable from Settings.
+- Leech detection with suspend/reset actions, bulk note actions, exact duplicate
+  merge, saved card-browser views and a daily study plan from the real queue.
+- AI tutor now uses local note-aware context, cheap/balanced/thorough presets,
+  token caps/cost display, saved prompt presets, profile instructions and
+  confirmed AI card drafts.
+
+### Immersion and accessibility
+- Optional pause-on-dictionary-lookup and line-loop/shadowing mode in the player.
+- AI tutor mascot stickers and localized speech bubbles, with a disable setting.
+- App-wide banner backdrop with darker overlay/blur and liquid-glass surfaces.
+- Reduced motion, high contrast, UI text scale and improved keyboard/semantic
+  labels across primary flows.
+
+### Cloud sync and mobile browsing
+- Cloud-folder snapshot sync: upload a full backup to a user cloud folder, view
+  status and stage a restore for the next start.
+- Read-only mobile card export as a self-contained HTML file with search, card
+  detail, definitions, tags, source and embedded images.
+
 ### Anki interoperability
 - Import `.apkg` packages with decks, notes, cards, tags, media and best-effort
   scheduling; dry-run preview with duplicate skip/update and warnings.
