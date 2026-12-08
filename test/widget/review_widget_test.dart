@@ -172,4 +172,39 @@ void main() {
     expect(find.text('Reviewed'), findsOneWidget);
     expect(find.text('100%'), findsOneWidget);
   });
+
+  testWidgets('a review card can be revealed and rated with the keyboard', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final deckId = (await tester.runAsync(mining.ensureDefaultDeck))!;
+    await tester.runAsync(
+      () => mining.createNote(
+        NoteInput(
+          deckId: deckId,
+          draft: const MiningDraft(
+            expression: '映画',
+            reading: 'えいが',
+            sentence: '昨日は友達と新しい映画を見ました。',
+          ),
+        ),
+      ),
+    );
+
+    await tester.pumpWidget(wrap(ReviewScreen(scope: 'deck-$deckId')));
+    await tester.pumpAndSettle();
+    expect(find.text('Show answer'), findsOneWidget);
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.space);
+    await tester.pumpAndSettle();
+    expect(find.text('Good'), findsOneWidget);
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.digit3);
+    await tester.pumpAndSettle();
+    expect(find.text('Session summary'), findsOneWidget);
+  });
 }

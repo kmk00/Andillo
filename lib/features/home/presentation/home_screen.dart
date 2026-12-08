@@ -122,6 +122,10 @@ class _HomePanelContent extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final colors = context.andillo;
     final stats = ref.watch(reviewStatsProvider).value;
+    // The action cards use a fixed visual height on desktop. Scale that height
+    // with the text scaler so large accessibility fonts do not overflow.
+    final cardHeight = MediaQuery.textScalerOf(context)
+        .scale(compact ? 170.0 : 220.0);
 
     final immerseCard = _ActionCard(
       title: l10n.homeImmerseTitle,
@@ -147,13 +151,13 @@ class _HomePanelContent extends ConsumerWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              SizedBox(height: 170, child: immerseCard),
+              SizedBox(height: cardHeight, child: immerseCard),
               const SizedBox(height: AndilloSpacing.md),
-              SizedBox(height: 170, child: studyCard),
+              SizedBox(height: cardHeight, child: studyCard),
             ],
           )
         : SizedBox(
-            height: 220,
+            height: cardHeight,
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [

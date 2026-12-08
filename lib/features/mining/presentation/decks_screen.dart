@@ -707,6 +707,7 @@ class _DecksScreenState extends ConsumerState<DecksScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final compactActions = MediaQuery.sizeOf(context).width < 900;
 
     return BannerScaffold(
       appBar: AppBar(
@@ -718,69 +719,145 @@ class _DecksScreenState extends ConsumerState<DecksScreen> {
             onPressed: () => context.push('/decks/export'),
             icon: const Icon(Icons.phone_android_outlined),
           ),
-          TextButton.icon(
-            onPressed: () async {
-              await context.push(
-                _selectedDeckId == null
-                    ? '/review/all'
-                    : '/review/deck-$_selectedDeckId',
-              );
-              if (mounted) {
-                await _loadAll();
-              }
-            },
-            icon: const Icon(Icons.play_circle_outline, size: 18),
-            label: Text(l10n.reviewStart),
-          ),
-          PopupMenuButton<String>(
-            tooltip: l10n.ankiImport,
-            onSelected: (value) {
-              switch (value) {
-                case 'import':
-                  unawaited(_importAnki());
-                case 'export':
-                  unawaited(_exportAnki());
-              }
-            },
-            itemBuilder: (context) => [
-              PopupMenuItem(value: 'import', child: Text(l10n.ankiImportTitle)),
-              PopupMenuItem(value: 'export', child: Text(l10n.ankiExportTitle)),
-            ],
-          ),
-          Padding(
-            padding: const EdgeInsets.only(right: 12),
-            child: FilledButton.icon(
-              onPressed: _createDeck,
-              icon: const Icon(Icons.create_new_folder_outlined, size: 18),
-              label: Text(l10n.miningCreateDeck),
+          if (compactActions) ...[
+            IconButton(
+              tooltip: l10n.reviewStart,
+              onPressed: () async {
+                await context.push(
+                  _selectedDeckId == null
+                      ? '/review/all'
+                      : '/review/deck-$_selectedDeckId',
+                );
+                if (mounted) {
+                  await _loadAll();
+                }
+              },
+              icon: const Icon(Icons.play_circle_outline),
             ),
-          ),
+            PopupMenuButton<String>(
+              tooltip: l10n.ankiImport,
+              onSelected: (value) {
+                switch (value) {
+                  case 'import':
+                    unawaited(_importAnki());
+                  case 'export':
+                    unawaited(_exportAnki());
+                }
+              },
+              itemBuilder: (context) => [
+                PopupMenuItem(
+                  value: 'import',
+                  child: Text(l10n.ankiImportTitle),
+                ),
+                PopupMenuItem(
+                  value: 'export',
+                  child: Text(l10n.ankiExportTitle),
+                ),
+              ],
+            ),
+            IconButton(
+              tooltip: l10n.miningCreateDeck,
+              onPressed: _createDeck,
+              icon: const Icon(Icons.create_new_folder_outlined),
+            ),
+            const SizedBox(width: 8),
+          ] else ...[
+            TextButton.icon(
+              onPressed: () async {
+                await context.push(
+                  _selectedDeckId == null
+                      ? '/review/all'
+                      : '/review/deck-$_selectedDeckId',
+                );
+                if (mounted) {
+                  await _loadAll();
+                }
+              },
+              icon: const Icon(Icons.play_circle_outline, size: 18),
+              label: Text(l10n.reviewStart),
+            ),
+            PopupMenuButton<String>(
+              tooltip: l10n.ankiImport,
+              onSelected: (value) {
+                switch (value) {
+                  case 'import':
+                    unawaited(_importAnki());
+                  case 'export':
+                    unawaited(_exportAnki());
+                }
+              },
+              itemBuilder: (context) => [
+                PopupMenuItem(
+                  value: 'import',
+                  child: Text(l10n.ankiImportTitle),
+                ),
+                PopupMenuItem(
+                  value: 'export',
+                  child: Text(l10n.ankiExportTitle),
+                ),
+              ],
+            ),
+            Padding(
+              padding: const EdgeInsets.only(right: 12),
+              child: FilledButton.icon(
+                onPressed: _createDeck,
+                icon: const Icon(Icons.create_new_folder_outlined, size: 18),
+                label: Text(l10n.miningCreateDeck),
+              ),
+            ),
+          ],
         ],
       ),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
-          : Padding(
-              padding: const EdgeInsets.all(20),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SizedBox(
-                    width: 340,
-                    child: _DeckList(
-                      decks: _decks,
-                      selectedId: _selectedDeckId,
-                      l10n: l10n,
-                      onSelect: _selectDeck,
-                      onRename: _renameDeck,
-                      onDelete: _deleteDeck,
-                      onOptions: _openOptions,
-                      onCreate: _createDeck,
+          : LayoutBuilder(
+              builder: (context, constraints) {
+                final narrow = constraints.maxWidth < 1000;
+                if (narrow) {
+                  return Padding(
+                    padding: const EdgeInsets.all(20),
+                    child: Column(
+                      children: [
+                        _CompactDeckSelector(
+                          decks: _decks,
+                          selectedId: _selectedDeckId,
+                          l10n: l10n,
+                          onSelect: _selectDeck,
+                          onRename: _renameDeck,
+                          onDelete: _deleteDeck,
+                          onOptions: _openOptions,
+                          onCreate: _createDeck,
+                        ),
+                        const SizedBox(height: 10),
+                        Expanded(child: _buildNotes(l10n)),
+                      ],
                     ),
+                  );
+                }
+                return Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(
+                        width: 340,
+                        child: _DeckList(
+                          decks: _decks,
+                          selectedId: _selectedDeckId,
+                          l10n: l10n,
+                          onSelect: _selectDeck,
+                          onRename: _renameDeck,
+                          onDelete: _deleteDeck,
+                          onOptions: _openOptions,
+                          onCreate: _createDeck,
+                        ),
+                      ),
+                      const SizedBox(width: 16),
+                      Expanded(child: _buildNotes(l10n)),
+                    ],
                   ),
-                  const SizedBox(width: 16),
-                  Expanded(child: _buildNotes(l10n)),
-                ],
-              ),
+                );
+              },
             ),
     );
   }
@@ -947,7 +1024,10 @@ class _DecksScreenState extends ConsumerState<DecksScreen> {
               borderRadius: BorderRadius.circular(AndilloRadii.md),
               border: Border.all(color: colors.primary.withValues(alpha: 0.35)),
             ),
-            child: Row(
+            child: Wrap(
+              spacing: 4,
+              runSpacing: 2,
+              crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 Text(
                   l10n.decksBulkSelected(_selectedNoteIds.length),
@@ -955,7 +1035,6 @@ class _DecksScreenState extends ConsumerState<DecksScreen> {
                     color: colors.primary,
                   ),
                 ),
-                const Spacer(),
                 TextButton(
                   onPressed: _bulkTags,
                   child: Text(l10n.decksBulkTags),
@@ -982,24 +1061,23 @@ class _DecksScreenState extends ConsumerState<DecksScreen> {
             ),
           ),
         const SizedBox(height: 6),
-        Row(
+        Wrap(
+          spacing: 8,
+          runSpacing: 4,
+          crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            Expanded(
-              child: Text(
-                selected?.displayPath ?? l10n.decksAllNotes,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: theme.textTheme.titleMedium,
-              ),
+            Text(
+              selected?.displayPath ?? l10n.decksAllNotes,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.titleMedium,
             ),
-            const SizedBox(width: 8),
             Text(
               l10n.decksCardsCount(_notes.length),
               style: theme.textTheme.labelMedium?.copyWith(
                 color: colors.textFaint,
               ),
             ),
-            const SizedBox(width: 12),
             OutlinedButton.icon(
               onPressed: _openPreview,
               icon: const Icon(Icons.view_carousel_outlined, size: 16),
@@ -1314,6 +1392,112 @@ class _DeckList extends StatelessWidget {
   }
 }
 
+class _CompactDeckSelector extends StatelessWidget {
+  const _CompactDeckSelector({
+    required this.decks,
+    required this.selectedId,
+    required this.l10n,
+    required this.onSelect,
+    required this.onRename,
+    required this.onDelete,
+    required this.onOptions,
+    required this.onCreate,
+  });
+
+  final List<DeckNode> decks;
+  final String? selectedId;
+  final AppLocalizations l10n;
+  final ValueChanged<String?> onSelect;
+  final ValueChanged<DeckNode> onRename;
+  final ValueChanged<DeckNode> onDelete;
+  final ValueChanged<DeckNode> onOptions;
+  final VoidCallback onCreate;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.andillo;
+    final selected = decks.where((deck) => deck.id == selectedId).firstOrNull;
+    return Container(
+      padding: const EdgeInsets.only(left: 12, right: 4),
+      decoration: BoxDecoration(
+        color: colors.surface.withValues(alpha: 0.82),
+        borderRadius: BorderRadius.circular(AndilloRadii.md),
+        border: Border.all(color: colors.border),
+      ),
+      child: Row(
+        children: [
+          Icon(Icons.all_inbox_outlined, size: 18, color: colors.primary),
+          const SizedBox(width: 8),
+          Expanded(
+            child: DropdownButtonHideUnderline(
+              child: DropdownButton<String?>(
+                isExpanded: true,
+                value: selectedId,
+                hint: Text(
+                  l10n.decksAllNotes,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                items: [
+                  DropdownMenuItem<String?>(
+                    child: Text(
+                      l10n.decksAllNotes,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  for (final deck in decks)
+                    DropdownMenuItem<String?>(
+                      value: deck.id,
+                      child: Text(
+                        deck.displayPath,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                ],
+                onChanged: onSelect,
+              ),
+            ),
+          ),
+          PopupMenuButton<String>(
+            tooltip: l10n.decksOptions,
+            onSelected: (value) {
+              switch (value) {
+                case 'create':
+                  onCreate();
+                case 'rename':
+                  if (selected != null) {
+                    onRename(selected);
+                  }
+                case 'options':
+                  if (selected != null) {
+                    onOptions(selected);
+                  }
+                case 'delete':
+                  if (selected != null) {
+                    onDelete(selected);
+                  }
+              }
+            },
+            itemBuilder: (context) => [
+              PopupMenuItem(
+                value: 'create',
+                child: Text(l10n.miningCreateDeck),
+              ),
+              if (selected != null) ...[
+                PopupMenuItem(value: 'rename', child: Text(l10n.commonRename)),
+                PopupMenuItem(value: 'options', child: Text(l10n.decksOptions)),
+                PopupMenuItem(value: 'delete', child: Text(l10n.commonDelete)),
+              ],
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _NoteCard extends StatelessWidget {
   const _NoteCard({
     required this.note,
@@ -1375,7 +1559,10 @@ class _NoteCard extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Row(
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 4,
+                        crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
                           Text(
                             note.expression,
@@ -1384,26 +1571,20 @@ class _NoteCard extends StatelessWidget {
                               color: colors.primarySoft,
                             ),
                           ),
-                          if (note.reading != null) ...[
-                            const SizedBox(width: 8),
+                          if (note.reading != null)
                             Text(
                               note.reading!,
                               style: theme.textTheme.bodySmall?.copyWith(
                                 color: colors.textMuted,
                               ),
                             ),
-                          ],
-                          const SizedBox(width: 10),
                           for (final type in note.cardTypes.take(2))
-                            Padding(
-                              padding: const EdgeInsets.only(right: 4),
-                              child: _Chip(
-                                label: cardTypeLabel(
-                                  l10n,
-                                  CardType.fromValue(type),
-                                ),
-                                color: colors.primary,
+                            _Chip(
+                              label: cardTypeLabel(
+                                l10n,
+                                CardType.fromValue(type),
                               ),
+                              color: colors.primary,
                             ),
                           if (isLeech)
                             _Chip(

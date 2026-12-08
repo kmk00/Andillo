@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -55,4 +56,38 @@ void main() {
 
     expect(find.text('Library'), findsOneWidget);
   });
+
+  testWidgets(
+    'home action cards are reachable and activatable with the keyboard',
+    (tester) async {
+      await pumpAndilloApp(tester);
+
+      var focused = false;
+      for (var attempt = 0; attempt < 20 && !focused; attempt++) {
+        await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+        await tester.pump();
+        focused = _focusInsideLabel('Immerse');
+      }
+      expect(focused, isTrue, reason: 'Immerse card should be tab-reachable');
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pumpAndSettle();
+      expect(find.text('Library'), findsOneWidget);
+    },
+  );
+}
+
+bool _focusInsideLabel(String label) {
+  final context = FocusManager.instance.primaryFocus?.context;
+  if (context is! Element) {
+    return false;
+  }
+  final inkWell = context.findAncestorWidgetOfExactType<InkWell>();
+  if (inkWell == null) {
+    return false;
+  }
+  return find
+      .descendant(of: find.byWidget(inkWell), matching: find.text(label))
+      .evaluate()
+      .isNotEmpty;
 }

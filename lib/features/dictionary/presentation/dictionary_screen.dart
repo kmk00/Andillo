@@ -177,22 +177,30 @@ class _DictionaryScreenState extends ConsumerState<DictionaryScreen> {
     final l10n = AppLocalizations.of(context);
     final colors = context.andillo;
     final sources = _sources ?? const <DictionarySource>[];
+    final compactActions = MediaQuery.sizeOf(context).width < 760;
 
     return BannerScaffold(
       appBar: AppBar(
         title: Text(l10n.dictionaryTitle),
         actions: [
           const HomeButton(),
-          Padding(
-            padding: const EdgeInsets.only(right: 12),
-            child: FilledButton.icon(
+          if (compactActions)
+            IconButton(
               onPressed: _importing ? null : _pickAndImport,
-              icon: const Icon(Icons.file_upload_outlined, size: 18),
-              label: Text(
-                _importing ? l10n.dictionaryImporting : l10n.dictionaryImport,
+              tooltip: l10n.dictionaryImport,
+              icon: const Icon(Icons.file_upload_outlined),
+            )
+          else
+            Padding(
+              padding: const EdgeInsets.only(right: 12),
+              child: FilledButton.icon(
+                onPressed: _importing ? null : _pickAndImport,
+                icon: const Icon(Icons.file_upload_outlined, size: 18),
+                label: Text(
+                  _importing ? l10n.dictionaryImporting : l10n.dictionaryImport,
+                ),
               ),
             ),
-          ),
         ],
       ),
       body: ListView(
@@ -229,19 +237,20 @@ class _DictionaryScreenState extends ConsumerState<DictionaryScreen> {
                     },
                   ),
                   const SizedBox(height: 16),
-                  Row(
+                  Wrap(
+                    spacing: 12,
+                    runSpacing: 4,
+                    crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       Text(
                         l10n.dictionarySources,
                         style: Theme.of(context).textTheme.titleMedium,
                       ),
-                      const SizedBox(width: 8),
                       Text(
                         '${sources.length}',
                         style: Theme.of(context).textTheme.labelMedium
                             ?.copyWith(color: colors.textFaint),
                       ),
-                      const Spacer(),
                       Text(
                         l10n.dictionaryImportHint,
                         style: Theme.of(context).textTheme.bodySmall
@@ -316,17 +325,18 @@ class _PreviewCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(
+          Wrap(
+            spacing: 8,
+            runSpacing: 4,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               Icon(Icons.ads_click_outlined, color: colors.primary, size: 18),
-              const SizedBox(width: 8),
               Text(
                 l10n.dictionaryPreview,
                 style: theme.textTheme.titleSmall?.copyWith(
                   color: colors.primary,
                 ),
               ),
-              const Spacer(),
               Text(
                 l10n.dictionaryKnownHint,
                 style: theme.textTheme.bodySmall?.copyWith(

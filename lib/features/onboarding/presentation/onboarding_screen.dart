@@ -204,9 +204,11 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                               size: 22,
                             ),
                             const SizedBox(width: 8),
-                            Text(
-                              l10n.onboardingTitle,
-                              style: theme.textTheme.titleLarge,
+                            Flexible(
+                              child: Text(
+                                l10n.onboardingTitle,
+                                style: theme.textTheme.titleLarge,
+                              ),
                             ),
                             const Spacer(),
                             TextButton(
@@ -232,18 +234,26 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                                   : _previous,
                               child: Text(l10n.onboardingBack),
                             ),
-                            const Spacer(),
-                            TextButton(
-                              onPressed: _next,
-                              child: Text(l10n.onboardingSkipStep),
-                            ),
                             const SizedBox(width: 8),
-                            FilledButton(
-                              onPressed: _next,
-                              child: Text(
-                                _step == OnboardingStep.ready
-                                    ? l10n.onboardingFinish
-                                    : l10n.onboardingNext,
+                            Expanded(
+                              child: Wrap(
+                                alignment: WrapAlignment.end,
+                                spacing: 8,
+                                runSpacing: 8,
+                                children: [
+                                  TextButton(
+                                    onPressed: _next,
+                                    child: Text(l10n.onboardingSkipStep),
+                                  ),
+                                  FilledButton(
+                                    onPressed: _next,
+                                    child: Text(
+                                      _step == OnboardingStep.ready
+                                          ? l10n.onboardingFinish
+                                          : l10n.onboardingNext,
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
                           ],
@@ -547,7 +557,9 @@ class _StepIndicator extends StatelessWidget {
             for (final value in OnboardingStep.values) ...[
               Expanded(
                 child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 200),
+                  duration: context.andilloReducedMotion
+                      ? Duration.zero
+                      : const Duration(milliseconds: 200),
                   height: 5,
                   decoration: BoxDecoration(
                     color: value.stepIndex <= step.stepIndex

@@ -136,25 +136,40 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final visible = _visible;
+    final compactActions = MediaQuery.sizeOf(context).width < 760;
 
     return BannerScaffold(
       appBar: AppBar(
         title: Text(l10n.navLibrary),
         actions: [
           const HomeButton(),
-          TextButton.icon(
-            onPressed: _importFolder,
-            icon: const Icon(Icons.folder_open_outlined, size: 18),
-            label: Text(l10n.libraryImportFolder),
-          ),
-          Padding(
-            padding: const EdgeInsets.only(right: 12),
-            child: FilledButton.icon(
-              onPressed: _addShow,
-              icon: const Icon(Icons.add, size: 18),
-              label: Text(l10n.libraryAddShow),
+          if (compactActions) ...[
+            IconButton(
+              onPressed: _importFolder,
+              tooltip: l10n.libraryImportFolder,
+              icon: const Icon(Icons.folder_open_outlined),
             ),
-          ),
+            IconButton(
+              onPressed: _addShow,
+              tooltip: l10n.libraryAddShow,
+              icon: const Icon(Icons.add),
+            ),
+            const SizedBox(width: 8),
+          ] else ...[
+            TextButton.icon(
+              onPressed: _importFolder,
+              icon: const Icon(Icons.folder_open_outlined, size: 18),
+              label: Text(l10n.libraryImportFolder),
+            ),
+            Padding(
+              padding: const EdgeInsets.only(right: 12),
+              child: FilledButton.icon(
+                onPressed: _addShow,
+                icon: const Icon(Icons.add, size: 18),
+                label: Text(l10n.libraryAddShow),
+              ),
+            ),
+          ],
         ],
       ),
       body: _loading
@@ -168,25 +183,19 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        Row(
-                          children: [
-                            Expanded(
-                              child: TextField(
-                                controller: _search,
-                                onChanged: (_) => setState(() {}),
-                                decoration: InputDecoration(
-                                  prefixIcon: const Icon(
-                                    Icons.search,
-                                    size: 20,
-                                  ),
-                                  hintText: l10n.librarySearch,
-                                  border: const OutlineInputBorder(),
-                                  isDense: true,
-                                ),
+                        LayoutBuilder(
+                          builder: (context, constraints) {
+                            final searchField = TextField(
+                              controller: _search,
+                              onChanged: (_) => setState(() {}),
+                              decoration: InputDecoration(
+                                prefixIcon: const Icon(Icons.search, size: 20),
+                                hintText: l10n.librarySearch,
+                                border: const OutlineInputBorder(),
+                                isDense: true,
                               ),
-                            ),
-                            const SizedBox(width: 10),
-                            DropdownButton<_LibraryFilter>(
+                            );
+                            final filterMenu = DropdownButton<_LibraryFilter>(
                               value: _filter,
                               items: [
                                 DropdownMenuItem(
@@ -209,9 +218,8 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                               onChanged: (value) => setState(
                                 () => _filter = value ?? _LibraryFilter.all,
                               ),
-                            ),
-                            const SizedBox(width: 10),
-                            DropdownButton<_LibrarySort>(
+                            );
+                            final sortMenu = DropdownButton<_LibrarySort>(
                               value: _sort,
                               items: [
                                 DropdownMenuItem(
@@ -234,8 +242,31 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                               onChanged: (value) => setState(
                                 () => _sort = value ?? _LibrarySort.recent,
                               ),
-                            ),
-                          ],
+                            );
+                            if (constraints.maxWidth < 720) {
+                              return Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  searchField,
+                                  const SizedBox(height: 8),
+                                  Wrap(
+                                    spacing: 10,
+                                    runSpacing: 6,
+                                    children: [filterMenu, sortMenu],
+                                  ),
+                                ],
+                              );
+                            }
+                            return Row(
+                              children: [
+                                Expanded(child: searchField),
+                                const SizedBox(width: 10),
+                                filterMenu,
+                                const SizedBox(width: 10),
+                                sortMenu,
+                              ],
+                            );
+                          },
                         ),
                         const SizedBox(height: 16),
                         if (visible.isEmpty)

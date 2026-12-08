@@ -58,16 +58,13 @@ class _DailyStudyPlanCardState extends ConsumerState<DailyStudyPlanCard> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
+              Wrap(
+                spacing: 8,
+                runSpacing: 4,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   Icon(Icons.today_outlined, size: 18, color: colors.primary),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      l10n.studyPlanTitle,
-                      style: theme.textTheme.titleSmall,
-                    ),
-                  ),
+                  Text(l10n.studyPlanTitle, style: theme.textTheme.titleSmall),
                   Text(
                     l10n.studyPlanProgress(reviewed, plan.goal),
                     style: theme.textTheme.labelMedium?.copyWith(
@@ -89,19 +86,20 @@ class _DailyStudyPlanCardState extends ConsumerState<DailyStudyPlanCard> {
                 ),
               ),
               const SizedBox(height: 8),
-              Row(
+              Wrap(
+                spacing: 8,
+                runSpacing: 6,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  Expanded(
-                    child: Text(
-                      plan.goalReached
-                          ? l10n.studyPlanDone
-                          : l10n.studyPlanRemaining(
-                              plan.remainingNew,
-                              plan.remainingDue,
-                            ),
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: colors.textMuted,
-                      ),
+                  Text(
+                    plan.goalReached
+                        ? l10n.studyPlanDone
+                        : l10n.studyPlanRemaining(
+                            plan.remainingNew,
+                            plan.remainingDue,
+                          ),
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: colors.textMuted,
                     ),
                   ),
                   if (plan.remaining > 0)

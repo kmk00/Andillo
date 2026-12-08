@@ -648,6 +648,7 @@ class _ShowDetailScreenState extends ConsumerState<ShowDetailScreen> {
     final missing = _episodes
         .where((episode) => !File(episode.videoPath).existsSync())
         .length;
+    final compactActions = MediaQuery.sizeOf(context).width < 820;
 
     return BannerScaffold(
       appBar: AppBar(
@@ -677,14 +678,24 @@ class _ShowDetailScreenState extends ConsumerState<ShowDetailScreen> {
             icon: const Icon(Icons.delete_outline),
             color: colors.coral,
           ),
-          Padding(
-            padding: const EdgeInsets.only(right: 12),
-            child: FilledButton.icon(
-              onPressed: _addEpisode,
-              icon: const Icon(Icons.add, size: 18),
-              label: Text(l10n.libraryAddEpisode),
+          if (compactActions)
+            Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: IconButton(
+                onPressed: _addEpisode,
+                tooltip: l10n.libraryAddEpisode,
+                icon: const Icon(Icons.add),
+              ),
+            )
+          else
+            Padding(
+              padding: const EdgeInsets.only(right: 12),
+              child: FilledButton.icon(
+                onPressed: _addEpisode,
+                icon: const Icon(Icons.add, size: 18),
+                label: Text(l10n.libraryAddEpisode),
+              ),
             ),
-          ),
         ],
       ),
       body: ListView(
@@ -890,7 +901,10 @@ class _EpisodeRow extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
-                Row(
+                Wrap(
+                  spacing: 10,
+                  runSpacing: 2,
+                  crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     if (missing)
                       Text(
@@ -906,13 +920,11 @@ class _EpisodeRow extends StatelessWidget {
                           color: colors.textFaint,
                         ),
                       ),
-                    const SizedBox(width: 10),
                     Icon(
                       tracks.isEmpty ? Icons.subtitles_off : Icons.subtitles,
                       size: 14,
                       color: tracks.isEmpty ? colors.textFaint : colors.primary,
                     ),
-                    const SizedBox(width: 4),
                     Text(
                       tracks.isEmpty
                           ? l10n.libraryNoSubs

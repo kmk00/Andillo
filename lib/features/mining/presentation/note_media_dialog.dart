@@ -162,6 +162,7 @@ class _NoteMediaDialogState extends ConsumerState<NoteMediaDialog> {
                     ),
                   ),
                   IconButton(
+                    tooltip: l10n.dictionaryClose,
                     onPressed: () => Navigator.of(context).pop(),
                     icon: const Icon(Icons.close),
                   ),
