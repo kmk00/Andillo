@@ -25,18 +25,52 @@ class GlossaryElement extends GlossaryNode {
 }
 
 String glossaryPlainText(List<GlossaryNode> nodes) {
+  const blockTags = {
+    'div',
+    'p',
+    'li',
+    'ul',
+    'ol',
+    'table',
+    'tr',
+    'td',
+    'th',
+    'details',
+    'summary',
+  };
   final buffer = StringBuffer();
+
+  void ensureBreak() {
+    final text = buffer.toString();
+    if (text.isNotEmpty && !text.endsWith('\n')) {
+      buffer.write('\n');
+    }
+  }
+
   for (final node in nodes) {
     if (node is GlossaryText) {
       buffer.write(node.text);
     } else if (node is GlossaryElement) {
+      final tag = node.tag.toLowerCase();
+      if (tag == 'br') {
+        buffer.write('\n');
+        continue;
+      }
+      final isBlock = blockTags.contains(tag);
+      if (isBlock) {
+        ensureBreak();
+      }
       buffer.write(glossaryPlainText(node.children));
-      if (const {'div', 'p', 'li', 'tr'}.contains(node.tag.toLowerCase())) {
-        buffer.write(' ');
+      if (isBlock) {
+        ensureBreak();
       }
     }
   }
-  return buffer.toString().trim();
+  return buffer
+      .toString()
+      .replaceAll(RegExp(r'[ \t]+\n'), '\n')
+      .replaceAll(RegExp(r'\n{3,}'), '\n\n')
+      .trim();
 }
 
 List<GlossaryNode> parseGlossaryJson(String? raw) {
@@ -144,6 +178,7 @@ class DictionaryEntry {
     this.sequence,
     this.frequencyJson,
     this.pitchJson,
+    this.glossaryJson,
   });
 
   final String sourceId;
@@ -157,6 +192,7 @@ class DictionaryEntry {
   final int? sequence;
   final String? frequencyJson;
   final String? pitchJson;
+  final String? glossaryJson;
 }
 
 class DictionaryKanji {

@@ -74,6 +74,73 @@ class StructuredGlossary extends StatelessWidget {
     TextStyle? base,
   ) {
     final tag = element.tag.toLowerCase();
+    final content = element.data['content']?.toString();
+    final className = element.data['class']?.toString();
+    final colors = context.andillo;
+
+    if (className == 'extra-box' || content == 'sense-note') {
+      return Container(
+        margin: const EdgeInsets.only(top: 6, bottom: 6),
+        padding: const EdgeInsets.all(10),
+        decoration: BoxDecoration(
+          color: colors.surfaceAlt.withValues(alpha: 0.6),
+          borderRadius: BorderRadius.circular(AndilloRadii.md),
+          border: Border(
+            left: BorderSide(
+              color: colors.primary.withValues(alpha: 0.55),
+              width: 3,
+            ),
+          ),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: _blocks(context, element.children, base),
+        ),
+      );
+    }
+    if (className == 'extra-label') {
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 2),
+        child: Text(
+          _plainText(element.children),
+          style: base?.copyWith(
+            color: colors.primarySoft,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+      );
+    }
+    if (content == 'example-sentence-b') {
+      return Padding(
+        padding: const EdgeInsets.only(top: 4),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: _blocks(
+            context,
+            element.children,
+            base?.copyWith(
+              color: colors.textMuted,
+              fontStyle: FontStyle.italic,
+            ),
+          ),
+        ),
+      );
+    }
+    if (content == 'attribution') {
+      return Padding(
+        padding: const EdgeInsets.only(top: 6),
+        child: Text(
+          _plainText(element.children),
+          style: base?.copyWith(
+            fontSize: (base.fontSize ?? 14) * 0.82,
+            color: colors.textFaint,
+          ),
+        ),
+      );
+    }
+
     switch (tag) {
       case 'ul':
       case 'ol':
@@ -200,6 +267,35 @@ class StructuredGlossary extends StatelessWidget {
         continue;
       }
       final tag = node.tag.toLowerCase();
+      final content = node.data['content']?.toString();
+      final className = node.data['class']?.toString();
+      if (tag == 'span' && (className == 'tag' || content == 'tag')) {
+        final label = _plainText(node.children).trim();
+        if (label.isNotEmpty) {
+          spans.add(
+            WidgetSpan(
+              alignment: PlaceholderAlignment.middle,
+              child: Container(
+                margin: const EdgeInsets.only(right: 6, bottom: 2),
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                decoration: BoxDecoration(
+                  color: context.andillo.primary.withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(AndilloRadii.pill),
+                ),
+                child: Text(
+                  label,
+                  style: base?.copyWith(
+                    fontSize: (base.fontSize ?? 14) * 0.82,
+                    color: context.andillo.primarySoft,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ),
+          );
+        }
+        continue;
+      }
       switch (tag) {
         case 'br':
           spans.add(const TextSpan(text: '\n'));

@@ -463,6 +463,8 @@ void _openComposer(
         expression: entry.expression,
         reading: entry.reading,
         definitions: [glossaryPlainText(entry.definitions)],
+        glossaryJson: entry.glossaryJson,
+        nodes: entry.definitions,
       ),
   ];
   unawaited(

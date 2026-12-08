@@ -1,10 +1,12 @@
 import 'dart:convert';
 
 import 'package:andillo/core/database/app_database.dart';
+import 'package:andillo/core/dictionary/models.dart';
 import 'package:andillo/core/media/media_models.dart';
 import 'package:andillo/core/media/media_repository.dart';
 import 'package:andillo/core/settings/settings_repository.dart';
 import 'package:andillo/core/srs/fsrs_adapter.dart';
+import 'package:andillo/features/mining/domain/mining_models.dart';
 import 'package:drift/drift.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
@@ -32,12 +34,14 @@ class ReviewItem {
     required this.note,
     required this.tags,
     required this.media,
+    required this.definitions,
   });
 
   final CardRow card;
   final NoteRow note;
   final List<String> tags;
   final Map<String, MediaAsset> media;
+  final List<MiningDefinition> definitions;
 }
 
 class ReviewQueue {
@@ -114,6 +118,7 @@ class ReviewRepository {
   final MediaRepository _mediaRepository;
   final FsrsAdapter adapter;
   final Uuid _uuid;
+  final _glossaryCache = <String, String?>{};
 
   Future<SrsOptions> optionsForDeck(String? deckId) async {
     DeckOptionsRow? options;
@@ -324,12 +329,71 @@ $deckFilter
         )
         .get();
     final media = await _mediaRepository.mediaForNote(note.id);
+    final definitions = await _definitionsForNote(note);
     return ReviewItem(
       card: card,
       note: note,
       tags: tagRows.map((row) => row.read<String>('name')).toList(),
       media: media,
+      definitions: definitions,
     );
+  }
+
+  Future<List<MiningDefinition>> _definitionsForNote(NoteRow note) async {
+    final parsed = miningDefinitionsFromJson(note.definitionJson);
+    if (parsed.isEmpty) {
+      return const [];
+    }
+    final enriched = <MiningDefinition>[];
+    for (final definition in parsed) {
+      if (definition.nodes.isNotEmpty) {
+        enriched.add(definition);
+        continue;
+      }
+      final raw =
+          definition.glossaryJson ??
+          await _glossaryJsonFor(
+            source: definition.source,
+            expression: definition.expression,
+          );
+      if (raw == null || raw.isEmpty) {
+        enriched.add(definition);
+        continue;
+      }
+      enriched.add(definition.withNodes(parseGlossaryJson(raw)));
+    }
+    return enriched;
+  }
+
+  Future<String?> _glossaryJsonFor({
+    required String source,
+    required String expression,
+  }) async {
+    final key = '$source\u0000$expression';
+    if (_glossaryCache.containsKey(key)) {
+      return _glossaryCache[key];
+    }
+    final namePrefix = source.split(' [').first.trim();
+    final row = await _db
+        .customSelect(
+          '''
+SELECT t.glossary_json AS glossary_json
+FROM dict_terms t
+JOIN dictionary_sources s ON s.id = t.source_id
+WHERE (s.name = ? OR s.name LIKE ?) AND t.expression = ?
+ORDER BY t.score DESC
+LIMIT 1
+''',
+          variables: [
+            Variable.withString(source),
+            Variable.withString('$namePrefix%'),
+            Variable.withString(expression),
+          ],
+        )
+        .getSingleOrNull();
+    final raw = row?.read<String>('glossary_json');
+    _glossaryCache[key] = raw;
+    return raw;
   }
 
   Future<ReviewAnswer> answer(

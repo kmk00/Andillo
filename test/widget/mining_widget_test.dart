@@ -109,7 +109,8 @@ void main() {
 
     expect(find.text('New card'), findsOneWidget);
     expect(find.text('Mini Test Dictionary'), findsOneWidget);
-    expect(find.text('movie; film'), findsOneWidget);
+    expect(find.textContaining('movie'), findsOneWidget);
+    expect(find.textContaining('film'), findsOneWidget);
     expect(find.text('Sentence recognition'), findsOneWidget);
 
     await tester.tap(find.widgetWithText(FilledButton, 'Save card'));

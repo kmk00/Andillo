@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:convert';
 
 import 'package:andillo/app/l10n/generated/app_localizations.dart';
 import 'package:andillo/app/theme/theme_extensions.dart';
@@ -8,6 +7,7 @@ import 'package:andillo/features/dictionary/presentation/dictionary_hover_text.d
 import 'package:andillo/features/mining/domain/mining_models.dart';
 import 'package:andillo/features/mining/presentation/mining_labels.dart';
 import 'package:andillo/features/review/data/review_repository.dart';
+import 'package:andillo/shared/widgets/card_definitions_view.dart';
 import 'package:markdown_widget/markdown_widget.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:media_kit/media_kit.dart';
@@ -32,7 +32,7 @@ class ReviewCardView extends StatelessWidget {
     final theme = Theme.of(context);
     final cardType = CardType.fromValue(item.card.cardType);
     final note = item.note;
-    final definitions = _definitions(note.definitionJson);
+    final definitions = item.definitions;
     final markdownConfig = MarkdownConfig.darkConfig.copy(
       configs: [
         PConfig(
@@ -220,11 +220,7 @@ class ReviewCardView extends StatelessWidget {
               ),
               const SizedBox(height: 12),
               if (definitions.isNotEmpty)
-                MarkdownBlock(
-                  data: _definitionsMarkdown(definitions),
-                  config: markdownConfig,
-                  selectable: false,
-                ),
+                CardDefinitionsView(definitions: definitions),
               if (note.notes != null && note.notes!.isNotEmpty) ...[
                 const SizedBox(height: 4),
                 MarkdownBlock(
@@ -256,65 +252,6 @@ class ReviewCardView extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  static String _definitionsMarkdown(List<MiningDefinition> definitions) {
-    final buffer = StringBuffer();
-    for (final definition in definitions) {
-      if (definition.source.trim().isNotEmpty) {
-        buffer
-          ..writeln('**${_escapeMarkdown(definition.source)}**')
-          ..writeln();
-      }
-      final items = <String>[];
-      for (final entry in definition.definitions) {
-        items.addAll(_definitionSegments(entry));
-      }
-      for (final item in items) {
-        buffer.writeln('- ${_escapeMarkdown(item)}');
-      }
-      buffer.writeln();
-    }
-    return buffer.toString().trim();
-  }
-
-  /// Splits Yomitan-style definitions on numbered senses such as `[1]`, `[2]`
-  /// so they render as separate bullet points instead of one long paragraph.
-  static List<String> _definitionSegments(String value) {
-    final clean = value.replaceAll(RegExp(r'\s+'), ' ').trim();
-    if (clean.isEmpty) {
-      return const [];
-    }
-    return clean
-        .split(RegExp(r'(?=\[\d+\])'))
-        .map((part) => part.trim())
-        .where((part) => part.isNotEmpty)
-        .toList(growable: false);
-  }
-
-  static String _escapeMarkdown(String value) {
-    return value.replaceAllMapped(
-      RegExp(r'([\\`*_{}\[\]()#+\-.!|>~])'),
-      (match) => '\\${match[1]}',
-    );
-  }
-
-  static List<MiningDefinition> _definitions(String? raw) {
-    if (raw == null || raw.isEmpty) {
-      return const [];
-    }
-    try {
-      final decoded = jsonDecode(raw);
-      if (decoded is List) {
-        return decoded
-            .whereType<Map<String, dynamic>>()
-            .map(MiningDefinition.fromJson)
-            .toList(growable: false);
-      }
-    } on FormatException {
-      // Ignore malformed snapshots.
-    }
-    return const [];
   }
 
   static String _timestamp(int ms) {

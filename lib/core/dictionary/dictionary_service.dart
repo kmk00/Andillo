@@ -226,6 +226,7 @@ class DictionaryService {
       sequence: row.sequence,
       frequencyJson: row.frequencyJson,
       pitchJson: row.pitchJson,
+      glossaryJson: row.glossaryJson,
     );
   }
 

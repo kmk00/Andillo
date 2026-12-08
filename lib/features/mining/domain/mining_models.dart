@@ -1,3 +1,7 @@
+import 'dart:convert';
+
+import 'package:andillo/core/dictionary/models.dart';
+
 enum CardType {
   sentenceRecognition('sentence_recognition'),
   listening('listening'),
@@ -81,9 +85,12 @@ class MiningDefinition {
     required this.expression,
     required this.definitions,
     this.reading,
+    this.glossaryJson,
+    this.nodes = const [],
   });
 
   factory MiningDefinition.fromJson(Map<String, dynamic> json) {
+    final glossaryJson = json['glossaryJson'];
     return MiningDefinition(
       source: json['source'] as String? ?? '',
       expression: json['expression'] as String? ?? '',
@@ -93,6 +100,10 @@ class MiningDefinition {
             growable: false,
           ) ??
           const [],
+      glossaryJson: glossaryJson is String ? glossaryJson : null,
+      nodes: glossaryJson is String
+          ? parseGlossaryJson(glossaryJson)
+          : const [],
     );
   }
 
@@ -100,13 +111,45 @@ class MiningDefinition {
   final String expression;
   final String? reading;
   final List<String> definitions;
+  final String? glossaryJson;
+  final List<GlossaryNode> nodes;
+
+  MiningDefinition withNodes(List<GlossaryNode> nodes) {
+    return MiningDefinition(
+      source: source,
+      expression: expression,
+      reading: reading,
+      definitions: definitions,
+      glossaryJson: glossaryJson,
+      nodes: nodes,
+    );
+  }
 
   Map<String, dynamic> toJson() => {
     'source': source,
     'expression': expression,
     'reading': reading,
     'definitions': definitions,
+    if (glossaryJson != null) 'glossaryJson': glossaryJson,
   };
+}
+
+List<MiningDefinition> miningDefinitionsFromJson(String? raw) {
+  if (raw == null || raw.isEmpty) {
+    return const [];
+  }
+  try {
+    final decoded = jsonDecode(raw);
+    if (decoded is List) {
+      return decoded
+          .whereType<Map<String, dynamic>>()
+          .map(MiningDefinition.fromJson)
+          .toList(growable: false);
+    }
+  } on FormatException {
+    // Ignore malformed snapshots.
+  }
+  return const [];
 }
 
 class NoteInput {
