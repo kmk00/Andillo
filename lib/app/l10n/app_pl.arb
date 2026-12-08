@@ -518,5 +518,11 @@
   "syncRestoreConfirm": "Zastąpić lokalną bazę i media snapshotem z chmury przy następnym uruchomieniu?",
   "syncLocalNewer": "Lokalne dane są nowsze niż snapshot w chmurze.",
   "syncRemoteNewer": "Snapshot w chmurze jest nowszy niż lokalne dane.",
-  "syncWarning": "Synchronizacja snapshotów zastępuje całą bazę. Zamknij Andillo na innych urządzeniach przed wysłaniem."
+  "syncWarning": "Synchronizacja snapshotów zastępuje całą bazę. Zamknij Andillo na innych urządzeniach przed wysłaniem.",
+  "mobileExportTitle": "Eksport mobilny",
+  "mobileExportDescription": "Wyeksportuj talię jako jeden plik HTML do przeglądania na telefonie w trybie tylko do odczytu.",
+  "mobileExportChooseDeck": "Talia",
+  "mobileExportButton": "Eksportuj HTML",
+  "mobileExportDone": "Mobilna przeglądarka kart wyeksportowana",
+  "mobileExportWarning": "Eksport jest tylko do odczytu i działa offline. To jeszcze nie jest natywna aplikacja mobilna."
 }

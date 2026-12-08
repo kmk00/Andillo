@@ -1555,4 +1555,24 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get syncWarning =>
       'Snapshot sync replaces the whole database. Close Andillo on other devices before uploading.';
+
+  @override
+  String get mobileExportTitle => 'Mobile export';
+
+  @override
+  String get mobileExportDescription =>
+      'Export a deck as a single HTML file for read-only browsing on a phone.';
+
+  @override
+  String get mobileExportChooseDeck => 'Deck';
+
+  @override
+  String get mobileExportButton => 'Export HTML';
+
+  @override
+  String get mobileExportDone => 'Mobile card browser exported';
+
+  @override
+  String get mobileExportWarning =>
+      'This export is read-only and works offline. It is not the native mobile app yet.';
 }

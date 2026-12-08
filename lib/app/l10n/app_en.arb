@@ -2071,5 +2071,29 @@
   "syncWarning": "Snapshot sync replaces the whole database. Close Andillo on other devices before uploading.",
   "@syncWarning": {
     "description": "Snapshot sync warning"
+  },
+  "mobileExportTitle": "Mobile export",
+  "@mobileExportTitle": {
+    "description": "Mobile export screen title"
+  },
+  "mobileExportDescription": "Export a deck as a single HTML file for read-only browsing on a phone.",
+  "@mobileExportDescription": {
+    "description": "Mobile export explanation"
+  },
+  "mobileExportChooseDeck": "Deck",
+  "@mobileExportChooseDeck": {
+    "description": "Deck selection label"
+  },
+  "mobileExportButton": "Export HTML",
+  "@mobileExportButton": {
+    "description": "Export mobile HTML button"
+  },
+  "mobileExportDone": "Mobile card browser exported",
+  "@mobileExportDone": {
+    "description": "Export completed message"
+  },
+  "mobileExportWarning": "This export is read-only and works offline. It is not the native mobile app yet.",
+  "@mobileExportWarning": {
+    "description": "Mobile export limitation note"
   }
 }

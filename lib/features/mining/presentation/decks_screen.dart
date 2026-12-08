@@ -378,6 +378,11 @@ class _DecksScreenState extends ConsumerState<DecksScreen> {
         title: Text(l10n.navDecks),
         actions: [
           const HomeButton(),
+          IconButton(
+            tooltip: l10n.mobileExportTitle,
+            onPressed: () => context.push('/decks/export'),
+            icon: const Icon(Icons.phone_android_outlined),
+          ),
           TextButton.icon(
             onPressed: () async {
               await context.push(

@@ -2998,6 +2998,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Snapshot sync replaces the whole database. Close Andillo on other devices before uploading.'**
   String get syncWarning;
+
+  /// Mobile export screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile export'**
+  String get mobileExportTitle;
+
+  /// Mobile export explanation
+  ///
+  /// In en, this message translates to:
+  /// **'Export a deck as a single HTML file for read-only browsing on a phone.'**
+  String get mobileExportDescription;
+
+  /// Deck selection label
+  ///
+  /// In en, this message translates to:
+  /// **'Deck'**
+  String get mobileExportChooseDeck;
+
+  /// Export mobile HTML button
+  ///
+  /// In en, this message translates to:
+  /// **'Export HTML'**
+  String get mobileExportButton;
+
+  /// Export completed message
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile card browser exported'**
+  String get mobileExportDone;
+
+  /// Mobile export limitation note
+  ///
+  /// In en, this message translates to:
+  /// **'This export is read-only and works offline. It is not the native mobile app yet.'**
+  String get mobileExportWarning;
 }
 
 class _AppLocalizationsDelegate

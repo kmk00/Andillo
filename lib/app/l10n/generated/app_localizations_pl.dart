@@ -1564,4 +1564,24 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get syncWarning =>
       'Synchronizacja snapshotów zastępuje całą bazę. Zamknij Andillo na innych urządzeniach przed wysłaniem.';
+
+  @override
+  String get mobileExportTitle => 'Eksport mobilny';
+
+  @override
+  String get mobileExportDescription =>
+      'Wyeksportuj talię jako jeden plik HTML do przeglądania na telefonie w trybie tylko do odczytu.';
+
+  @override
+  String get mobileExportChooseDeck => 'Talia';
+
+  @override
+  String get mobileExportButton => 'Eksportuj HTML';
+
+  @override
+  String get mobileExportDone => 'Mobilna przeglądarka kart wyeksportowana';
+
+  @override
+  String get mobileExportWarning =>
+      'Eksport jest tylko do odczytu i działa offline. To jeszcze nie jest natywna aplikacja mobilna.';
 }
