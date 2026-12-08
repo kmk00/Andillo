@@ -1,9 +1,11 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:andillo/app/l10n/generated/app_localizations.dart';
 import 'package:andillo/app/theme/theme_extensions.dart';
 import 'package:andillo/core/subtitles/models.dart';
 import 'package:andillo/features/library/data/anilist_client.dart';
+import 'package:andillo/features/library/data/episode_thumbnail_service.dart';
 import 'package:andillo/features/library/data/library_repository.dart';
 import 'package:andillo/features/library/domain/library_models.dart';
 import 'package:andillo/features/library/presentation/add_episode_dialog.dart';
@@ -28,6 +30,8 @@ class _ShowDetailScreenState extends ConsumerState<ShowDetailScreen> {
   List<Episode> _episodes = const [];
   Map<String, List<SubtitleTrack>> _tracks = const {};
   var _loading = true;
+  var _generatingThumbnails = false;
+  var _autoThumbnailStarted = false;
 
   @override
   void initState() {
@@ -54,6 +58,129 @@ class _ShowDetailScreenState extends ConsumerState<ShowDetailScreen> {
       _tracks = tracks;
       _loading = false;
     });
+    _maybeAutoGenerateThumbnails();
+  }
+
+  void _maybeAutoGenerateThumbnails() {
+    if (_autoThumbnailStarted) {
+      return;
+    }
+    final missing = _episodes.where(
+      (episode) =>
+          (episode.thumbnailPath == null ||
+              !File(episode.thumbnailPath!).existsSync()) &&
+          File(episode.videoPath).existsSync(),
+    );
+    if (missing.isEmpty) {
+      return;
+    }
+    _autoThumbnailStarted = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        unawaited(_generateMissingThumbnails());
+      }
+    });
+  }
+
+  Future<void> _generateMissingThumbnails() async {
+    if (_generatingThumbnails) {
+      return;
+    }
+    setState(() => _generatingThumbnails = true);
+    try {
+      final service = ref.read(episodeThumbnailServiceProvider);
+      for (final episode in List<Episode>.from(_episodes)) {
+        if (episode.thumbnailPath != null &&
+            File(episode.thumbnailPath!).existsSync()) {
+          continue;
+        }
+        if (!File(episode.videoPath).existsSync()) {
+          continue;
+        }
+        final path = await service.generate(
+          episodeId: episode.id,
+          videoPath: episode.videoPath,
+          duration: episode.duration,
+        );
+        if (path == null) {
+          continue;
+        }
+        await ref
+            .read(libraryRepositoryProvider)
+            .updateEpisodeThumbnail(episode.id, path);
+        if (mounted) {
+          setState(() {
+            _episodes = [
+              for (final item in _episodes)
+                if (item.id == episode.id)
+                  item.copyWith(thumbnailPath: path)
+                else
+                  item,
+            ];
+          });
+        }
+      }
+    } on Object {
+      // Thumbnails are best effort; per-episode action reports details.
+    } finally {
+      if (mounted) {
+        setState(() => _generatingThumbnails = false);
+      }
+    }
+  }
+
+  Future<void> _generateThumbnail(Episode episode) async {
+    final l10n = AppLocalizations.of(context);
+    try {
+      final path = await ref
+          .read(episodeThumbnailServiceProvider)
+          .generate(
+            episodeId: episode.id,
+            videoPath: episode.videoPath,
+            duration: episode.duration,
+          );
+      if (path != null) {
+        await ref
+            .read(libraryRepositoryProvider)
+            .updateEpisodeThumbnail(episode.id, path);
+        await _load();
+      }
+    } on Object catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+          SnackBar(content: Text('${l10n.libraryThumbnail}: $error')),
+        );
+      }
+    }
+  }
+
+  Future<void> _generateAllThumbnails() async {
+    if (_generatingThumbnails) {
+      return;
+    }
+    setState(() => _generatingThumbnails = true);
+    try {
+      final service = ref.read(episodeThumbnailServiceProvider);
+      for (final episode in _episodes) {
+        final path = await service.generate(
+          episodeId: episode.id,
+          videoPath: episode.videoPath,
+          duration: episode.duration,
+        );
+        if (path != null) {
+          await ref
+              .read(libraryRepositoryProvider)
+              .updateEpisodeThumbnail(episode.id, path);
+        }
+      }
+      await _load();
+    } on Object {
+      // The per-episode action reports the concrete error.
+    } finally {
+      if (mounted) {
+        setState(() => _generatingThumbnails = false);
+      }
+    }
   }
 
   Future<void> _addEpisode() async {
@@ -99,6 +226,20 @@ class _ShowDetailScreenState extends ConsumerState<ShowDetailScreen> {
         updatedAt: now,
       ),
     );
+    try {
+      final thumbnail = await ref
+          .read(episodeThumbnailServiceProvider)
+          .generate(
+            episodeId: id,
+            videoPath: draft.videoPath,
+            duration: draft.duration,
+          );
+      if (thumbnail != null) {
+        await repository.updateEpisodeThumbnail(id, thumbnail);
+      }
+    } on Object {
+      // Thumbnail generation is optional; the episode is already saved.
+    }
     if (draft.subtitlePath != null) {
       await repository.upsertTrack(
         SubtitleTrack(
@@ -408,6 +549,19 @@ class _ShowDetailScreenState extends ConsumerState<ShowDetailScreen> {
         title: Text(show.title),
         actions: [
           IconButton(
+            onPressed: _episodes.isEmpty || _generatingThumbnails
+                ? null
+                : _generateAllThumbnails,
+            tooltip: l10n.libraryGenerateThumbnails,
+            icon: _generatingThumbnails
+                ? const SizedBox(
+                    width: 18,
+                    height: 18,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : const Icon(Icons.photo_library_outlined),
+          ),
+          IconButton(
             onPressed: _editShow,
             tooltip: l10n.libraryEditShow,
             icon: const Icon(Icons.edit_outlined),
@@ -551,6 +705,7 @@ class _ShowDetailScreenState extends ConsumerState<ShowDetailScreen> {
                           onRelink: () => _relink(episode),
                           onRemove: () => _removeEpisode(episode),
                           onReset: () => _resetProgress(episode),
+                          onThumbnail: () => _generateThumbnail(episode),
                         ),
                   ],
                 ),
@@ -583,6 +738,7 @@ class _EpisodeRow extends StatelessWidget {
     required this.onRelink,
     required this.onRemove,
     required this.onReset,
+    required this.onThumbnail,
   });
 
   final Episode episode;
@@ -592,6 +748,7 @@ class _EpisodeRow extends StatelessWidget {
   final VoidCallback onRelink;
   final VoidCallback onRemove;
   final VoidCallback onReset;
+  final VoidCallback onThumbnail;
 
   @override
   Widget build(BuildContext context) {
@@ -610,6 +767,8 @@ class _EpisodeRow extends StatelessWidget {
       ),
       child: Row(
         children: [
+          _EpisodeThumbnail(episode: episode),
+          const SizedBox(width: 10),
           SizedBox(
             width: 42,
             child: Text(
@@ -690,6 +849,8 @@ class _EpisodeRow extends StatelessWidget {
                   onRelink();
                 case 'reset':
                   onReset();
+                case 'thumbnail':
+                  onThumbnail();
                 case 'remove':
                   onRemove();
               }
@@ -699,6 +860,10 @@ class _EpisodeRow extends StatelessWidget {
               PopupMenuItem(
                 value: 'reset',
                 child: Text(l10n.libraryResetProgress),
+              ),
+              PopupMenuItem(
+                value: 'thumbnail',
+                child: Text(l10n.libraryGenerateThumbnail),
               ),
               PopupMenuItem(
                 value: 'remove',
@@ -737,6 +902,41 @@ class _Chip extends StatelessWidget {
         label,
         style: Theme.of(context).textTheme.labelSmall
             ?.copyWith(color: colors.textMuted),
+      ),
+    );
+  }
+}
+
+class _EpisodeThumbnail extends StatelessWidget {
+  const _EpisodeThumbnail({required this.episode});
+
+  final Episode episode;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.andillo;
+    final path = episode.thumbnailPath;
+    final file = path == null ? null : File(path);
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(AndilloRadii.sm),
+      child: SizedBox(
+        width: 96,
+        height: 54,
+        child: file != null && file.existsSync()
+            ? Image.file(file, fit: BoxFit.cover)
+            : Container(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [colors.surfaceAlt, colors.surfaceHi],
+                  ),
+                ),
+                child: Icon(
+                  Icons.image_outlined,
+                  color: colors.textFaint.withValues(alpha: 0.7),
+                ),
+              ),
       ),
     );
   }

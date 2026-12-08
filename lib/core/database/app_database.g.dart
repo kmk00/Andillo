@@ -1264,6 +1264,17 @@ class $LibraryEpisodesTable extends LibraryEpisodes
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _thumbnailPathMeta = const VerificationMeta(
+    'thumbnailPath',
+  );
+  @override
+  late final GeneratedColumn<String> thumbnailPath = GeneratedColumn<String>(
+    'thumbnail_path',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _durationMsMeta = const VerificationMeta(
     'durationMs',
   );
@@ -1344,6 +1355,7 @@ class $LibraryEpisodesTable extends LibraryEpisodes
     title,
     videoPath,
     videoHash,
+    thumbnailPath,
     durationMs,
     lastPositionMs,
     watchedMs,
@@ -1400,6 +1412,15 @@ class $LibraryEpisodesTable extends LibraryEpisodes
       context.handle(
         _videoHashMeta,
         videoHash.isAcceptableOrUnknown(data['video_hash']!, _videoHashMeta),
+      );
+    }
+    if (data.containsKey('thumbnail_path')) {
+      context.handle(
+        _thumbnailPathMeta,
+        thumbnailPath.isAcceptableOrUnknown(
+          data['thumbnail_path']!,
+          _thumbnailPathMeta,
+        ),
       );
     }
     if (data.containsKey('duration_ms')) {
@@ -1478,6 +1499,10 @@ class $LibraryEpisodesTable extends LibraryEpisodes
         DriftSqlType.string,
         data['${effectivePrefix}video_hash'],
       ),
+      thumbnailPath: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}thumbnail_path'],
+      ),
       durationMs: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}duration_ms'],
@@ -1519,6 +1544,7 @@ class LibraryEpisodeRow extends DataClass
   final String? title;
   final String videoPath;
   final String? videoHash;
+  final String? thumbnailPath;
   final int? durationMs;
   final int lastPositionMs;
   final int watchedMs;
@@ -1532,6 +1558,7 @@ class LibraryEpisodeRow extends DataClass
     this.title,
     required this.videoPath,
     this.videoHash,
+    this.thumbnailPath,
     this.durationMs,
     required this.lastPositionMs,
     required this.watchedMs,
@@ -1553,6 +1580,9 @@ class LibraryEpisodeRow extends DataClass
     map['video_path'] = Variable<String>(videoPath);
     if (!nullToAbsent || videoHash != null) {
       map['video_hash'] = Variable<String>(videoHash);
+    }
+    if (!nullToAbsent || thumbnailPath != null) {
+      map['thumbnail_path'] = Variable<String>(thumbnailPath);
     }
     if (!nullToAbsent || durationMs != null) {
       map['duration_ms'] = Variable<int>(durationMs);
@@ -1579,6 +1609,9 @@ class LibraryEpisodeRow extends DataClass
       videoHash: videoHash == null && nullToAbsent
           ? const Value.absent()
           : Value(videoHash),
+      thumbnailPath: thumbnailPath == null && nullToAbsent
+          ? const Value.absent()
+          : Value(thumbnailPath),
       durationMs: durationMs == null && nullToAbsent
           ? const Value.absent()
           : Value(durationMs),
@@ -1602,6 +1635,7 @@ class LibraryEpisodeRow extends DataClass
       title: serializer.fromJson<String?>(json['title']),
       videoPath: serializer.fromJson<String>(json['videoPath']),
       videoHash: serializer.fromJson<String?>(json['videoHash']),
+      thumbnailPath: serializer.fromJson<String?>(json['thumbnailPath']),
       durationMs: serializer.fromJson<int?>(json['durationMs']),
       lastPositionMs: serializer.fromJson<int>(json['lastPositionMs']),
       watchedMs: serializer.fromJson<int>(json['watchedMs']),
@@ -1620,6 +1654,7 @@ class LibraryEpisodeRow extends DataClass
       'title': serializer.toJson<String?>(title),
       'videoPath': serializer.toJson<String>(videoPath),
       'videoHash': serializer.toJson<String?>(videoHash),
+      'thumbnailPath': serializer.toJson<String?>(thumbnailPath),
       'durationMs': serializer.toJson<int?>(durationMs),
       'lastPositionMs': serializer.toJson<int>(lastPositionMs),
       'watchedMs': serializer.toJson<int>(watchedMs),
@@ -1636,6 +1671,7 @@ class LibraryEpisodeRow extends DataClass
     Value<String?> title = const Value.absent(),
     String? videoPath,
     Value<String?> videoHash = const Value.absent(),
+    Value<String?> thumbnailPath = const Value.absent(),
     Value<int?> durationMs = const Value.absent(),
     int? lastPositionMs,
     int? watchedMs,
@@ -1649,6 +1685,9 @@ class LibraryEpisodeRow extends DataClass
     title: title.present ? title.value : this.title,
     videoPath: videoPath ?? this.videoPath,
     videoHash: videoHash.present ? videoHash.value : this.videoHash,
+    thumbnailPath: thumbnailPath.present
+        ? thumbnailPath.value
+        : this.thumbnailPath,
     durationMs: durationMs.present ? durationMs.value : this.durationMs,
     lastPositionMs: lastPositionMs ?? this.lastPositionMs,
     watchedMs: watchedMs ?? this.watchedMs,
@@ -1664,6 +1703,9 @@ class LibraryEpisodeRow extends DataClass
       title: data.title.present ? data.title.value : this.title,
       videoPath: data.videoPath.present ? data.videoPath.value : this.videoPath,
       videoHash: data.videoHash.present ? data.videoHash.value : this.videoHash,
+      thumbnailPath: data.thumbnailPath.present
+          ? data.thumbnailPath.value
+          : this.thumbnailPath,
       durationMs: data.durationMs.present
           ? data.durationMs.value
           : this.durationMs,
@@ -1686,6 +1728,7 @@ class LibraryEpisodeRow extends DataClass
           ..write('title: $title, ')
           ..write('videoPath: $videoPath, ')
           ..write('videoHash: $videoHash, ')
+          ..write('thumbnailPath: $thumbnailPath, ')
           ..write('durationMs: $durationMs, ')
           ..write('lastPositionMs: $lastPositionMs, ')
           ..write('watchedMs: $watchedMs, ')
@@ -1704,6 +1747,7 @@ class LibraryEpisodeRow extends DataClass
     title,
     videoPath,
     videoHash,
+    thumbnailPath,
     durationMs,
     lastPositionMs,
     watchedMs,
@@ -1721,6 +1765,7 @@ class LibraryEpisodeRow extends DataClass
           other.title == this.title &&
           other.videoPath == this.videoPath &&
           other.videoHash == this.videoHash &&
+          other.thumbnailPath == this.thumbnailPath &&
           other.durationMs == this.durationMs &&
           other.lastPositionMs == this.lastPositionMs &&
           other.watchedMs == this.watchedMs &&
@@ -1736,6 +1781,7 @@ class LibraryEpisodesCompanion extends UpdateCompanion<LibraryEpisodeRow> {
   final Value<String?> title;
   final Value<String> videoPath;
   final Value<String?> videoHash;
+  final Value<String?> thumbnailPath;
   final Value<int?> durationMs;
   final Value<int> lastPositionMs;
   final Value<int> watchedMs;
@@ -1750,6 +1796,7 @@ class LibraryEpisodesCompanion extends UpdateCompanion<LibraryEpisodeRow> {
     this.title = const Value.absent(),
     this.videoPath = const Value.absent(),
     this.videoHash = const Value.absent(),
+    this.thumbnailPath = const Value.absent(),
     this.durationMs = const Value.absent(),
     this.lastPositionMs = const Value.absent(),
     this.watchedMs = const Value.absent(),
@@ -1765,6 +1812,7 @@ class LibraryEpisodesCompanion extends UpdateCompanion<LibraryEpisodeRow> {
     this.title = const Value.absent(),
     required String videoPath,
     this.videoHash = const Value.absent(),
+    this.thumbnailPath = const Value.absent(),
     this.durationMs = const Value.absent(),
     this.lastPositionMs = const Value.absent(),
     this.watchedMs = const Value.absent(),
@@ -1784,6 +1832,7 @@ class LibraryEpisodesCompanion extends UpdateCompanion<LibraryEpisodeRow> {
     Expression<String>? title,
     Expression<String>? videoPath,
     Expression<String>? videoHash,
+    Expression<String>? thumbnailPath,
     Expression<int>? durationMs,
     Expression<int>? lastPositionMs,
     Expression<int>? watchedMs,
@@ -1799,6 +1848,7 @@ class LibraryEpisodesCompanion extends UpdateCompanion<LibraryEpisodeRow> {
       if (title != null) 'title': title,
       if (videoPath != null) 'video_path': videoPath,
       if (videoHash != null) 'video_hash': videoHash,
+      if (thumbnailPath != null) 'thumbnail_path': thumbnailPath,
       if (durationMs != null) 'duration_ms': durationMs,
       if (lastPositionMs != null) 'last_position_ms': lastPositionMs,
       if (watchedMs != null) 'watched_ms': watchedMs,
@@ -1816,6 +1866,7 @@ class LibraryEpisodesCompanion extends UpdateCompanion<LibraryEpisodeRow> {
     Value<String?>? title,
     Value<String>? videoPath,
     Value<String?>? videoHash,
+    Value<String?>? thumbnailPath,
     Value<int?>? durationMs,
     Value<int>? lastPositionMs,
     Value<int>? watchedMs,
@@ -1831,6 +1882,7 @@ class LibraryEpisodesCompanion extends UpdateCompanion<LibraryEpisodeRow> {
       title: title ?? this.title,
       videoPath: videoPath ?? this.videoPath,
       videoHash: videoHash ?? this.videoHash,
+      thumbnailPath: thumbnailPath ?? this.thumbnailPath,
       durationMs: durationMs ?? this.durationMs,
       lastPositionMs: lastPositionMs ?? this.lastPositionMs,
       watchedMs: watchedMs ?? this.watchedMs,
@@ -1861,6 +1913,9 @@ class LibraryEpisodesCompanion extends UpdateCompanion<LibraryEpisodeRow> {
     }
     if (videoHash.present) {
       map['video_hash'] = Variable<String>(videoHash.value);
+    }
+    if (thumbnailPath.present) {
+      map['thumbnail_path'] = Variable<String>(thumbnailPath.value);
     }
     if (durationMs.present) {
       map['duration_ms'] = Variable<int>(durationMs.value);
@@ -1895,6 +1950,7 @@ class LibraryEpisodesCompanion extends UpdateCompanion<LibraryEpisodeRow> {
           ..write('title: $title, ')
           ..write('videoPath: $videoPath, ')
           ..write('videoHash: $videoHash, ')
+          ..write('thumbnailPath: $thumbnailPath, ')
           ..write('durationMs: $durationMs, ')
           ..write('lastPositionMs: $lastPositionMs, ')
           ..write('watchedMs: $watchedMs, ')
@@ -14961,6 +15017,7 @@ typedef $$LibraryEpisodesTableCreateCompanionBuilder =
       Value<String?> title,
       required String videoPath,
       Value<String?> videoHash,
+      Value<String?> thumbnailPath,
       Value<int?> durationMs,
       Value<int> lastPositionMs,
       Value<int> watchedMs,
@@ -14977,6 +15034,7 @@ typedef $$LibraryEpisodesTableUpdateCompanionBuilder =
       Value<String?> title,
       Value<String> videoPath,
       Value<String?> videoHash,
+      Value<String?> thumbnailPath,
       Value<int?> durationMs,
       Value<int> lastPositionMs,
       Value<int> watchedMs,
@@ -15102,6 +15160,11 @@ class $$LibraryEpisodesTableFilterComposer
 
   ColumnFilters<String> get videoHash => $composableBuilder(
     column: $table.videoHash,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get thumbnailPath => $composableBuilder(
+    column: $table.thumbnailPath,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -15268,6 +15331,11 @@ class $$LibraryEpisodesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get thumbnailPath => $composableBuilder(
+    column: $table.thumbnailPath,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<int> get durationMs => $composableBuilder(
     column: $table.durationMs,
     builder: (column) => ColumnOrderings(column),
@@ -15345,6 +15413,11 @@ class $$LibraryEpisodesTableAnnotationComposer
 
   GeneratedColumn<String> get videoHash =>
       $composableBuilder(column: $table.videoHash, builder: (column) => column);
+
+  GeneratedColumn<String> get thumbnailPath => $composableBuilder(
+    column: $table.thumbnailPath,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<int> get durationMs => $composableBuilder(
     column: $table.durationMs,
@@ -15508,6 +15581,7 @@ class $$LibraryEpisodesTableTableManager
                 Value<String?> title = const Value.absent(),
                 Value<String> videoPath = const Value.absent(),
                 Value<String?> videoHash = const Value.absent(),
+                Value<String?> thumbnailPath = const Value.absent(),
                 Value<int?> durationMs = const Value.absent(),
                 Value<int> lastPositionMs = const Value.absent(),
                 Value<int> watchedMs = const Value.absent(),
@@ -15522,6 +15596,7 @@ class $$LibraryEpisodesTableTableManager
                 title: title,
                 videoPath: videoPath,
                 videoHash: videoHash,
+                thumbnailPath: thumbnailPath,
                 durationMs: durationMs,
                 lastPositionMs: lastPositionMs,
                 watchedMs: watchedMs,
@@ -15538,6 +15613,7 @@ class $$LibraryEpisodesTableTableManager
                 Value<String?> title = const Value.absent(),
                 required String videoPath,
                 Value<String?> videoHash = const Value.absent(),
+                Value<String?> thumbnailPath = const Value.absent(),
                 Value<int?> durationMs = const Value.absent(),
                 Value<int> lastPositionMs = const Value.absent(),
                 Value<int> watchedMs = const Value.absent(),
@@ -15552,6 +15628,7 @@ class $$LibraryEpisodesTableTableManager
                 title: title,
                 videoPath: videoPath,
                 videoHash: videoHash,
+                thumbnailPath: thumbnailPath,
                 durationMs: durationMs,
                 lastPositionMs: lastPositionMs,
                 watchedMs: watchedMs,

@@ -345,12 +345,14 @@ class ImportResult {
     required this.episodesImported,
     required this.subtitlesLinked,
     required this.skipped,
+    this.episodes = const [],
   });
 
   final int showsCreated;
   final int episodesImported;
   final int subtitlesLinked;
   final int skipped;
+  final List<Episode> episodes;
 }
 
 class LibraryImportService {
@@ -377,6 +379,7 @@ class LibraryImportService {
     var episodesImported = 0;
     var subtitlesLinked = 0;
     var skipped = 0;
+    final createdEpisodes = <Episode>[];
     final existingEpisodes = await _repository.getEpisodes(show.id);
     final usedNumbers = <double>{
       for (final episode in existingEpisodes)
@@ -400,17 +403,17 @@ class LibraryImportService {
       final title = episode.parsed.showName == group.showName
           ? null
           : episode.parsed.showName;
-      await _repository.upsertEpisode(
-        Episode(
-          id: id,
-          showId: show.id,
-          number: number,
-          title: title,
-          videoPath: episode.videoPath,
-          addedAt: now,
-          updatedAt: now,
-        ),
+      final episodeRow = Episode(
+        id: id,
+        showId: show.id,
+        number: number,
+        title: title,
+        videoPath: episode.videoPath,
+        addedAt: now,
+        updatedAt: now,
       );
+      await _repository.upsertEpisode(episodeRow);
+      createdEpisodes.add(episodeRow);
       episodesImported++;
       var primary = true;
       for (final subtitle in episode.subtitles) {
@@ -434,6 +437,7 @@ class LibraryImportService {
       episodesImported: episodesImported,
       subtitlesLinked: subtitlesLinked,
       skipped: skipped,
+      episodes: createdEpisodes,
     );
   }
 }

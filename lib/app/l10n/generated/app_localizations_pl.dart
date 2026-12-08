@@ -137,13 +137,13 @@ class AppLocalizationsPl extends AppLocalizations {
   String get playerAudioTrack => 'Ścieżka audio';
 
   @override
+  String get playerSettings => 'Ustawienia odtwarzacza';
+
+  @override
   String get playerSubtitlesOff => 'Napisy wyłączone';
 
   @override
   String get playerOpenSubtitles => 'Otwórz napisy';
-
-  @override
-  String get playerNextSubtitles => 'Następne napisy';
 
   @override
   String get playerSubtitlesEarlier => 'Napisy wcześniej';
@@ -159,6 +159,58 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get playerError => 'Błąd odtwarzania';
+
+  @override
+  String get playerFullscreen => 'Pełny ekran';
+
+  @override
+  String get playerExitFullscreen => 'Wyjdź z pełnego ekranu';
+
+  @override
+  String get playerShortcuts => 'Skróty odtwarzacza';
+
+  @override
+  String get playerShortcutPlayPause => 'Odtwarzanie / pauza';
+
+  @override
+  String get playerShortcutSeekBack15 => 'Cofnij 15 s';
+
+  @override
+  String get playerShortcutSeekForward15 => 'Przewiń 15 s';
+
+  @override
+  String get playerShortcutSeekBack10 => 'Cofnij 10 s';
+
+  @override
+  String get playerShortcutSeekForward10 => 'Przewiń 10 s';
+
+  @override
+  String get playerShortcutPreviousLine => 'Poprzednia kwestia napisów';
+
+  @override
+  String get playerShortcutNextLine => 'Następna kwestia napisów';
+
+  @override
+  String get playerShortcutVolumeUpDown => 'Głośniej / ciszej';
+
+  @override
+  String get playerShortcutMute => 'Wycisz / włącz dźwięk';
+
+  @override
+  String get playerShortcutSpeedDownUp => 'Zwolnij / przyspiesz';
+
+  @override
+  String get playerShortcutToggleFullscreen => 'Przełącz pełny ekran';
+
+  @override
+  String get playerShortcutExitFullscreen => 'Wyjdź z pełnego ekranu';
+
+  @override
+  String get playerShortcutHelp => 'Pokaż tę pomoc';
+
+  @override
+  String get playerShortcutAiNote =>
+      'Skróty odtwarzacza są wyłączone, gdy panel AI jest otwarty.';
 
   @override
   String get hoverSpikeTitle => 'Test hovera';
@@ -1283,4 +1335,13 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get playerPausedLookupHint =>
       'Pauza — przytrzymaj Shift i najedź na słowo, aby otworzyć słownik';
+
+  @override
+  String get libraryThumbnail => 'Miniatura';
+
+  @override
+  String get libraryGenerateThumbnail => 'Wygeneruj miniaturę';
+
+  @override
+  String get libraryGenerateThumbnails => 'Wygeneruj wszystkie miniatury';
 }

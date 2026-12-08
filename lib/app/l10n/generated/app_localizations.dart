@@ -299,7 +299,13 @@ abstract class AppLocalizations {
   /// **'Audio track'**
   String get playerAudioTrack;
 
-  /// Subtitle state for the spike
+  /// Player diagnostics and audio settings dialog title
+  ///
+  /// In en, this message translates to:
+  /// **'Player settings'**
+  String get playerSettings;
+
+  /// Subtitle state shown in player settings
   ///
   /// In en, this message translates to:
   /// **'Subtitles off'**
@@ -310,12 +316,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open subtitles'**
   String get playerOpenSubtitles;
-
-  /// Lookahead panel title
-  ///
-  /// In en, this message translates to:
-  /// **'Next subtitles'**
-  String get playerNextSubtitles;
 
   /// Shift subtitles earlier button
   ///
@@ -346,6 +346,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Playback error'**
   String get playerError;
+
+  /// Enter fullscreen button tooltip
+  ///
+  /// In en, this message translates to:
+  /// **'Fullscreen'**
+  String get playerFullscreen;
+
+  /// Leave fullscreen button tooltip
+  ///
+  /// In en, this message translates to:
+  /// **'Exit fullscreen'**
+  String get playerExitFullscreen;
+
+  /// Keyboard shortcuts help title
+  ///
+  /// In en, this message translates to:
+  /// **'Player shortcuts'**
+  String get playerShortcuts;
+
+  /// Keyboard shortcut action
+  ///
+  /// In en, this message translates to:
+  /// **'Play / pause'**
+  String get playerShortcutPlayPause;
+
+  /// Keyboard shortcut action
+  ///
+  /// In en, this message translates to:
+  /// **'Seek back 15 s'**
+  String get playerShortcutSeekBack15;
+
+  /// Keyboard shortcut action
+  ///
+  /// In en, this message translates to:
+  /// **'Seek forward 15 s'**
+  String get playerShortcutSeekForward15;
+
+  /// Keyboard shortcut action
+  ///
+  /// In en, this message translates to:
+  /// **'Seek back 10 s'**
+  String get playerShortcutSeekBack10;
+
+  /// Keyboard shortcut action
+  ///
+  /// In en, this message translates to:
+  /// **'Seek forward 10 s'**
+  String get playerShortcutSeekForward10;
+
+  /// Keyboard shortcut action
+  ///
+  /// In en, this message translates to:
+  /// **'Previous subtitle line'**
+  String get playerShortcutPreviousLine;
+
+  /// Keyboard shortcut action
+  ///
+  /// In en, this message translates to:
+  /// **'Next subtitle line'**
+  String get playerShortcutNextLine;
+
+  /// Keyboard shortcut action
+  ///
+  /// In en, this message translates to:
+  /// **'Volume up / down'**
+  String get playerShortcutVolumeUpDown;
+
+  /// Keyboard shortcut action
+  ///
+  /// In en, this message translates to:
+  /// **'Mute / unmute'**
+  String get playerShortcutMute;
+
+  /// Keyboard shortcut action
+  ///
+  /// In en, this message translates to:
+  /// **'Speed down / up'**
+  String get playerShortcutSpeedDownUp;
+
+  /// Keyboard shortcut action
+  ///
+  /// In en, this message translates to:
+  /// **'Toggle fullscreen'**
+  String get playerShortcutToggleFullscreen;
+
+  /// Keyboard shortcut action
+  ///
+  /// In en, this message translates to:
+  /// **'Exit fullscreen'**
+  String get playerShortcutExitFullscreen;
+
+  /// Keyboard shortcut action
+  ///
+  /// In en, this message translates to:
+  /// **'Show this help'**
+  String get playerShortcutHelp;
+
+  /// Keyboard shortcuts help note
+  ///
+  /// In en, this message translates to:
+  /// **'Player shortcuts are disabled while the AI panel is open.'**
+  String get playerShortcutAiNote;
 
   /// Debug hover performance screen title
   ///
@@ -2476,6 +2578,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Paused — hold Shift and hover a word to open the dictionary'**
   String get playerPausedLookupHint;
+
+  /// libraryThumbnail
+  ///
+  /// In en, this message translates to:
+  /// **'Thumbnail'**
+  String get libraryThumbnail;
+
+  /// libraryGenerateThumbnail
+  ///
+  /// In en, this message translates to:
+  /// **'Generate thumbnail'**
+  String get libraryGenerateThumbnail;
+
+  /// libraryGenerateThumbnails
+  ///
+  /// In en, this message translates to:
+  /// **'Generate all thumbnails'**
+  String get libraryGenerateThumbnails;
 }
 
 class _AppLocalizationsDelegate

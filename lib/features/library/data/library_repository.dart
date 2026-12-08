@@ -109,6 +109,17 @@ LIMIT ?
     return row == null ? null : _episodeFromRow(row);
   }
 
+  Future<void> updateEpisodeThumbnail(String id, String? path) async {
+    await (_db.update(
+      _db.libraryEpisodes,
+    )..where((table) => table.id.equals(id))).write(
+      LibraryEpisodesCompanion(
+        thumbnailPath: Value(path),
+        updatedAt: Value(_ms(DateTime.now())),
+      ),
+    );
+  }
+
   Future<void> updateEpisodePath(String id, String path) async {
     await (_db.update(
       _db.libraryEpisodes,
@@ -195,6 +206,7 @@ LIMIT ?
             title: Value(episode.title),
             videoPath: episode.videoPath,
             videoHash: Value(episode.videoHash),
+            thumbnailPath: Value(episode.thumbnailPath),
             durationMs: Value(episode.duration?.inMilliseconds),
             lastPositionMs: Value(episode.lastPosition.inMilliseconds),
             watchedMs: Value(episode.watched.inMilliseconds),
@@ -346,6 +358,7 @@ LIMIT ?
       title: row.title,
       videoPath: row.videoPath,
       videoHash: row.videoHash,
+      thumbnailPath: row.thumbnailPath,
       duration: row.durationMs == null
           ? null
           : Duration(milliseconds: row.durationMs!),

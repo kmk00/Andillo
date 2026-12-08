@@ -22,6 +22,8 @@ class LibraryEpisodes extends Table {
 
   TextColumn get videoHash => text().nullable()();
 
+  TextColumn get thumbnailPath => text().nullable()();
+
   IntColumn get durationMs => integer().nullable()();
 
   IntColumn get lastPositionMs => integer().withDefault(const Constant(0))();

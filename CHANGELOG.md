@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.0 — 2026-12-08
+
+- Miniatury odcinków: losowa klatka z wideo zapisywana jako WebP.
+- Automatyczne generowanie miniatur dla nowych/importowanych odcinków oraz
+  brakujących miniatur przy wejściu w serial.
+- Miniatury w liście odcinków i akcje „Generate thumbnail” / „Generate all thumbnails”.
+- Schemat DB v6: `library_episodes.thumbnail_path` z migracją.
+
 ## 1.1.0 — 2026-12-08
 
 - Pauza w playerze: podpowiedź i tryb przeglądania napisów.

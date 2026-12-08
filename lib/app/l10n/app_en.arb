@@ -151,17 +151,17 @@
   "@playerAudioTrack": {
     "description": "Audio track selector label"
   },
+  "playerSettings": "Player settings",
+  "@playerSettings": {
+    "description": "Player diagnostics and audio settings dialog title"
+  },
   "playerSubtitlesOff": "Subtitles off",
   "@playerSubtitlesOff": {
-    "description": "Subtitle state for the spike"
+    "description": "Subtitle state shown in player settings"
   },
   "playerOpenSubtitles": "Open subtitles",
   "@playerOpenSubtitles": {
     "description": "Open an external subtitle file"
-  },
-  "playerNextSubtitles": "Next subtitles",
-  "@playerNextSubtitles": {
-    "description": "Lookahead panel title"
   },
   "playerSubtitlesEarlier": "Subtitles earlier",
   "@playerSubtitlesEarlier": {
@@ -182,6 +182,74 @@
   "playerError": "Playback error",
   "@playerError": {
     "description": "Playback error title"
+  },
+  "playerFullscreen": "Fullscreen",
+  "@playerFullscreen": {
+    "description": "Enter fullscreen button tooltip"
+  },
+  "playerExitFullscreen": "Exit fullscreen",
+  "@playerExitFullscreen": {
+    "description": "Leave fullscreen button tooltip"
+  },
+  "playerShortcuts": "Player shortcuts",
+  "@playerShortcuts": {
+    "description": "Keyboard shortcuts help title"
+  },
+  "playerShortcutPlayPause": "Play / pause",
+  "@playerShortcutPlayPause": {
+    "description": "Keyboard shortcut action"
+  },
+  "playerShortcutSeekBack15": "Seek back 15 s",
+  "@playerShortcutSeekBack15": {
+    "description": "Keyboard shortcut action"
+  },
+  "playerShortcutSeekForward15": "Seek forward 15 s",
+  "@playerShortcutSeekForward15": {
+    "description": "Keyboard shortcut action"
+  },
+  "playerShortcutSeekBack10": "Seek back 10 s",
+  "@playerShortcutSeekBack10": {
+    "description": "Keyboard shortcut action"
+  },
+  "playerShortcutSeekForward10": "Seek forward 10 s",
+  "@playerShortcutSeekForward10": {
+    "description": "Keyboard shortcut action"
+  },
+  "playerShortcutPreviousLine": "Previous subtitle line",
+  "@playerShortcutPreviousLine": {
+    "description": "Keyboard shortcut action"
+  },
+  "playerShortcutNextLine": "Next subtitle line",
+  "@playerShortcutNextLine": {
+    "description": "Keyboard shortcut action"
+  },
+  "playerShortcutVolumeUpDown": "Volume up / down",
+  "@playerShortcutVolumeUpDown": {
+    "description": "Keyboard shortcut action"
+  },
+  "playerShortcutMute": "Mute / unmute",
+  "@playerShortcutMute": {
+    "description": "Keyboard shortcut action"
+  },
+  "playerShortcutSpeedDownUp": "Speed down / up",
+  "@playerShortcutSpeedDownUp": {
+    "description": "Keyboard shortcut action"
+  },
+  "playerShortcutToggleFullscreen": "Toggle fullscreen",
+  "@playerShortcutToggleFullscreen": {
+    "description": "Keyboard shortcut action"
+  },
+  "playerShortcutExitFullscreen": "Exit fullscreen",
+  "@playerShortcutExitFullscreen": {
+    "description": "Keyboard shortcut action"
+  },
+  "playerShortcutHelp": "Show this help",
+  "@playerShortcutHelp": {
+    "description": "Keyboard shortcut action"
+  },
+  "playerShortcutAiNote": "Player shortcuts are disabled while the AI panel is open.",
+  "@playerShortcutAiNote": {
+    "description": "Keyboard shortcuts help note"
   },
   "hoverSpikeTitle": "Hover spike",
   "@hoverSpikeTitle": {
@@ -1713,5 +1781,17 @@
   "playerPausedLookupHint": "Paused — hold Shift and hover a word to open the dictionary",
   "@playerPausedLookupHint": {
     "description": "Paused dictionary hint"
+  },
+  "libraryThumbnail": "Thumbnail",
+  "@libraryThumbnail": {
+    "description": "libraryThumbnail"
+  },
+  "libraryGenerateThumbnail": "Generate thumbnail",
+  "@libraryGenerateThumbnail": {
+    "description": "libraryGenerateThumbnail"
+  },
+  "libraryGenerateThumbnails": "Generate all thumbnails",
+  "@libraryGenerateThumbnails": {
+    "description": "libraryGenerateThumbnails"
   }
 }

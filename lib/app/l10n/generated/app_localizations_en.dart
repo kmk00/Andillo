@@ -133,13 +133,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get playerAudioTrack => 'Audio track';
 
   @override
+  String get playerSettings => 'Player settings';
+
+  @override
   String get playerSubtitlesOff => 'Subtitles off';
 
   @override
   String get playerOpenSubtitles => 'Open subtitles';
-
-  @override
-  String get playerNextSubtitles => 'Next subtitles';
 
   @override
   String get playerSubtitlesEarlier => 'Subtitles earlier';
@@ -155,6 +155,58 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get playerError => 'Playback error';
+
+  @override
+  String get playerFullscreen => 'Fullscreen';
+
+  @override
+  String get playerExitFullscreen => 'Exit fullscreen';
+
+  @override
+  String get playerShortcuts => 'Player shortcuts';
+
+  @override
+  String get playerShortcutPlayPause => 'Play / pause';
+
+  @override
+  String get playerShortcutSeekBack15 => 'Seek back 15 s';
+
+  @override
+  String get playerShortcutSeekForward15 => 'Seek forward 15 s';
+
+  @override
+  String get playerShortcutSeekBack10 => 'Seek back 10 s';
+
+  @override
+  String get playerShortcutSeekForward10 => 'Seek forward 10 s';
+
+  @override
+  String get playerShortcutPreviousLine => 'Previous subtitle line';
+
+  @override
+  String get playerShortcutNextLine => 'Next subtitle line';
+
+  @override
+  String get playerShortcutVolumeUpDown => 'Volume up / down';
+
+  @override
+  String get playerShortcutMute => 'Mute / unmute';
+
+  @override
+  String get playerShortcutSpeedDownUp => 'Speed down / up';
+
+  @override
+  String get playerShortcutToggleFullscreen => 'Toggle fullscreen';
+
+  @override
+  String get playerShortcutExitFullscreen => 'Exit fullscreen';
+
+  @override
+  String get playerShortcutHelp => 'Show this help';
+
+  @override
+  String get playerShortcutAiNote =>
+      'Player shortcuts are disabled while the AI panel is open.';
 
   @override
   String get hoverSpikeTitle => 'Hover spike';
@@ -1276,4 +1328,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get playerPausedLookupHint =>
       'Paused — hold Shift and hover a word to open the dictionary';
+
+  @override
+  String get libraryThumbnail => 'Thumbnail';
+
+  @override
+  String get libraryGenerateThumbnail => 'Generate thumbnail';
+
+  @override
+  String get libraryGenerateThumbnails => 'Generate all thumbnails';
 }

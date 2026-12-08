@@ -69,7 +69,7 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 
   @override
   MigrationStrategy get migration {
@@ -117,6 +117,19 @@ class AppDatabase extends _$AppDatabase {
           await migrator.createTable(aiCache);
           for (final statement in _v5Indexes) {
             await customStatement(statement);
+          }
+        }
+        if (from < 6) {
+          final columns = await customSelect(
+            'PRAGMA table_info(library_episodes)',
+          ).get();
+          final hasThumbnail = columns.any(
+            (row) => row.read<String>('name') == 'thumbnail_path',
+          );
+          if (!hasThumbnail) {
+            await customStatement(
+              'ALTER TABLE library_episodes ADD COLUMN thumbnail_path TEXT',
+            );
           }
         }
       },

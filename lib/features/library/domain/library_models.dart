@@ -111,6 +111,7 @@ class Episode {
     this.number,
     this.title,
     this.videoHash,
+    this.thumbnailPath,
     this.duration,
     this.lastPosition = Duration.zero,
     this.watched = Duration.zero,
@@ -139,6 +140,7 @@ class Episode {
   final String? title;
   final String videoPath;
   final String? videoHash;
+  final String? thumbnailPath;
   final Duration? duration;
   final Duration lastPosition;
   final Duration watched;
@@ -151,6 +153,7 @@ class Episode {
     String? title,
     String? videoPath,
     String? videoHash,
+    String? thumbnailPath,
     Duration? duration,
     Duration? lastPosition,
     Duration? watched,
@@ -164,6 +167,7 @@ class Episode {
       title: title ?? this.title,
       videoPath: videoPath ?? this.videoPath,
       videoHash: videoHash ?? this.videoHash,
+      thumbnailPath: thumbnailPath ?? this.thumbnailPath,
       duration: duration ?? this.duration,
       lastPosition: lastPosition ?? this.lastPosition,
       watched: watched ?? this.watched,

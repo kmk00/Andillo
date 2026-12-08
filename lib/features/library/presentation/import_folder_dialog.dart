@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:andillo/app/l10n/generated/app_localizations.dart';
 import 'package:andillo/app/theme/theme_extensions.dart';
+import 'package:andillo/features/library/data/episode_thumbnail_service.dart';
 import 'package:andillo/features/library/data/library_import.dart';
 import 'package:andillo/features/library/data/library_repository.dart';
 import 'package:file_selector/file_selector.dart';
@@ -69,6 +70,13 @@ class _ImportFolderDialogState extends ConsumerState<ImportFolderDialog> {
     var subtitles = 0;
     var skipped = 0;
     try {
+      EpisodeThumbnailService? thumbnails;
+      try {
+        thumbnails = ref.read(episodeThumbnailServiceProvider);
+      } on Object {
+        thumbnails = null;
+      }
+      final repository = ref.read(libraryRepositoryProvider);
       for (final group in scan.groups) {
         if (!_selected.contains(group.showName)) {
           continue;
@@ -78,6 +86,18 @@ class _ImportFolderDialogState extends ConsumerState<ImportFolderDialog> {
         episodes += result.episodesImported;
         subtitles += result.subtitlesLinked;
         skipped += result.skipped;
+        if (thumbnails != null) {
+          for (final episode in result.episodes) {
+            final path = await thumbnails.generate(
+              episodeId: episode.id,
+              videoPath: episode.videoPath,
+              duration: episode.duration,
+            );
+            if (path != null) {
+              await repository.updateEpisodeThumbnail(episode.id, path);
+            }
+          }
+        }
       }
       if (mounted) {
         Navigator.of(context).pop(
