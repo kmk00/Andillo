@@ -720,7 +720,11 @@ class _Footer extends StatelessWidget {
         border: Border(top: BorderSide(color: colors.border)),
         color: colors.surface.withValues(alpha: 0.4),
       ),
-      child: Row(
+      child: Wrap(
+        spacing: 8,
+        runSpacing: 4,
+        alignment: WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           TextButton.icon(
             onPressed: onToggleKnown,
@@ -734,14 +738,13 @@ class _Footer extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 8),
-          Expanded(
-            child: Text(
-              l10n.dictionaryAddToDeck,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              textAlign: TextAlign.end,
-              style: Theme.of(context).textTheme.labelSmall
-                  ?.copyWith(color: colors.textFaint),
+          TextButton.icon(
+            onPressed: onAddToDeck,
+            icon: const Icon(Icons.add_card, size: 16),
+            label: Text(l10n.dictionaryAddToDeck),
+            style: TextButton.styleFrom(
+              foregroundColor: colors.primary,
+              visualDensity: VisualDensity.compact,
             ),
           ),
         ],

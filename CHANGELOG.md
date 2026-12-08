@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.2 — 2026-12-08
+
+- Naprawiono „Add to deck” w popupie słownika: przycisk jest znów klikalny
+  (Shift+hover → popup → dodanie słowa/wyrażenia do talii).
+- Stopka popupu zawija akcje zamiast przepełniać się przy wąskim panelu.
+
 ## 1.2.1 — 2026-12-08
 
 - OpenCode Go: wysyłany jest stabilny `x-opencode-session` i własny User-Agent.
