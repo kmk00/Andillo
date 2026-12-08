@@ -112,7 +112,9 @@ else.
 
 ## Security and privacy
 
-- No telemetry, accounts or remote sync.
+- No telemetry or managed accounts. Optional manual snapshot sync can write a
+  backup ZIP to a user-managed folder or WebDAV server; it is not real-time
+  multi-device sync.
 - AI is optional and receives text context only.
 - API keys are never written to SQLite or logs.
 - Backups exclude logs, API keys and user-imported fonts.

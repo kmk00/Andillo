@@ -21,6 +21,9 @@
 ### Cloud sync and mobile browsing
 - Cloud-folder snapshot sync: upload a full backup to a user cloud folder, view
   status and stage a restore for the next start.
+- Self-hosted WebDAV snapshot sync (Nextcloud/ownCloud/generic): Basic auth,
+  PROPFIND/HEAD status, PUT upload and GET restore. Passwords stay in the system
+  keychain; non-localhost plain HTTP is rejected. See `docs/SYNC.md`.
 - Read-only mobile card export as a self-contained HTML file with search, card
   detail, definitions, tags, source and embedded images.
 

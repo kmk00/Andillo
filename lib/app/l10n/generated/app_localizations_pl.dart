@@ -1635,6 +1635,76 @@ class AppLocalizationsPl extends AppLocalizations {
       'Synchronizacja snapshotów zastępuje całą bazę. Zamknij Andillo na innych urządzeniach przed wysłaniem.';
 
   @override
+  String get syncBackendFolder => 'Folder w chmurze';
+
+  @override
+  String get syncBackendWebDav => 'WebDAV';
+
+  @override
+  String get syncDescriptionWebDav =>
+      'Wyślij snapshot całej bazy na serwer WebDAV, np. Nextcloud lub ownCloud. Hasło jest przechowywane w systemowym pęku kluczy, nigdy w bazie danych.';
+
+  @override
+  String get syncWebDavServerUrl => 'Adres serwera';
+
+  @override
+  String get syncWebDavServerUrlHint =>
+      'Na przykład https://cloud.example.com/remote.php/dav/files/me';
+
+  @override
+  String get syncWebDavRemotePath => 'Folder zdalny';
+
+  @override
+  String get syncWebDavRemotePathHint =>
+      'Folder w koncie WebDAV, na przykład Andillo';
+
+  @override
+  String get syncWebDavUsername => 'Nazwa użytkownika';
+
+  @override
+  String get syncWebDavPassword => 'Hasło';
+
+  @override
+  String get syncWebDavPasswordStored =>
+      'Hasło jest zapisane w systemowym pęku kluczy.';
+
+  @override
+  String get syncWebDavPasswordMissing => 'Hasło nie zostało jeszcze zapisane.';
+
+  @override
+  String get syncWebDavSave => 'Zapisz ustawienia WebDAV';
+
+  @override
+  String get syncWebDavSaved => 'Ustawienia WebDAV zapisane';
+
+  @override
+  String get syncWebDavClearPassword => 'Usuń hasło';
+
+  @override
+  String get syncWebDavPasswordCleared =>
+      'Zapisane hasło WebDAV zostało usunięte';
+
+  @override
+  String get syncWebDavTest => 'Testuj połączenie';
+
+  @override
+  String get syncWebDavTestOk => 'Połączenie działa, a folder zdalny istnieje.';
+
+  @override
+  String get syncWebDavTestPathMissing =>
+      'Zalogowano, ale folder zdalny nie istnieje. Utwórz go w swojej chmurze lub popraw ścieżkę.';
+
+  @override
+  String get syncWebDavTestFailed => 'Połączenie nie powiodło się';
+
+  @override
+  String get syncWebDavHttpWarning =>
+      'Zwykły HTTP jest dozwolony tylko dla localhost. Dla zdalnych serwerów używaj HTTPS.';
+
+  @override
+  String get syncWebDavRemoteSize => 'Rozmiar snapshotu w chmurze';
+
+  @override
   String get mobileExportTitle => 'Eksport mobilny';
 
   @override

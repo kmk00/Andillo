@@ -38,6 +38,11 @@ void main() {
         settings: SettingsRepository(database),
       );
 
+      expect(await service.backend(), SyncBackend.folder);
+      await service.setBackend(SyncBackend.webdav);
+      expect(await service.backend(), SyncBackend.webdav);
+      await service.setBackend(SyncBackend.folder);
+
       var status = await service.status();
       expect(status.configured, isFalse);
       expect(status.hasRemote, isFalse);
