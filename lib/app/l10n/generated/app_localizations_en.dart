@@ -1449,4 +1449,403 @@ class AppLocalizationsEn extends AppLocalizations {
   String playerSubtitlesFailed(String error) {
     return 'Could not load embedded subtitles: $error';
   }
+
+  @override
+  String get onboardingTitle => 'Set up Andillo';
+
+  @override
+  String get onboardingSkipSetup => 'Skip setup';
+
+  @override
+  String get onboardingBack => 'Back';
+
+  @override
+  String get onboardingNext => 'Continue';
+
+  @override
+  String get onboardingSkipStep => 'Skip this step';
+
+  @override
+  String get onboardingFinish => 'Start learning';
+
+  @override
+  String onboardingStepOf(int current, int total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String get onboardingOptional => 'Optional';
+
+  @override
+  String get onboardingLoading => 'Loading…';
+
+  @override
+  String get onboardingWelcomeTitle => 'Welcome to Andillo';
+
+  @override
+  String get onboardingWelcomeBody =>
+      'Andillo turns anime you already watch into a steady Japanese study habit. This short setup gets the essentials ready; you can skip anything and come back later from Settings.';
+
+  @override
+  String get onboardingLoopTitle => 'The core loop';
+
+  @override
+  String get onboardingLoopWatch => 'Watch';
+
+  @override
+  String get onboardingLoopHover => 'Hover a word';
+
+  @override
+  String get onboardingLoopMine => 'Mine a card';
+
+  @override
+  String get onboardingLoopReview => 'Review daily';
+
+  @override
+  String get onboardingLanguageTitle => 'Choose your language';
+
+  @override
+  String get onboardingLanguageBody =>
+      'The interface and AI explanations use this language. Japanese text, readings and dictionary headwords stay in Japanese.';
+
+  @override
+  String get onboardingDictionaryTitle => 'Add a dictionary';
+
+  @override
+  String get onboardingDictionaryBody =>
+      'Import a Yomitan dictionary ZIP so hovering subtitles can show definitions. You can import more dictionaries later.';
+
+  @override
+  String get onboardingDictionaryImport => 'Import Yomitan ZIP';
+
+  @override
+  String get onboardingOpenDictionary => 'Open dictionary';
+
+  @override
+  String onboardingDictionarySources(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dictionaries ready',
+      one: '1 dictionary ready',
+      zero: 'No dictionaries imported yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get onboardingLibraryTitle => 'Bring your media';
+
+  @override
+  String get onboardingLibraryBody =>
+      'Import a folder of episodes with Japanese subtitles, or add a show from AniList. You can also do this later from the Library.';
+
+  @override
+  String get onboardingLibraryImportFolder => 'Import folder';
+
+  @override
+  String get onboardingLibraryAddShow => 'Add show';
+
+  @override
+  String onboardingLibraryShows(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count shows in your library',
+      one: '1 show in your library',
+      zero: 'No shows in your library yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get onboardingAiTitle => 'Optional AI tutor';
+
+  @override
+  String get onboardingAiBody =>
+      'Connect an OpenAI-compatible provider for explanations, quizzes and note-aware study help. AI is optional, text-only and can be configured later.';
+
+  @override
+  String get onboardingAiNotConfigured =>
+      'No AI profile yet. You can skip this step.';
+
+  @override
+  String onboardingAiConfigured(String name) {
+    return 'Active profile: $name';
+  }
+
+  @override
+  String get onboardingAiConfigure => 'Configure AI';
+
+  @override
+  String get onboardingReadyTitle => 'You\'re ready';
+
+  @override
+  String get onboardingReadyBody =>
+      'Here is the daily loop: watch an episode, hover words you do not know, mine the sentence into a card, then review it with FSRS.';
+
+  @override
+  String get onboardingReadyData => 'Where your data lives';
+
+  @override
+  String get onboardingDataFolder => 'Data folder';
+
+  @override
+  String get onboardingBackupsFolder => 'Backups';
+
+  @override
+  String get onboardingSettingsHint => 'Language, player, SRS, AI and backups';
+
+  @override
+  String get onboardingReadyDataHint =>
+      'Everything stays on this device. Create a backup from Settings → Data whenever you want.';
+
+  @override
+  String get settingsSetupGuide => 'Setup guide';
+
+  @override
+  String get homeSetupHint =>
+      'New here? Run the setup guide to add a dictionary and your first show.';
+
+  @override
+  String get homeSetupAction => 'Start setup';
+
+  @override
+  String get librarySetupAction => 'Open setup guide';
+
+  @override
+  String get studyPlanTitle => 'Today\'s study plan';
+
+  @override
+  String studyPlanProgress(int reviewed, int goal) {
+    return '$reviewed / $goal today';
+  }
+
+  @override
+  String studyPlanRemaining(int newCount, int dueCount) {
+    return '$newCount new · $dueCount due';
+  }
+
+  @override
+  String get studyPlanDone => 'Daily goal reached';
+
+  @override
+  String get studyPlanStart => 'Start review';
+
+  @override
+  String get settingsDailyGoal => 'Daily goal';
+
+  @override
+  String get decksStateAll => 'State: all';
+
+  @override
+  String get decksStateNew => 'New';
+
+  @override
+  String get decksStateLearning => 'Learning';
+
+  @override
+  String get decksStateReview => 'Review';
+
+  @override
+  String get decksMediaAll => 'Media: all';
+
+  @override
+  String get decksMediaWith => 'With media';
+
+  @override
+  String get decksMediaWithout => 'Without media';
+
+  @override
+  String get decksDueAll => 'Due: any';
+
+  @override
+  String get decksDueToday => 'Due today';
+
+  @override
+  String decksLeechWarning(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count leeches need attention',
+      one: '1 leech needs attention',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get decksLeechBadge => 'Leech';
+
+  @override
+  String get decksLeechSelect => 'Select';
+
+  @override
+  String decksBulkSelected(int count) {
+    return '$count selected';
+  }
+
+  @override
+  String get decksBulkTags => 'Tags';
+
+  @override
+  String get decksBulkSuspend => 'Suspend';
+
+  @override
+  String get decksBulkReset => 'Reset';
+
+  @override
+  String get decksBulkDelete => 'Delete';
+
+  @override
+  String decksBulkDeleteConfirm(int count) {
+    return 'Delete $count notes and their cards?';
+  }
+
+  @override
+  String decksBulkDone(int count) {
+    return 'Updated $count notes';
+  }
+
+  @override
+  String get decksTagsLabel => 'Tags';
+
+  @override
+  String get decksTagsHint =>
+      'Comma-separated tags, e.g. source::frieren, jlpt::n4';
+
+  @override
+  String get decksDuplicates => 'Duplicates';
+
+  @override
+  String get decksDuplicatesTitle => 'Possible duplicates';
+
+  @override
+  String get decksDuplicatesNone => 'No exact duplicate notes found.';
+
+  @override
+  String decksDuplicateCopies(int count) {
+    return '$count copies';
+  }
+
+  @override
+  String get decksMerge => 'Merge';
+
+  @override
+  String decksMergeConfirm(int count, String expression) {
+    return 'Merge $count duplicates into \"$expression\"?';
+  }
+
+  @override
+  String get decksMergeDone => 'Merged duplicate note.';
+
+  @override
+  String get decksNoNotesBody =>
+      'Mine a card from the player or open the setup guide.';
+
+  @override
+  String get srsLeechThreshold => 'Leech threshold (lapses)';
+
+  @override
+  String cardLeechWarning(int count) {
+    return 'This card lapsed $count times. Suspend it, reset it, or rewrite the note.';
+  }
+
+  @override
+  String get cardUnsuspend => 'Unsuspend';
+
+  @override
+  String get aiCostPreset => 'Cost preset';
+
+  @override
+  String get aiCustomInstruction => 'Custom instruction';
+
+  @override
+  String get aiCustomInstructionHint =>
+      'Applied to every request for this profile.';
+
+  @override
+  String get aiPromptCost => 'Prompt cost / 1k';
+
+  @override
+  String get aiCompletionCost => 'Completion cost / 1k';
+
+  @override
+  String get aiPricingHint =>
+      'Optional. Enter provider prices to estimate request cost.';
+
+  @override
+  String get aiPromptPreset => 'Preset';
+
+  @override
+  String get aiPromptPresetNone => 'No preset';
+
+  @override
+  String get aiPromptPresets => 'Prompt presets';
+
+  @override
+  String get aiPromptPresetAdd => 'Add preset';
+
+  @override
+  String get aiPromptPresetName => 'Name';
+
+  @override
+  String get aiPromptPresetInstruction => 'Instruction';
+
+  @override
+  String aiRelatedNotes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count related local notes used',
+      one: '1 related local note used',
+      zero: 'No local notes used',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get aiDraftAction => 'Draft card';
+
+  @override
+  String get aiDraftTitle => 'Card draft';
+
+  @override
+  String get aiDraftReview => 'Review card draft';
+
+  @override
+  String get aiDraftHint =>
+      'Edit anything before saving. The card will become a normal note.';
+
+  @override
+  String get aiDraftDeck => 'Deck';
+
+  @override
+  String get aiDraftExpression => 'Expression';
+
+  @override
+  String get aiDraftReading => 'Reading';
+
+  @override
+  String get aiDraftSentence => 'Sentence';
+
+  @override
+  String get aiDraftTranslation => 'Translation';
+
+  @override
+  String get aiDraftDefinitions => 'Definitions (one per line)';
+
+  @override
+  String get aiDraftNotes => 'Notes';
+
+  @override
+  String get aiDraftSave => 'Save card';
+
+  @override
+  String get aiDraftSaved => 'Card saved.';
+
+  @override
+  String get aiDraftOpen => 'Review and edit';
+
+  @override
+  String get aiDraftConfirmHint => 'Nothing is saved until you confirm.';
 }

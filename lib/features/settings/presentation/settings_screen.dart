@@ -6,6 +6,7 @@ import 'package:andillo/app/locale_provider.dart';
 import 'package:andillo/app/theme/theme_extensions.dart';
 import 'package:andillo/core/media/media_models.dart';
 import 'package:andillo/core/settings/settings_repository.dart';
+import 'package:andillo/features/onboarding/data/onboarding_repository.dart';
 import 'package:andillo/features/settings/data/backup_service.dart';
 import 'package:andillo/features/settings/data/data_tools.dart';
 import 'package:andillo/features/settings/data/diagnostics_service.dart';
@@ -368,6 +369,17 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           style: Theme.of(context).textTheme.bodySmall
               ?.copyWith(color: context.andillo.textFaint),
         ),
+        const SizedBox(height: 14),
+        _LinkTile(
+          title: l10n.settingsSetupGuide,
+          icon: Icons.rocket_launch_outlined,
+          onTap: () async {
+            await ref.read(onboardingRepositoryProvider).restart();
+            if (mounted) {
+              await context.push('/onboarding');
+            }
+          },
+        ),
       ],
     );
   }
@@ -539,6 +551,21 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               ref
                   .read(preferencesRepositoryProvider)
                   .setDayCutover(value.round()),
+            ),
+          ),
+        ),
+        Text('${l10n.settingsDailyGoal}: ${prefs.dailyGoal}'),
+        Slider(
+          min: 10,
+          max: 200,
+          divisions: 19,
+          value: prefs.dailyGoal.clamp(10, 200).toDouble(),
+          label: '${prefs.dailyGoal}',
+          onChanged: (value) => unawaited(
+            _savePreference(
+              ref
+                  .read(preferencesRepositoryProvider)
+                  .setDailyGoal(value.round()),
             ),
           ),
         ),

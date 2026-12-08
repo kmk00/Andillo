@@ -34,6 +34,7 @@ class PreferencesRepository {
   static const _paddingKey = 'mining.paddingMs';
   static const _aiPreviousKey = 'ai.includePreviousLines';
   static const _cutoverKey = 'srs.dayCutoverHour';
+  static const _dailyGoalKey = 'study.dailyGoal';
   static const _userFontPathKey = 'fonts.userPath';
   static const _userFontFamilyKey = 'fonts.userFamily';
   static const _shortcutsKey = 'shortcuts.review';
@@ -56,6 +57,7 @@ class PreferencesRepository {
         defaultValue: true,
       ),
       dayCutoverHour: await _settings.getInt(_cutoverKey) ?? 4,
+      dailyGoal: await _settings.getInt(_dailyGoalKey) ?? 50,
       userFontPath: await _settings.getString(_userFontPathKey),
       userFontFamily: await _settings.getString(_userFontFamilyKey),
     );
@@ -87,6 +89,9 @@ class PreferencesRepository {
 
   Future<void> setDayCutover(int value) =>
       _settings.setInt(_cutoverKey, value: value);
+
+  Future<void> setDailyGoal(int value) =>
+      _settings.setInt(_dailyGoalKey, value: value);
 
   Future<void> setUserFont(String path, String family) async {
     await _settings.setString(_userFontPathKey, path);

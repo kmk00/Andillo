@@ -7,6 +7,8 @@ import 'package:andillo/features/mining/data/mining_repository.dart';
 import 'package:andillo/features/mining/domain/mining_models.dart';
 import 'package:andillo/features/mining/presentation/mining_labels.dart';
 import 'package:andillo/features/mining/presentation/note_media_dialog.dart';
+import 'package:andillo/features/review/data/review_repository.dart';
+import 'package:andillo/features/review/presentation/daily_study_plan_card.dart';
 import 'package:andillo/features/review/presentation/deck_options_dialog.dart';
 import 'package:andillo/shared/widgets/home_button.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -27,6 +29,11 @@ class _DecksScreenState extends ConsumerState<DecksScreen> {
   List<SavedFilter> _savedFilters = const [];
   String? _selectedDeckId;
   String? _tagFilter;
+  String _stateFilter = 'all';
+  String _mediaFilter = 'all';
+  String _dueFilter = 'all';
+  final Set<String> _selectedNoteIds = {};
+  Set<String> _leechNoteIds = {};
   bool _loading = true;
   Timer? _searchDebounce;
   final _searchController = TextEditingController();
@@ -89,15 +96,43 @@ class _DecksScreenState extends ConsumerState<DecksScreen> {
       deckId: _selectedDeckId,
       search: _searchController.text,
       tag: _tagFilter,
+      states: switch (_stateFilter) {
+        'new' => const {'new'},
+        'learning' => const {'learning', 'relearning'},
+        'review' => const {'review'},
+        _ => const {},
+      },
+      hasMedia: switch (_mediaFilter) {
+        'with' => true,
+        'without' => false,
+        _ => null,
+      },
+      dueBefore: _dueFilter == 'today' ? _endOfToday() : null,
     );
+    final leeches = await ref
+        .read(reviewRepositoryProvider)
+        .leeches(deckId: _selectedDeckId);
     if (!mounted) {
       return;
     }
-    setState(() => _notes = notes);
+    final noteIds = notes.map((note) => note.id).toSet();
+    setState(() {
+      _notes = notes;
+      _leechNoteIds = leeches.map((item) => item.note.id).toSet();
+      _selectedNoteIds.removeWhere((id) => !noteIds.contains(id));
+    });
+  }
+
+  DateTime _endOfToday() {
+    final now = DateTime.now();
+    return DateTime(now.year, now.month, now.day, 23, 59, 59);
   }
 
   void _selectDeck(String? id) {
-    setState(() => _selectedDeckId = id);
+    setState(() {
+      _selectedDeckId = id;
+      _selectedNoteIds.clear();
+    });
     unawaited(_loadNotes());
   }
 
@@ -294,6 +329,213 @@ class _DecksScreenState extends ConsumerState<DecksScreen> {
     }
   }
 
+  void _toggleNote(NoteSummary note, bool selected) {
+    setState(() {
+      if (selected) {
+        _selectedNoteIds.add(note.id);
+      } else {
+        _selectedNoteIds.remove(note.id);
+      }
+    });
+  }
+
+  void _selectLeeches() {
+    setState(
+      () => _selectedNoteIds
+        ..clear()
+        ..addAll(_leechNoteIds),
+    );
+  }
+
+  Future<void> _bulkTags() async {
+    final l10n = AppLocalizations.of(context);
+    final controller = TextEditingController();
+    final saved = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.decksBulkTags),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          decoration: InputDecoration(
+            labelText: l10n.decksTagsLabel,
+            helperText: l10n.decksTagsHint,
+            border: const OutlineInputBorder(),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(l10n.commonCancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(l10n.commonSave),
+          ),
+        ],
+      ),
+    );
+    final tags = controller.text
+        .split(',')
+        .map((tag) => tag.trim())
+        .where((tag) => tag.isNotEmpty)
+        .toList();
+    controller.dispose();
+    if (saved != true || tags.isEmpty) {
+      return;
+    }
+    await ref
+        .read(miningRepositoryProvider)
+        .addTagsToNotes(_selectedNoteIds, tags);
+    await _afterBulk(l10n.decksBulkDone(_selectedNoteIds.length));
+  }
+
+  Future<void> _bulkSuspend() async {
+    final l10n = AppLocalizations.of(context);
+    await ref
+        .read(miningRepositoryProvider)
+        .setNotesSuspended(_selectedNoteIds, suspended: true);
+    await _afterBulk(l10n.decksBulkDone(_selectedNoteIds.length));
+  }
+
+  Future<void> _bulkReset() async {
+    final l10n = AppLocalizations.of(context);
+    await ref.read(miningRepositoryProvider).resetNotes(_selectedNoteIds);
+    await _afterBulk(l10n.decksBulkDone(_selectedNoteIds.length));
+  }
+
+  Future<void> _bulkDelete() async {
+    final l10n = AppLocalizations.of(context);
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.decksBulkDelete),
+        content: Text(l10n.decksBulkDeleteConfirm(_selectedNoteIds.length)),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(l10n.commonCancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(l10n.commonDelete),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) {
+      return;
+    }
+    final count = _selectedNoteIds.length;
+    await ref.read(miningRepositoryProvider).deleteNotes(_selectedNoteIds);
+    await _afterBulk(l10n.decksBulkDone(count));
+  }
+
+  Future<void> _afterBulk(String message) async {
+    if (!mounted) {
+      return;
+    }
+    setState(_selectedNoteIds.clear);
+    await _loadAll();
+    if (mounted) {
+      ScaffoldMessenger.maybeOf(context)
+          ?.showSnackBar(SnackBar(content: Text(message)));
+    }
+  }
+
+  Future<void> _showDuplicates() async {
+    final l10n = AppLocalizations.of(context);
+    final groups = await ref
+        .read(reviewRepositoryProvider)
+        .findDuplicateNotes(deckId: _selectedDeckId);
+    if (!mounted) {
+      return;
+    }
+    await showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.decksDuplicatesTitle),
+        content: SizedBox(
+          width: 620,
+          height: 420,
+          child: groups.isEmpty
+              ? Center(child: Text(l10n.decksDuplicatesNone))
+              : ListView.builder(
+                  itemCount: groups.length,
+                  itemBuilder: (context, index) {
+                    final group = groups[index];
+                    final keep = group.notes.first;
+                    return ListTile(
+                      title: Text(keep.expression),
+                      subtitle: Text(
+                        '${keep.sentence}\n'
+                        '${l10n.decksDuplicateCopies(group.notes.length)}',
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      isThreeLine: true,
+                      trailing: FilledButton.tonal(
+                        onPressed: group.notes.length < 2
+                            ? null
+                            : () async {
+                                Navigator.of(context).pop();
+                                await _mergeGroup(group);
+                              },
+                        child: Text(l10n.decksMerge),
+                      ),
+                    );
+                  },
+                ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: Text(l10n.commonBack),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _mergeGroup(DuplicateNoteGroup group) async {
+    final l10n = AppLocalizations.of(context);
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.decksMerge),
+        content: Text(
+          l10n.decksMergeConfirm(group.notes.length - 1, group.expression),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(l10n.commonCancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(l10n.decksMerge),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) {
+      return;
+    }
+    final repository = ref.read(reviewRepositoryProvider);
+    final keepId = group.notes.first.id;
+    for (final note in group.notes.skip(1)) {
+      await repository.mergeDuplicateNotes(
+        keepId: keepId,
+        duplicateId: note.id,
+      );
+    }
+    await _loadAll();
+    if (mounted) {
+      ScaffoldMessenger.maybeOf(context)
+          ?.showSnackBar(SnackBar(content: Text(l10n.decksMergeDone)));
+    }
+  }
+
   Future<void> _saveFilter() async {
     final l10n = AppLocalizations.of(context);
     final controller = TextEditingController(
@@ -332,6 +574,9 @@ class _DecksScreenState extends ConsumerState<DecksScreen> {
       'deckId': _selectedDeckId,
       'tag': _tagFilter,
       'search': _searchController.text.trim(),
+      'state': _stateFilter,
+      'media': _mediaFilter,
+      'due': _dueFilter,
     });
     await _loadAll();
   }
@@ -340,12 +585,19 @@ class _DecksScreenState extends ConsumerState<DecksScreen> {
     final deckId = filter.query['deckId'];
     final tag = filter.query['tag'];
     final search = filter.query['search'];
+    final state = filter.query['state'];
+    final media = filter.query['media'];
+    final due = filter.query['due'];
     setState(() {
       if (deckId is String && _decks.any((deck) => deck.id == deckId)) {
         _selectedDeckId = deckId;
       }
       _tagFilter = tag is String ? tag : null;
       _searchController.text = search is String ? search : '';
+      _stateFilter = state is String ? state : 'all';
+      _mediaFilter = media is String ? media : 'all';
+      _dueFilter = due is String ? due : 'all';
+      _selectedNoteIds.clear();
     });
     await _loadNotes();
   }
@@ -449,6 +701,8 @@ class _DecksScreenState extends ConsumerState<DecksScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        DailyStudyPlanCard(deckId: _selectedDeckId, compact: true),
+        const SizedBox(height: 10),
         Row(
           children: [
             Expanded(
@@ -479,8 +733,67 @@ class _DecksScreenState extends ConsumerState<DecksScreen> {
             ),
           ],
         ),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          runSpacing: 6,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            DropdownButton<String>(
+              value: _stateFilter,
+              items: [
+                DropdownMenuItem(value: 'all', child: Text(l10n.decksStateAll)),
+                DropdownMenuItem(value: 'new', child: Text(l10n.decksStateNew)),
+                DropdownMenuItem(
+                  value: 'learning',
+                  child: Text(l10n.decksStateLearning),
+                ),
+                DropdownMenuItem(
+                  value: 'review',
+                  child: Text(l10n.decksStateReview),
+                ),
+              ],
+              onChanged: (value) {
+                setState(() => _stateFilter = value ?? 'all');
+                unawaited(_loadNotes());
+              },
+            ),
+            DropdownButton<String>(
+              value: _mediaFilter,
+              items: [
+                DropdownMenuItem(value: 'all', child: Text(l10n.decksMediaAll)),
+                DropdownMenuItem(
+                  value: 'with',
+                  child: Text(l10n.decksMediaWith),
+                ),
+                DropdownMenuItem(
+                  value: 'without',
+                  child: Text(l10n.decksMediaWithout),
+                ),
+              ],
+              onChanged: (value) {
+                setState(() => _mediaFilter = value ?? 'all');
+                unawaited(_loadNotes());
+              },
+            ),
+            DropdownButton<String>(
+              value: _dueFilter,
+              items: [
+                DropdownMenuItem(value: 'all', child: Text(l10n.decksDueAll)),
+                DropdownMenuItem(
+                  value: 'today',
+                  child: Text(l10n.decksDueToday),
+                ),
+              ],
+              onChanged: (value) {
+                setState(() => _dueFilter = value ?? 'all');
+                unawaited(_loadNotes());
+              },
+            ),
+          ],
+        ),
         Padding(
-          padding: const EdgeInsets.only(top: 8),
+          padding: const EdgeInsets.only(top: 6),
           child: Wrap(
             spacing: 6,
             runSpacing: 6,
@@ -497,10 +810,84 @@ class _DecksScreenState extends ConsumerState<DecksScreen> {
                 icon: const Icon(Icons.filter_alt_outlined, size: 16),
                 label: Text(l10n.decksSaveFilter),
               ),
+              TextButton.icon(
+                onPressed: _showDuplicates,
+                icon: const Icon(Icons.join_inner, size: 16),
+                label: Text(l10n.decksDuplicates),
+              ),
             ],
           ),
         ),
-        const SizedBox(height: 10),
+        if (_leechNoteIds.isNotEmpty)
+          Container(
+            margin: const EdgeInsets.only(top: 6, bottom: 4),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            decoration: BoxDecoration(
+              color: colors.amber.withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(AndilloRadii.md),
+              border: Border.all(color: colors.amber.withValues(alpha: 0.4)),
+            ),
+            child: Row(
+              children: [
+                Icon(Icons.warning_amber_rounded, color: colors.amber),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    l10n.decksLeechWarning(_leechNoteIds.length),
+                    style: theme.textTheme.bodySmall,
+                  ),
+                ),
+                TextButton(
+                  onPressed: _selectLeeches,
+                  child: Text(l10n.decksLeechSelect),
+                ),
+              ],
+            ),
+          ),
+        if (_selectedNoteIds.isNotEmpty)
+          Container(
+            margin: const EdgeInsets.only(top: 4, bottom: 4),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+            decoration: BoxDecoration(
+              color: colors.primary.withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(AndilloRadii.md),
+              border: Border.all(color: colors.primary.withValues(alpha: 0.35)),
+            ),
+            child: Row(
+              children: [
+                Text(
+                  l10n.decksBulkSelected(_selectedNoteIds.length),
+                  style: theme.textTheme.labelLarge?.copyWith(
+                    color: colors.primary,
+                  ),
+                ),
+                const Spacer(),
+                TextButton(
+                  onPressed: _bulkTags,
+                  child: Text(l10n.decksBulkTags),
+                ),
+                TextButton(
+                  onPressed: _bulkSuspend,
+                  child: Text(l10n.decksBulkSuspend),
+                ),
+                TextButton(
+                  onPressed: _bulkReset,
+                  child: Text(l10n.decksBulkReset),
+                ),
+                TextButton(
+                  onPressed: _bulkDelete,
+                  style: TextButton.styleFrom(foregroundColor: colors.coral),
+                  child: Text(l10n.decksBulkDelete),
+                ),
+                IconButton(
+                  onPressed: () => setState(_selectedNoteIds.clear),
+                  icon: const Icon(Icons.close, size: 18),
+                  tooltip: l10n.commonCancel,
+                ),
+              ],
+            ),
+          ),
+        const SizedBox(height: 6),
         Row(
           children: [
             Expanded(
@@ -530,11 +917,28 @@ class _DecksScreenState extends ConsumerState<DecksScreen> {
         Expanded(
           child: _notes.isEmpty
               ? Center(
-                  child: Text(
-                    l10n.decksNoNotes,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: colors.textMuted,
-                    ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Icons.style_outlined,
+                        size: 40,
+                        color: colors.textFaint,
+                      ),
+                      const SizedBox(height: 10),
+                      Text(
+                        l10n.decksNoNotes,
+                        style: theme.textTheme.titleSmall,
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        l10n.decksNoNotesBody,
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: colors.textMuted,
+                        ),
+                      ),
+                    ],
                   ),
                 )
               : ListView.separated(
@@ -546,6 +950,9 @@ class _DecksScreenState extends ConsumerState<DecksScreen> {
                     return _NoteCard(
                       note: note,
                       l10n: l10n,
+                      selected: _selectedNoteIds.contains(note.id),
+                      isLeech: _leechNoteIds.contains(note.id),
+                      onSelected: (value) => _toggleNote(note, value),
                       onDelete: () => _deleteNote(note),
                       onOpen: () => _openNote(note),
                     );
@@ -690,12 +1097,18 @@ class _NoteCard extends StatelessWidget {
   const _NoteCard({
     required this.note,
     required this.l10n,
+    required this.selected,
+    required this.isLeech,
+    required this.onSelected,
     required this.onDelete,
     required this.onOpen,
   });
 
   final NoteSummary note;
   final AppLocalizations l10n;
+  final bool selected;
+  final bool isLeech;
+  final ValueChanged<bool> onSelected;
   final VoidCallback onDelete;
   final VoidCallback onOpen;
 
@@ -711,13 +1124,23 @@ class _NoteCard extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: colors.surface,
+            color: selected
+                ? colors.primary.withValues(alpha: 0.08)
+                : colors.surface,
             borderRadius: BorderRadius.circular(AndilloRadii.md),
-            border: Border.all(color: colors.border),
+            border: Border.all(
+              color: selected ? colors.primary : colors.border,
+            ),
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              Checkbox(
+                value: selected,
+                onChanged: (value) => onSelected(value ?? false),
+                visualDensity: VisualDensity.compact,
+              ),
+              const SizedBox(width: 2),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -751,6 +1174,11 @@ class _NoteCard extends StatelessWidget {
                               ),
                               color: colors.primary,
                             ),
+                          ),
+                        if (isLeech)
+                          _Chip(
+                            label: l10n.decksLeechBadge,
+                            color: colors.amber,
                           ),
                       ],
                     ),

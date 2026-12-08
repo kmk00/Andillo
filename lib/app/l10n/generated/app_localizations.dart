@@ -2806,6 +2806,666 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not load embedded subtitles: {error}'**
   String playerSubtitlesFailed(String error);
+
+  /// onboardingTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Set up Andillo'**
+  String get onboardingTitle;
+
+  /// onboardingSkipSetup
+  ///
+  /// In en, this message translates to:
+  /// **'Skip setup'**
+  String get onboardingSkipSetup;
+
+  /// onboardingBack
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get onboardingBack;
+
+  /// onboardingNext
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get onboardingNext;
+
+  /// onboardingSkipStep
+  ///
+  /// In en, this message translates to:
+  /// **'Skip this step'**
+  String get onboardingSkipStep;
+
+  /// onboardingFinish
+  ///
+  /// In en, this message translates to:
+  /// **'Start learning'**
+  String get onboardingFinish;
+
+  /// onboardingStepOf
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String onboardingStepOf(int current, int total);
+
+  /// onboardingOptional
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get onboardingOptional;
+
+  /// onboardingLoading
+  ///
+  /// In en, this message translates to:
+  /// **'Loading…'**
+  String get onboardingLoading;
+
+  /// onboardingWelcomeTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Andillo'**
+  String get onboardingWelcomeTitle;
+
+  /// onboardingWelcomeBody
+  ///
+  /// In en, this message translates to:
+  /// **'Andillo turns anime you already watch into a steady Japanese study habit. This short setup gets the essentials ready; you can skip anything and come back later from Settings.'**
+  String get onboardingWelcomeBody;
+
+  /// onboardingLoopTitle
+  ///
+  /// In en, this message translates to:
+  /// **'The core loop'**
+  String get onboardingLoopTitle;
+
+  /// onboardingLoopWatch
+  ///
+  /// In en, this message translates to:
+  /// **'Watch'**
+  String get onboardingLoopWatch;
+
+  /// onboardingLoopHover
+  ///
+  /// In en, this message translates to:
+  /// **'Hover a word'**
+  String get onboardingLoopHover;
+
+  /// onboardingLoopMine
+  ///
+  /// In en, this message translates to:
+  /// **'Mine a card'**
+  String get onboardingLoopMine;
+
+  /// onboardingLoopReview
+  ///
+  /// In en, this message translates to:
+  /// **'Review daily'**
+  String get onboardingLoopReview;
+
+  /// onboardingLanguageTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your language'**
+  String get onboardingLanguageTitle;
+
+  /// onboardingLanguageBody
+  ///
+  /// In en, this message translates to:
+  /// **'The interface and AI explanations use this language. Japanese text, readings and dictionary headwords stay in Japanese.'**
+  String get onboardingLanguageBody;
+
+  /// onboardingDictionaryTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Add a dictionary'**
+  String get onboardingDictionaryTitle;
+
+  /// onboardingDictionaryBody
+  ///
+  /// In en, this message translates to:
+  /// **'Import a Yomitan dictionary ZIP so hovering subtitles can show definitions. You can import more dictionaries later.'**
+  String get onboardingDictionaryBody;
+
+  /// onboardingDictionaryImport
+  ///
+  /// In en, this message translates to:
+  /// **'Import Yomitan ZIP'**
+  String get onboardingDictionaryImport;
+
+  /// onboardingOpenDictionary
+  ///
+  /// In en, this message translates to:
+  /// **'Open dictionary'**
+  String get onboardingOpenDictionary;
+
+  /// onboardingDictionarySources
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No dictionaries imported yet} =1{1 dictionary ready} other{{count} dictionaries ready}}'**
+  String onboardingDictionarySources(int count);
+
+  /// onboardingLibraryTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Bring your media'**
+  String get onboardingLibraryTitle;
+
+  /// onboardingLibraryBody
+  ///
+  /// In en, this message translates to:
+  /// **'Import a folder of episodes with Japanese subtitles, or add a show from AniList. You can also do this later from the Library.'**
+  String get onboardingLibraryBody;
+
+  /// onboardingLibraryImportFolder
+  ///
+  /// In en, this message translates to:
+  /// **'Import folder'**
+  String get onboardingLibraryImportFolder;
+
+  /// onboardingLibraryAddShow
+  ///
+  /// In en, this message translates to:
+  /// **'Add show'**
+  String get onboardingLibraryAddShow;
+
+  /// onboardingLibraryShows
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No shows in your library yet} =1{1 show in your library} other{{count} shows in your library}}'**
+  String onboardingLibraryShows(int count);
+
+  /// onboardingAiTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Optional AI tutor'**
+  String get onboardingAiTitle;
+
+  /// onboardingAiBody
+  ///
+  /// In en, this message translates to:
+  /// **'Connect an OpenAI-compatible provider for explanations, quizzes and note-aware study help. AI is optional, text-only and can be configured later.'**
+  String get onboardingAiBody;
+
+  /// onboardingAiNotConfigured
+  ///
+  /// In en, this message translates to:
+  /// **'No AI profile yet. You can skip this step.'**
+  String get onboardingAiNotConfigured;
+
+  /// onboardingAiConfigured
+  ///
+  /// In en, this message translates to:
+  /// **'Active profile: {name}'**
+  String onboardingAiConfigured(String name);
+
+  /// onboardingAiConfigure
+  ///
+  /// In en, this message translates to:
+  /// **'Configure AI'**
+  String get onboardingAiConfigure;
+
+  /// onboardingReadyTitle
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re ready'**
+  String get onboardingReadyTitle;
+
+  /// onboardingReadyBody
+  ///
+  /// In en, this message translates to:
+  /// **'Here is the daily loop: watch an episode, hover words you do not know, mine the sentence into a card, then review it with FSRS.'**
+  String get onboardingReadyBody;
+
+  /// onboardingReadyData
+  ///
+  /// In en, this message translates to:
+  /// **'Where your data lives'**
+  String get onboardingReadyData;
+
+  /// onboardingDataFolder
+  ///
+  /// In en, this message translates to:
+  /// **'Data folder'**
+  String get onboardingDataFolder;
+
+  /// onboardingBackupsFolder
+  ///
+  /// In en, this message translates to:
+  /// **'Backups'**
+  String get onboardingBackupsFolder;
+
+  /// onboardingSettingsHint
+  ///
+  /// In en, this message translates to:
+  /// **'Language, player, SRS, AI and backups'**
+  String get onboardingSettingsHint;
+
+  /// onboardingReadyDataHint
+  ///
+  /// In en, this message translates to:
+  /// **'Everything stays on this device. Create a backup from Settings → Data whenever you want.'**
+  String get onboardingReadyDataHint;
+
+  /// settingsSetupGuide
+  ///
+  /// In en, this message translates to:
+  /// **'Setup guide'**
+  String get settingsSetupGuide;
+
+  /// homeSetupHint
+  ///
+  /// In en, this message translates to:
+  /// **'New here? Run the setup guide to add a dictionary and your first show.'**
+  String get homeSetupHint;
+
+  /// homeSetupAction
+  ///
+  /// In en, this message translates to:
+  /// **'Start setup'**
+  String get homeSetupAction;
+
+  /// librarySetupAction
+  ///
+  /// In en, this message translates to:
+  /// **'Open setup guide'**
+  String get librarySetupAction;
+
+  /// studyPlanTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s study plan'**
+  String get studyPlanTitle;
+
+  /// studyPlanProgress
+  ///
+  /// In en, this message translates to:
+  /// **'{reviewed} / {goal} today'**
+  String studyPlanProgress(int reviewed, int goal);
+
+  /// studyPlanRemaining
+  ///
+  /// In en, this message translates to:
+  /// **'{newCount} new · {dueCount} due'**
+  String studyPlanRemaining(int newCount, int dueCount);
+
+  /// studyPlanDone
+  ///
+  /// In en, this message translates to:
+  /// **'Daily goal reached'**
+  String get studyPlanDone;
+
+  /// studyPlanStart
+  ///
+  /// In en, this message translates to:
+  /// **'Start review'**
+  String get studyPlanStart;
+
+  /// settingsDailyGoal
+  ///
+  /// In en, this message translates to:
+  /// **'Daily goal'**
+  String get settingsDailyGoal;
+
+  /// decksStateAll
+  ///
+  /// In en, this message translates to:
+  /// **'State: all'**
+  String get decksStateAll;
+
+  /// decksStateNew
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get decksStateNew;
+
+  /// decksStateLearning
+  ///
+  /// In en, this message translates to:
+  /// **'Learning'**
+  String get decksStateLearning;
+
+  /// decksStateReview
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get decksStateReview;
+
+  /// decksMediaAll
+  ///
+  /// In en, this message translates to:
+  /// **'Media: all'**
+  String get decksMediaAll;
+
+  /// decksMediaWith
+  ///
+  /// In en, this message translates to:
+  /// **'With media'**
+  String get decksMediaWith;
+
+  /// decksMediaWithout
+  ///
+  /// In en, this message translates to:
+  /// **'Without media'**
+  String get decksMediaWithout;
+
+  /// decksDueAll
+  ///
+  /// In en, this message translates to:
+  /// **'Due: any'**
+  String get decksDueAll;
+
+  /// decksDueToday
+  ///
+  /// In en, this message translates to:
+  /// **'Due today'**
+  String get decksDueToday;
+
+  /// decksLeechWarning
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 leech needs attention} other{{count} leeches need attention}}'**
+  String decksLeechWarning(int count);
+
+  /// decksLeechBadge
+  ///
+  /// In en, this message translates to:
+  /// **'Leech'**
+  String get decksLeechBadge;
+
+  /// decksLeechSelect
+  ///
+  /// In en, this message translates to:
+  /// **'Select'**
+  String get decksLeechSelect;
+
+  /// decksBulkSelected
+  ///
+  /// In en, this message translates to:
+  /// **'{count} selected'**
+  String decksBulkSelected(int count);
+
+  /// decksBulkTags
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get decksBulkTags;
+
+  /// decksBulkSuspend
+  ///
+  /// In en, this message translates to:
+  /// **'Suspend'**
+  String get decksBulkSuspend;
+
+  /// decksBulkReset
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get decksBulkReset;
+
+  /// decksBulkDelete
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get decksBulkDelete;
+
+  /// decksBulkDeleteConfirm
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {count} notes and their cards?'**
+  String decksBulkDeleteConfirm(int count);
+
+  /// decksBulkDone
+  ///
+  /// In en, this message translates to:
+  /// **'Updated {count} notes'**
+  String decksBulkDone(int count);
+
+  /// decksTagsLabel
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get decksTagsLabel;
+
+  /// decksTagsHint
+  ///
+  /// In en, this message translates to:
+  /// **'Comma-separated tags, e.g. source::frieren, jlpt::n4'**
+  String get decksTagsHint;
+
+  /// decksDuplicates
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicates'**
+  String get decksDuplicates;
+
+  /// decksDuplicatesTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Possible duplicates'**
+  String get decksDuplicatesTitle;
+
+  /// decksDuplicatesNone
+  ///
+  /// In en, this message translates to:
+  /// **'No exact duplicate notes found.'**
+  String get decksDuplicatesNone;
+
+  /// decksDuplicateCopies
+  ///
+  /// In en, this message translates to:
+  /// **'{count} copies'**
+  String decksDuplicateCopies(int count);
+
+  /// decksMerge
+  ///
+  /// In en, this message translates to:
+  /// **'Merge'**
+  String get decksMerge;
+
+  /// decksMergeConfirm
+  ///
+  /// In en, this message translates to:
+  /// **'Merge {count} duplicates into \"{expression}\"?'**
+  String decksMergeConfirm(int count, String expression);
+
+  /// decksMergeDone
+  ///
+  /// In en, this message translates to:
+  /// **'Merged duplicate note.'**
+  String get decksMergeDone;
+
+  /// decksNoNotesBody
+  ///
+  /// In en, this message translates to:
+  /// **'Mine a card from the player or open the setup guide.'**
+  String get decksNoNotesBody;
+
+  /// srsLeechThreshold
+  ///
+  /// In en, this message translates to:
+  /// **'Leech threshold (lapses)'**
+  String get srsLeechThreshold;
+
+  /// cardLeechWarning
+  ///
+  /// In en, this message translates to:
+  /// **'This card lapsed {count} times. Suspend it, reset it, or rewrite the note.'**
+  String cardLeechWarning(int count);
+
+  /// cardUnsuspend
+  ///
+  /// In en, this message translates to:
+  /// **'Unsuspend'**
+  String get cardUnsuspend;
+
+  /// aiCostPreset
+  ///
+  /// In en, this message translates to:
+  /// **'Cost preset'**
+  String get aiCostPreset;
+
+  /// aiCustomInstruction
+  ///
+  /// In en, this message translates to:
+  /// **'Custom instruction'**
+  String get aiCustomInstruction;
+
+  /// aiCustomInstructionHint
+  ///
+  /// In en, this message translates to:
+  /// **'Applied to every request for this profile.'**
+  String get aiCustomInstructionHint;
+
+  /// aiPromptCost
+  ///
+  /// In en, this message translates to:
+  /// **'Prompt cost / 1k'**
+  String get aiPromptCost;
+
+  /// aiCompletionCost
+  ///
+  /// In en, this message translates to:
+  /// **'Completion cost / 1k'**
+  String get aiCompletionCost;
+
+  /// aiPricingHint
+  ///
+  /// In en, this message translates to:
+  /// **'Optional. Enter provider prices to estimate request cost.'**
+  String get aiPricingHint;
+
+  /// aiPromptPreset
+  ///
+  /// In en, this message translates to:
+  /// **'Preset'**
+  String get aiPromptPreset;
+
+  /// aiPromptPresetNone
+  ///
+  /// In en, this message translates to:
+  /// **'No preset'**
+  String get aiPromptPresetNone;
+
+  /// aiPromptPresets
+  ///
+  /// In en, this message translates to:
+  /// **'Prompt presets'**
+  String get aiPromptPresets;
+
+  /// aiPromptPresetAdd
+  ///
+  /// In en, this message translates to:
+  /// **'Add preset'**
+  String get aiPromptPresetAdd;
+
+  /// aiPromptPresetName
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get aiPromptPresetName;
+
+  /// aiPromptPresetInstruction
+  ///
+  /// In en, this message translates to:
+  /// **'Instruction'**
+  String get aiPromptPresetInstruction;
+
+  /// aiRelatedNotes
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No local notes used} =1{1 related local note used} other{{count} related local notes used}}'**
+  String aiRelatedNotes(int count);
+
+  /// aiDraftAction
+  ///
+  /// In en, this message translates to:
+  /// **'Draft card'**
+  String get aiDraftAction;
+
+  /// aiDraftTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Card draft'**
+  String get aiDraftTitle;
+
+  /// aiDraftReview
+  ///
+  /// In en, this message translates to:
+  /// **'Review card draft'**
+  String get aiDraftReview;
+
+  /// aiDraftHint
+  ///
+  /// In en, this message translates to:
+  /// **'Edit anything before saving. The card will become a normal note.'**
+  String get aiDraftHint;
+
+  /// aiDraftDeck
+  ///
+  /// In en, this message translates to:
+  /// **'Deck'**
+  String get aiDraftDeck;
+
+  /// aiDraftExpression
+  ///
+  /// In en, this message translates to:
+  /// **'Expression'**
+  String get aiDraftExpression;
+
+  /// aiDraftReading
+  ///
+  /// In en, this message translates to:
+  /// **'Reading'**
+  String get aiDraftReading;
+
+  /// aiDraftSentence
+  ///
+  /// In en, this message translates to:
+  /// **'Sentence'**
+  String get aiDraftSentence;
+
+  /// aiDraftTranslation
+  ///
+  /// In en, this message translates to:
+  /// **'Translation'**
+  String get aiDraftTranslation;
+
+  /// aiDraftDefinitions
+  ///
+  /// In en, this message translates to:
+  /// **'Definitions (one per line)'**
+  String get aiDraftDefinitions;
+
+  /// aiDraftNotes
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get aiDraftNotes;
+
+  /// aiDraftSave
+  ///
+  /// In en, this message translates to:
+  /// **'Save card'**
+  String get aiDraftSave;
+
+  /// aiDraftSaved
+  ///
+  /// In en, this message translates to:
+  /// **'Card saved.'**
+  String get aiDraftSaved;
+
+  /// aiDraftOpen
+  ///
+  /// In en, this message translates to:
+  /// **'Review and edit'**
+  String get aiDraftOpen;
+
+  /// aiDraftConfirmHint
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is saved until you confirm.'**
+  String get aiDraftConfirmHint;
 }
 
 class _AppLocalizationsDelegate

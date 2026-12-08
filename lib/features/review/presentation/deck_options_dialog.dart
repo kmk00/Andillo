@@ -20,6 +20,7 @@ class _DeckOptionsDialogState extends ConsumerState<DeckOptionsDialog> {
   final _learningSteps = TextEditingController();
   final _relearningSteps = TextEditingController();
   final _maximumInterval = TextEditingController();
+  final _leechThreshold = TextEditingController();
   var _retention = 0.9;
   var _burySiblings = false;
   var _newOrder = 'source';
@@ -44,6 +45,7 @@ class _DeckOptionsDialogState extends ConsumerState<DeckOptionsDialog> {
     _learningSteps.text = _stepsLabel(options.learningSteps);
     _relearningSteps.text = _stepsLabel(options.relearningSteps);
     _maximumInterval.text = '${options.maximumIntervalDays}';
+    _leechThreshold.text = '${options.leechThreshold}';
     setState(() {
       _retention = options.desiredRetention;
       _burySiblings = options.burySiblings;
@@ -59,6 +61,7 @@ class _DeckOptionsDialogState extends ConsumerState<DeckOptionsDialog> {
     _learningSteps.dispose();
     _relearningSteps.dispose();
     _maximumInterval.dispose();
+    _leechThreshold.dispose();
     super.dispose();
   }
 
@@ -67,6 +70,7 @@ class _DeckOptionsDialogState extends ConsumerState<DeckOptionsDialog> {
     final newPerDay = int.tryParse(_newPerDay.text.trim()) ?? -1;
     final reviewsPerDay = int.tryParse(_reviewsPerDay.text.trim()) ?? -1;
     final maxInterval = int.tryParse(_maximumInterval.text.trim()) ?? -1;
+    final leechThreshold = int.tryParse(_leechThreshold.text.trim()) ?? 8;
     final learning = parseSteps(_learningSteps.text);
     final relearning = parseSteps(_relearningSteps.text);
     if (newPerDay < 0 ||
@@ -88,6 +92,7 @@ class _DeckOptionsDialogState extends ConsumerState<DeckOptionsDialog> {
             relearningSteps: relearning,
             desiredRetention: _retention,
             maximumIntervalDays: maxInterval,
+            leechThreshold: leechThreshold,
             burySiblings: _burySiblings,
             newOrder: _newOrder,
           ),
@@ -183,6 +188,15 @@ class _DeckOptionsDialogState extends ConsumerState<DeckOptionsDialog> {
                       keyboardType: TextInputType.number,
                       decoration: InputDecoration(
                         labelText: l10n.srsMaximumInterval,
+                        border: const OutlineInputBorder(),
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    TextField(
+                      controller: _leechThreshold,
+                      keyboardType: TextInputType.number,
+                      decoration: InputDecoration(
+                        labelText: l10n.srsLeechThreshold,
                         border: const OutlineInputBorder(),
                       ),
                     ),

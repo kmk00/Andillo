@@ -49,6 +49,7 @@ enum AiAction {
   translate('translate'),
   examples('examples'),
   quiz('quiz'),
+  draftCard('draft_card'),
   custom('custom');
 
   AiAction(this.value);
@@ -59,6 +60,212 @@ enum AiAction {
     return AiAction.values.firstWhere(
       (action) => action.value == value,
       orElse: () => AiAction.explainLine,
+    );
+  }
+}
+
+enum AiCostPreset {
+  cheap(
+    'cheap',
+    'Cheap',
+    768,
+    0.2,
+    1,
+    2,
+    'Short answers, fewer examples and less context.',
+  ),
+  balanced(
+    'balanced',
+    'Balanced',
+    2048,
+    0.3,
+    3,
+    4,
+    'Default: a good balance of context, detail and cost.',
+  ),
+  thorough(
+    'thorough',
+    'Thorough',
+    4096,
+    0.4,
+    6,
+    6,
+    'More context and examples for difficult material.',
+  );
+
+  AiCostPreset(
+    this.value,
+    this.label,
+    this.maxTokens,
+    this.temperature,
+    this.previousLineLimit,
+    this.relatedNoteLimit,
+    this.description,
+  );
+
+  final String value;
+  final String label;
+  final int maxTokens;
+  final double temperature;
+  final int previousLineLimit;
+  final int relatedNoteLimit;
+  final String description;
+
+  static AiCostPreset fromValue(String? value) {
+    return AiCostPreset.values.firstWhere(
+      (preset) => preset.value == value,
+      orElse: () => AiCostPreset.balanced,
+    );
+  }
+}
+
+class AiUsage {
+  const AiUsage({required this.promptTokens, required this.completionTokens});
+
+  final int promptTokens;
+  final int completionTokens;
+
+  int get totalTokens => promptTokens + completionTokens;
+
+  static AiUsage? tryParse(Map<String, dynamic>? raw) {
+    if (raw == null) {
+      return null;
+    }
+    final prompt = raw['prompt_tokens'];
+    final completion = raw['completion_tokens'];
+    if (prompt is! num && completion is! num) {
+      return null;
+    }
+    return AiUsage(
+      promptTokens: prompt is num ? prompt.toInt() : 0,
+      completionTokens: completion is num ? completion.toInt() : 0,
+    );
+  }
+
+  double estimatedCost(AiProfile profile) {
+    final promptPrice = profile.promptCostPer1k;
+    final completionPrice = profile.completionCostPer1k;
+    if (promptPrice == null && completionPrice == null) {
+      return 0;
+    }
+    return (promptTokens / 1000) * (promptPrice ?? 0) +
+        (completionTokens / 1000) * (completionPrice ?? 0);
+  }
+}
+
+class AiRelatedNote {
+  const AiRelatedNote({
+    required this.expression,
+    required this.sentence,
+    this.reading,
+    this.translation,
+    this.tags = const [],
+    this.sourceTitle,
+    this.deckName,
+    this.state,
+  });
+
+  final String expression;
+  final String? reading;
+  final String sentence;
+  final String? translation;
+  final List<String> tags;
+  final String? sourceTitle;
+  final String? deckName;
+  final String? state;
+
+  Map<String, dynamic> toJson() => {
+    'expression': expression,
+    'reading': reading,
+    'sentence': sentence,
+    'translation': translation,
+    'tags': tags,
+    'sourceTitle': sourceTitle,
+    'deck': deckName,
+    'state': state,
+  };
+}
+
+class AiCardDraft {
+  const AiCardDraft({
+    required this.expression,
+    required this.sentence,
+    this.reading,
+    this.translation,
+    this.definitions = const [],
+    this.notes,
+  });
+
+  final String expression;
+  final String? reading;
+  final String sentence;
+  final String? translation;
+  final List<String> definitions;
+  final String? notes;
+
+  static AiCardDraft? tryParse(String raw) {
+    var text = raw.trim();
+    if (text.isEmpty) {
+      return null;
+    }
+    text = text.replaceAll(
+      RegExp(r'^```(?:json)?\s*', caseSensitive: false, multiLine: true),
+      '',
+    );
+    text = text.replaceAll(RegExp(r'\s*```\s*$'), '');
+    final start = text.indexOf('{');
+    final end = text.lastIndexOf('}');
+    if (start < 0 || end <= start) {
+      return null;
+    }
+    Object? decoded;
+    try {
+      decoded = jsonDecode(text.substring(start, end + 1));
+    } on FormatException {
+      return null;
+    }
+    if (decoded is! Map) {
+      return null;
+    }
+    final expression = decoded['expression'];
+    final sentence = decoded['sentence'];
+    if (expression is! String ||
+        expression.trim().isEmpty ||
+        sentence is! String ||
+        sentence.trim().isEmpty) {
+      return null;
+    }
+    final rawDefinitions =
+        decoded['definitions'] ?? decoded['definition'] ?? decoded['senses'];
+    final definitions = <String>[];
+    if (rawDefinitions is String && rawDefinitions.trim().isNotEmpty) {
+      definitions.add(rawDefinitions.trim());
+    } else if (rawDefinitions is List) {
+      for (final item in rawDefinitions) {
+        if (item is String && item.trim().isNotEmpty) {
+          definitions.add(item.trim());
+        } else if (item is Map) {
+          final text = item['text'] ?? item['definition'] ?? item['meaning'];
+          if (text is String && text.trim().isNotEmpty) {
+            definitions.add(text.trim());
+          }
+        }
+      }
+    }
+    final reading = decoded['reading'];
+    final translation = decoded['translation'];
+    final notes = decoded['notes'] ?? decoded['note'];
+    return AiCardDraft(
+      expression: expression.trim(),
+      reading: reading is String && reading.trim().isNotEmpty
+          ? reading.trim()
+          : null,
+      sentence: sentence.trim(),
+      translation: translation is String && translation.trim().isNotEmpty
+          ? translation.trim()
+          : null,
+      definitions: List.unmodifiable(definitions),
+      notes: notes is String && notes.trim().isNotEmpty ? notes.trim() : null,
     );
   }
 }
@@ -110,6 +317,37 @@ class AiProfile {
       return value == legacyAiMaxTokens ? defaultAiMaxTokens : value;
     }
     return defaultAiMaxTokens;
+  }
+
+  AiCostPreset get costPreset {
+    final value = params['preset'];
+    return AiCostPreset.fromValue(value is String ? value : null);
+  }
+
+  String? get customInstruction {
+    final value = params['custom_instruction'];
+    if (value is! String) {
+      return null;
+    }
+    final clean = value.trim();
+    return clean.isEmpty ? null : clean;
+  }
+
+  double? get promptCostPer1k {
+    final value = params['prompt_cost_per_1k'];
+    return value is num && value >= 0 ? value.toDouble() : null;
+  }
+
+  double? get completionCostPer1k {
+    final value = params['completion_cost_per_1k'];
+    return value is num && value >= 0 ? value.toDouble() : null;
+  }
+
+  int get effectiveMaxTokens {
+    final configured = params['max_tokens'];
+    return configured is int && configured > 0
+        ? maxTokens
+        : costPreset.maxTokens;
   }
 
   AiProfile copyWith({
@@ -202,6 +440,8 @@ class AiContext {
     this.previousLines = const [],
     this.selectedWord,
     this.userQuestion,
+    this.relatedNotes = const [],
+    this.customInstruction,
   });
 
   final String locale;
@@ -211,6 +451,25 @@ class AiContext {
   final AiLine currentLine;
   final AiWordContext? selectedWord;
   final String? userQuestion;
+  final List<AiRelatedNote> relatedNotes;
+  final String? customInstruction;
+
+  AiContext copyWith({
+    List<AiRelatedNote>? relatedNotes,
+    String? customInstruction,
+  }) {
+    return AiContext(
+      locale: locale,
+      showTitle: showTitle,
+      episodeLabel: episodeLabel,
+      previousLines: previousLines,
+      currentLine: currentLine,
+      selectedWord: selectedWord,
+      userQuestion: userQuestion,
+      relatedNotes: relatedNotes ?? this.relatedNotes,
+      customInstruction: customInstruction ?? this.customInstruction,
+    );
+  }
 
   Map<String, dynamic> toJson() => {
     'locale': locale,
@@ -221,6 +480,9 @@ class AiContext {
     'previousLines': previousLines.map((line) => line.toJson()).toList(),
     'currentLine': currentLine.toJson(),
     if (selectedWord != null) 'selectedWord': selectedWord!.toJson(),
+    if (relatedNotes.isNotEmpty)
+      'relatedNotes': relatedNotes.map((note) => note.toJson()).toList(),
+    if (customInstruction != null) 'customInstruction': customInstruction,
     if (userQuestion != null) 'userQuestion': userQuestion,
   };
 }

@@ -107,7 +107,10 @@ void main() {
     expect(fields, findsWidgets);
     await tester.enterText(fields.at(0), 'Local test');
     await tester.enterText(fields.at(2), 'demo-model');
-    await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+    final save = find.widgetWithText(FilledButton, 'Save');
+    await tester.ensureVisible(save);
+    await tester.pumpAndSettle();
+    await tester.tap(save);
     await tester.pumpAndSettle();
 
     expect(find.text('Local test'), findsOneWidget);

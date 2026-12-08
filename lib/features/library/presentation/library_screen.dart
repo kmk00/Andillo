@@ -405,6 +405,8 @@ class _EmptyLibrary extends StatelessWidget {
           const SizedBox(height: 16),
           Wrap(
             spacing: 8,
+            runSpacing: 8,
+            alignment: WrapAlignment.center,
             children: [
               FilledButton.icon(
                 onPressed: onAdd,
@@ -416,6 +418,12 @@ class _EmptyLibrary extends StatelessWidget {
                 icon: const Icon(Icons.folder_open),
                 label: Text(l10n.libraryImportFolder),
               ),
+              if (body != null)
+                TextButton.icon(
+                  onPressed: () => context.push('/onboarding'),
+                  icon: const Icon(Icons.rocket_launch_outlined),
+                  label: Text(l10n.librarySetupAction),
+                ),
             ],
           ),
         ],

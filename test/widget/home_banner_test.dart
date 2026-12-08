@@ -14,6 +14,8 @@ void main() {
   testWidgets('home renders a banner from the library', (tester) async {
     final database = AppDatabase.memory();
     addTearDown(database.close);
+    await SettingsRepository(database)
+        .setBool('onboarding.completed', value: true);
     final banner = File('assets/images/app_icon.png').absolute;
     await LibraryRepository(database).upsertShow(
       Show(

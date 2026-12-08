@@ -5,6 +5,7 @@ import 'package:andillo/features/mining/data/mining_repository.dart';
 import 'package:andillo/features/mining/domain/mining_models.dart';
 import 'package:andillo/features/review/application/review_session.dart';
 import 'package:andillo/features/review/data/review_repository.dart';
+import 'package:drift/drift.dart' show Variable;
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -171,4 +172,96 @@ void main() {
     card = (await reviews.getItem(cardId))!.card;
     expect(card.suspended, isTrue);
   });
+
+  test('detects leeches from the configured deck threshold', () async {
+    final deckId = await createDeckWithNote(
+      cardTypes: const [CardType.sentenceRecognition],
+    );
+    final cardId = (await reviews.browseCards(deckId: deckId)).single.card.id;
+    await database.customUpdate(
+      'UPDATE cards SET lapses = 5, state = ? WHERE id = ?',
+      variables: [Variable.withString('review'), Variable.withString(cardId)],
+    );
+
+    expect(await reviews.leeches(deckId: deckId), isEmpty);
+    await reviews.saveOptions(deckId, const SrsOptions(leechThreshold: 4));
+    final leeches = await reviews.leeches(deckId: deckId);
+    expect(leeches, hasLength(1));
+    expect(leeches.single.card.lapses, 5);
+    expect(await reviews.leechThresholdFor(deckId), 4);
+  });
+
+  test('study plan reflects the FSRS queue and today reviews', () async {
+    final deckId = await createDeckWithNote(
+      cardTypes: const [
+        CardType.sentenceRecognition,
+        CardType.listening,
+        CardType.wordRecognition,
+      ],
+    );
+    await reviews.saveOptions(
+      deckId,
+      const SrsOptions(newPerDay: 2, reviewsPerDay: 100),
+    );
+    var plan = await reviews.studyPlan(deckId: deckId, goal: 4, now: now);
+    expect(plan.goal, 4);
+    expect(plan.reviewed, 0);
+    expect(plan.remainingNew, 2);
+    expect(plan.remainingDue, 0);
+
+    final session = ReviewSession(
+      repository: reviews,
+      queue: await reviews.buildQueue(deckId: deckId, now: now),
+      clock: () => now,
+    );
+    await session.revealAndAnswer(SrsRating.good);
+
+    plan = await reviews.studyPlan(deckId: deckId, goal: 4, now: now);
+    expect(plan.reviewed, 1);
+    expect(plan.remainingNew, 1);
+    expect(plan.remaining, greaterThanOrEqualTo(1));
+    expect(plan.progress, closeTo(0.25, 0.001));
+  });
+
+  test(
+    'finds exact duplicate notes and merges cards without data loss',
+    () async {
+      final deckId = await mining.ensureDefaultDeck();
+      const draft = MiningDraft(
+        expression: '映画',
+        reading: 'えいが',
+        sentence: '昨日は友達と新しい映画を見ました。',
+      );
+      final keepId = await mining.createNote(
+        NoteInput(
+          deckId: deckId,
+          draft: draft,
+          cardTypes: const [CardType.sentenceRecognition, CardType.listening],
+        ),
+      );
+      final duplicateId = await mining.createNote(
+        NoteInput(deckId: deckId, draft: draft),
+      );
+      await mining.addTagsToNotes([duplicateId], const ['duplicate']);
+
+      final groups = await reviews.findDuplicateNotes(deckId: deckId);
+      expect(groups, hasLength(1));
+      expect(groups.single.notes, hasLength(2));
+
+      await reviews.mergeDuplicateNotes(
+        keepId: keepId,
+        duplicateId: duplicateId,
+      );
+
+      final notes = await mining.getNotes(deckId: deckId);
+      expect(notes, hasLength(1));
+      expect(notes.single.id, keepId);
+      expect(
+        notes.single.cardTypes,
+        containsAll(['sentence_recognition', 'listening']),
+      );
+      expect(notes.single.tags, contains('duplicate'));
+      expect(await reviews.findDuplicateNotes(deckId: deckId), isEmpty);
+    },
+  );
 }

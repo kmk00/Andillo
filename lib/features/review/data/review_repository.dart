@@ -111,6 +111,68 @@ class ReviewStats {
   final Map<DateTime, int> heatmap;
 }
 
+class StudyPlan {
+  const StudyPlan({
+    required this.goal,
+    required this.reviewed,
+    required this.remainingNew,
+    required this.remainingDue,
+  });
+
+  final int goal;
+  final int reviewed;
+  final int remainingNew;
+  final int remainingDue;
+
+  int get remaining => remainingNew + remainingDue;
+
+  double get progress => goal <= 0 ? 0 : (reviewed / goal).clamp(0.0, 1.0);
+
+  bool get goalReached => reviewed >= goal || remaining == 0;
+
+  Duration get estimatedRemaining =>
+      Duration(seconds: (remaining * 18).clamp(0, 60 * 60 * 8));
+}
+
+class CardBrowseFilter {
+  const CardBrowseFilter({
+    this.states = const {},
+    this.hasMedia,
+    this.dueBefore,
+  });
+
+  final Set<String> states;
+  final bool? hasMedia;
+  final DateTime? dueBefore;
+}
+
+class DuplicateNote {
+  const DuplicateNote({
+    required this.id,
+    required this.deckId,
+    required this.expression,
+    required this.reading,
+    required this.sentence,
+    required this.createdAt,
+  });
+
+  final String id;
+  final String deckId;
+  final String expression;
+  final String? reading;
+  final String sentence;
+  final DateTime createdAt;
+}
+
+class DuplicateNoteGroup {
+  const DuplicateNoteGroup({required this.notes});
+
+  final List<DuplicateNote> notes;
+
+  String get expression => notes.first.expression;
+  String get sentence => notes.first.sentence;
+}
+
 class ReviewRepository {
   ReviewRepository(
     this._db,
@@ -213,11 +275,38 @@ AND (c.buried_until IS NULL OR c.buried_until <= ?)
   Future<List<ReviewItem>> browseCards({
     String? deckId,
     int limit = 500,
+    CardBrowseFilter filter = const CardBrowseFilter(),
   }) async {
+    final where = <String>['1 = 1'];
+    final variables = <Variable<Object>>[];
+    if (filter.states.isNotEmpty) {
+      final placeholders = List.filled(filter.states.length, '?').join(', ');
+      where.add(
+        'EXISTS (SELECT 1 FROM cards fc WHERE fc.note_id = c.note_id '
+        'AND fc.state IN ($placeholders))',
+      );
+      for (final state in filter.states) {
+        variables.add(Variable.withString(state));
+      }
+    }
+    if (filter.hasMedia != null) {
+      where.add(
+        filter.hasMedia!
+            ? 'EXISTS (SELECT 1 FROM note_media nm WHERE nm.note_id = c.note_id)'
+            : 'NOT EXISTS (SELECT 1 FROM note_media nm WHERE nm.note_id = c.note_id)',
+      );
+    }
+    if (filter.dueBefore != null) {
+      where.add(
+        'EXISTS (SELECT 1 FROM cards dc WHERE dc.note_id = c.note_id '
+        'AND dc.due_at IS NOT NULL AND dc.due_at <= ?)',
+      );
+      variables.add(Variable.withInt(filter.dueBefore!.millisecondsSinceEpoch));
+    }
     final ids = await _cardIds(
       deckId: deckId,
-      sql: '1 = 1',
-      variables: <Variable<Object>>[],
+      sql: where.join(' AND '),
+      variables: variables,
       orderBy:
           'COALESCE(n.source_timestamp_ms, n.created_at) ASC, c.created_at ASC',
       limit: limit,
@@ -230,6 +319,214 @@ AND (c.buried_until IS NULL OR c.buried_until <= ?)
       }
     }
     return items;
+  }
+
+  Future<int> leechThresholdFor(String? deckId) async {
+    final options = await optionsForDeck(deckId);
+    return options.leechThreshold;
+  }
+
+  /// Cards that lapsed repeatedly and are likely to consume review time.
+  Future<List<ReviewItem>> leeches({
+    String? deckId,
+    int? threshold,
+    int limit = 100,
+  }) async {
+    final effectiveThreshold = threshold ?? await leechThresholdFor(deckId);
+    final ids = await _cardIds(
+      deckId: deckId,
+      sql: 'c.suspended = 0 AND c.lapses >= ?',
+      variables: [Variable.withInt(effectiveThreshold)],
+      orderBy: 'c.lapses DESC, c.due_at ASC',
+      limit: limit,
+    );
+    final items = <ReviewItem>[];
+    for (final id in ids) {
+      final item = await getItem(id);
+      if (item != null) {
+        items.add(item);
+      }
+    }
+    return items;
+  }
+
+  Future<StudyPlan> studyPlan({
+    String? deckId,
+    int goal = 50,
+    DateTime? now,
+  }) async {
+    final current = now ?? DateTime.now();
+    final queue = await buildQueue(deckId: deckId, now: current);
+    final introduced = await _countReviews(
+      stateNew: true,
+      since: dayStart(current).millisecondsSinceEpoch,
+      deckId: deckId,
+    );
+    final reviewed = await _countReviews(
+      stateNew: false,
+      since: dayStart(current).millisecondsSinceEpoch,
+      deckId: deckId,
+    );
+    return StudyPlan(
+      goal: goal <= 0 ? 50 : goal,
+      reviewed: introduced + reviewed,
+      remainingNew: queue.newAvailable,
+      remainingDue: queue.dueAvailable,
+    );
+  }
+
+  /// Finds notes with the same expression, reading and sentence.
+  Future<List<DuplicateNoteGroup>> findDuplicateNotes({
+    String? deckId,
+    int limit = 5000,
+  }) async {
+    final rows =
+        await (_db.select(_db.notes)
+              ..orderBy([(table) => OrderingTerm.asc(table.createdAt)])
+              ..limit(limit))
+            .get();
+    String? deckPath;
+    if (deckId != null) {
+      final deck = await (_db.select(
+        _db.decks,
+      )..where((table) => table.id.equals(deckId))).getSingleOrNull();
+      deckPath = deck?.path;
+    }
+    final grouped = <String, List<NoteRow>>{};
+    for (final row in rows) {
+      if (deckId != null) {
+        final deck = await (_db.select(
+          _db.decks,
+        )..where((table) => table.id.equals(row.deckId))).getSingleOrNull();
+        if (deck == null ||
+            (row.deckId != deckId &&
+                !(deckPath != null && deck.path.startsWith('$deckPath::')))) {
+          continue;
+        }
+      }
+      grouped.putIfAbsent(_duplicateSignature(row), () => []).add(row);
+    }
+    return grouped.values
+        .where((group) => group.length > 1)
+        .map(
+          (group) => DuplicateNoteGroup(
+            notes: group
+                .map(
+                  (row) => DuplicateNote(
+                    id: row.id,
+                    deckId: row.deckId,
+                    expression: row.expression,
+                    reading: row.reading,
+                    sentence: row.sentence,
+                    createdAt: DateTime.fromMillisecondsSinceEpoch(
+                      row.createdAt,
+                    ),
+                  ),
+                )
+                .toList(growable: false),
+          ),
+        )
+        .toList(growable: false);
+  }
+
+  /// Merges an exact duplicate note into [keepId] without losing cards,
+  /// tags or media links. Conflicting cards are removed from the duplicate.
+  Future<void> mergeDuplicateNotes({
+    required String keepId,
+    required String duplicateId,
+  }) async {
+    if (keepId == duplicateId) {
+      throw ArgumentError('Cannot merge a note into itself');
+    }
+    await _db.transaction(() async {
+      final keep = await (_db.select(
+        _db.notes,
+      )..where((table) => table.id.equals(keepId))).getSingleOrNull();
+      final duplicate = await (_db.select(
+        _db.notes,
+      )..where((table) => table.id.equals(duplicateId))).getSingleOrNull();
+      if (keep == null || duplicate == null) {
+        throw StateError('Both notes must exist to merge them');
+      }
+      if (_duplicateSignature(keep) != _duplicateSignature(duplicate)) {
+        throw ArgumentError('Only exact duplicate notes can be merged');
+      }
+
+      final keepCards = await (_db.select(
+        _db.cards,
+      )..where((table) => table.noteId.equals(keepId))).get();
+      final keepCardTypes = keepCards.map((card) => card.cardType).toSet();
+      final duplicateCards = await (_db.select(
+        _db.cards,
+      )..where((table) => table.noteId.equals(duplicateId))).get();
+      for (final card in duplicateCards) {
+        if (keepCardTypes.contains(card.cardType)) {
+          await (_db.delete(
+            _db.cards,
+          )..where((table) => table.id.equals(card.id))).go();
+        } else {
+          await (_db.update(_db.cards)
+                ..where((table) => table.id.equals(card.id)))
+              .write(CardsCompanion(noteId: Value(keepId)));
+          keepCardTypes.add(card.cardType);
+        }
+      }
+
+      final keepMedia = await (_db.select(
+        _db.noteMedia,
+      )..where((table) => table.noteId.equals(keepId))).get();
+      final keepRoles = keepMedia.map((row) => row.role).toSet();
+      final duplicateMedia = await (_db.select(
+        _db.noteMedia,
+      )..where((table) => table.noteId.equals(duplicateId))).get();
+      for (final media in duplicateMedia) {
+        if (keepRoles.contains(media.role)) {
+          await (_db.delete(_db.noteMedia)..where(
+                (table) =>
+                    table.noteId.equals(duplicateId) &
+                    table.role.equals(media.role),
+              ))
+              .go();
+        } else {
+          await (_db.update(_db.noteMedia)..where(
+                (table) =>
+                    table.noteId.equals(duplicateId) &
+                    table.role.equals(media.role),
+              ))
+              .write(NoteMediaCompanion(noteId: Value(keepId)));
+          keepRoles.add(media.role);
+        }
+      }
+
+      final duplicateTags = await (_db.select(
+        _db.noteTags,
+      )..where((table) => table.noteId.equals(duplicateId))).get();
+      for (final tag in duplicateTags) {
+        await _db
+            .into(_db.noteTags)
+            .insert(
+              NoteTagsCompanion.insert(noteId: keepId, tagId: tag.tagId),
+              mode: InsertMode.insertOrIgnore,
+            );
+      }
+
+      await (_db.delete(
+        _db.notes,
+      )..where((table) => table.id.equals(duplicateId))).go();
+      await _db.customStatement('''
+UPDATE media_assets
+SET ref_count = (
+  SELECT COUNT(*) FROM note_media WHERE note_media.media_id = media_assets.id
+)
+''');
+    });
+  }
+
+  static String _duplicateSignature(NoteRow note) {
+    final expression = note.expression.trim().toLowerCase();
+    final reading = (note.reading ?? '').trim().toLowerCase();
+    final sentence = note.sentence.trim().replaceAll(RegExp(r'\s+'), ' ');
+    return '$expression\u0000$reading\u0000$sentence';
   }
 
   Future<List<String>> _cardIds({
@@ -570,6 +867,7 @@ LIMIT 1
         lapses: const Value(0),
         lastReviewAt: const Value(null),
         buriedUntil: const Value(null),
+        suspended: const Value(false),
         updatedAt: Value(DateTime.now().millisecondsSinceEpoch),
       ),
     );
@@ -616,6 +914,7 @@ LIMIT 1
         relearningSteps: Value(_serializeSteps(options.relearningSteps)),
         desiredRetention: Value(options.desiredRetention),
         maximumIntervalDays: Value(options.maximumIntervalDays),
+        leechThreshold: Value(options.leechThreshold),
         burySiblings: Value(options.burySiblings),
         newOrder: Value(options.newOrder),
         fsrsParamsJson: Value(

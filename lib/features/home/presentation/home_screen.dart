@@ -348,6 +348,8 @@ class _HomePanelContent extends ConsumerWidget {
         if (compact) ...[
           cards,
           const SizedBox(height: AndilloSpacing.md),
+          const _HomeSetupHint(),
+          const SizedBox(height: AndilloSpacing.md),
           const _ContinueWatching(),
           const SizedBox(height: AndilloSpacing.md),
           _HomeFooter(l10n: l10n),
@@ -361,6 +363,8 @@ class _HomePanelContent extends ConsumerWidget {
                   children: [
                     cards,
                     const SizedBox(height: AndilloSpacing.md),
+                    const _HomeSetupHint(),
+                    const SizedBox(height: AndilloSpacing.md),
                     const _ContinueWatching(),
                     const SizedBox(height: AndilloSpacing.md),
                     _HomeFooter(l10n: l10n),
@@ -372,6 +376,54 @@ class _HomePanelContent extends ConsumerWidget {
             ],
           ),
       ],
+    );
+  }
+}
+
+class _HomeSetupHint extends ConsumerWidget {
+  const _HomeSetupHint();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final colors = context.andillo;
+    final stats = ref.watch(reviewStatsProvider).value;
+    return FutureBuilder<List<Show>>(
+      future: ref.read(libraryRepositoryProvider).getShows(),
+      builder: (context, snapshot) {
+        final shows = snapshot.data;
+        if (shows == null ||
+            shows.isNotEmpty ||
+            (stats != null && stats.cardsTotal > 0)) {
+          return const SizedBox.shrink();
+        }
+        return Container(
+          margin: const EdgeInsets.only(bottom: AndilloSpacing.md),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          decoration: BoxDecoration(
+            color: colors.primary.withValues(alpha: 0.1),
+            borderRadius: BorderRadius.circular(AndilloRadii.md),
+            border: Border.all(color: colors.primary.withValues(alpha: 0.3)),
+          ),
+          child: Row(
+            children: [
+              Icon(Icons.rocket_launch_outlined, color: colors.primary),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  l10n.homeSetupHint,
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ),
+              ),
+              const SizedBox(width: 8),
+              FilledButton(
+                onPressed: () => context.push('/onboarding'),
+                child: Text(l10n.homeSetupAction),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }

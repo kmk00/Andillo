@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:andillo/app/l10n/generated/app_localizations.dart';
+import 'package:andillo/core/settings/settings_repository.dart';
 import 'package:andillo/features/ai/presentation/ai_settings_screen.dart';
 import 'package:andillo/features/debug/presentation/hover_spike_screen.dart';
 import 'package:andillo/features/dictionary/presentation/dictionary_screen.dart';
@@ -11,6 +12,8 @@ import 'package:andillo/features/library/presentation/show_detail_screen.dart';
 import 'package:andillo/features/mining/domain/mining_models.dart';
 import 'package:andillo/features/mining/presentation/composer_screen.dart';
 import 'package:andillo/features/mining/presentation/decks_screen.dart';
+import 'package:andillo/features/onboarding/data/onboarding_repository.dart';
+import 'package:andillo/features/onboarding/presentation/onboarding_screen.dart';
 import 'package:andillo/features/player/presentation/player_spike_screen.dart';
 import 'package:andillo/features/review/presentation/card_preview_screen.dart';
 import 'package:andillo/features/review/presentation/review_screen.dart';
@@ -20,14 +23,27 @@ import 'package:andillo/shared/widgets/placeholder_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-GoRouter createAppRouter() {
+GoRouter createAppRouter({Future<bool> Function()? shouldShowOnboarding}) {
   final spikeVideo = Platform.environment['ANDILLO_SPIKE_VIDEO'];
   final startRoute = Platform.environment['ANDILLO_START_ROUTE'];
+  final skipOnboarding = Platform.environment['ANDILLO_SKIP_ONBOARDING'] == '1';
   final initialLocation = startRoute != null && startRoute.isNotEmpty
       ? startRoute
       : (spikeVideo != null && spikeVideo.isNotEmpty ? '/player/spike' : '/');
+  var onboardingGateChecked = false;
   return GoRouter(
     initialLocation: initialLocation,
+    redirect: (context, state) async {
+      if (onboardingGateChecked || skipOnboarding) {
+        return null;
+      }
+      onboardingGateChecked = true;
+      if (state.matchedLocation == '/onboarding') {
+        return null;
+      }
+      final shows = await shouldShowOnboarding?.call() ?? false;
+      return shows ? '/onboarding' : null;
+    },
     routes: [
       GoRoute(path: '/', builder: (context, state) => const HomeScreen()),
       GoRoute(
@@ -112,20 +128,19 @@ GoRouter createAppRouter() {
       ),
       GoRoute(
         path: '/onboarding',
-        builder: (context, state) {
-          final l10n = AppLocalizations.of(context);
-          return PlaceholderScreen(
-            title: l10n.navOnboarding,
-            body: l10n.placeholderBody,
-          );
-        },
+        builder: (context, state) => const OnboardingScreen(),
       ),
     ],
   );
 }
 
 final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((ref) {
-  final router = createAppRouter();
+  final onboarding = OnboardingRepository(
+    ref.watch(settingsRepositoryProvider),
+  );
+  final router = createAppRouter(
+    shouldShowOnboarding: onboarding.shouldAutoStart,
+  );
   ref.onDispose(router.dispose);
   return router;
 });

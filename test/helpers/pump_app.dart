@@ -4,6 +4,7 @@ import 'package:andillo/app/app.dart';
 import 'package:andillo/app/locale_provider.dart';
 import 'package:andillo/core/database/app_database.dart';
 import 'package:andillo/core/settings/settings_repository.dart';
+import 'package:andillo/features/onboarding/data/onboarding_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -14,9 +15,14 @@ import 'package:flutter_test/flutter_test.dart';
 Future<AppDatabase> pumpAndilloApp(
   WidgetTester tester, {
   Locale? initialLocale,
+  bool onboardingCompleted = true,
 }) async {
   final database = AppDatabase.memory();
   addTearDown(database.close);
+  if (onboardingCompleted) {
+    await SettingsRepository(database)
+        .setBool(OnboardingRepository.completedKey, value: true);
+  }
 
   await tester.pumpWidget(
     ProviderScope(

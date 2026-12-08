@@ -1938,5 +1938,527 @@
         "type": "String"
       }
     }
+  },
+  "onboardingTitle": "Set up Andillo",
+  "onboardingSkipSetup": "Skip setup",
+  "onboardingBack": "Back",
+  "onboardingNext": "Continue",
+  "onboardingSkipStep": "Skip this step",
+  "onboardingFinish": "Start learning",
+  "onboardingStepOf": "Step {current} of {total}",
+  "@onboardingStepOf": {
+    "description": "onboardingStepOf",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingOptional": "Optional",
+  "onboardingLoading": "Loading…",
+  "onboardingWelcomeTitle": "Welcome to Andillo",
+  "onboardingWelcomeBody": "Andillo turns anime you already watch into a steady Japanese study habit. This short setup gets the essentials ready; you can skip anything and come back later from Settings.",
+  "onboardingLoopTitle": "The core loop",
+  "onboardingLoopWatch": "Watch",
+  "onboardingLoopHover": "Hover a word",
+  "onboardingLoopMine": "Mine a card",
+  "onboardingLoopReview": "Review daily",
+  "onboardingLanguageTitle": "Choose your language",
+  "onboardingLanguageBody": "The interface and AI explanations use this language. Japanese text, readings and dictionary headwords stay in Japanese.",
+  "onboardingDictionaryTitle": "Add a dictionary",
+  "onboardingDictionaryBody": "Import a Yomitan dictionary ZIP so hovering subtitles can show definitions. You can import more dictionaries later.",
+  "onboardingDictionaryImport": "Import Yomitan ZIP",
+  "onboardingOpenDictionary": "Open dictionary",
+  "onboardingDictionarySources": "{count, plural, =0{No dictionaries imported yet} =1{1 dictionary ready} other{{count} dictionaries ready}}",
+  "@onboardingDictionarySources": {
+    "description": "onboardingDictionarySources",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingLibraryTitle": "Bring your media",
+  "onboardingLibraryBody": "Import a folder of episodes with Japanese subtitles, or add a show from AniList. You can also do this later from the Library.",
+  "onboardingLibraryImportFolder": "Import folder",
+  "onboardingLibraryAddShow": "Add show",
+  "onboardingLibraryShows": "{count, plural, =0{No shows in your library yet} =1{1 show in your library} other{{count} shows in your library}}",
+  "@onboardingLibraryShows": {
+    "description": "onboardingLibraryShows",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingAiTitle": "Optional AI tutor",
+  "onboardingAiBody": "Connect an OpenAI-compatible provider for explanations, quizzes and note-aware study help. AI is optional, text-only and can be configured later.",
+  "onboardingAiNotConfigured": "No AI profile yet. You can skip this step.",
+  "onboardingAiConfigured": "Active profile: {name}",
+  "@onboardingAiConfigured": {
+    "description": "onboardingAiConfigured",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingAiConfigure": "Configure AI",
+  "onboardingReadyTitle": "You're ready",
+  "onboardingReadyBody": "Here is the daily loop: watch an episode, hover words you do not know, mine the sentence into a card, then review it with FSRS.",
+  "onboardingReadyData": "Where your data lives",
+  "onboardingDataFolder": "Data folder",
+  "onboardingBackupsFolder": "Backups",
+  "onboardingSettingsHint": "Language, player, SRS, AI and backups",
+  "onboardingReadyDataHint": "Everything stays on this device. Create a backup from Settings → Data whenever you want.",
+  "settingsSetupGuide": "Setup guide",
+  "homeSetupHint": "New here? Run the setup guide to add a dictionary and your first show.",
+  "homeSetupAction": "Start setup",
+  "librarySetupAction": "Open setup guide",
+  "@onboardingTitle": {
+    "description": "onboardingTitle"
+  },
+  "@onboardingSkipSetup": {
+    "description": "onboardingSkipSetup"
+  },
+  "@onboardingBack": {
+    "description": "onboardingBack"
+  },
+  "@onboardingNext": {
+    "description": "onboardingNext"
+  },
+  "@onboardingSkipStep": {
+    "description": "onboardingSkipStep"
+  },
+  "@onboardingFinish": {
+    "description": "onboardingFinish"
+  },
+  "@onboardingOptional": {
+    "description": "onboardingOptional"
+  },
+  "@onboardingLoading": {
+    "description": "onboardingLoading"
+  },
+  "@onboardingWelcomeTitle": {
+    "description": "onboardingWelcomeTitle"
+  },
+  "@onboardingWelcomeBody": {
+    "description": "onboardingWelcomeBody"
+  },
+  "@onboardingLoopTitle": {
+    "description": "onboardingLoopTitle"
+  },
+  "@onboardingLoopWatch": {
+    "description": "onboardingLoopWatch"
+  },
+  "@onboardingLoopHover": {
+    "description": "onboardingLoopHover"
+  },
+  "@onboardingLoopMine": {
+    "description": "onboardingLoopMine"
+  },
+  "@onboardingLoopReview": {
+    "description": "onboardingLoopReview"
+  },
+  "@onboardingLanguageTitle": {
+    "description": "onboardingLanguageTitle"
+  },
+  "@onboardingLanguageBody": {
+    "description": "onboardingLanguageBody"
+  },
+  "@onboardingDictionaryTitle": {
+    "description": "onboardingDictionaryTitle"
+  },
+  "@onboardingDictionaryBody": {
+    "description": "onboardingDictionaryBody"
+  },
+  "@onboardingDictionaryImport": {
+    "description": "onboardingDictionaryImport"
+  },
+  "@onboardingOpenDictionary": {
+    "description": "onboardingOpenDictionary"
+  },
+  "@onboardingLibraryTitle": {
+    "description": "onboardingLibraryTitle"
+  },
+  "@onboardingLibraryBody": {
+    "description": "onboardingLibraryBody"
+  },
+  "@onboardingLibraryImportFolder": {
+    "description": "onboardingLibraryImportFolder"
+  },
+  "@onboardingLibraryAddShow": {
+    "description": "onboardingLibraryAddShow"
+  },
+  "@onboardingAiTitle": {
+    "description": "onboardingAiTitle"
+  },
+  "@onboardingAiBody": {
+    "description": "onboardingAiBody"
+  },
+  "@onboardingAiNotConfigured": {
+    "description": "onboardingAiNotConfigured"
+  },
+  "@onboardingAiConfigure": {
+    "description": "onboardingAiConfigure"
+  },
+  "@onboardingReadyTitle": {
+    "description": "onboardingReadyTitle"
+  },
+  "@onboardingReadyBody": {
+    "description": "onboardingReadyBody"
+  },
+  "@onboardingReadyData": {
+    "description": "onboardingReadyData"
+  },
+  "@onboardingDataFolder": {
+    "description": "onboardingDataFolder"
+  },
+  "@onboardingBackupsFolder": {
+    "description": "onboardingBackupsFolder"
+  },
+  "@onboardingSettingsHint": {
+    "description": "onboardingSettingsHint"
+  },
+  "@onboardingReadyDataHint": {
+    "description": "onboardingReadyDataHint"
+  },
+  "@settingsSetupGuide": {
+    "description": "settingsSetupGuide"
+  },
+  "@homeSetupHint": {
+    "description": "homeSetupHint"
+  },
+  "@homeSetupAction": {
+    "description": "homeSetupAction"
+  },
+  "@librarySetupAction": {
+    "description": "librarySetupAction"
+  },
+  "studyPlanTitle": "Today's study plan",
+  "@studyPlanTitle": {
+    "description": "studyPlanTitle"
+  },
+  "studyPlanProgress": "{reviewed} / {goal} today",
+  "@studyPlanProgress": {
+    "description": "studyPlanProgress",
+    "placeholders": {
+      "reviewed": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "int"
+      }
+    }
+  },
+  "studyPlanRemaining": "{newCount} new · {dueCount} due",
+  "@studyPlanRemaining": {
+    "description": "studyPlanRemaining",
+    "placeholders": {
+      "newCount": {
+        "type": "int"
+      },
+      "dueCount": {
+        "type": "int"
+      }
+    }
+  },
+  "studyPlanDone": "Daily goal reached",
+  "@studyPlanDone": {
+    "description": "studyPlanDone"
+  },
+  "studyPlanStart": "Start review",
+  "@studyPlanStart": {
+    "description": "studyPlanStart"
+  },
+  "settingsDailyGoal": "Daily goal",
+  "@settingsDailyGoal": {
+    "description": "settingsDailyGoal"
+  },
+  "decksStateAll": "State: all",
+  "@decksStateAll": {
+    "description": "decksStateAll"
+  },
+  "decksStateNew": "New",
+  "@decksStateNew": {
+    "description": "decksStateNew"
+  },
+  "decksStateLearning": "Learning",
+  "@decksStateLearning": {
+    "description": "decksStateLearning"
+  },
+  "decksStateReview": "Review",
+  "@decksStateReview": {
+    "description": "decksStateReview"
+  },
+  "decksMediaAll": "Media: all",
+  "@decksMediaAll": {
+    "description": "decksMediaAll"
+  },
+  "decksMediaWith": "With media",
+  "@decksMediaWith": {
+    "description": "decksMediaWith"
+  },
+  "decksMediaWithout": "Without media",
+  "@decksMediaWithout": {
+    "description": "decksMediaWithout"
+  },
+  "decksDueAll": "Due: any",
+  "@decksDueAll": {
+    "description": "decksDueAll"
+  },
+  "decksDueToday": "Due today",
+  "@decksDueToday": {
+    "description": "decksDueToday"
+  },
+  "decksLeechWarning": "{count, plural, =1{1 leech needs attention} other{{count} leeches need attention}}",
+  "@decksLeechWarning": {
+    "description": "decksLeechWarning",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "decksLeechBadge": "Leech",
+  "@decksLeechBadge": {
+    "description": "decksLeechBadge"
+  },
+  "decksLeechSelect": "Select",
+  "@decksLeechSelect": {
+    "description": "decksLeechSelect"
+  },
+  "decksBulkSelected": "{count} selected",
+  "@decksBulkSelected": {
+    "description": "decksBulkSelected",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "decksBulkTags": "Tags",
+  "@decksBulkTags": {
+    "description": "decksBulkTags"
+  },
+  "decksBulkSuspend": "Suspend",
+  "@decksBulkSuspend": {
+    "description": "decksBulkSuspend"
+  },
+  "decksBulkReset": "Reset",
+  "@decksBulkReset": {
+    "description": "decksBulkReset"
+  },
+  "decksBulkDelete": "Delete",
+  "@decksBulkDelete": {
+    "description": "decksBulkDelete"
+  },
+  "decksBulkDeleteConfirm": "Delete {count} notes and their cards?",
+  "@decksBulkDeleteConfirm": {
+    "description": "decksBulkDeleteConfirm",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "decksBulkDone": "Updated {count} notes",
+  "@decksBulkDone": {
+    "description": "decksBulkDone",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "decksTagsLabel": "Tags",
+  "@decksTagsLabel": {
+    "description": "decksTagsLabel"
+  },
+  "decksTagsHint": "Comma-separated tags, e.g. source::frieren, jlpt::n4",
+  "@decksTagsHint": {
+    "description": "decksTagsHint"
+  },
+  "decksDuplicates": "Duplicates",
+  "@decksDuplicates": {
+    "description": "decksDuplicates"
+  },
+  "decksDuplicatesTitle": "Possible duplicates",
+  "@decksDuplicatesTitle": {
+    "description": "decksDuplicatesTitle"
+  },
+  "decksDuplicatesNone": "No exact duplicate notes found.",
+  "@decksDuplicatesNone": {
+    "description": "decksDuplicatesNone"
+  },
+  "decksDuplicateCopies": "{count} copies",
+  "@decksDuplicateCopies": {
+    "description": "decksDuplicateCopies",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "decksMerge": "Merge",
+  "@decksMerge": {
+    "description": "decksMerge"
+  },
+  "decksMergeConfirm": "Merge {count} duplicates into \"{expression}\"?",
+  "@decksMergeConfirm": {
+    "description": "decksMergeConfirm",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "expression": {
+        "type": "String"
+      }
+    }
+  },
+  "decksMergeDone": "Merged duplicate note.",
+  "@decksMergeDone": {
+    "description": "decksMergeDone"
+  },
+  "decksNoNotesBody": "Mine a card from the player or open the setup guide.",
+  "@decksNoNotesBody": {
+    "description": "decksNoNotesBody"
+  },
+  "srsLeechThreshold": "Leech threshold (lapses)",
+  "@srsLeechThreshold": {
+    "description": "srsLeechThreshold"
+  },
+  "cardLeechWarning": "This card lapsed {count} times. Suspend it, reset it, or rewrite the note.",
+  "@cardLeechWarning": {
+    "description": "cardLeechWarning",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cardUnsuspend": "Unsuspend",
+  "@cardUnsuspend": {
+    "description": "cardUnsuspend"
+  },
+  "aiCostPreset": "Cost preset",
+  "@aiCostPreset": {
+    "description": "aiCostPreset"
+  },
+  "aiCustomInstruction": "Custom instruction",
+  "@aiCustomInstruction": {
+    "description": "aiCustomInstruction"
+  },
+  "aiCustomInstructionHint": "Applied to every request for this profile.",
+  "@aiCustomInstructionHint": {
+    "description": "aiCustomInstructionHint"
+  },
+  "aiPromptCost": "Prompt cost / 1k",
+  "@aiPromptCost": {
+    "description": "aiPromptCost"
+  },
+  "aiCompletionCost": "Completion cost / 1k",
+  "@aiCompletionCost": {
+    "description": "aiCompletionCost"
+  },
+  "aiPricingHint": "Optional. Enter provider prices to estimate request cost.",
+  "@aiPricingHint": {
+    "description": "aiPricingHint"
+  },
+  "aiPromptPreset": "Preset",
+  "@aiPromptPreset": {
+    "description": "aiPromptPreset"
+  },
+  "aiPromptPresetNone": "No preset",
+  "@aiPromptPresetNone": {
+    "description": "aiPromptPresetNone"
+  },
+  "aiPromptPresets": "Prompt presets",
+  "@aiPromptPresets": {
+    "description": "aiPromptPresets"
+  },
+  "aiPromptPresetAdd": "Add preset",
+  "@aiPromptPresetAdd": {
+    "description": "aiPromptPresetAdd"
+  },
+  "aiPromptPresetName": "Name",
+  "@aiPromptPresetName": {
+    "description": "aiPromptPresetName"
+  },
+  "aiPromptPresetInstruction": "Instruction",
+  "@aiPromptPresetInstruction": {
+    "description": "aiPromptPresetInstruction"
+  },
+  "aiRelatedNotes": "{count, plural, =0{No local notes used} =1{1 related local note used} other{{count} related local notes used}}",
+  "@aiRelatedNotes": {
+    "description": "aiRelatedNotes",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "aiDraftAction": "Draft card",
+  "@aiDraftAction": {
+    "description": "aiDraftAction"
+  },
+  "aiDraftTitle": "Card draft",
+  "@aiDraftTitle": {
+    "description": "aiDraftTitle"
+  },
+  "aiDraftReview": "Review card draft",
+  "@aiDraftReview": {
+    "description": "aiDraftReview"
+  },
+  "aiDraftHint": "Edit anything before saving. The card will become a normal note.",
+  "@aiDraftHint": {
+    "description": "aiDraftHint"
+  },
+  "aiDraftDeck": "Deck",
+  "@aiDraftDeck": {
+    "description": "aiDraftDeck"
+  },
+  "aiDraftExpression": "Expression",
+  "@aiDraftExpression": {
+    "description": "aiDraftExpression"
+  },
+  "aiDraftReading": "Reading",
+  "@aiDraftReading": {
+    "description": "aiDraftReading"
+  },
+  "aiDraftSentence": "Sentence",
+  "@aiDraftSentence": {
+    "description": "aiDraftSentence"
+  },
+  "aiDraftTranslation": "Translation",
+  "@aiDraftTranslation": {
+    "description": "aiDraftTranslation"
+  },
+  "aiDraftDefinitions": "Definitions (one per line)",
+  "@aiDraftDefinitions": {
+    "description": "aiDraftDefinitions"
+  },
+  "aiDraftNotes": "Notes",
+  "@aiDraftNotes": {
+    "description": "aiDraftNotes"
+  },
+  "aiDraftSave": "Save card",
+  "@aiDraftSave": {
+    "description": "aiDraftSave"
+  },
+  "aiDraftSaved": "Card saved.",
+  "@aiDraftSaved": {
+    "description": "aiDraftSaved"
+  },
+  "aiDraftOpen": "Review and edit",
+  "@aiDraftOpen": {
+    "description": "aiDraftOpen"
+  },
+  "aiDraftConfirmHint": "Nothing is saved until you confirm.",
+  "@aiDraftConfirmHint": {
+    "description": "aiDraftConfirmHint"
   }
 }

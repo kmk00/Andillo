@@ -9,6 +9,7 @@ class AppPreferences {
     this.miningPaddingMs = 150,
     this.aiIncludePreviousLines = true,
     this.dayCutoverHour = 4,
+    this.dailyGoal = 50,
     this.userFontPath,
     this.userFontFamily,
   });
@@ -22,6 +23,7 @@ class AppPreferences {
   final int miningPaddingMs;
   final bool aiIncludePreviousLines;
   final int dayCutoverHour;
+  final int dailyGoal;
   final String? userFontPath;
   final String? userFontFamily;
 }
