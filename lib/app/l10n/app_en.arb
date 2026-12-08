@@ -46,10 +46,6 @@
   "@homeFooter": {
     "description": "Footer note"
   },
-  "homeMascotLine": "Let's immerse!",
-  "@homeMascotLine": {
-    "description": "Speech bubble next to the mascot"
-  },
   "homeLanguageLabel": "Language",
   "@homeLanguageLabel": {
     "description": "Language selector label"
@@ -743,5 +739,454 @@
   "decksDeleteTitle": "Delete deck",
   "@decksDeleteTitle": {
     "description": "Delete deck dialog title"
+  },
+  "reviewTitle": "Review",
+  "@reviewTitle": {
+    "description": "reviewTitle"
+  },
+  "reviewAllCaughtUp": "All caught up",
+  "@reviewAllCaughtUp": {
+    "description": "reviewAllCaughtUp"
+  },
+  "reviewAllCaughtUpBody": "No cards are due right now.",
+  "@reviewAllCaughtUpBody": {
+    "description": "reviewAllCaughtUpBody"
+  },
+  "reviewShowAnswer": "Show answer",
+  "@reviewShowAnswer": {
+    "description": "reviewShowAnswer"
+  },
+  "reviewAgain": "Again",
+  "@reviewAgain": {
+    "description": "reviewAgain"
+  },
+  "reviewHard": "Hard",
+  "@reviewHard": {
+    "description": "reviewHard"
+  },
+  "reviewGood": "Good",
+  "@reviewGood": {
+    "description": "reviewGood"
+  },
+  "reviewEasy": "Easy",
+  "@reviewEasy": {
+    "description": "reviewEasy"
+  },
+  "reviewUndo": "Undo",
+  "@reviewUndo": {
+    "description": "reviewUndo"
+  },
+  "reviewSummary": "Session summary",
+  "@reviewSummary": {
+    "description": "reviewSummary"
+  },
+  "reviewReviewed": "Reviewed",
+  "@reviewReviewed": {
+    "description": "reviewReviewed"
+  },
+  "reviewRetention": "Retention",
+  "@reviewRetention": {
+    "description": "reviewRetention"
+  },
+  "reviewTime": "Time",
+  "@reviewTime": {
+    "description": "reviewTime"
+  },
+  "reviewProgress": "{current} / {total}",
+  "@reviewProgress": {
+    "description": "reviewProgress",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewListeningHint": "Listen and recall the sentence.",
+  "@reviewListeningHint": {
+    "description": "reviewListeningHint"
+  },
+  "reviewNoMedia": "No media",
+  "@reviewNoMedia": {
+    "description": "reviewNoMedia"
+  },
+  "reviewSuspend": "Suspend card",
+  "@reviewSuspend": {
+    "description": "reviewSuspend"
+  },
+  "reviewBury": "Bury for a day",
+  "@reviewBury": {
+    "description": "reviewBury"
+  },
+  "reviewReset": "Reset card",
+  "@reviewReset": {
+    "description": "reviewReset"
+  },
+  "reviewSetDue": "Set due now",
+  "@reviewSetDue": {
+    "description": "reviewSetDue"
+  },
+  "reviewSuspended": "Card suspended",
+  "@reviewSuspended": {
+    "description": "reviewSuspended"
+  },
+  "reviewBuried": "Card buried",
+  "@reviewBuried": {
+    "description": "reviewBuried"
+  },
+  "reviewResetDone": "Card reset",
+  "@reviewResetDone": {
+    "description": "reviewResetDone"
+  },
+  "reviewSource": "Source",
+  "@reviewSource": {
+    "description": "reviewSource"
+  },
+  "reviewStart": "Start review",
+  "@reviewStart": {
+    "description": "reviewStart"
+  },
+  "reviewBackToDecks": "Back to decks",
+  "@reviewBackToDecks": {
+    "description": "reviewBackToDecks"
+  },
+  "statsTitle": "Statistics",
+  "@statsTitle": {
+    "description": "statsTitle"
+  },
+  "statsDueNow": "Due now",
+  "@statsDueNow": {
+    "description": "statsDueNow"
+  },
+  "statsNewCards": "New cards",
+  "@statsNewCards": {
+    "description": "statsNewCards"
+  },
+  "statsReviewsToday": "Reviews today",
+  "@statsReviewsToday": {
+    "description": "statsReviewsToday"
+  },
+  "statsRetention": "Retention",
+  "@statsRetention": {
+    "description": "statsRetention"
+  },
+  "statsAverageTime": "Average time",
+  "@statsAverageTime": {
+    "description": "statsAverageTime"
+  },
+  "statsForecast": "Next 30 days",
+  "@statsForecast": {
+    "description": "statsForecast"
+  },
+  "statsHeatmap": "Last 30 days",
+  "@statsHeatmap": {
+    "description": "statsHeatmap"
+  },
+  "statsNoData": "No reviews yet",
+  "@statsNoData": {
+    "description": "statsNoData"
+  },
+  "decksOptions": "Deck options",
+  "@decksOptions": {
+    "description": "decksOptions"
+  },
+  "srsNewPerDay": "New cards/day",
+  "@srsNewPerDay": {
+    "description": "srsNewPerDay"
+  },
+  "srsReviewsPerDay": "Reviews/day",
+  "@srsReviewsPerDay": {
+    "description": "srsReviewsPerDay"
+  },
+  "srsLearningSteps": "Learning steps",
+  "@srsLearningSteps": {
+    "description": "srsLearningSteps"
+  },
+  "srsRelearningSteps": "Relearning steps",
+  "@srsRelearningSteps": {
+    "description": "srsRelearningSteps"
+  },
+  "srsDesiredRetention": "Desired retention",
+  "@srsDesiredRetention": {
+    "description": "srsDesiredRetention"
+  },
+  "srsMaximumInterval": "Maximum interval (days)",
+  "@srsMaximumInterval": {
+    "description": "srsMaximumInterval"
+  },
+  "srsBurySiblings": "Bury siblings",
+  "@srsBurySiblings": {
+    "description": "srsBurySiblings"
+  },
+  "srsNewOrder": "New card order",
+  "@srsNewOrder": {
+    "description": "srsNewOrder"
+  },
+  "srsOrderSource": "Source order",
+  "@srsOrderSource": {
+    "description": "srsOrderSource"
+  },
+  "srsOrderRandom": "Random",
+  "@srsOrderRandom": {
+    "description": "srsOrderRandom"
+  },
+  "srsOrderCreated": "Newest first",
+  "@srsOrderCreated": {
+    "description": "srsOrderCreated"
+  },
+  "commonDone": "Done",
+  "@commonDone": {
+    "description": "commonDone"
+  },
+  "statsCardsTotal": "Cards total",
+  "@statsCardsTotal": {
+    "description": "Cards total"
+  },
+  "aiTitle": "AI",
+  "@aiTitle": {
+    "description": "aiTitle"
+  },
+  "aiSettings": "AI settings",
+  "@aiSettings": {
+    "description": "aiSettings"
+  },
+  "aiProfiles": "Profiles",
+  "@aiProfiles": {
+    "description": "aiProfiles"
+  },
+  "aiAddProfile": "Add profile",
+  "@aiAddProfile": {
+    "description": "aiAddProfile"
+  },
+  "aiEditProfile": "Edit profile",
+  "@aiEditProfile": {
+    "description": "aiEditProfile"
+  },
+  "aiDeleteProfile": "Delete profile",
+  "@aiDeleteProfile": {
+    "description": "aiDeleteProfile"
+  },
+  "aiSetActive": "Set active",
+  "@aiSetActive": {
+    "description": "aiSetActive"
+  },
+  "aiActive": "Active",
+  "@aiActive": {
+    "description": "aiActive"
+  },
+  "aiProvider": "Provider",
+  "@aiProvider": {
+    "description": "aiProvider"
+  },
+  "aiName": "Name",
+  "@aiName": {
+    "description": "aiName"
+  },
+  "aiBaseUrl": "Base URL",
+  "@aiBaseUrl": {
+    "description": "aiBaseUrl"
+  },
+  "aiModel": "Model",
+  "@aiModel": {
+    "description": "aiModel"
+  },
+  "aiApiKey": "API key",
+  "@aiApiKey": {
+    "description": "aiApiKey"
+  },
+  "aiApiKeyHint": "Stored in the system keychain, never in the database.",
+  "@aiApiKeyHint": {
+    "description": "aiApiKeyHint"
+  },
+  "aiFetchModels": "Fetch models",
+  "@aiFetchModels": {
+    "description": "aiFetchModels"
+  },
+  "aiTestConnection": "Test connection",
+  "@aiTestConnection": {
+    "description": "aiTestConnection"
+  },
+  "aiConnectionOk": "Connection OK",
+  "@aiConnectionOk": {
+    "description": "aiConnectionOk"
+  },
+  "aiConnectionFailed": "Connection failed",
+  "@aiConnectionFailed": {
+    "description": "aiConnectionFailed"
+  },
+  "aiNoProfiles": "No AI profiles configured.",
+  "@aiNoProfiles": {
+    "description": "aiNoProfiles"
+  },
+  "aiConfigure": "Configure AI",
+  "@aiConfigure": {
+    "description": "aiConfigure"
+  },
+  "aiPanelTitle": "AI tutor",
+  "@aiPanelTitle": {
+    "description": "aiPanelTitle"
+  },
+  "aiExplainLine": "Explain line",
+  "@aiExplainLine": {
+    "description": "aiExplainLine"
+  },
+  "aiExplainWord": "Word",
+  "@aiExplainWord": {
+    "description": "aiExplainWord"
+  },
+  "aiKanji": "Kanji",
+  "@aiKanji": {
+    "description": "aiKanji"
+  },
+  "aiTranslate": "Translate",
+  "@aiTranslate": {
+    "description": "aiTranslate"
+  },
+  "aiExamples": "Examples",
+  "@aiExamples": {
+    "description": "aiExamples"
+  },
+  "aiQuiz": "Quiz",
+  "@aiQuiz": {
+    "description": "aiQuiz"
+  },
+  "aiAsk": "Ask AI",
+  "@aiAsk": {
+    "description": "aiAsk"
+  },
+  "aiStop": "Stop",
+  "@aiStop": {
+    "description": "aiStop"
+  },
+  "aiRegenerate": "Regenerate",
+  "@aiRegenerate": {
+    "description": "aiRegenerate"
+  },
+  "aiCopy": "Copy",
+  "@aiCopy": {
+    "description": "aiCopy"
+  },
+  "aiCopied": "Copied",
+  "@aiCopied": {
+    "description": "aiCopied"
+  },
+  "aiClear": "Clear",
+  "@aiClear": {
+    "description": "aiClear"
+  },
+  "aiIncludePrevious": "Include previous lines",
+  "@aiIncludePrevious": {
+    "description": "aiIncludePrevious"
+  },
+  "aiPrivacy": "Only text context is sent. No video, audio or file paths.",
+  "@aiPrivacy": {
+    "description": "aiPrivacy"
+  },
+  "aiNoKey": "API key missing",
+  "@aiNoKey": {
+    "description": "aiNoKey"
+  },
+  "aiLoading": "Thinking…",
+  "@aiLoading": {
+    "description": "aiLoading"
+  },
+  "aiNoLine": "No active subtitle.",
+  "@aiNoLine": {
+    "description": "aiNoLine"
+  },
+  "aiQuestionHint": "Ask about this line…",
+  "@aiQuestionHint": {
+    "description": "aiQuestionHint"
+  },
+  "aiSend": "Send",
+  "@aiSend": {
+    "description": "aiSend"
+  },
+  "aiCacheHit": "From cache",
+  "@aiCacheHit": {
+    "description": "aiCacheHit"
+  },
+  "aiClearHistory": "Clear history",
+  "@aiClearHistory": {
+    "description": "aiClearHistory"
+  },
+  "aiClearCache": "Clear cache",
+  "@aiClearCache": {
+    "description": "aiClearCache"
+  },
+  "aiUsage": "Tokens: {prompt} + {completion}",
+  "@aiUsage": {
+    "description": "aiUsage",
+    "placeholders": {
+      "prompt": {
+        "type": "int"
+      },
+      "completion": {
+        "type": "int"
+      }
+    }
+  },
+  "dictionaryAskAi": "Ask AI",
+  "@dictionaryAskAi": {
+    "description": "dictionaryAskAi"
+  },
+  "aiRetry": "Retry",
+  "@aiRetry": {
+    "description": "aiRetry"
+  },
+  "aiModelRequired": "Model is required",
+  "@aiModelRequired": {
+    "description": "aiModelRequired"
+  },
+  "aiProfileSaved": "Profile saved",
+  "@aiProfileSaved": {
+    "description": "aiProfileSaved"
+  },
+  "aiDeleteConfirm": "Delete {name}?",
+  "@aiDeleteConfirm": {
+    "description": "aiDeleteConfirm",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "aiProfileName": "Profile name",
+  "@aiProfileName": {
+    "description": "aiProfileName"
+  },
+  "aiTemperature": "Temperature",
+  "@aiTemperature": {
+    "description": "aiTemperature"
+  },
+  "aiMaxTokens": "Max tokens",
+  "@aiMaxTokens": {
+    "description": "aiMaxTokens"
+  },
+  "aiLocalHint": "Ollama and LM Studio run locally.",
+  "@aiLocalHint": {
+    "description": "aiLocalHint"
+  },
+  "aiSelectModel": "Select model",
+  "@aiSelectModel": {
+    "description": "aiSelectModel"
+  },
+  "aiModels": "Models",
+  "@aiModels": {
+    "description": "aiModels"
+  },
+  "aiNoModels": "No models returned.",
+  "@aiNoModels": {
+    "description": "aiNoModels"
+  },
+  "aiThinking": "Thinking",
+  "@aiThinking": {
+    "description": "aiThinking"
+  },
+  "aiHistory": "History",
+  "@aiHistory": {
+    "description": "aiHistory"
   }
 }

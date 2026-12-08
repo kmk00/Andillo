@@ -149,12 +149,6 @@ abstract class AppLocalizations {
   /// **'Local-first. Offline by default.'**
   String get homeFooter;
 
-  /// Speech bubble next to the mascot
-  ///
-  /// In en, this message translates to:
-  /// **'Let\'s immerse!'**
-  String get homeMascotLine;
-
   /// Language selector label
   ///
   /// In en, this message translates to:
@@ -1090,6 +1084,648 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete deck'**
   String get decksDeleteTitle;
+
+  /// reviewTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get reviewTitle;
+
+  /// reviewAllCaughtUp
+  ///
+  /// In en, this message translates to:
+  /// **'All caught up'**
+  String get reviewAllCaughtUp;
+
+  /// reviewAllCaughtUpBody
+  ///
+  /// In en, this message translates to:
+  /// **'No cards are due right now.'**
+  String get reviewAllCaughtUpBody;
+
+  /// reviewShowAnswer
+  ///
+  /// In en, this message translates to:
+  /// **'Show answer'**
+  String get reviewShowAnswer;
+
+  /// reviewAgain
+  ///
+  /// In en, this message translates to:
+  /// **'Again'**
+  String get reviewAgain;
+
+  /// reviewHard
+  ///
+  /// In en, this message translates to:
+  /// **'Hard'**
+  String get reviewHard;
+
+  /// reviewGood
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get reviewGood;
+
+  /// reviewEasy
+  ///
+  /// In en, this message translates to:
+  /// **'Easy'**
+  String get reviewEasy;
+
+  /// reviewUndo
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get reviewUndo;
+
+  /// reviewSummary
+  ///
+  /// In en, this message translates to:
+  /// **'Session summary'**
+  String get reviewSummary;
+
+  /// reviewReviewed
+  ///
+  /// In en, this message translates to:
+  /// **'Reviewed'**
+  String get reviewReviewed;
+
+  /// reviewRetention
+  ///
+  /// In en, this message translates to:
+  /// **'Retention'**
+  String get reviewRetention;
+
+  /// reviewTime
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get reviewTime;
+
+  /// reviewProgress
+  ///
+  /// In en, this message translates to:
+  /// **'{current} / {total}'**
+  String reviewProgress(int current, int total);
+
+  /// reviewListeningHint
+  ///
+  /// In en, this message translates to:
+  /// **'Listen and recall the sentence.'**
+  String get reviewListeningHint;
+
+  /// reviewNoMedia
+  ///
+  /// In en, this message translates to:
+  /// **'No media'**
+  String get reviewNoMedia;
+
+  /// reviewSuspend
+  ///
+  /// In en, this message translates to:
+  /// **'Suspend card'**
+  String get reviewSuspend;
+
+  /// reviewBury
+  ///
+  /// In en, this message translates to:
+  /// **'Bury for a day'**
+  String get reviewBury;
+
+  /// reviewReset
+  ///
+  /// In en, this message translates to:
+  /// **'Reset card'**
+  String get reviewReset;
+
+  /// reviewSetDue
+  ///
+  /// In en, this message translates to:
+  /// **'Set due now'**
+  String get reviewSetDue;
+
+  /// reviewSuspended
+  ///
+  /// In en, this message translates to:
+  /// **'Card suspended'**
+  String get reviewSuspended;
+
+  /// reviewBuried
+  ///
+  /// In en, this message translates to:
+  /// **'Card buried'**
+  String get reviewBuried;
+
+  /// reviewResetDone
+  ///
+  /// In en, this message translates to:
+  /// **'Card reset'**
+  String get reviewResetDone;
+
+  /// reviewSource
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get reviewSource;
+
+  /// reviewStart
+  ///
+  /// In en, this message translates to:
+  /// **'Start review'**
+  String get reviewStart;
+
+  /// reviewBackToDecks
+  ///
+  /// In en, this message translates to:
+  /// **'Back to decks'**
+  String get reviewBackToDecks;
+
+  /// statsTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Statistics'**
+  String get statsTitle;
+
+  /// statsDueNow
+  ///
+  /// In en, this message translates to:
+  /// **'Due now'**
+  String get statsDueNow;
+
+  /// statsNewCards
+  ///
+  /// In en, this message translates to:
+  /// **'New cards'**
+  String get statsNewCards;
+
+  /// statsReviewsToday
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews today'**
+  String get statsReviewsToday;
+
+  /// statsRetention
+  ///
+  /// In en, this message translates to:
+  /// **'Retention'**
+  String get statsRetention;
+
+  /// statsAverageTime
+  ///
+  /// In en, this message translates to:
+  /// **'Average time'**
+  String get statsAverageTime;
+
+  /// statsForecast
+  ///
+  /// In en, this message translates to:
+  /// **'Next 30 days'**
+  String get statsForecast;
+
+  /// statsHeatmap
+  ///
+  /// In en, this message translates to:
+  /// **'Last 30 days'**
+  String get statsHeatmap;
+
+  /// statsNoData
+  ///
+  /// In en, this message translates to:
+  /// **'No reviews yet'**
+  String get statsNoData;
+
+  /// decksOptions
+  ///
+  /// In en, this message translates to:
+  /// **'Deck options'**
+  String get decksOptions;
+
+  /// srsNewPerDay
+  ///
+  /// In en, this message translates to:
+  /// **'New cards/day'**
+  String get srsNewPerDay;
+
+  /// srsReviewsPerDay
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews/day'**
+  String get srsReviewsPerDay;
+
+  /// srsLearningSteps
+  ///
+  /// In en, this message translates to:
+  /// **'Learning steps'**
+  String get srsLearningSteps;
+
+  /// srsRelearningSteps
+  ///
+  /// In en, this message translates to:
+  /// **'Relearning steps'**
+  String get srsRelearningSteps;
+
+  /// srsDesiredRetention
+  ///
+  /// In en, this message translates to:
+  /// **'Desired retention'**
+  String get srsDesiredRetention;
+
+  /// srsMaximumInterval
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum interval (days)'**
+  String get srsMaximumInterval;
+
+  /// srsBurySiblings
+  ///
+  /// In en, this message translates to:
+  /// **'Bury siblings'**
+  String get srsBurySiblings;
+
+  /// srsNewOrder
+  ///
+  /// In en, this message translates to:
+  /// **'New card order'**
+  String get srsNewOrder;
+
+  /// srsOrderSource
+  ///
+  /// In en, this message translates to:
+  /// **'Source order'**
+  String get srsOrderSource;
+
+  /// srsOrderRandom
+  ///
+  /// In en, this message translates to:
+  /// **'Random'**
+  String get srsOrderRandom;
+
+  /// srsOrderCreated
+  ///
+  /// In en, this message translates to:
+  /// **'Newest first'**
+  String get srsOrderCreated;
+
+  /// commonDone
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get commonDone;
+
+  /// Cards total
+  ///
+  /// In en, this message translates to:
+  /// **'Cards total'**
+  String get statsCardsTotal;
+
+  /// aiTitle
+  ///
+  /// In en, this message translates to:
+  /// **'AI'**
+  String get aiTitle;
+
+  /// aiSettings
+  ///
+  /// In en, this message translates to:
+  /// **'AI settings'**
+  String get aiSettings;
+
+  /// aiProfiles
+  ///
+  /// In en, this message translates to:
+  /// **'Profiles'**
+  String get aiProfiles;
+
+  /// aiAddProfile
+  ///
+  /// In en, this message translates to:
+  /// **'Add profile'**
+  String get aiAddProfile;
+
+  /// aiEditProfile
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile'**
+  String get aiEditProfile;
+
+  /// aiDeleteProfile
+  ///
+  /// In en, this message translates to:
+  /// **'Delete profile'**
+  String get aiDeleteProfile;
+
+  /// aiSetActive
+  ///
+  /// In en, this message translates to:
+  /// **'Set active'**
+  String get aiSetActive;
+
+  /// aiActive
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get aiActive;
+
+  /// aiProvider
+  ///
+  /// In en, this message translates to:
+  /// **'Provider'**
+  String get aiProvider;
+
+  /// aiName
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get aiName;
+
+  /// aiBaseUrl
+  ///
+  /// In en, this message translates to:
+  /// **'Base URL'**
+  String get aiBaseUrl;
+
+  /// aiModel
+  ///
+  /// In en, this message translates to:
+  /// **'Model'**
+  String get aiModel;
+
+  /// aiApiKey
+  ///
+  /// In en, this message translates to:
+  /// **'API key'**
+  String get aiApiKey;
+
+  /// aiApiKeyHint
+  ///
+  /// In en, this message translates to:
+  /// **'Stored in the system keychain, never in the database.'**
+  String get aiApiKeyHint;
+
+  /// aiFetchModels
+  ///
+  /// In en, this message translates to:
+  /// **'Fetch models'**
+  String get aiFetchModels;
+
+  /// aiTestConnection
+  ///
+  /// In en, this message translates to:
+  /// **'Test connection'**
+  String get aiTestConnection;
+
+  /// aiConnectionOk
+  ///
+  /// In en, this message translates to:
+  /// **'Connection OK'**
+  String get aiConnectionOk;
+
+  /// aiConnectionFailed
+  ///
+  /// In en, this message translates to:
+  /// **'Connection failed'**
+  String get aiConnectionFailed;
+
+  /// aiNoProfiles
+  ///
+  /// In en, this message translates to:
+  /// **'No AI profiles configured.'**
+  String get aiNoProfiles;
+
+  /// aiConfigure
+  ///
+  /// In en, this message translates to:
+  /// **'Configure AI'**
+  String get aiConfigure;
+
+  /// aiPanelTitle
+  ///
+  /// In en, this message translates to:
+  /// **'AI tutor'**
+  String get aiPanelTitle;
+
+  /// aiExplainLine
+  ///
+  /// In en, this message translates to:
+  /// **'Explain line'**
+  String get aiExplainLine;
+
+  /// aiExplainWord
+  ///
+  /// In en, this message translates to:
+  /// **'Word'**
+  String get aiExplainWord;
+
+  /// aiKanji
+  ///
+  /// In en, this message translates to:
+  /// **'Kanji'**
+  String get aiKanji;
+
+  /// aiTranslate
+  ///
+  /// In en, this message translates to:
+  /// **'Translate'**
+  String get aiTranslate;
+
+  /// aiExamples
+  ///
+  /// In en, this message translates to:
+  /// **'Examples'**
+  String get aiExamples;
+
+  /// aiQuiz
+  ///
+  /// In en, this message translates to:
+  /// **'Quiz'**
+  String get aiQuiz;
+
+  /// aiAsk
+  ///
+  /// In en, this message translates to:
+  /// **'Ask AI'**
+  String get aiAsk;
+
+  /// aiStop
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get aiStop;
+
+  /// aiRegenerate
+  ///
+  /// In en, this message translates to:
+  /// **'Regenerate'**
+  String get aiRegenerate;
+
+  /// aiCopy
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get aiCopy;
+
+  /// aiCopied
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get aiCopied;
+
+  /// aiClear
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get aiClear;
+
+  /// aiIncludePrevious
+  ///
+  /// In en, this message translates to:
+  /// **'Include previous lines'**
+  String get aiIncludePrevious;
+
+  /// aiPrivacy
+  ///
+  /// In en, this message translates to:
+  /// **'Only text context is sent. No video, audio or file paths.'**
+  String get aiPrivacy;
+
+  /// aiNoKey
+  ///
+  /// In en, this message translates to:
+  /// **'API key missing'**
+  String get aiNoKey;
+
+  /// aiLoading
+  ///
+  /// In en, this message translates to:
+  /// **'Thinking…'**
+  String get aiLoading;
+
+  /// aiNoLine
+  ///
+  /// In en, this message translates to:
+  /// **'No active subtitle.'**
+  String get aiNoLine;
+
+  /// aiQuestionHint
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about this line…'**
+  String get aiQuestionHint;
+
+  /// aiSend
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get aiSend;
+
+  /// aiCacheHit
+  ///
+  /// In en, this message translates to:
+  /// **'From cache'**
+  String get aiCacheHit;
+
+  /// aiClearHistory
+  ///
+  /// In en, this message translates to:
+  /// **'Clear history'**
+  String get aiClearHistory;
+
+  /// aiClearCache
+  ///
+  /// In en, this message translates to:
+  /// **'Clear cache'**
+  String get aiClearCache;
+
+  /// aiUsage
+  ///
+  /// In en, this message translates to:
+  /// **'Tokens: {prompt} + {completion}'**
+  String aiUsage(int prompt, int completion);
+
+  /// dictionaryAskAi
+  ///
+  /// In en, this message translates to:
+  /// **'Ask AI'**
+  String get dictionaryAskAi;
+
+  /// aiRetry
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get aiRetry;
+
+  /// aiModelRequired
+  ///
+  /// In en, this message translates to:
+  /// **'Model is required'**
+  String get aiModelRequired;
+
+  /// aiProfileSaved
+  ///
+  /// In en, this message translates to:
+  /// **'Profile saved'**
+  String get aiProfileSaved;
+
+  /// aiDeleteConfirm
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String aiDeleteConfirm(String name);
+
+  /// aiProfileName
+  ///
+  /// In en, this message translates to:
+  /// **'Profile name'**
+  String get aiProfileName;
+
+  /// aiTemperature
+  ///
+  /// In en, this message translates to:
+  /// **'Temperature'**
+  String get aiTemperature;
+
+  /// aiMaxTokens
+  ///
+  /// In en, this message translates to:
+  /// **'Max tokens'**
+  String get aiMaxTokens;
+
+  /// aiLocalHint
+  ///
+  /// In en, this message translates to:
+  /// **'Ollama and LM Studio run locally.'**
+  String get aiLocalHint;
+
+  /// aiSelectModel
+  ///
+  /// In en, this message translates to:
+  /// **'Select model'**
+  String get aiSelectModel;
+
+  /// aiModels
+  ///
+  /// In en, this message translates to:
+  /// **'Models'**
+  String get aiModels;
+
+  /// aiNoModels
+  ///
+  /// In en, this message translates to:
+  /// **'No models returned.'**
+  String get aiNoModels;
+
+  /// aiThinking
+  ///
+  /// In en, this message translates to:
+  /// **'Thinking'**
+  String get aiThinking;
+
+  /// aiHistory
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get aiHistory;
 }
 
 class _AppLocalizationsDelegate

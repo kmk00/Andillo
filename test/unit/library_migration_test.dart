@@ -51,12 +51,20 @@ WHERE type = 'table'
     'media_assets',
     'note_media',
     'media_jobs',
-    'saved_filters'
+    'saved_filters',
+    'ai_profiles',
+    'ai_threads',
+    'ai_messages',
+    'ai_cache'
   )
 ORDER BY name
 ''').get();
 
     expect(rows.map((row) => row.read<String>('name')), [
+      'ai_cache',
+      'ai_messages',
+      'ai_profiles',
+      'ai_threads',
       'cards',
       'deck_options',
       'decks',

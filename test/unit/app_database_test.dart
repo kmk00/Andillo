@@ -2,7 +2,7 @@ import 'package:andillo/core/database/app_database.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test('creates P0, P1, P2 and P3 tables', () async {
+  test('creates P0-P5 tables', () async {
     final database = AppDatabase.memory();
     addTearDown(database.close);
 
@@ -29,13 +29,21 @@ WHERE type = 'table'
     'media_assets',
     'note_media',
     'media_jobs',
-    'saved_filters'
+    'saved_filters',
+    'ai_profiles',
+    'ai_threads',
+    'ai_messages',
+    'ai_cache'
   )
 ORDER BY name
 ''').get();
 
-    expect(database.schemaVersion, 4);
+    expect(database.schemaVersion, 5);
     expect(rows.map((row) => row.read<String>('name')), [
+      'ai_cache',
+      'ai_messages',
+      'ai_profiles',
+      'ai_threads',
       'app_settings',
       'cards',
       'deck_options',

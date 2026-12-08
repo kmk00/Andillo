@@ -1,0 +1,112 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:andillo/app/l10n/generated/app_localizations.dart';
+import 'package:andillo/app/theme/app_theme.dart';
+import 'package:andillo/core/database/app_database.dart';
+import 'package:andillo/core/dictionary/deinflector.dart';
+import 'package:andillo/core/dictionary/dictionary_repository.dart';
+import 'package:andillo/core/dictionary/dictionary_service.dart';
+import 'package:andillo/core/media/media_repository.dart';
+import 'package:andillo/core/media/media_store.dart';
+import 'package:andillo/core/settings/settings_repository.dart';
+import 'package:andillo/features/mining/data/mining_repository.dart';
+import 'package:andillo/features/mining/domain/mining_models.dart';
+import 'package:andillo/features/review/presentation/review_screen.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+void main() {
+  late AppDatabase database;
+  late MiningRepository mining;
+  late DictionaryService dictionary;
+  late Directory mediaRoot;
+
+  setUp(() {
+    database = AppDatabase.memory();
+    mining = MiningRepository(database);
+    dictionary = DictionaryService(
+      DictionaryRepository(database),
+      Deinflector.fromJson(
+        jsonDecode(File('assets/dictionary/deinflect.json').readAsStringSync())
+            as Map<String, dynamic>,
+      ),
+    );
+    mediaRoot = Directory.systemTemp.createTempSync('andillo-review-media-');
+  });
+
+  tearDown(() async {
+    await database.close();
+    if (mediaRoot.existsSync()) {
+      mediaRoot.deleteSync(recursive: true);
+    }
+  });
+
+  Widget wrap(Widget child) {
+    return ProviderScope(
+      overrides: [
+        appDatabaseProvider.overrideWithValue(database),
+        dictionaryServiceProvider.overrideWith((ref) async => dictionary),
+        mediaStoreProvider.overrideWithValue(MediaStore(mediaRoot)),
+      ],
+      child: MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        theme: AndilloTheme.dark(),
+        home: child,
+      ),
+    );
+  }
+
+  testWidgets('runs a one-card review session reveal, rate and summary', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final deckId = (await tester.runAsync(mining.ensureDefaultDeck))!;
+    await tester.runAsync(
+      () => mining.createNote(
+        NoteInput(
+          deckId: deckId,
+          draft: const MiningDraft(
+            expression: '映画',
+            reading: 'えいが',
+            sentence: '昨日は友達と新しい映画を見ました。',
+            translation: 'Yesterday I watched a new movie with a friend.',
+            definitions: [
+              MiningDefinition(
+                source: 'Mini Test Dictionary',
+                expression: '映画',
+                reading: 'えいが',
+                definitions: ['movie', 'film'],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+
+    await tester.pumpWidget(wrap(ReviewScreen(scope: 'deck-$deckId')));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('映画', findRichText: true), findsWidgets);
+    expect(find.text('Show answer'), findsOneWidget);
+    expect(find.text('movie; film'), findsNothing);
+
+    await tester.tap(find.text('Show answer'));
+    await tester.pumpAndSettle();
+    expect(find.text('movie; film'), findsOneWidget);
+    expect(find.text('Good'), findsOneWidget);
+
+    await tester.tap(find.text('Good'));
+    await tester.pumpAndSettle();
+    expect(find.text('Session summary'), findsOneWidget);
+    expect(find.text('Reviewed'), findsOneWidget);
+    expect(find.text('100%'), findsOneWidget);
+  });
+}

@@ -1,0 +1,288 @@
+import 'dart:convert';
+
+import 'package:andillo/core/database/app_database.dart';
+import 'package:andillo/core/settings/secret_store.dart';
+import 'package:andillo/core/settings/settings_repository.dart';
+import 'package:andillo/features/ai/data/ai_client.dart';
+import 'package:andillo/features/ai/data/ai_conversation_repository.dart';
+import 'package:andillo/features/ai/data/ai_profile_repository.dart';
+import 'package:andillo/features/ai/domain/ai_models.dart';
+import 'package:andillo/features/ai/domain/prompt_builder.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+
+import '../helpers/mock_http_server.dart';
+
+void main() {
+  final profile = AiProfile(
+    id: 'p1',
+    name: 'Test',
+    provider: AiProvider.custom,
+    baseUrl: 'http://127.0.0.1:1/v1',
+    model: 'model',
+    enabled: true,
+    createdAt: DateTime.utc(2026),
+    updatedAt: DateTime.utc(2026),
+  );
+
+  group('prompt builder', () {
+    test('includes line, selected word, dictionary and locale', () {
+      const context = AiContext(
+        locale: 'pl',
+        showTitle: 'Frieren',
+        episodeLabel: 'S01E03',
+        previousLines: [
+          AiLine(text: 'a'),
+          AiLine(text: 'b'),
+          AiLine(text: 'c'),
+          AiLine(text: 'd'),
+        ],
+        currentLine: AiLine(text: '映画を見ました。'),
+        selectedWord: AiWordContext(
+          expression: '映画',
+          reading: 'えいが',
+          matchedForm: '映画',
+          deinflection: ['past'],
+          definitions: [
+            AiDefinition(
+              source: 'Jitendex',
+              expression: '映画',
+              definitions: ['movie', 'film'],
+              tags: ['n'],
+            ),
+          ],
+        ),
+      );
+      final messages = const PromptBuilder().build(
+        context: context,
+        action: AiAction.explainWord,
+      );
+      expect(messages, hasLength(2));
+      expect(messages.first.role, 'system');
+      final payload = jsonDecode(messages.last.content) as Map<String, dynamic>;
+      final sent = payload['context'] as Map<String, dynamic>;
+      expect(sent['locale'], 'pl');
+      expect(sent['previousLines'], hasLength(3));
+      final word = sent['selectedWord'] as Map<String, dynamic>;
+      expect(word['expression'], '映画');
+      expect(messages.last.content, contains('Explain the selected word'));
+      expect(messages.first.content, contains('Polish'));
+    });
+
+    test('truncates long definitions', () {
+      final context = AiContext(
+        locale: 'en',
+        currentLine: const AiLine(text: 'line'),
+        selectedWord: AiWordContext(
+          expression: 'x',
+          matchedForm: 'x',
+          definitions: [
+            AiDefinition(
+              source: 's',
+              expression: 'x',
+              definitions: List.filled(6, 'a' * 400),
+            ),
+          ],
+        ),
+      );
+      final messages = const PromptBuilder().build(
+        context: context,
+        action: AiAction.explainWord,
+      );
+      final sent = jsonDecode(messages.last.content) as Map<String, dynamic>;
+      final contextMap = sent['context'] as Map<String, dynamic>;
+      final word = contextMap['selectedWord'] as Map<String, dynamic>;
+      final dictionary = word['dictionary'] as List;
+      final senses =
+          (dictionary.first as Map<String, dynamic>)['definitions'] as List;
+      expect(senses, hasLength(3));
+      expect((senses.first as String).length, lessThan(310));
+    });
+  });
+
+  group('AI client', () {
+    test('fetches models', () async {
+      final server = await MockHttpServer.start((request) async {
+        expect(request.uri.path, '/v1/models');
+        await MockHttpServer.respondJson(request, {
+          'data': [
+            {'id': 'model-b'},
+            {'id': 'model-a'},
+          ],
+        });
+      });
+      addTearDown(server.close);
+      final client = OpenAiCompatibleClient(http.Client(), MemorySecretStore());
+      final models = await client.fetchModels(
+        profile.withBase('${server.baseUri}/v1'),
+        keyOverride: 'secret',
+      );
+      expect(models, ['model-a', 'model-b']);
+    });
+
+    test('streams SSE deltas and done', () async {
+      final server = await MockHttpServer.start((request) async {
+        expect(request.uri.path, '/v1/chat/completions');
+        await MockHttpServer.respondSse(
+          request,
+          'data: {"choices":[{"delta":{"content":"こん"}}]}\n\n'
+          'data: {"choices":[{"delta":{"content":"にちは"}}]}\n\n'
+          'data: [DONE]\n\n',
+        );
+      });
+      addTearDown(server.close);
+      final client = OpenAiCompatibleClient(http.Client(), MemorySecretStore());
+      final chunks = await client
+          .streamChat(
+            profile: profile.withBase('${server.baseUri}/v1'),
+            messages: const [AiMessage(role: 'user', content: 'hi')],
+            keyOverride: 'secret',
+          )
+          .toList();
+      expect(chunks.map((chunk) => chunk.delta).join(), 'こんにちは');
+      expect(chunks.last.done, isTrue);
+    });
+
+    test('maps 401 to auth failure', () async {
+      final server = await MockHttpServer.start((request) async {
+        await MockHttpServer.respondJson(request, {
+          'error': {'message': 'bad key'},
+        }, status: 401);
+      });
+      addTearDown(server.close);
+      final client = OpenAiCompatibleClient(http.Client(), MemorySecretStore());
+      await expectLater(
+        client.fetchModels(profile.withBase('${server.baseUri}/v1')),
+        throwsA(
+          isA<AiFailure>().having(
+            (failure) => failure.type,
+            'type',
+            AiFailureType.auth,
+          ),
+        ),
+      );
+    });
+
+    test('respects a pre-cancelled token', () async {
+      final server = await MockHttpServer.start((request) async {
+        await MockHttpServer.respondSse(
+          request,
+          'data: {"choices":[{"delta":{"content":"x"}}]}\n\n'
+          'data: [DONE]\n\n',
+        );
+      });
+      addTearDown(server.close);
+      final client = OpenAiCompatibleClient(http.Client(), MemorySecretStore());
+      final token = AiCancelToken()..cancel();
+      await expectLater(
+        client
+            .streamChat(
+              profile: profile.withBase('${server.baseUri}/v1'),
+              messages: const [AiMessage(role: 'user', content: 'hi')],
+              cancelToken: token,
+            )
+            .toList(),
+        throwsA(
+          isA<AiFailure>().having(
+            (failure) => failure.type,
+            'type',
+            AiFailureType.cancelled,
+          ),
+        ),
+      );
+    });
+  });
+
+  group('profile repo and secrets', () {
+    late AppDatabase database;
+    late MemorySecretStore secrets;
+    late AiProfileRepository repository;
+
+    setUp(() {
+      database = AppDatabase.memory();
+      secrets = MemorySecretStore();
+      repository = AiProfileRepository(
+        database,
+        secrets,
+        SettingsRepository(database),
+      );
+    });
+
+    tearDown(() async {
+      await database.close();
+    });
+
+    test('stores keys only in secret store', () async {
+      final saved = await repository.save(
+        name: 'OpenCode',
+        provider: AiProvider.opencodeGo,
+        baseUrl: 'https://example.invalid/v1',
+        model: 'm',
+      );
+      await repository.saveKey(saved, 'super-secret-key');
+      final key = await repository.readKey(saved);
+      expect(key, 'super-secret-key');
+      final rows = await database.select(database.aiProfiles).get();
+      expect(rows.single.keyRef, isNotNull);
+      expect(rows.single.keyRef, isNot(contains('super-secret-key')));
+    });
+
+    test('cache and thread history round-trip', () async {
+      final conversations = AiConversationRepository(database);
+      final thread = await conversations.ensureThread(
+        action: AiAction.explainLine,
+      );
+      await conversations.append(
+        threadId: thread,
+        role: 'user',
+        content: 'question',
+      );
+      await conversations.append(
+        threadId: thread,
+        role: 'assistant',
+        content: 'answer',
+        model: 'm',
+      );
+      final messages = await conversations.messages(thread);
+      expect(messages.map((message) => message.content), [
+        'question',
+        'answer',
+      ]);
+      expect(
+        await conversations.ensureThread(action: AiAction.explainLine),
+        thread,
+      );
+
+      const context = AiContext(
+        locale: 'en',
+        currentLine: AiLine(text: 'line'),
+      );
+      final key = conversations.cacheKey(
+        profile: profile,
+        action: AiAction.translate,
+        context: context,
+      );
+      await conversations.putCached(key, 'cached answer');
+      expect(await conversations.getCached(key), 'cached answer');
+      await conversations.clearCache();
+      expect(await conversations.getCached(key), isNull);
+    });
+  });
+}
+
+extension on AiProfile {
+  AiProfile withBase(String base) {
+    return AiProfile(
+      id: id,
+      name: name,
+      provider: provider,
+      baseUrl: base,
+      model: model,
+      keyRef: keyRef,
+      params: params,
+      enabled: enabled,
+      createdAt: createdAt,
+      updatedAt: updatedAt,
+    );
+  }
+}

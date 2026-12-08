@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:andillo/app/l10n/generated/app_localizations.dart';
+import 'package:andillo/features/ai/presentation/ai_settings_screen.dart';
 import 'package:andillo/features/debug/presentation/hover_spike_screen.dart';
 import 'package:andillo/features/dictionary/presentation/dictionary_screen.dart';
 import 'package:andillo/features/home/presentation/home_screen.dart';
@@ -8,6 +9,8 @@ import 'package:andillo/features/mining/domain/mining_models.dart';
 import 'package:andillo/features/mining/presentation/composer_screen.dart';
 import 'package:andillo/features/mining/presentation/decks_screen.dart';
 import 'package:andillo/features/player/presentation/player_spike_screen.dart';
+import 'package:andillo/features/review/presentation/review_screen.dart';
+import 'package:andillo/features/review/presentation/stats_screen.dart';
 import 'package:andillo/shared/widgets/placeholder_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -82,23 +85,13 @@ GoRouter createAppRouter() {
       ),
       GoRoute(
         path: '/review/:scope',
-        builder: (context, state) {
-          final l10n = AppLocalizations.of(context);
-          return PlaceholderScreen(
-            title: l10n.navReview,
-            body: l10n.placeholderBody,
-          );
-        },
+        builder: (context, state) =>
+            ReviewScreen(scope: state.pathParameters['scope'] ?? 'all'),
       ),
+      GoRoute(path: '/stats', builder: (context, state) => const StatsScreen()),
       GoRoute(
-        path: '/stats',
-        builder: (context, state) {
-          final l10n = AppLocalizations.of(context);
-          return PlaceholderScreen(
-            title: l10n.navStats,
-            body: l10n.placeholderBody,
-          );
-        },
+        path: '/settings/ai',
+        builder: (context, state) => const AiSettingsScreen(),
       ),
       GoRoute(
         path: '/settings',

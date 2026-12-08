@@ -14,6 +14,7 @@ class DictionaryPopup extends StatefulWidget {
     required this.onClose,
     this.onKnownChanged,
     this.onAddToDeck,
+    this.onAskAi,
     this.maxHeight = 560,
     super.key,
   });
@@ -23,6 +24,7 @@ class DictionaryPopup extends StatefulWidget {
   final VoidCallback onClose;
   final VoidCallback? onKnownChanged;
   final VoidCallback? onAddToDeck;
+  final VoidCallback? onAskAi;
   final double maxHeight;
 
   @override
@@ -134,6 +136,7 @@ class _DictionaryPopupState extends State<DictionaryPopup> {
                 match: widget.match,
                 known: _known,
                 onCopy: _copy,
+                onAskAi: widget.onAskAi,
                 onClose: widget.onClose,
               ),
               Flexible(
@@ -200,11 +203,13 @@ class _Header extends StatelessWidget {
     required this.known,
     required this.onCopy,
     required this.onClose,
+    this.onAskAi,
   });
 
   final DictionaryMatch match;
   final bool known;
   final VoidCallback onCopy;
+  final VoidCallback? onAskAi;
   final VoidCallback onClose;
 
   @override
@@ -268,6 +273,14 @@ class _Header extends StatelessWidget {
               ],
             ),
           ),
+          if (onAskAi != null)
+            IconButton(
+              tooltip: l10n.dictionaryAskAi,
+              onPressed: onAskAi,
+              icon: const Icon(Icons.auto_awesome, size: 18),
+              color: colors.primary,
+              visualDensity: VisualDensity.compact,
+            ),
           IconButton(
             tooltip: l10n.dictionaryCopy,
             onPressed: onCopy,

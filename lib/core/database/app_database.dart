@@ -1,5 +1,9 @@
 import 'dart:io';
 
+import 'package:andillo/core/database/tables/ai_cache.dart';
+import 'package:andillo/core/database/tables/ai_messages.dart';
+import 'package:andillo/core/database/tables/ai_profiles.dart';
+import 'package:andillo/core/database/tables/ai_threads.dart';
 import 'package:andillo/core/database/tables/app_settings.dart';
 import 'package:andillo/core/database/tables/cards.dart';
 import 'package:andillo/core/database/tables/deck_options.dart';
@@ -47,6 +51,10 @@ part 'app_database.g.dart';
     NoteMedia,
     MediaJobs,
     SavedFilters,
+    AiProfiles,
+    AiThreads,
+    AiMessages,
+    AiCache,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -61,7 +69,7 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration {
@@ -99,6 +107,15 @@ class AppDatabase extends _$AppDatabase {
           await migrator.createTable(mediaJobs);
           await migrator.createTable(savedFilters);
           for (final statement in _v4Indexes) {
+            await customStatement(statement);
+          }
+        }
+        if (from < 5) {
+          await migrator.createTable(aiProfiles);
+          await migrator.createTable(aiThreads);
+          await migrator.createTable(aiMessages);
+          await migrator.createTable(aiCache);
+          for (final statement in _v5Indexes) {
             await customStatement(statement);
           }
         }
@@ -146,5 +163,11 @@ class AppDatabase extends _$AppDatabase {
     'CREATE INDEX IF NOT EXISTS idx_media_kind ON media_assets (kind)',
     'CREATE INDEX IF NOT EXISTS idx_note_media_media ON note_media (media_id)',
     'CREATE INDEX IF NOT EXISTS idx_media_jobs_status ON media_jobs (status)',
+  ];
+
+  static const _v5Indexes = <String>[
+    'CREATE INDEX IF NOT EXISTS idx_ai_threads_line ON ai_threads (line_id)',
+    'CREATE INDEX IF NOT EXISTS idx_ai_messages_thread ON ai_messages (thread_id, created_at)',
+    'CREATE INDEX IF NOT EXISTS idx_ai_cache_expires ON ai_cache (expires_at)',
   ];
 }

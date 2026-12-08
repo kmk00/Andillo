@@ -1,0 +1,259 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:andillo/core/settings/secret_store.dart';
+import 'package:andillo/features/ai/domain/ai_models.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:http/http.dart' as http;
+
+final Provider<http.Client> aiHttpClientProvider = Provider<http.Client>((ref) {
+  final client = http.Client();
+  ref.onDispose(client.close);
+  return client;
+});
+
+final Provider<OpenAiCompatibleClient> aiClientProvider =
+    Provider<OpenAiCompatibleClient>(
+      (ref) => OpenAiCompatibleClient(
+        ref.watch(aiHttpClientProvider),
+        ref.watch(secretStoreProvider),
+      ),
+    );
+
+class OpenAiCompatibleClient {
+  OpenAiCompatibleClient(this._http, this._secrets);
+
+  final http.Client _http;
+  final SecretStore _secrets;
+
+  Future<List<String>> fetchModels(
+    AiProfile profile, {
+    String? keyOverride,
+    Duration timeout = const Duration(seconds: 20),
+  }) async {
+    final key = keyOverride ?? await _key(profile);
+    final request = http.Request('GET', _uri(profile.baseUrl, 'models'))
+      ..headers.addAll(_headers(key));
+    try {
+      final response = await _http.send(request).timeout(timeout);
+      final body = await response.stream.bytesToString();
+      if (response.statusCode != 200) {
+        throw _failure(response.statusCode, body);
+      }
+      final decoded = jsonDecode(body);
+      if (decoded is! Map) {
+        throw const AiFailure(
+          AiFailureType.server,
+          'Unexpected /models response',
+        );
+      }
+      final data = decoded['data'];
+      if (data is! List) {
+        return const [];
+      }
+      final models = <String>[];
+      for (final item in data) {
+        if (item is Map && item['id'] is String) {
+          models.add(item['id'] as String);
+        }
+      }
+      models.sort();
+      return models;
+    } on AiFailure {
+      rethrow;
+    } on TimeoutException {
+      throw const AiFailure(
+        AiFailureType.timeout,
+        'The model list request timed out.',
+      );
+    } on SocketException catch (error) {
+      throw AiFailure(
+        AiFailureType.network,
+        'Could not reach the AI server: ${error.message}',
+      );
+    } on http.ClientException catch (error) {
+      throw AiFailure(AiFailureType.network, error.message);
+    }
+  }
+
+  Stream<AiChunk> streamChat({
+    required AiProfile profile,
+    required List<AiMessage> messages,
+    AiCancelToken? cancelToken,
+    String? keyOverride,
+    double? temperature,
+    int? maxTokens,
+    Duration timeout = const Duration(seconds: 120),
+  }) async* {
+    final key = keyOverride ?? await _key(profile);
+    final body = jsonEncode({
+      'model': profile.model,
+      'messages': messages.map((message) => message.toJson()).toList(),
+      'stream': true,
+      'temperature': temperature ?? profile.temperature,
+      'max_tokens': maxTokens ?? profile.maxTokens,
+    });
+    final request =
+        http.Request('POST', _uri(profile.baseUrl, 'chat/completions'))
+          ..headers.addAll({
+            ..._headers(key),
+            'Content-Type': 'application/json',
+          })
+          ..body = body;
+
+    http.StreamedResponse response;
+    try {
+      response = await _http.send(request).timeout(const Duration(seconds: 10));
+    } on TimeoutException {
+      throw const AiFailure(
+        AiFailureType.timeout,
+        'The AI server did not respond in time.',
+      );
+    } on SocketException catch (error) {
+      throw AiFailure(
+        AiFailureType.network,
+        'Could not reach the AI server: ${error.message}',
+      );
+    }
+    if (response.statusCode != 200) {
+      final errorBody = await response.stream.bytesToString();
+      throw _failure(response.statusCode, errorBody);
+    }
+
+    final lines = response.stream
+        .transform(utf8.decoder)
+        .transform(const LineSplitter())
+        .timeout(timeout);
+    try {
+      await for (final line in lines) {
+        if (cancelToken?.isCancelled ?? false) {
+          throw const AiFailure(AiFailureType.cancelled, 'Cancelled');
+        }
+        final trimmed = line.trim();
+        if (trimmed.isEmpty || trimmed.startsWith(':')) {
+          continue;
+        }
+        if (!trimmed.startsWith('data:')) {
+          continue;
+        }
+        final data = trimmed.substring('data:'.length).trim();
+        if (data == '[DONE]') {
+          yield const AiChunk(done: true);
+          return;
+        }
+        final chunk = _parseChunk(data);
+        if (chunk != null) {
+          yield chunk;
+        }
+      }
+      yield const AiChunk(done: true);
+    } on TimeoutException {
+      throw const AiFailure(
+        AiFailureType.timeout,
+        'The AI response timed out. Try again or use a smaller model.',
+      );
+    } on http.ClientException catch (error) {
+      throw AiFailure(AiFailureType.network, error.message);
+    }
+  }
+
+  AiChunk? _parseChunk(String data) {
+    try {
+      final decoded = jsonDecode(data);
+      if (decoded is! Map) {
+        return null;
+      }
+      final choices = decoded['choices'];
+      if (choices is! List || choices.isEmpty) {
+        final usage = decoded['usage'];
+        return usage is Map
+            ? AiChunk(usage: Map<String, dynamic>.from(usage))
+            : null;
+      }
+      final choice = choices.first;
+      final delta = choice is Map ? choice['delta'] : null;
+      final content = delta is Map ? delta['content'] : null;
+      final reasoning = delta is Map ? delta['reasoning_content'] : null;
+      final usage = decoded['usage'];
+      return AiChunk(
+        delta: content is String ? content : '',
+        reasoning: reasoning is String ? reasoning : '',
+        usage: usage is Map ? Map<String, dynamic>.from(usage) : null,
+      );
+    } on FormatException {
+      return null;
+    }
+  }
+
+  Future<String?> _key(AiProfile profile) {
+    final keyRef = profile.keyRef;
+    return keyRef == null ? Future.value() : _secrets.read(keyRef);
+  }
+
+  Map<String, String> _headers(String? key) {
+    return {
+      if (key != null && key.isNotEmpty) 'Authorization': 'Bearer $key',
+      'Accept': 'text/event-stream',
+    };
+  }
+
+  Uri _uri(String baseUrl, String path) {
+    final clean = baseUrl.trim().replaceAll(RegExp(r'/+$'), '');
+    return Uri.parse('$clean/$path');
+  }
+
+  AiFailure _failure(int status, String body) {
+    final message = _errorMessage(body);
+    return switch (status) {
+      401 || 403 => AiFailure(
+        AiFailureType.auth,
+        message.isEmpty ? 'Authentication failed. Check the API key.' : message,
+        statusCode: status,
+        body: body,
+      ),
+      404 => AiFailure(
+        AiFailureType.modelMissing,
+        message.isEmpty ? 'Model or endpoint not found.' : message,
+        statusCode: status,
+        body: body,
+      ),
+      429 => AiFailure(
+        AiFailureType.rateLimit,
+        message.isEmpty ? 'Rate limit reached. Try again shortly.' : message,
+        statusCode: status,
+        body: body,
+      ),
+      >= 500 => AiFailure(
+        AiFailureType.server,
+        message.isEmpty ? 'The AI server returned an error.' : message,
+        statusCode: status,
+        body: body,
+      ),
+      _ => AiFailure(
+        AiFailureType.unknown,
+        message.isEmpty ? 'AI request failed ($status).' : message,
+        statusCode: status,
+        body: body,
+      ),
+    };
+  }
+
+  static String _errorMessage(String body) {
+    try {
+      final decoded = jsonDecode(body);
+      if (decoded is Map) {
+        final error = decoded['error'];
+        if (error is Map && error['message'] is String) {
+          return error['message'] as String;
+        }
+        if (decoded['message'] is String) {
+          return decoded['message'] as String;
+        }
+      }
+    } on FormatException {
+      // Fall through to the raw body.
+    }
+    return body.length > 300 ? body.substring(0, 300) : body;
+  }
+}

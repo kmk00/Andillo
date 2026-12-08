@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:math' as math;
 
+import 'package:andillo/app/theme/theme_extensions.dart';
 import 'package:andillo/core/dictionary/dictionary_service.dart';
 import 'package:andillo/core/dictionary/models.dart';
 import 'package:andillo/features/dictionary/presentation/dictionary_popup.dart';
@@ -22,6 +23,8 @@ class DictionaryHoverText extends ConsumerStatefulWidget {
     this.showFurigana = true,
     this.demo = false,
     this.onAddToDeck,
+    this.onAskAi,
+    this.highlightExpression,
     super.key,
   });
 
@@ -31,6 +34,8 @@ class DictionaryHoverText extends ConsumerStatefulWidget {
   final bool showFurigana;
   final bool demo;
   final ValueChanged<DictionaryMatch>? onAddToDeck;
+  final ValueChanged<DictionaryMatch>? onAskAi;
+  final String? highlightExpression;
 
   @override
   ConsumerState<DictionaryHoverText> createState() =>
@@ -228,6 +233,15 @@ class _DictionaryHoverTextState extends ConsumerState<DictionaryHoverText> {
                               widget.onAddToDeck!(match);
                             }
                           },
+                    onAskAi: widget.onAskAi == null
+                        ? null
+                        : () {
+                            final match = _activeMatch;
+                            _closePopup(refresh: false);
+                            if (match != null) {
+                              widget.onAskAi!(match);
+                            }
+                          },
                   ),
                 ),
               ),
@@ -336,11 +350,22 @@ class _DictionaryHoverTextState extends ConsumerState<DictionaryHoverText> {
         _lastMatchedIndex = index;
       }
       final key = _tokenKeys.putIfAbsent(index, GlobalKey.new);
+      final colors = context.andillo;
       final baseStyle = widget.style ?? DefaultTextStyle.of(context).style;
+      final highlighted =
+          widget.highlightExpression != null &&
+          (match.matchedForm == widget.highlightExpression ||
+              token.text == widget.highlightExpression);
       final tokenStyle = baseStyle.copyWith(
-        color: token.isKnown
+        color: highlighted
+            ? colors.primarySoft
+            : token.isKnown
             ? (baseStyle.color ?? Colors.white).withValues(alpha: 0.55)
             : baseStyle.color,
+        fontWeight: highlighted ? FontWeight.w700 : baseStyle.fontWeight,
+        backgroundColor: highlighted
+            ? colors.primary.withValues(alpha: 0.18)
+            : null,
         decoration: token.isKnown
             ? TextDecoration.none
             : TextDecoration.underline,

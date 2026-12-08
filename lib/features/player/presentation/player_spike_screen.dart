@@ -8,6 +8,8 @@ import 'package:andillo/core/playback/playback_clock.dart';
 import 'package:andillo/core/subtitles/models.dart';
 import 'package:andillo/core/subtitles/subtitle_loader.dart';
 import 'package:andillo/core/subtitles/subtitle_timeline.dart';
+import 'package:andillo/features/ai/domain/ai_models.dart';
+import 'package:andillo/features/ai/presentation/ai_panel.dart';
 import 'package:andillo/features/dictionary/presentation/dictionary_hover_text.dart';
 import 'package:andillo/features/mining/domain/mining_models.dart';
 import 'package:file_selector/file_selector.dart';
@@ -52,6 +54,10 @@ class _PlayerSpikeScreenState extends State<PlayerSpikeScreen> {
   List<SubtitleLine> _upcoming = const [];
   int _subtitleOffsetMs = 0;
   String _subtitleKey = '';
+  bool _showAiPanel = false;
+  AiWordContext? _aiSelectedWord;
+  bool _aiAutoRun = false;
+  bool _aiDemoStarted = false;
 
   List<AudioTrack> get _audioTracks => _tracks.audio
       .where((track) => track.id != 'auto' && track.id != 'no')
@@ -231,6 +237,16 @@ class _PlayerSpikeScreenState extends State<PlayerSpikeScreen> {
       return;
     }
     setState(() {
+      if (_activeSubtitle?.index != active?.index) {
+        _aiSelectedWord = null;
+      }
+      if (active != null &&
+          !_aiDemoStarted &&
+          Platform.environment['ANDILLO_AI_DEMO'] == '1') {
+        _aiDemoStarted = true;
+        _showAiPanel = true;
+        _aiAutoRun = true;
+      }
       _activeSubtitle = active;
       _upcoming = upcoming;
       _subtitleKey = key;
@@ -340,6 +356,63 @@ class _PlayerSpikeScreenState extends State<PlayerSpikeScreen> {
     await _player.playOrPause();
   }
 
+  AiWordContext _toAiWord(DictionaryMatch match) {
+    return AiWordContext(
+      expression: match.matchedForm,
+      matchedForm: match.surface,
+      reading: match.reading,
+      deinflection: match.reasons,
+      definitions: [
+        for (final entry in match.entries.take(3))
+          AiDefinition(
+            source: entry.sourceName,
+            expression: entry.expression,
+            reading: entry.reading,
+            definitions: [
+              for (final node in entry.definitions)
+                if (node is GlossaryText)
+                  node.text
+                else if (node is GlossaryElement)
+                  node.children
+                      .whereType<GlossaryText>()
+                      .map((node) => node.text)
+                      .join(),
+            ],
+            tags: entry.tags,
+          ),
+      ],
+    );
+  }
+
+  void _openAiPanel({DictionaryMatch? word}) {
+    setState(() {
+      _showAiPanel = true;
+      _aiSelectedWord = word == null ? null : _toAiWord(word);
+      _aiAutoRun = word != null;
+    });
+  }
+
+  List<AiLine> _aiPreviousLines() {
+    final timeline = _timeline;
+    if (timeline == null) {
+      return const [];
+    }
+    final position = _position.inMilliseconds + _subtitleOffsetMs;
+    final index = timeline.activeIndexAt(position);
+    if (index == null) {
+      return const [];
+    }
+    final lines = <AiLine>[];
+    for (var cursor = index - 1; cursor >= 0 && lines.length < 3; cursor--) {
+      final line = timeline.lines[cursor];
+      if (line.isSign) {
+        continue;
+      }
+      lines.insert(0, AiLine(text: line.text));
+    }
+    return lines;
+  }
+
   void _openComposer(DictionaryMatch match) {
     final line = _activeSubtitle;
     final path = _path;
@@ -399,6 +472,11 @@ class _PlayerSpikeScreenState extends State<PlayerSpikeScreen> {
         title: Text(l10n.playerSpikeTitle),
         actions: [
           IconButton(
+            tooltip: l10n.aiPanelTitle,
+            onPressed: _openAiPanel,
+            icon: const Icon(Icons.auto_awesome),
+          ),
+          IconButton(
             tooltip: l10n.dictionaryTitle,
             onPressed: () => context.push('/dictionary'),
             icon: const Icon(Icons.translate_outlined),
@@ -424,54 +502,82 @@ class _PlayerSpikeScreenState extends State<PlayerSpikeScreen> {
               onDismiss: () => setState(() => _error = null),
             ),
           Expanded(
-            child: _path == null
-                ? _EmptyPlayer(
-                    onOpen: _pickVideo,
-                    title: l10n.playerNoVideoTitle,
-                    body: l10n.playerNoVideoBody,
-                    action: l10n.playerOpenVideo,
-                  )
-                : Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      Video(controller: _videoController, controls: null),
-                      if (_loading || _buffering)
-                        const Center(child: CircularProgressIndicator()),
-                      if (_subtitlePath != null)
-                        Positioned(
-                          top: 12,
-                          left: 12,
-                          child: _SubtitleToolbar(
-                            fileName: p.basename(_subtitlePath!),
-                            offsetMs: _subtitleOffsetMs,
-                            onOpen: _pickSubtitle,
-                            onEarlier: () => _changeSubtitleOffset(-100),
-                            onLater: () => _changeSubtitleOffset(100),
-                            l10n: l10n,
-                          ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: _path == null
+                      ? _EmptyPlayer(
+                          onOpen: _pickVideo,
+                          title: l10n.playerNoVideoTitle,
+                          body: l10n.playerNoVideoBody,
+                          action: l10n.playerOpenVideo,
+                        )
+                      : Stack(
+                          fit: StackFit.expand,
+                          children: [
+                            Video(controller: _videoController, controls: null),
+                            if (_loading || _buffering)
+                              const Center(child: CircularProgressIndicator()),
+                            if (_subtitlePath != null)
+                              Positioned(
+                                top: 12,
+                                left: 12,
+                                child: _SubtitleToolbar(
+                                  fileName: p.basename(_subtitlePath!),
+                                  offsetMs: _subtitleOffsetMs,
+                                  onOpen: _pickSubtitle,
+                                  onEarlier: () => _changeSubtitleOffset(-100),
+                                  onLater: () => _changeSubtitleOffset(100),
+                                  l10n: l10n,
+                                ),
+                              ),
+                            if (_upcoming.isNotEmpty)
+                              Positioned(
+                                top: 12,
+                                right: 12,
+                                width: 280,
+                                child: _UpcomingSubtitles(
+                                  lines: _upcoming,
+                                  title: l10n.playerNextSubtitles,
+                                ),
+                              ),
+                            if (_activeSubtitle != null)
+                              Positioned(
+                                left: 16,
+                                right: 16,
+                                bottom: 16,
+                                child: _SubtitleOverlay(
+                                  line: _activeSubtitle!,
+                                  onAddToDeck: _openComposer,
+                                  onAskAi: (match) => _openAiPanel(word: match),
+                                ),
+                              ),
+                          ],
                         ),
-                      if (_upcoming.isNotEmpty)
-                        Positioned(
-                          top: 12,
-                          right: 12,
-                          width: 280,
-                          child: _UpcomingSubtitles(
-                            lines: _upcoming,
-                            title: l10n.playerNextSubtitles,
-                          ),
-                        ),
-                      if (_activeSubtitle != null)
-                        Positioned(
-                          left: 16,
-                          right: 16,
-                          bottom: 16,
-                          child: _SubtitleOverlay(
-                            line: _activeSubtitle!,
-                            onAddToDeck: _openComposer,
-                          ),
-                        ),
-                    ],
+                ),
+                if (_showAiPanel)
+                  SizedBox(
+                    width: 400,
+                    child: AiPanel(
+                      locale: Localizations.localeOf(context).languageCode,
+                      showTitle: _path == null
+                          ? null
+                          : p.basenameWithoutExtension(_path!),
+                      currentLine: AiLine(text: _activeSubtitle?.text ?? ''),
+                      previousLines: _aiPreviousLines(),
+                      selectedWord: _aiSelectedWord,
+                      autoRun: _aiAutoRun,
+                      initialAction: _aiSelectedWord == null
+                          ? AiAction.explainLine
+                          : AiAction.explainWord,
+                      onClose: () => setState(() => _showAiPanel = false),
+                      onConfigure: () {
+                        unawaited(context.push('/settings/ai'));
+                      },
+                    ),
                   ),
+              ],
+            ),
           ),
           if (_path != null)
             _PlayerControls(
@@ -658,10 +764,11 @@ class _UpcomingSubtitles extends StatelessWidget {
 }
 
 class _SubtitleOverlay extends StatelessWidget {
-  const _SubtitleOverlay({required this.line, this.onAddToDeck});
+  const _SubtitleOverlay({required this.line, this.onAddToDeck, this.onAskAi});
 
   final SubtitleLine line;
   final ValueChanged<DictionaryMatch>? onAddToDeck;
+  final ValueChanged<DictionaryMatch>? onAskAi;
 
   @override
   Widget build(BuildContext context) {
@@ -675,6 +782,7 @@ class _SubtitleOverlay extends StatelessWidget {
         text: line.text,
         textAlign: TextAlign.center,
         onAddToDeck: onAddToDeck,
+        onAskAi: onAskAi,
         style: const TextStyle(
           fontFamily: 'NotoSansJP',
           fontSize: 30,

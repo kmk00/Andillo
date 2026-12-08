@@ -153,3 +153,37 @@ ANDILLO_START_ROUTE=/decks ANDILLO_OPEN_FIRST_NOTE=1 flutter run -d linux
 Testy P3 obejmują magazyn mediów, probe/generator ffmpeg na fixture, kolejkę
 jobów, repozytorium talii/notatek/kart/tagów oraz widgety kompozytora i ekranu
 talii.
+
+
+## Powtórki FSRS (P4)
+
+```bash
+ANDILLO_START_ROUTE=/review/all flutter run -d linux
+```
+
+Ekran powtórki obsługuje cztery oceny (klawisze `1`–`4`), `Space` = pokaż
+odpowiedź, `Ctrl+Z` = undo. Kolejka respektuje limity nowych/powtórek, day
+cutover 04:00, kolejność nowych kart i opcjonalne bury rodzeństwa. Opcje talii
+(new/review limits, kroki nauki, retention, max interval, bury, new order) są
+dostępne z menu talii. Statystyki i prognoza 30 dni:
+
+```bash
+ANDILLO_START_ROUTE=/stats flutter run -d linux
+```
+
+## AI (P5)
+
+Ustawienia profili OpenAI-compatible:
+
+```bash
+ANDILLO_START_ROUTE=/settings/ai flutter run -d linux
+```
+
+Presety: OpenCode Go, Ollama (`http://localhost:11434/v1`), LM Studio i custom.
+Klucz API jest zapisywany wyłącznie w systemowym keychain (`flutter_secure_storage`),
+nigdy w SQLite ani logach. „Fetch models” pobiera `GET /models`; panel AI
+streamuje `POST /chat/completions` (SSE), obsługuje stop/regenerate/copy, cache
+30 dni i historię per kwestia/akcja. Akcje: explain line/word/kanji, translate,
+examples, quiz oraz własne pytanie. Panel otwiera się z playera lub przez
+„Ask AI” w popupie słownika. Do lokalnego demo można użyć
+`ANDILLO_AI_DEMO=1` (wymaga aktywnego profilu AI).

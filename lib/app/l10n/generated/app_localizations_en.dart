@@ -55,9 +55,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeFooter => 'Local-first. Offline by default.';
 
   @override
-  String get homeMascotLine => 'Let\'s immerse!';
-
-  @override
   String get homeLanguageLabel => 'Language';
 
   @override
@@ -560,4 +557,333 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get decksDeleteTitle => 'Delete deck';
+
+  @override
+  String get reviewTitle => 'Review';
+
+  @override
+  String get reviewAllCaughtUp => 'All caught up';
+
+  @override
+  String get reviewAllCaughtUpBody => 'No cards are due right now.';
+
+  @override
+  String get reviewShowAnswer => 'Show answer';
+
+  @override
+  String get reviewAgain => 'Again';
+
+  @override
+  String get reviewHard => 'Hard';
+
+  @override
+  String get reviewGood => 'Good';
+
+  @override
+  String get reviewEasy => 'Easy';
+
+  @override
+  String get reviewUndo => 'Undo';
+
+  @override
+  String get reviewSummary => 'Session summary';
+
+  @override
+  String get reviewReviewed => 'Reviewed';
+
+  @override
+  String get reviewRetention => 'Retention';
+
+  @override
+  String get reviewTime => 'Time';
+
+  @override
+  String reviewProgress(int current, int total) {
+    return '$current / $total';
+  }
+
+  @override
+  String get reviewListeningHint => 'Listen and recall the sentence.';
+
+  @override
+  String get reviewNoMedia => 'No media';
+
+  @override
+  String get reviewSuspend => 'Suspend card';
+
+  @override
+  String get reviewBury => 'Bury for a day';
+
+  @override
+  String get reviewReset => 'Reset card';
+
+  @override
+  String get reviewSetDue => 'Set due now';
+
+  @override
+  String get reviewSuspended => 'Card suspended';
+
+  @override
+  String get reviewBuried => 'Card buried';
+
+  @override
+  String get reviewResetDone => 'Card reset';
+
+  @override
+  String get reviewSource => 'Source';
+
+  @override
+  String get reviewStart => 'Start review';
+
+  @override
+  String get reviewBackToDecks => 'Back to decks';
+
+  @override
+  String get statsTitle => 'Statistics';
+
+  @override
+  String get statsDueNow => 'Due now';
+
+  @override
+  String get statsNewCards => 'New cards';
+
+  @override
+  String get statsReviewsToday => 'Reviews today';
+
+  @override
+  String get statsRetention => 'Retention';
+
+  @override
+  String get statsAverageTime => 'Average time';
+
+  @override
+  String get statsForecast => 'Next 30 days';
+
+  @override
+  String get statsHeatmap => 'Last 30 days';
+
+  @override
+  String get statsNoData => 'No reviews yet';
+
+  @override
+  String get decksOptions => 'Deck options';
+
+  @override
+  String get srsNewPerDay => 'New cards/day';
+
+  @override
+  String get srsReviewsPerDay => 'Reviews/day';
+
+  @override
+  String get srsLearningSteps => 'Learning steps';
+
+  @override
+  String get srsRelearningSteps => 'Relearning steps';
+
+  @override
+  String get srsDesiredRetention => 'Desired retention';
+
+  @override
+  String get srsMaximumInterval => 'Maximum interval (days)';
+
+  @override
+  String get srsBurySiblings => 'Bury siblings';
+
+  @override
+  String get srsNewOrder => 'New card order';
+
+  @override
+  String get srsOrderSource => 'Source order';
+
+  @override
+  String get srsOrderRandom => 'Random';
+
+  @override
+  String get srsOrderCreated => 'Newest first';
+
+  @override
+  String get commonDone => 'Done';
+
+  @override
+  String get statsCardsTotal => 'Cards total';
+
+  @override
+  String get aiTitle => 'AI';
+
+  @override
+  String get aiSettings => 'AI settings';
+
+  @override
+  String get aiProfiles => 'Profiles';
+
+  @override
+  String get aiAddProfile => 'Add profile';
+
+  @override
+  String get aiEditProfile => 'Edit profile';
+
+  @override
+  String get aiDeleteProfile => 'Delete profile';
+
+  @override
+  String get aiSetActive => 'Set active';
+
+  @override
+  String get aiActive => 'Active';
+
+  @override
+  String get aiProvider => 'Provider';
+
+  @override
+  String get aiName => 'Name';
+
+  @override
+  String get aiBaseUrl => 'Base URL';
+
+  @override
+  String get aiModel => 'Model';
+
+  @override
+  String get aiApiKey => 'API key';
+
+  @override
+  String get aiApiKeyHint =>
+      'Stored in the system keychain, never in the database.';
+
+  @override
+  String get aiFetchModels => 'Fetch models';
+
+  @override
+  String get aiTestConnection => 'Test connection';
+
+  @override
+  String get aiConnectionOk => 'Connection OK';
+
+  @override
+  String get aiConnectionFailed => 'Connection failed';
+
+  @override
+  String get aiNoProfiles => 'No AI profiles configured.';
+
+  @override
+  String get aiConfigure => 'Configure AI';
+
+  @override
+  String get aiPanelTitle => 'AI tutor';
+
+  @override
+  String get aiExplainLine => 'Explain line';
+
+  @override
+  String get aiExplainWord => 'Word';
+
+  @override
+  String get aiKanji => 'Kanji';
+
+  @override
+  String get aiTranslate => 'Translate';
+
+  @override
+  String get aiExamples => 'Examples';
+
+  @override
+  String get aiQuiz => 'Quiz';
+
+  @override
+  String get aiAsk => 'Ask AI';
+
+  @override
+  String get aiStop => 'Stop';
+
+  @override
+  String get aiRegenerate => 'Regenerate';
+
+  @override
+  String get aiCopy => 'Copy';
+
+  @override
+  String get aiCopied => 'Copied';
+
+  @override
+  String get aiClear => 'Clear';
+
+  @override
+  String get aiIncludePrevious => 'Include previous lines';
+
+  @override
+  String get aiPrivacy =>
+      'Only text context is sent. No video, audio or file paths.';
+
+  @override
+  String get aiNoKey => 'API key missing';
+
+  @override
+  String get aiLoading => 'Thinking…';
+
+  @override
+  String get aiNoLine => 'No active subtitle.';
+
+  @override
+  String get aiQuestionHint => 'Ask about this line…';
+
+  @override
+  String get aiSend => 'Send';
+
+  @override
+  String get aiCacheHit => 'From cache';
+
+  @override
+  String get aiClearHistory => 'Clear history';
+
+  @override
+  String get aiClearCache => 'Clear cache';
+
+  @override
+  String aiUsage(int prompt, int completion) {
+    return 'Tokens: $prompt + $completion';
+  }
+
+  @override
+  String get dictionaryAskAi => 'Ask AI';
+
+  @override
+  String get aiRetry => 'Retry';
+
+  @override
+  String get aiModelRequired => 'Model is required';
+
+  @override
+  String get aiProfileSaved => 'Profile saved';
+
+  @override
+  String aiDeleteConfirm(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get aiProfileName => 'Profile name';
+
+  @override
+  String get aiTemperature => 'Temperature';
+
+  @override
+  String get aiMaxTokens => 'Max tokens';
+
+  @override
+  String get aiLocalHint => 'Ollama and LM Studio run locally.';
+
+  @override
+  String get aiSelectModel => 'Select model';
+
+  @override
+  String get aiModels => 'Models';
+
+  @override
+  String get aiNoModels => 'No models returned.';
+
+  @override
+  String get aiThinking => 'Thinking';
+
+  @override
+  String get aiHistory => 'History';
 }

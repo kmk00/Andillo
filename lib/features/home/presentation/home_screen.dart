@@ -143,7 +143,7 @@ class _HomePanelContent extends StatelessWidget {
       icon: Icons.menu_book_outlined,
       accent: colors.secondary,
       footer: '${l10n.homeDueLabel(0)} · ${l10n.homeNewLabel(0)}',
-      onTap: () => context.push('/decks'),
+      onTap: () => context.push('/review/all'),
     );
 
     final cards = compact
@@ -198,10 +198,7 @@ class _HomePanelContent extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: AndilloSpacing.lg),
-              SizedBox(
-                width: 200,
-                child: _MascotCompanion(message: l10n.homeMascotLine),
-              ),
+              const SizedBox(width: 200, child: _MascotCompanion()),
             ],
           ),
       ],
@@ -242,6 +239,26 @@ class _HomeFooter extends StatelessWidget {
           onPressed: () => context.push('/dictionary'),
           icon: const Icon(Icons.translate_outlined, size: 16),
           label: Text(l10n.dictionaryTitle),
+          style: TextButton.styleFrom(
+            foregroundColor: colors.primary,
+            textStyle: theme.textTheme.bodySmall,
+            visualDensity: VisualDensity.compact,
+          ),
+        ),
+        TextButton.icon(
+          onPressed: () => context.push('/settings/ai'),
+          icon: const Icon(Icons.auto_awesome_outlined, size: 16),
+          label: Text(l10n.aiSettings),
+          style: TextButton.styleFrom(
+            foregroundColor: colors.primary,
+            textStyle: theme.textTheme.bodySmall,
+            visualDensity: VisualDensity.compact,
+          ),
+        ),
+        TextButton.icon(
+          onPressed: () => context.push('/stats'),
+          icon: const Icon(Icons.insights_outlined, size: 16),
+          label: Text(l10n.statsTitle),
           style: TextButton.styleFrom(
             foregroundColor: colors.primary,
             textStyle: theme.textTheme.bodySmall,
@@ -380,60 +397,33 @@ class _JapaneseBadge extends StatelessWidget {
 }
 
 class _MascotCompanion extends StatelessWidget {
-  const _MascotCompanion({required this.message});
-
-  final String message;
+  const _MascotCompanion();
 
   @override
   Widget build(BuildContext context) {
     final colors = context.andillo;
-    final theme = Theme.of(context);
 
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        SizedBox(
-          height: 250,
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              Container(
-                width: 210,
-                height: 210,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: RadialGradient(
-                    colors: [
-                      colors.primary.withValues(alpha: 0.22),
-                      colors.primary.withValues(alpha: 0),
-                    ],
-                  ),
-                ),
+    return SizedBox(
+      height: 250,
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          Container(
+            width: 210,
+            height: 210,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: RadialGradient(
+                colors: [
+                  colors.primary.withValues(alpha: 0.22),
+                  colors.primary.withValues(alpha: 0),
+                ],
               ),
-              Image.asset(HomeScreen.mascotAsset, fit: BoxFit.contain),
-            ],
-          ),
-        ),
-        const SizedBox(height: AndilloSpacing.sm),
-        Container(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AndilloSpacing.md,
-            vertical: AndilloSpacing.sm,
-          ),
-          decoration: BoxDecoration(
-            color: colors.surfaceHi,
-            borderRadius: BorderRadius.circular(AndilloRadii.lg),
-            border: Border.all(color: colors.primary.withValues(alpha: 0.35)),
-          ),
-          child: Text(
-            message,
-            textAlign: TextAlign.center,
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: colors.primarySoft,
             ),
           ),
-        ),
-      ],
+          Image.asset(HomeScreen.mascotAsset, fit: BoxFit.contain),
+        ],
+      ),
     );
   }
 }

@@ -7,7 +7,9 @@ import 'package:andillo/features/mining/data/mining_repository.dart';
 import 'package:andillo/features/mining/domain/mining_models.dart';
 import 'package:andillo/features/mining/presentation/mining_labels.dart';
 import 'package:andillo/features/mining/presentation/note_media_dialog.dart';
+import 'package:andillo/features/review/presentation/deck_options_dialog.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 class DecksScreen extends ConsumerStatefulWidget {
@@ -222,6 +224,14 @@ class _DecksScreenState extends ConsumerState<DecksScreen> {
     await _loadAll();
   }
 
+  Future<void> _openOptions(DeckNode deck) async {
+    await showDialog<bool>(
+      context: context,
+      builder: (context) => DeckOptionsDialog(deckId: deck.id),
+    );
+    await _loadAll();
+  }
+
   Future<void> _openNote(NoteSummary note) async {
     final row = await ref.read(miningRepositoryProvider).getNote(note.id);
     if (!mounted || row == null) {
@@ -334,6 +344,13 @@ class _DecksScreenState extends ConsumerState<DecksScreen> {
       appBar: AppBar(
         title: Text(l10n.navDecks),
         actions: [
+          TextButton.icon(
+            onPressed: _selectedDeckId == null
+                ? () => context.push('/review/all')
+                : () => context.push('/review/deck-$_selectedDeckId'),
+            icon: const Icon(Icons.play_circle_outline, size: 18),
+            label: Text(l10n.reviewStart),
+          ),
           Padding(
             padding: const EdgeInsets.only(right: 12),
             child: FilledButton.icon(
@@ -368,6 +385,7 @@ class _DecksScreenState extends ConsumerState<DecksScreen> {
                         onSelect: _selectDeck,
                         onRename: _renameDeck,
                         onDelete: _deleteDeck,
+                        onOptions: _openOptions,
                         onCreate: _createDeck,
                       ),
                     ),
@@ -496,6 +514,7 @@ class _DeckList extends StatelessWidget {
     required this.onSelect,
     required this.onRename,
     required this.onDelete,
+    required this.onOptions,
     required this.onCreate,
   });
 
@@ -505,6 +524,7 @@ class _DeckList extends StatelessWidget {
   final ValueChanged<String?> onSelect;
   final ValueChanged<DeckNode> onRename;
   final ValueChanged<DeckNode> onDelete;
+  final ValueChanged<DeckNode> onOptions;
   final VoidCallback onCreate;
 
   @override
@@ -583,6 +603,10 @@ class _DeckList extends StatelessWidget {
                                 PopupMenuItem(
                                   value: 'rename',
                                   child: Text(l10n.commonRename),
+                                ),
+                                PopupMenuItem(
+                                  value: 'options',
+                                  child: Text(l10n.decksOptions),
                                 ),
                                 PopupMenuItem(
                                   value: 'delete',

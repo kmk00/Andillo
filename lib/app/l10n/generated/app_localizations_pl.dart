@@ -59,9 +59,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get homeFooter => 'Lokalnie. Domyślnie offline.';
 
   @override
-  String get homeMascotLine => 'Zanurzmy się!';
-
-  @override
   String get homeLanguageLabel => 'Język';
 
   @override
@@ -565,4 +562,333 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get decksDeleteTitle => 'Usuń talię';
+
+  @override
+  String get reviewTitle => 'Powtórki';
+
+  @override
+  String get reviewAllCaughtUp => 'Wszystko na dziś';
+
+  @override
+  String get reviewAllCaughtUpBody => 'Brak kart do powtórki.';
+
+  @override
+  String get reviewShowAnswer => 'Pokaż odpowiedź';
+
+  @override
+  String get reviewAgain => 'Again';
+
+  @override
+  String get reviewHard => 'Hard';
+
+  @override
+  String get reviewGood => 'Good';
+
+  @override
+  String get reviewEasy => 'Easy';
+
+  @override
+  String get reviewUndo => 'Cofnij';
+
+  @override
+  String get reviewSummary => 'Podsumowanie sesji';
+
+  @override
+  String get reviewReviewed => 'Powtórzone';
+
+  @override
+  String get reviewRetention => 'Retencja';
+
+  @override
+  String get reviewTime => 'Czas';
+
+  @override
+  String reviewProgress(int current, int total) {
+    return '$current / $total';
+  }
+
+  @override
+  String get reviewListeningHint => 'Posłuchaj i przypomnij zdanie.';
+
+  @override
+  String get reviewNoMedia => 'Brak mediów';
+
+  @override
+  String get reviewSuspend => 'Zawieś kartę';
+
+  @override
+  String get reviewBury => 'Odłóż na dzień';
+
+  @override
+  String get reviewReset => 'Resetuj kartę';
+
+  @override
+  String get reviewSetDue => 'Ustaw na teraz';
+
+  @override
+  String get reviewSuspended => 'Karta zawieszona';
+
+  @override
+  String get reviewBuried => 'Karta odłożona';
+
+  @override
+  String get reviewResetDone => 'Karta zresetowana';
+
+  @override
+  String get reviewSource => 'Źródło';
+
+  @override
+  String get reviewStart => 'Rozpocznij powtórkę';
+
+  @override
+  String get reviewBackToDecks => 'Wróć do talii';
+
+  @override
+  String get statsTitle => 'Statystyki';
+
+  @override
+  String get statsDueNow => 'Do powtórki';
+
+  @override
+  String get statsNewCards => 'Nowe karty';
+
+  @override
+  String get statsReviewsToday => 'Powtórki dziś';
+
+  @override
+  String get statsRetention => 'Retencja';
+
+  @override
+  String get statsAverageTime => 'Średni czas';
+
+  @override
+  String get statsForecast => 'Najbliższe 30 dni';
+
+  @override
+  String get statsHeatmap => 'Ostatnie 30 dni';
+
+  @override
+  String get statsNoData => 'Brak powtórek';
+
+  @override
+  String get decksOptions => 'Opcje talii';
+
+  @override
+  String get srsNewPerDay => 'Nowe karty/dzień';
+
+  @override
+  String get srsReviewsPerDay => 'Powtórki/dzień';
+
+  @override
+  String get srsLearningSteps => 'Kroki nauki';
+
+  @override
+  String get srsRelearningSteps => 'Kroki powtórki';
+
+  @override
+  String get srsDesiredRetention => 'Pożądana retencja';
+
+  @override
+  String get srsMaximumInterval => 'Maksymalny interwał (dni)';
+
+  @override
+  String get srsBurySiblings => 'Odłóż rodzeństwo';
+
+  @override
+  String get srsNewOrder => 'Kolejność nowych';
+
+  @override
+  String get srsOrderSource => 'Kolejność źródła';
+
+  @override
+  String get srsOrderRandom => 'Losowo';
+
+  @override
+  String get srsOrderCreated => 'Najnowsze najpierw';
+
+  @override
+  String get commonDone => 'Gotowe';
+
+  @override
+  String get statsCardsTotal => 'Karty razem';
+
+  @override
+  String get aiTitle => 'AI';
+
+  @override
+  String get aiSettings => 'Ustawienia AI';
+
+  @override
+  String get aiProfiles => 'Profile';
+
+  @override
+  String get aiAddProfile => 'Dodaj profil';
+
+  @override
+  String get aiEditProfile => 'Edytuj profil';
+
+  @override
+  String get aiDeleteProfile => 'Usuń profil';
+
+  @override
+  String get aiSetActive => 'Ustaw aktywny';
+
+  @override
+  String get aiActive => 'Aktywny';
+
+  @override
+  String get aiProvider => 'Provider';
+
+  @override
+  String get aiName => 'Nazwa';
+
+  @override
+  String get aiBaseUrl => 'Base URL';
+
+  @override
+  String get aiModel => 'Model';
+
+  @override
+  String get aiApiKey => 'Klucz API';
+
+  @override
+  String get aiApiKeyHint =>
+      'Przechowywany w keychain systemowym, nigdy w bazie.';
+
+  @override
+  String get aiFetchModels => 'Pobierz modele';
+
+  @override
+  String get aiTestConnection => 'Testuj połączenie';
+
+  @override
+  String get aiConnectionOk => 'Połączenie OK';
+
+  @override
+  String get aiConnectionFailed => 'Połączenie nieudane';
+
+  @override
+  String get aiNoProfiles => 'Brak skonfigurowanych profili AI.';
+
+  @override
+  String get aiConfigure => 'Skonfiguruj AI';
+
+  @override
+  String get aiPanelTitle => 'Korepetytor AI';
+
+  @override
+  String get aiExplainLine => 'Wyjaśnij kwestię';
+
+  @override
+  String get aiExplainWord => 'Słowo';
+
+  @override
+  String get aiKanji => 'Kanji';
+
+  @override
+  String get aiTranslate => 'Tłumacz';
+
+  @override
+  String get aiExamples => 'Przykłady';
+
+  @override
+  String get aiQuiz => 'Quiz';
+
+  @override
+  String get aiAsk => 'Zapytaj AI';
+
+  @override
+  String get aiStop => 'Stop';
+
+  @override
+  String get aiRegenerate => 'Wygeneruj ponownie';
+
+  @override
+  String get aiCopy => 'Kopiuj';
+
+  @override
+  String get aiCopied => 'Skopiowano';
+
+  @override
+  String get aiClear => 'Wyczyść';
+
+  @override
+  String get aiIncludePrevious => 'Dołącz poprzednie kwestie';
+
+  @override
+  String get aiPrivacy =>
+      'Wysyłany jest tylko kontekst tekstowy. Bez wideo, audio i ścieżek plików.';
+
+  @override
+  String get aiNoKey => 'Brak klucza API';
+
+  @override
+  String get aiLoading => 'Myślę…';
+
+  @override
+  String get aiNoLine => 'Brak aktywnej kwestii.';
+
+  @override
+  String get aiQuestionHint => 'Zapytaj o tę kwestię…';
+
+  @override
+  String get aiSend => 'Wyślij';
+
+  @override
+  String get aiCacheHit => 'Z cache';
+
+  @override
+  String get aiClearHistory => 'Wyczyść historię';
+
+  @override
+  String get aiClearCache => 'Wyczyść cache';
+
+  @override
+  String aiUsage(int prompt, int completion) {
+    return 'Tokeny: $prompt + $completion';
+  }
+
+  @override
+  String get dictionaryAskAi => 'Zapytaj AI';
+
+  @override
+  String get aiRetry => 'Ponów';
+
+  @override
+  String get aiModelRequired => 'Model jest wymagany';
+
+  @override
+  String get aiProfileSaved => 'Profil zapisany';
+
+  @override
+  String aiDeleteConfirm(String name) {
+    return 'Usunąć $name?';
+  }
+
+  @override
+  String get aiProfileName => 'Nazwa profilu';
+
+  @override
+  String get aiTemperature => 'Temperatura';
+
+  @override
+  String get aiMaxTokens => 'Maks. tokenów';
+
+  @override
+  String get aiLocalHint => 'Ollama i LM Studio działają lokalnie.';
+
+  @override
+  String get aiSelectModel => 'Wybierz model';
+
+  @override
+  String get aiModels => 'Modele';
+
+  @override
+  String get aiNoModels => 'Brak zwróconych modeli.';
+
+  @override
+  String get aiThinking => 'Myślenie';
+
+  @override
+  String get aiHistory => 'Historia';
 }
