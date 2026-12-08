@@ -86,6 +86,12 @@ abstract final class AndilloTheme {
         thickness: 1,
         space: 1,
       ),
+      scrollbarTheme: const ScrollbarThemeData(
+        thumbColor: WidgetStatePropertyAll(CrocodilePalette.primary),
+        trackColor: WidgetStatePropertyAll(CrocodilePalette.surfaceAlt),
+        radius: Radius.circular(999),
+        thickness: WidgetStatePropertyAll(6),
+      ),
     );
   }
 

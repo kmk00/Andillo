@@ -42,12 +42,12 @@ class HomeScreen extends ConsumerWidget {
                 final compact =
                     constraints.maxWidth < 1000 || constraints.maxHeight < 700;
                 final insets = compact
-                    ? const EdgeInsets.fromLTRB(24, 96, 24, 28)
+                    ? const EdgeInsets.fromLTRB(56, 150, 56, 60)
                     : EdgeInsets.fromLTRB(
-                        constraints.maxWidth * 0.085,
-                        constraints.maxHeight * 0.235,
                         constraints.maxWidth * 0.07,
-                        constraints.maxHeight * 0.105,
+                        constraints.maxHeight * 0.25,
+                        constraints.maxWidth * 0.07,
+                        constraints.maxHeight * 0.10,
                       );
 
                 return Padding(
@@ -55,7 +55,7 @@ class HomeScreen extends ConsumerWidget {
                   child: Center(
                     child: ConstrainedBox(
                       constraints: const BoxConstraints(maxWidth: 1180),
-                      child: _CrocPanel(
+                      child: _HomeScrollView(
                         child: _HomePanelContent(
                           compact: compact,
                           l10n: l10n,
@@ -79,6 +79,38 @@ class HomeScreen extends ConsumerWidget {
   static String get mascotAsset => _mascotAsset;
 
   static String get stickerAsset => _stickerAsset;
+}
+
+class _HomeScrollView extends StatefulWidget {
+  const _HomeScrollView({required this.child});
+
+  final Widget child;
+
+  @override
+  State<_HomeScrollView> createState() => _HomeScrollViewState();
+}
+
+class _HomeScrollViewState extends State<_HomeScrollView> {
+  final _controller = ScrollController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scrollbar(
+      controller: _controller,
+      thumbVisibility: true,
+      child: SingleChildScrollView(
+        controller: _controller,
+        padding: const EdgeInsets.all(AndilloSpacing.lg),
+        child: widget.child,
+      ),
+    );
+  }
 }
 
 class _HomePanelContent extends StatelessWidget {
@@ -359,48 +391,6 @@ class _MascotCompanion extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-}
-
-class _CrocPanel extends StatelessWidget {
-  const _CrocPanel({required this.child});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.andillo;
-    final radius = BorderRadius.circular(32);
-
-    return Container(
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            colors.surfaceAlt.withValues(alpha: 0.96),
-            colors.surface.withValues(alpha: 0.96),
-          ],
-        ),
-        borderRadius: radius,
-        border: Border.all(color: colors.primary.withValues(alpha: 0.28)),
-        boxShadow: [
-          BoxShadow(
-            color: colors.primary.withValues(alpha: 0.12),
-            blurRadius: 40,
-            spreadRadius: 2,
-            offset: const Offset(0, 18),
-          ),
-        ],
-      ),
-      child: ClipRRect(
-        borderRadius: radius,
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(AndilloSpacing.lg),
-          child: child,
-        ),
-      ),
     );
   }
 }
