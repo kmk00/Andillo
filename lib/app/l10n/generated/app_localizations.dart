@@ -2806,6 +2806,366 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not load embedded subtitles: {error}'**
   String playerSubtitlesFailed(String error);
+
+  /// ankiImport
+  ///
+  /// In en, this message translates to:
+  /// **'Import Anki'**
+  String get ankiImport;
+
+  /// ankiExport
+  ///
+  /// In en, this message translates to:
+  /// **'Export Anki'**
+  String get ankiExport;
+
+  /// ankiImportTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Import .apkg'**
+  String get ankiImportTitle;
+
+  /// ankiImportSelect
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an Anki package'**
+  String get ankiImportSelect;
+
+  /// ankiImportPreviewTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Import preview'**
+  String get ankiImportPreviewTitle;
+
+  /// No description provided for @ankiImportSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{notes} notes · {cards} cards · {media} media references'**
+  String ankiImportSummary(int notes, int cards, int media);
+
+  /// No description provided for @ankiImportNew.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} new notes'**
+  String ankiImportNew(int count);
+
+  /// No description provided for @ankiImportDuplicates.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} notes already exist'**
+  String ankiImportDuplicates(int count);
+
+  /// ankiImportDuplicatePolicy
+  ///
+  /// In en, this message translates to:
+  /// **'Existing notes'**
+  String get ankiImportDuplicatePolicy;
+
+  /// ankiImportPolicySkip
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get ankiImportPolicySkip;
+
+  /// ankiImportPolicyUpdate
+  ///
+  /// In en, this message translates to:
+  /// **'Update content (keeps scheduling)'**
+  String get ankiImportPolicyUpdate;
+
+  /// ankiImportScheduling
+  ///
+  /// In en, this message translates to:
+  /// **'Import scheduling state (best effort)'**
+  String get ankiImportScheduling;
+
+  /// ankiImportDecksLabel
+  ///
+  /// In en, this message translates to:
+  /// **'Decks'**
+  String get ankiImportDecksLabel;
+
+  /// ankiImportTagsLabel
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get ankiImportTagsLabel;
+
+  /// ankiImportWarnings
+  ///
+  /// In en, this message translates to:
+  /// **'Warnings'**
+  String get ankiImportWarnings;
+
+  /// ankiImportUnsupported
+  ///
+  /// In en, this message translates to:
+  /// **'Unsupported notes'**
+  String get ankiImportUnsupported;
+
+  /// ankiImportConfirm
+  ///
+  /// In en, this message translates to:
+  /// **'Import'**
+  String get ankiImportConfirm;
+
+  /// No description provided for @ankiImportDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Imported {imported}, updated {updated}, skipped {skipped}.'**
+  String ankiImportDone(int imported, int updated, int skipped);
+
+  /// No description provided for @ankiImportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Import failed: {error}'**
+  String ankiImportFailed(String error);
+
+  /// ankiExportTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Export .apkg'**
+  String get ankiExportTitle;
+
+  /// ankiExportDeckLabel
+  ///
+  /// In en, this message translates to:
+  /// **'Deck / subtree'**
+  String get ankiExportDeckLabel;
+
+  /// ankiExportChooseDestination
+  ///
+  /// In en, this message translates to:
+  /// **'Save Anki package'**
+  String get ankiExportChooseDestination;
+
+  /// No description provided for @ankiExportDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Exported {notes} notes ({cards} cards), {media} media files.'**
+  String ankiExportDone(int notes, int cards, int media);
+
+  /// No description provided for @ankiExportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Export failed: {error}'**
+  String ankiExportFailed(String error);
+
+  /// ankiExportNoDeck
+  ///
+  /// In en, this message translates to:
+  /// **'Select a deck to export'**
+  String get ankiExportNoDeck;
+
+  /// ankiImportMediaNote
+  ///
+  /// In en, this message translates to:
+  /// **'Media from imported notes is copied into the Andillo media store. Audio/image roles are assigned automatically.'**
+  String get ankiImportMediaNote;
+
+  /// ankiExportLimitation
+  ///
+  /// In en, this message translates to:
+  /// **'Each Andillo card is exported as an Anki note with a model for its card type. Scheduling and review history are included when enabled.'**
+  String get ankiExportLimitation;
+
+  /// settingsCheckIntegrity
+  ///
+  /// In en, this message translates to:
+  /// **'Check database integrity'**
+  String get settingsCheckIntegrity;
+
+  /// settingsIntegrityPassed
+  ///
+  /// In en, this message translates to:
+  /// **'Database integrity check passed'**
+  String get settingsIntegrityPassed;
+
+  /// No description provided for @settingsIntegrityFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Database problem: {error}'**
+  String settingsIntegrityFailed(String error);
+
+  /// settingsExportDiagnostics
+  ///
+  /// In en, this message translates to:
+  /// **'Export diagnostic bundle'**
+  String get settingsExportDiagnostics;
+
+  /// No description provided for @settingsDiagnosticsExported.
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnostic bundle saved: {path}'**
+  String settingsDiagnosticsExported(String path);
+
+  /// No description provided for @settingsDiagnosticsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not export diagnostics: {error}'**
+  String settingsDiagnosticsFailed(String error);
+
+  /// settingsCheckUpdates
+  ///
+  /// In en, this message translates to:
+  /// **'Check for updates'**
+  String get settingsCheckUpdates;
+
+  /// No description provided for @settingsUpToDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Andillo {version} is up to date'**
+  String settingsUpToDate(String version);
+
+  /// No description provided for @settingsUpdateAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Andillo {version} is available'**
+  String settingsUpdateAvailable(String version);
+
+  /// No description provided for @settingsUpdateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Update check failed: {error}'**
+  String settingsUpdateFailed(String error);
+
+  /// settingsOpenRelease
+  ///
+  /// In en, this message translates to:
+  /// **'Open release page'**
+  String get settingsOpenRelease;
+
+  /// No description provided for @settingsUpdateCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Current version: {version}'**
+  String settingsUpdateCurrent(String version);
+
+  /// libraryGenerateSubtitles
+  ///
+  /// In en, this message translates to:
+  /// **'Generate subtitles (ASR)'**
+  String get libraryGenerateSubtitles;
+
+  /// asrNotInstalledTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Speech recognition is not ready'**
+  String get asrNotInstalledTitle;
+
+  /// No description provided for @asrNotInstalledBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{reason}'**
+  String asrNotInstalledBody(String reason);
+
+  /// asrOpenSettings
+  ///
+  /// In en, this message translates to:
+  /// **'Open subtitle settings'**
+  String get asrOpenSettings;
+
+  /// asrConfirmTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Generate subtitles'**
+  String get asrConfirmTitle;
+
+  /// asrConfirmBody
+  ///
+  /// In en, this message translates to:
+  /// **'Andillo will extract audio and run the configured local Whisper model. This can take several minutes and uses CPU/GPU resources. The source video is never modified.'**
+  String get asrConfirmBody;
+
+  /// asrGenerate
+  ///
+  /// In en, this message translates to:
+  /// **'Generate'**
+  String get asrGenerate;
+
+  /// asrGenerating
+  ///
+  /// In en, this message translates to:
+  /// **'Generating subtitles…'**
+  String get asrGenerating;
+
+  /// asrCancelled
+  ///
+  /// In en, this message translates to:
+  /// **'Subtitle generation cancelled'**
+  String get asrCancelled;
+
+  /// No description provided for @asrFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtitle generation failed: {error}'**
+  String asrFailed(String error);
+
+  /// No description provided for @asrDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Generated subtitles with {segments} lines'**
+  String asrDone(int segments);
+
+  /// asrSettingsTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Local speech recognition'**
+  String get asrSettingsTitle;
+
+  /// asrSettingsHint
+  ///
+  /// In en, this message translates to:
+  /// **'Optional: generate Japanese subtitles for media without subtitles using a local whisper.cpp or OpenAI Whisper CLI.'**
+  String get asrSettingsHint;
+
+  /// asrWhisperExecutable
+  ///
+  /// In en, this message translates to:
+  /// **'Whisper executable'**
+  String get asrWhisperExecutable;
+
+  /// asrWhisperModel
+  ///
+  /// In en, this message translates to:
+  /// **'Whisper model file'**
+  String get asrWhisperModel;
+
+  /// asrChooseExecutable
+  ///
+  /// In en, this message translates to:
+  /// **'Choose executable'**
+  String get asrChooseExecutable;
+
+  /// asrChooseModel
+  ///
+  /// In en, this message translates to:
+  /// **'Choose model'**
+  String get asrChooseModel;
+
+  /// asrDetect
+  ///
+  /// In en, this message translates to:
+  /// **'Check installation'**
+  String get asrDetect;
+
+  /// No description provided for @asrReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready: {details}'**
+  String asrReady(String details);
+
+  /// No description provided for @asrMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Not ready: {reason}'**
+  String asrMissing(String reason);
+
+  /// Close dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get commonClose;
 }
 
 class _AppLocalizationsDelegate

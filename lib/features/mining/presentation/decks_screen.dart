@@ -3,12 +3,15 @@ import 'dart:io';
 
 import 'package:andillo/app/l10n/generated/app_localizations.dart';
 import 'package:andillo/app/theme/theme_extensions.dart';
+import 'package:andillo/features/anki/data/anki_service.dart';
+import 'package:andillo/features/anki/domain/anki_models.dart';
 import 'package:andillo/features/mining/data/mining_repository.dart';
 import 'package:andillo/features/mining/domain/mining_models.dart';
 import 'package:andillo/features/mining/presentation/mining_labels.dart';
 import 'package:andillo/features/mining/presentation/note_media_dialog.dart';
 import 'package:andillo/features/review/presentation/deck_options_dialog.dart';
 import 'package:andillo/shared/widgets/home_button.dart';
+import 'package:file_selector/file_selector.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -360,6 +363,86 @@ class _DecksScreenState extends ConsumerState<DecksScreen> {
     _searchDebounce = Timer(const Duration(milliseconds: 250), _loadNotes);
   }
 
+  Future<void> _importAnki() async {
+    final l10n = AppLocalizations.of(context);
+    const typeGroup = XTypeGroup(label: 'Anki', extensions: ['apkg', 'zip']);
+    final file = await openFile(acceptedTypeGroups: [typeGroup]);
+    if (file == null) {
+      return;
+    }
+    try {
+      final service = ref.read(ankiServiceProvider);
+      final preview = await service.previewImport(File(file.path));
+      if (!mounted) {
+        return;
+      }
+      final options = await showDialog<AnkiImportOptions>(
+        context: context,
+        builder: (context) => _AnkiImportDialog(preview: preview, l10n: l10n),
+      );
+      if (options == null) {
+        return;
+      }
+      final result = await service.importPackage(
+        File(file.path),
+        options: options,
+      );
+      await _loadAll();
+      if (mounted) {
+        _snack(
+          l10n.ankiImportDone(
+            result.importedNotes,
+            result.updatedNotes,
+            result.skippedNotes,
+          ),
+        );
+      }
+    } on Object catch (error) {
+      if (mounted) {
+        _snack(l10n.ankiImportFailed('$error'));
+      }
+    }
+  }
+
+  Future<void> _exportAnki() async {
+    final l10n = AppLocalizations.of(context);
+    final deck = _decks.where((deck) => deck.id == _selectedDeckId).firstOrNull;
+    if (deck == null) {
+      _snack(l10n.ankiExportNoDeck);
+      return;
+    }
+    const typeGroup = XTypeGroup(label: 'Anki', extensions: ['apkg']);
+    final location = await getSaveLocation(
+      suggestedName: '${deck.name.replaceAll(' ', '-')}.apkg',
+      acceptedTypeGroups: [typeGroup],
+    );
+    if (location == null) {
+      return;
+    }
+    try {
+      final result = await ref
+          .read(ankiServiceProvider)
+          .exportDeck(
+            File(location.path),
+            options: AnkiExportOptions(deckId: deck.id),
+          );
+      if (mounted) {
+        _snack(
+          l10n.ankiExportDone(result.notes, result.cards, result.mediaFiles),
+        );
+      }
+    } on Object catch (error) {
+      if (mounted) {
+        _snack(l10n.ankiExportFailed('$error'));
+      }
+    }
+  }
+
+  void _snack(String message) {
+    ScaffoldMessenger.maybeOf(context)
+        ?.showSnackBar(SnackBar(content: Text(message)));
+  }
+
   Future<void> _openPreview() async {
     final deckId = _selectedDeckId;
     final path = deckId == null
@@ -391,6 +474,21 @@ class _DecksScreenState extends ConsumerState<DecksScreen> {
             },
             icon: const Icon(Icons.play_circle_outline, size: 18),
             label: Text(l10n.reviewStart),
+          ),
+          PopupMenuButton<String>(
+            tooltip: l10n.ankiImport,
+            onSelected: (value) {
+              switch (value) {
+                case 'import':
+                  unawaited(_importAnki());
+                case 'export':
+                  unawaited(_exportAnki());
+              }
+            },
+            itemBuilder: (context) => [
+              PopupMenuItem(value: 'import', child: Text(l10n.ankiImportTitle)),
+              PopupMenuItem(value: 'export', child: Text(l10n.ankiExportTitle)),
+            ],
           ),
           Padding(
             padding: const EdgeInsets.only(right: 12),
@@ -551,6 +649,133 @@ class _DecksScreenState extends ConsumerState<DecksScreen> {
                     );
                   },
                 ),
+        ),
+      ],
+    );
+  }
+}
+
+class _AnkiImportDialog extends StatefulWidget {
+  const _AnkiImportDialog({required this.preview, required this.l10n});
+
+  final AnkiImportPreview preview;
+  final AppLocalizations l10n;
+
+  @override
+  State<_AnkiImportDialog> createState() => _AnkiImportDialogState();
+}
+
+class _AnkiImportDialogState extends State<_AnkiImportDialog> {
+  AnkiDuplicatePolicy _policy = AnkiDuplicatePolicy.skip;
+  bool _scheduling = true;
+
+  @override
+  Widget build(BuildContext context) {
+    final preview = widget.preview;
+    final l10n = widget.l10n;
+    return AlertDialog(
+      title: Text(l10n.ankiImportPreviewTitle),
+      content: SizedBox(
+        width: 560,
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                preview.packageName,
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
+              const SizedBox(height: 8),
+              Text(
+                l10n.ankiImportSummary(
+                  preview.noteCount,
+                  preview.cardCount,
+                  preview.mediaReferenceCount,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(l10n.ankiImportNew(preview.newNoteCount)),
+              if (preview.hasDuplicates)
+                Text(l10n.ankiImportDuplicates(preview.duplicateNoteCount)),
+              const SizedBox(height: 12),
+              Text(l10n.ankiImportDecksLabel),
+              for (final deck in preview.decks.take(8))
+                Text('• ${deck.name} (${deck.noteCount})'),
+              if (preview.tags.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                Text(
+                  '${l10n.ankiImportTagsLabel}: ${preview.tags.take(12).join(', ')}',
+                ),
+              ],
+              if (preview.unsupportedModels.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                Text(
+                  l10n.ankiImportUnsupported,
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                ),
+                for (final model in preview.unsupportedModels.take(5))
+                  Text('• $model'),
+              ],
+              if (preview.warnings.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                Text(l10n.ankiImportWarnings),
+                for (final warning in preview.warnings.take(5))
+                  Text('• $warning'),
+              ],
+              const SizedBox(height: 12),
+              if (preview.hasDuplicates)
+                DropdownButtonFormField<AnkiDuplicatePolicy>(
+                  initialValue: _policy,
+                  decoration: InputDecoration(
+                    labelText: l10n.ankiImportDuplicatePolicy,
+                    border: const OutlineInputBorder(),
+                  ),
+                  items: [
+                    for (final policy in AnkiDuplicatePolicy.values)
+                      DropdownMenuItem(
+                        value: policy,
+                        child: Text(
+                          policy == AnkiDuplicatePolicy.skip
+                              ? l10n.ankiImportPolicySkip
+                              : l10n.ankiImportPolicyUpdate,
+                        ),
+                      ),
+                  ],
+                  onChanged: (value) {
+                    if (value != null) {
+                      setState(() => _policy = value);
+                    }
+                  },
+                ),
+              if (preview.hasScheduling)
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  value: _scheduling,
+                  title: Text(l10n.ankiImportScheduling),
+                  onChanged: (value) => setState(() => _scheduling = value),
+                ),
+              const SizedBox(height: 4),
+              Text(
+                l10n.ankiImportMediaNote,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ],
+          ),
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l10n.commonCancel),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.of(context).pop(
+            AnkiImportOptions(
+              duplicatePolicy: _policy,
+              importScheduling: _scheduling,
+            ),
+          ),
+          child: Text(l10n.ankiImportConfirm),
         ),
       ],
     );

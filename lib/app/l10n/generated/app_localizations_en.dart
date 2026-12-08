@@ -1449,4 +1449,226 @@ class AppLocalizationsEn extends AppLocalizations {
   String playerSubtitlesFailed(String error) {
     return 'Could not load embedded subtitles: $error';
   }
+
+  @override
+  String get ankiImport => 'Import Anki';
+
+  @override
+  String get ankiExport => 'Export Anki';
+
+  @override
+  String get ankiImportTitle => 'Import .apkg';
+
+  @override
+  String get ankiImportSelect => 'Choose an Anki package';
+
+  @override
+  String get ankiImportPreviewTitle => 'Import preview';
+
+  @override
+  String ankiImportSummary(int notes, int cards, int media) {
+    return '$notes notes · $cards cards · $media media references';
+  }
+
+  @override
+  String ankiImportNew(int count) {
+    return '$count new notes';
+  }
+
+  @override
+  String ankiImportDuplicates(int count) {
+    return '$count notes already exist';
+  }
+
+  @override
+  String get ankiImportDuplicatePolicy => 'Existing notes';
+
+  @override
+  String get ankiImportPolicySkip => 'Skip';
+
+  @override
+  String get ankiImportPolicyUpdate => 'Update content (keeps scheduling)';
+
+  @override
+  String get ankiImportScheduling => 'Import scheduling state (best effort)';
+
+  @override
+  String get ankiImportDecksLabel => 'Decks';
+
+  @override
+  String get ankiImportTagsLabel => 'Tags';
+
+  @override
+  String get ankiImportWarnings => 'Warnings';
+
+  @override
+  String get ankiImportUnsupported => 'Unsupported notes';
+
+  @override
+  String get ankiImportConfirm => 'Import';
+
+  @override
+  String ankiImportDone(int imported, int updated, int skipped) {
+    return 'Imported $imported, updated $updated, skipped $skipped.';
+  }
+
+  @override
+  String ankiImportFailed(String error) {
+    return 'Import failed: $error';
+  }
+
+  @override
+  String get ankiExportTitle => 'Export .apkg';
+
+  @override
+  String get ankiExportDeckLabel => 'Deck / subtree';
+
+  @override
+  String get ankiExportChooseDestination => 'Save Anki package';
+
+  @override
+  String ankiExportDone(int notes, int cards, int media) {
+    return 'Exported $notes notes ($cards cards), $media media files.';
+  }
+
+  @override
+  String ankiExportFailed(String error) {
+    return 'Export failed: $error';
+  }
+
+  @override
+  String get ankiExportNoDeck => 'Select a deck to export';
+
+  @override
+  String get ankiImportMediaNote =>
+      'Media from imported notes is copied into the Andillo media store. Audio/image roles are assigned automatically.';
+
+  @override
+  String get ankiExportLimitation =>
+      'Each Andillo card is exported as an Anki note with a model for its card type. Scheduling and review history are included when enabled.';
+
+  @override
+  String get settingsCheckIntegrity => 'Check database integrity';
+
+  @override
+  String get settingsIntegrityPassed => 'Database integrity check passed';
+
+  @override
+  String settingsIntegrityFailed(String error) {
+    return 'Database problem: $error';
+  }
+
+  @override
+  String get settingsExportDiagnostics => 'Export diagnostic bundle';
+
+  @override
+  String settingsDiagnosticsExported(String path) {
+    return 'Diagnostic bundle saved: $path';
+  }
+
+  @override
+  String settingsDiagnosticsFailed(String error) {
+    return 'Could not export diagnostics: $error';
+  }
+
+  @override
+  String get settingsCheckUpdates => 'Check for updates';
+
+  @override
+  String settingsUpToDate(String version) {
+    return 'Andillo $version is up to date';
+  }
+
+  @override
+  String settingsUpdateAvailable(String version) {
+    return 'Andillo $version is available';
+  }
+
+  @override
+  String settingsUpdateFailed(String error) {
+    return 'Update check failed: $error';
+  }
+
+  @override
+  String get settingsOpenRelease => 'Open release page';
+
+  @override
+  String settingsUpdateCurrent(String version) {
+    return 'Current version: $version';
+  }
+
+  @override
+  String get libraryGenerateSubtitles => 'Generate subtitles (ASR)';
+
+  @override
+  String get asrNotInstalledTitle => 'Speech recognition is not ready';
+
+  @override
+  String asrNotInstalledBody(String reason) {
+    return '$reason';
+  }
+
+  @override
+  String get asrOpenSettings => 'Open subtitle settings';
+
+  @override
+  String get asrConfirmTitle => 'Generate subtitles';
+
+  @override
+  String get asrConfirmBody =>
+      'Andillo will extract audio and run the configured local Whisper model. This can take several minutes and uses CPU/GPU resources. The source video is never modified.';
+
+  @override
+  String get asrGenerate => 'Generate';
+
+  @override
+  String get asrGenerating => 'Generating subtitles…';
+
+  @override
+  String get asrCancelled => 'Subtitle generation cancelled';
+
+  @override
+  String asrFailed(String error) {
+    return 'Subtitle generation failed: $error';
+  }
+
+  @override
+  String asrDone(int segments) {
+    return 'Generated subtitles with $segments lines';
+  }
+
+  @override
+  String get asrSettingsTitle => 'Local speech recognition';
+
+  @override
+  String get asrSettingsHint =>
+      'Optional: generate Japanese subtitles for media without subtitles using a local whisper.cpp or OpenAI Whisper CLI.';
+
+  @override
+  String get asrWhisperExecutable => 'Whisper executable';
+
+  @override
+  String get asrWhisperModel => 'Whisper model file';
+
+  @override
+  String get asrChooseExecutable => 'Choose executable';
+
+  @override
+  String get asrChooseModel => 'Choose model';
+
+  @override
+  String get asrDetect => 'Check installation';
+
+  @override
+  String asrReady(String details) {
+    return 'Ready: $details';
+  }
+
+  @override
+  String asrMissing(String reason) {
+    return 'Not ready: $reason';
+  }
+
+  @override
+  String get commonClose => 'Close';
 }
