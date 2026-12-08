@@ -3,10 +3,10 @@
 Lokalna aplikacja do immersyjnej nauki japońskiego: odtwarzacz anime z napisami,
 słownik na hover, mining kart i powtórki SRS.
 
-> **Status:** P0 zakończone — scaffold, motyw krokodyla, EN/PL, routing,
-> SQLite/settings, spike playera (HEVC 10-bit), napisów, hovera, fixture’y i
-> harness. Następny etap: P1. Pełny plan techniczny i implementacyjny znajduje
-> się w lokalnym katalogu `.docs/` (celowo poza GitHubem).
+> **Status:** P1 w toku — P0 zakończone; dodane modele biblioteki, drift schema
+> v2, migracja i repozytorium. Następny krok: Library UI (P1.3). Pełny plan
+> techniczny i implementacyjny znajduje się w lokalnym katalogu `.docs/`
+> (celowo poza GitHubem).
 
 ## Wymagania
 
