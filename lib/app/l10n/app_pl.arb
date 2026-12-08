@@ -358,6 +358,9 @@
   "libraryEditRomaji": "Tytuł romaji",
   "libraryEditYear": "Rok",
   "libraryEditEpisodes": "Liczba odcinków",
+  "libraryEditCoverUrl": "URL okładki",
+  "libraryEditCoverHint": "Bezpośredni link do obrazu JPG, PNG lub WebP",
+  "libraryCoverFetchFailed": "Nie udało się pobrać okładki",
   "libraryContinueEmpty": "Zacznij oglądać, aby zobaczyć tu kontynuację.",
   "librarySubtitles": "Napisy",
   "libraryNoSubs": "Brak napisów",
@@ -427,5 +430,6 @@
   "settingsAboutMedia": "Pliki mediów",
   "settingsPrivacy": "Ustawienia są przechowywane lokalnie.",
   "libraryChooseFile": "Wybierz plik…",
-  "navHome": "Start"
+  "navHome": "Start",
+  "playerPausedLookupHint": "Pauza — przytrzymaj Shift i najedź na słowo, aby otworzyć słownik"
 }

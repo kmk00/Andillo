@@ -1046,6 +1046,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get libraryEditEpisodes => 'Total episodes';
 
   @override
+  String get libraryEditCoverUrl => 'Cover image URL';
+
+  @override
+  String get libraryEditCoverHint => 'Direct link to a JPG, PNG or WebP image';
+
+  @override
+  String get libraryCoverFetchFailed => 'Could not download the cover image';
+
+  @override
   String get libraryContinueEmpty =>
       'Start watching to see continue watching here.';
 
@@ -1263,4 +1272,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get navHome => 'Home';
+
+  @override
+  String get playerPausedLookupHint =>
+      'Paused — hold Shift and hover a word to open the dictionary';
 }

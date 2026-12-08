@@ -1403,6 +1403,18 @@
   "@libraryEditEpisodes": {
     "description": "libraryEditEpisodes"
   },
+  "libraryEditCoverUrl": "Cover image URL",
+  "@libraryEditCoverUrl": {
+    "description": "libraryEditCoverUrl"
+  },
+  "libraryEditCoverHint": "Direct link to a JPG, PNG or WebP image",
+  "@libraryEditCoverHint": {
+    "description": "libraryEditCoverHint"
+  },
+  "libraryCoverFetchFailed": "Could not download the cover image",
+  "@libraryCoverFetchFailed": {
+    "description": "libraryCoverFetchFailed"
+  },
   "libraryContinueEmpty": "Start watching to see continue watching here.",
   "@libraryContinueEmpty": {
     "description": "libraryContinueEmpty"
@@ -1697,5 +1709,9 @@
   "navHome": "Home",
   "@navHome": {
     "description": "Home navigation"
+  },
+  "playerPausedLookupHint": "Paused — hold Shift and hover a word to open the dictionary",
+  "@playerPausedLookupHint": {
+    "description": "Paused dictionary hint"
   }
 }

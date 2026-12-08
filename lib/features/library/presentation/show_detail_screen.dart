@@ -1,9 +1,9 @@
-import 'dart:async';
 import 'dart:io';
 
 import 'package:andillo/app/l10n/generated/app_localizations.dart';
 import 'package:andillo/app/theme/theme_extensions.dart';
 import 'package:andillo/core/subtitles/models.dart';
+import 'package:andillo/features/library/data/anilist_client.dart';
 import 'package:andillo/features/library/data/library_repository.dart';
 import 'package:andillo/features/library/domain/library_models.dart';
 import 'package:andillo/features/library/presentation/add_episode_dialog.dart';
@@ -123,19 +123,21 @@ class _ShowDetailScreenState extends ConsumerState<ShowDetailScreen> {
     if (show == null) {
       return;
     }
-    unawaited(
-      context.push(
-        '/player/spike',
-        extra: LibraryPlayback(
-          episodeId: episode.id,
-          videoPath: episode.videoPath,
-          subtitlePath: primary?.path,
-          title: episode.title,
-          showTitle: show.title,
-          number: episode.number,
-        ),
+    await context.push(
+      '/player/spike',
+      extra: LibraryPlayback(
+        episodeId: episode.id,
+        videoPath: episode.videoPath,
+        subtitlePath: primary?.path,
+        title: episode.title,
+        showTitle: show.title,
+        number: episode.number,
+        startPosition: episode.finished ? Duration.zero : episode.lastPosition,
       ),
     );
+    if (mounted) {
+      await _load();
+    }
   }
 
   Future<void> _relink(Episode episode) async {
@@ -233,6 +235,11 @@ class _ShowDetailScreenState extends ConsumerState<ShowDetailScreen> {
     final episodes = TextEditingController(
       text: show.totalEpisodes?.toString() ?? '',
     );
+    final storedCoverUrl = switch (show.metadata['coverUrl']) {
+      final String value => value,
+      _ => '',
+    };
+    final cover = TextEditingController(text: storedCoverUrl);
     final l10n = AppLocalizations.of(context);
     final saved = await showDialog<bool>(
       context: context,
@@ -291,6 +298,25 @@ class _ShowDetailScreenState extends ConsumerState<ShowDetailScreen> {
                   ),
                 ],
               ),
+              const SizedBox(height: 8),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  ShowCover(show: show, width: 60, height: 84),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: TextField(
+                      controller: cover,
+                      keyboardType: TextInputType.url,
+                      decoration: InputDecoration(
+                        labelText: l10n.libraryEditCoverUrl,
+                        hintText: l10n.libraryEditCoverHint,
+                        border: const OutlineInputBorder(),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ],
           ),
         ),
@@ -307,23 +333,52 @@ class _ShowDetailScreenState extends ConsumerState<ShowDetailScreen> {
       ),
     );
     final newTitle = title.text.trim();
+    final newNative = native.text.trim();
+    final newRomaji = romaji.text.trim();
+    final newYear = int.tryParse(year.text.trim());
+    final newEpisodes = int.tryParse(episodes.text.trim());
+    final coverUrl = cover.text.trim();
     title.dispose();
     native.dispose();
     romaji.dispose();
     year.dispose();
     episodes.dispose();
+    cover.dispose();
     if (saved != true || newTitle.isEmpty) {
       return;
+    }
+    var coverPath = show.coverPath;
+    var metadata = show.metadata;
+    if (coverUrl.isNotEmpty) {
+      final hasCover = coverPath != null && File(coverPath).existsSync();
+      final urlChanged = coverUrl != storedCoverUrl;
+      if (urlChanged || !hasCover) {
+        final cached = await ref
+            .read(coverCacheProvider)
+            .cacheUrl(show.id, coverUrl);
+        if (cached != null) {
+          coverPath = cached;
+          metadata = {...show.metadata, 'coverUrl': coverUrl};
+        } else if (mounted) {
+          ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+            SnackBar(content: Text(l10n.libraryCoverFetchFailed)),
+          );
+        }
+      } else {
+        metadata = {...show.metadata, 'coverUrl': coverUrl};
+      }
     }
     await ref
         .read(libraryRepositoryProvider)
         .upsertShow(
           show.copyWith(
             title: newTitle,
-            titleNative: native.text.trim().isEmpty ? null : native.text.trim(),
-            titleRomaji: romaji.text.trim().isEmpty ? null : romaji.text.trim(),
-            seasonYear: int.tryParse(year.text.trim()),
-            totalEpisodes: int.tryParse(episodes.text.trim()),
+            titleNative: newNative.isEmpty ? null : newNative,
+            titleRomaji: newRomaji.isEmpty ? null : newRomaji,
+            seasonYear: newYear,
+            totalEpisodes: newEpisodes,
+            coverPath: coverPath,
+            metadata: metadata,
           ),
         );
     await _load();

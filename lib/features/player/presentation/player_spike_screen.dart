@@ -7,6 +7,7 @@ import 'package:andillo/core/dictionary/models.dart';
 import 'package:andillo/core/playback/playback_clock.dart';
 import 'package:andillo/core/subtitles/models.dart';
 import 'package:andillo/core/subtitles/subtitle_loader.dart';
+import 'package:andillo/core/subtitles/subtitle_navigation.dart';
 import 'package:andillo/core/subtitles/subtitle_timeline.dart';
 import 'package:andillo/features/ai/domain/ai_models.dart';
 import 'package:andillo/features/ai/presentation/ai_panel.dart';
@@ -17,12 +18,14 @@ import 'package:andillo/features/library/domain/library_models.dart'
 import 'package:andillo/features/mining/domain/mining_models.dart';
 import 'package:andillo/features/settings/data/preferences_repository.dart';
 import 'package:file_selector/file_selector.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:media_kit_video/media_kit_video.dart';
 import 'package:path/path.dart' as p;
+import 'package:window_manager/window_manager.dart' as wm;
 
 class PlayerSpikeScreen extends ConsumerStatefulWidget {
   const PlayerSpikeScreen({this.playback, super.key});
@@ -69,6 +72,9 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen> {
   bool _aiAutoRun = false;
   bool _aiDemoStarted = false;
   String? _episodeLabel;
+  final _playerFocusNode = FocusNode(debugLabel: 'player');
+  bool _isFullscreen = false;
+  double _lastVolume = 100;
 
   List<AudioTrack> get _audioTracks => _tracks.audio
       .where((track) => track.id != 'auto' && track.id != 'no')
@@ -388,6 +394,138 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen> {
     await _player.playOrPause();
   }
 
+  Future<void> _changeVolume(double delta) async {
+    final next = (_volume + delta).clamp(0, 100).toDouble();
+    await _player.setVolume(next);
+  }
+
+  Future<void> _toggleMute() async {
+    if (_volume > 0) {
+      _lastVolume = _volume;
+      await _player.setVolume(0);
+      return;
+    }
+    await _player.setVolume(_lastVolume <= 0 ? 100 : _lastVolume);
+  }
+
+  Future<void> _changeRate(int direction) async {
+    const rates = [0.5, 0.75, 1.0, 1.25, 1.5, 2.0];
+    var index = rates.indexWhere((value) => (value - _rate).abs() < 0.01);
+    if (index < 0) {
+      index = rates.indexOf(1.0);
+    }
+    final next = (index + direction).clamp(0, rates.length - 1);
+    if (next != index) {
+      await _player.setRate(rates[next]);
+    }
+  }
+
+  void _seekSubtitle(int direction) {
+    final timeline = _timeline;
+    if (timeline == null) {
+      return;
+    }
+    final navigation = SubtitleNavigation(timeline);
+    final positionMs = _position.inMilliseconds + _subtitleOffsetMs;
+    final targetMs = direction < 0
+        ? navigation.previousStartMs(positionMs)
+        : navigation.nextStartMs(positionMs);
+    if (targetMs == null) {
+      return;
+    }
+    final seekMs = targetMs - _subtitleOffsetMs;
+    unawaited(
+      _seekTo(Duration(milliseconds: seekMs < 0 ? 0 : seekMs)),
+    );
+  }
+
+  void _toggleFullscreen() {
+    final window = wm.WindowManager.instance.getCurrent();
+    if (window == null) {
+      return;
+    }
+    _setFullscreen(!window.isFullScreen);
+  }
+
+  void _exitFullscreen() {
+    if (_isFullscreen) {
+      _setFullscreen(false);
+    }
+  }
+
+  void _setFullscreen(bool value) {
+    final window = wm.WindowManager.instance.getCurrent();
+    if (window == null) {
+      return;
+    }
+    try {
+      window.isFullScreen = value;
+      if (mounted) {
+        setState(() => _isFullscreen = window.isFullScreen);
+      }
+    } on Object catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.maybeOf(
+          context,
+        )?.showSnackBar(SnackBar(content: Text('$error')));
+      }
+    }
+  }
+
+  Future<void> _showShortcutHelp() {
+    final l10n = AppLocalizations.of(context);
+    return showDialog<void>(
+      context: context,
+      builder: (context) => _ShortcutHelpDialog(l10n: l10n),
+    );
+  }
+
+  Map<ShortcutActivator, VoidCallback> _shortcutBindings() {
+    final bindings = <ShortcutActivator, VoidCallback>{
+      const SingleActivator(LogicalKeyboardKey.f11): _toggleFullscreen,
+      if (_isFullscreen)
+        const SingleActivator(LogicalKeyboardKey.escape): _exitFullscreen,
+    };
+    // The AI prompt contains a text field. Do not intercept typing there.
+    if (_showAiPanel) {
+      return bindings;
+    }
+    bindings.addAll({
+      const SingleActivator(LogicalKeyboardKey.space): () =>
+          unawaited(_togglePlay()),
+      const SingleActivator(LogicalKeyboardKey.keyK): () =>
+          unawaited(_togglePlay()),
+      const SingleActivator(LogicalKeyboardKey.arrowLeft): () =>
+          unawaited(_seekBy(const Duration(seconds: -15))),
+      const SingleActivator(LogicalKeyboardKey.arrowRight): () =>
+          unawaited(_seekBy(const Duration(seconds: 15))),
+      const SingleActivator(LogicalKeyboardKey.keyJ): () =>
+          unawaited(_seekBy(const Duration(seconds: -10))),
+      const SingleActivator(LogicalKeyboardKey.keyL): () =>
+          unawaited(_seekBy(const Duration(seconds: 10))),
+      const SingleActivator(LogicalKeyboardKey.keyA): () => _seekSubtitle(-1),
+      const SingleActivator(LogicalKeyboardKey.keyD): () => _seekSubtitle(1),
+      const SingleActivator(LogicalKeyboardKey.comma): () => _seekSubtitle(-1),
+      const SingleActivator(LogicalKeyboardKey.period): () => _seekSubtitle(1),
+      const SingleActivator(LogicalKeyboardKey.arrowUp): () =>
+          unawaited(_changeVolume(5)),
+      const SingleActivator(LogicalKeyboardKey.arrowDown): () =>
+          unawaited(_changeVolume(-5)),
+      const SingleActivator(LogicalKeyboardKey.keyM): () =>
+          unawaited(_toggleMute()),
+      const SingleActivator(LogicalKeyboardKey.keyF): _toggleFullscreen,
+      const SingleActivator(LogicalKeyboardKey.bracketLeft): () =>
+          unawaited(_changeRate(-1)),
+      const SingleActivator(LogicalKeyboardKey.bracketRight): () =>
+          unawaited(_changeRate(1)),
+      const SingleActivator(LogicalKeyboardKey.keyH): () =>
+          unawaited(_showShortcutHelp()),
+      const SingleActivator(LogicalKeyboardKey.slash, shift: true): () =>
+          unawaited(_showShortcutHelp()),
+    });
+    return bindings;
+  }
+
   AiWordContext _toAiWord(DictionaryMatch match) {
     return AiWordContext(
       expression: match.matchedForm,
@@ -511,6 +649,7 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen> {
   void dispose() {
     _subtitleTimer?.cancel();
     _progressTimer?.cancel();
+    _playerFocusNode.dispose();
     unawaited(_saveProgress());
     for (final subscription in _subscriptions) {
       unawaited(subscription.cancel());
@@ -525,32 +664,42 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen> {
     final colors = context.andillo;
     final prefs = ref.watch(appPreferencesProvider).value;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(_episodeLabel ?? l10n.playerSpikeTitle),
-        actions: [
-          IconButton(
-            tooltip: l10n.aiPanelTitle,
-            onPressed: _openAiPanel,
-            icon: const Icon(Icons.auto_awesome),
+    return CallbackShortcuts(
+      bindings: _shortcutBindings(),
+      child: Focus(
+        focusNode: _playerFocusNode,
+        autofocus: true,
+        child: Scaffold(
+          appBar: AppBar(
+            title: Text(_episodeLabel ?? l10n.playerSpikeTitle),
+            actions: [
+              IconButton(
+                tooltip: l10n.playerShortcuts,
+                onPressed: _showShortcutHelp,
+                icon: const Icon(Icons.keyboard_outlined),
+              ),
+              IconButton(
+                tooltip: l10n.aiPanelTitle,
+                onPressed: _openAiPanel,
+                icon: const Icon(Icons.auto_awesome),
+              ),
+              IconButton(
+                tooltip: l10n.dictionaryTitle,
+                onPressed: () => context.push('/dictionary'),
+                icon: const Icon(Icons.translate_outlined),
+              ),
+              IconButton(
+                tooltip: l10n.playerOpenSubtitles,
+                onPressed: _pickSubtitle,
+                icon: const Icon(Icons.subtitles_outlined),
+              ),
+              IconButton(
+                tooltip: l10n.playerOpenVideo,
+                onPressed: _pickVideo,
+                icon: const Icon(Icons.folder_open_outlined),
+              ),
+            ],
           ),
-          IconButton(
-            tooltip: l10n.dictionaryTitle,
-            onPressed: () => context.push('/dictionary'),
-            icon: const Icon(Icons.translate_outlined),
-          ),
-          IconButton(
-            tooltip: l10n.playerOpenSubtitles,
-            onPressed: _pickSubtitle,
-            icon: const Icon(Icons.subtitles_outlined),
-          ),
-          IconButton(
-            tooltip: l10n.playerOpenVideo,
-            onPressed: _pickVideo,
-            icon: const Icon(Icons.folder_open_outlined),
-          ),
-        ],
-      ),
       body: Column(
         children: [
           if (_error != null)
@@ -610,6 +759,11 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen> {
                                   fontFamily:
                                       prefs?.subtitleFontFamily ?? 'NotoSansJP',
                                   showFurigana: prefs?.showFurigana ?? true,
+                                  hoverEnabled: !_playing,
+                                  requireShift: true,
+                                  hint: _playing
+                                      ? null
+                                      : l10n.playerPausedLookupHint,
                                   onAddToDeck: _openComposer,
                                   onAskAi: (match) => _openAiPanel(word: match),
                                 ),
@@ -831,6 +985,9 @@ class _SubtitleOverlay extends StatelessWidget {
     required this.fontSize,
     required this.fontFamily,
     required this.showFurigana,
+    required this.hoverEnabled,
+    required this.requireShift,
+    this.hint,
     this.onAddToDeck,
     this.onAskAi,
   });
@@ -839,6 +996,9 @@ class _SubtitleOverlay extends StatelessWidget {
   final double fontSize;
   final String fontFamily;
   final bool showFurigana;
+  final bool hoverEnabled;
+  final bool requireShift;
+  final String? hint;
   final ValueChanged<DictionaryMatch>? onAddToDeck;
   final ValueChanged<DictionaryMatch>? onAskAi;
 
@@ -850,19 +1010,39 @@ class _SubtitleOverlay extends StatelessWidget {
         color: Colors.black.withValues(alpha: 0.62),
         borderRadius: BorderRadius.circular(AndilloRadii.md),
       ),
-      child: DictionaryHoverText(
-        text: line.text,
-        textAlign: TextAlign.center,
-        onAddToDeck: onAddToDeck,
-        onAskAi: onAskAi,
-        showFurigana: showFurigana,
-        style: TextStyle(
-          fontFamily: fontFamily,
-          fontSize: fontSize,
-          height: 1.25,
-          color: Colors.white,
-          shadows: const [Shadow(blurRadius: 6)],
-        ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (hint != null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 4),
+              child: Text(
+                hint!,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontFamily: fontFamily,
+                  fontSize: 11,
+                  color: Colors.white.withValues(alpha: 0.55),
+                ),
+              ),
+            ),
+          DictionaryHoverText(
+            text: line.text,
+            textAlign: TextAlign.center,
+            onAddToDeck: onAddToDeck,
+            onAskAi: onAskAi,
+            showFurigana: showFurigana,
+            hoverEnabled: hoverEnabled,
+            requireShift: requireShift,
+            style: TextStyle(
+              fontFamily: fontFamily,
+              fontSize: fontSize,
+              height: 1.25,
+              color: Colors.white,
+              shadows: const [Shadow(blurRadius: 6)],
+            ),
+          ),
+        ],
       ),
     );
   }

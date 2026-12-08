@@ -25,6 +25,8 @@ class DictionaryHoverText extends ConsumerStatefulWidget {
     this.onAddToDeck,
     this.onAskAi,
     this.highlightExpression,
+    this.hoverEnabled = true,
+    this.requireShift = false,
     super.key,
   });
 
@@ -36,6 +38,12 @@ class DictionaryHoverText extends ConsumerStatefulWidget {
   final ValueChanged<DictionaryMatch>? onAddToDeck;
   final ValueChanged<DictionaryMatch>? onAskAi;
   final String? highlightExpression;
+
+  /// When false, moving the mouse over a token does not open the popup.
+  final bool hoverEnabled;
+
+  /// When true, the user must hold Shift while hovering to open the popup.
+  final bool requireShift;
 
   @override
   ConsumerState<DictionaryHoverText> createState() =>
@@ -68,6 +76,9 @@ class _DictionaryHoverTextState extends ConsumerState<DictionaryHoverText> {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.text != widget.text) {
       _annotation = null;
+      _closePopup(refresh: false);
+    }
+    if (oldWidget.hoverEnabled && !widget.hoverEnabled) {
       _closePopup(refresh: false);
     }
   }
@@ -126,7 +137,10 @@ class _DictionaryHoverTextState extends ConsumerState<DictionaryHoverText> {
   }
 
   void _onTokenEnter(AnnotatedToken token, BuildContext tokenContext) {
-    if (token.match == null) {
+    if (token.match == null || !widget.hoverEnabled) {
+      return;
+    }
+    if (widget.requireShift && !HardwareKeyboard.instance.isShiftPressed) {
       return;
     }
     _cancelHide();
@@ -379,7 +393,9 @@ class _DictionaryHoverTextState extends ConsumerState<DictionaryHoverText> {
         builder: (tokenContext) {
           final text = Text(token.text, style: tokenStyle);
           return MouseRegion(
-            cursor: SystemMouseCursors.click,
+            cursor: widget.hoverEnabled
+                ? SystemMouseCursors.click
+                : SystemMouseCursors.basic,
             onEnter: (_) => _onTokenEnter(token, tokenContext),
             onExit: (_) => _onTokenExit(token),
             child: GestureDetector(

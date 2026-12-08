@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0 — 2026-12-08
+
+- Pauza w playerze: podpowiedź i tryb przeglądania napisów.
+- Hover nad słowem z przytrzymanym **Shift** otwiera słownik Yomitan
+  (definicje, czytanie, deinfleksja, kanji, freq/pitch).
+- Podczas odtwarzania hover nie otwiera popupu; po pauzie działa stabilnie.
+- Kliknięcie tokena nadal otwiera/pinuje słownik.
+
 ## 1.0.2 — 2026-12-08
 
 - Biblioteka odświeża się po powrocie z ekranu serialu, więc usunięty show znika od razu.

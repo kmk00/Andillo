@@ -149,4 +149,35 @@ void main() {
     final again = await cache.cache(7, '${server.baseUri}/other.jpg');
     expect(again, path);
   });
+
+  test('cover cache replaces a cover downloaded from a new URL', () async {
+    var body = <int>[1, 2, 3];
+    var contentType = ContentType('image', 'jpeg');
+    final server = await MockHttpServer.start((request) async {
+      request.response.headers.contentType = contentType;
+      request.response.add(body);
+      await request.response.close();
+    });
+    addTearDown(server.close);
+    final directory = await Directory.systemTemp.createTemp('andillo-cover-');
+    addTearDown(() async {
+      if (directory.existsSync()) {
+        await directory.delete(recursive: true);
+      }
+    });
+    final cache = CoverCache(directory);
+
+    final first = await cache.cacheUrl('show-id', '${server.baseUri}/one');
+    expect(first, endsWith('.jpg'));
+    expect(File(first!).readAsBytesSync(), [1, 2, 3]);
+
+    body = [4, 5, 6];
+    contentType = ContentType('image', 'png');
+    final second = await cache.cacheUrl('show-id', '${server.baseUri}/two');
+    expect(second, endsWith('.png'));
+    expect(File(second!).readAsBytesSync(), [4, 5, 6]);
+    expect(File(first).existsSync(), isFalse);
+
+    expect(await cache.cacheUrl('show-id', '  '), isNull);
+  });
 }

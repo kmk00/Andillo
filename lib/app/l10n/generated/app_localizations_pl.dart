@@ -1051,6 +1051,16 @@ class AppLocalizationsPl extends AppLocalizations {
   String get libraryEditEpisodes => 'Liczba odcinków';
 
   @override
+  String get libraryEditCoverUrl => 'URL okładki';
+
+  @override
+  String get libraryEditCoverHint =>
+      'Bezpośredni link do obrazu JPG, PNG lub WebP';
+
+  @override
+  String get libraryCoverFetchFailed => 'Nie udało się pobrać okładki';
+
+  @override
   String get libraryContinueEmpty =>
       'Zacznij oglądać, aby zobaczyć tu kontynuację.';
 
@@ -1269,4 +1279,8 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get navHome => 'Start';
+
+  @override
+  String get playerPausedLookupHint =>
+      'Pauza — przytrzymaj Shift i najedź na słowo, aby otworzyć słownik';
 }

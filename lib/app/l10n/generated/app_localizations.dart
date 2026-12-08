@@ -2033,6 +2033,24 @@ abstract class AppLocalizations {
   /// **'Total episodes'**
   String get libraryEditEpisodes;
 
+  /// libraryEditCoverUrl
+  ///
+  /// In en, this message translates to:
+  /// **'Cover image URL'**
+  String get libraryEditCoverUrl;
+
+  /// libraryEditCoverHint
+  ///
+  /// In en, this message translates to:
+  /// **'Direct link to a JPG, PNG or WebP image'**
+  String get libraryEditCoverHint;
+
+  /// libraryCoverFetchFailed
+  ///
+  /// In en, this message translates to:
+  /// **'Could not download the cover image'**
+  String get libraryCoverFetchFailed;
+
   /// libraryContinueEmpty
   ///
   /// In en, this message translates to:
@@ -2452,6 +2470,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Home'**
   String get navHome;
+
+  /// Paused dictionary hint
+  ///
+  /// In en, this message translates to:
+  /// **'Paused — hold Shift and hover a word to open the dictionary'**
+  String get playerPausedLookupHint;
 }
 
 class _AppLocalizationsDelegate

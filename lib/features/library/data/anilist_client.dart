@@ -186,17 +186,36 @@ class CoverCache {
   final Directory directory;
   final http.Client? client;
 
-  Future<String?> cache(int id, String url) async {
+  static const _extensions = ['jpg', 'png', 'webp'];
+
+  Future<String?> cache(int id, String url) {
     if (id <= 0 || url.isEmpty) {
-      return null;
+      return Future<String?>.value();
     }
-    await directory.create(recursive: true);
-    for (final extension in const ['jpg', 'png', 'webp']) {
+    for (final extension in _extensions) {
       final existing = File(p.join(directory.path, '$id.$extension'));
       if (existing.existsSync()) {
-        return existing.path;
+        return Future<String?>.syncValue(existing.path);
       }
     }
+    return _download('$id', url);
+  }
+
+  /// Downloads [url] and stores it locally under a stable [key].
+  ///
+  /// Unlike [cache], this always replaces a previously stored image so the
+  /// caller can change a cover to a new URL.
+  Future<String?> cacheUrl(String key, String url) {
+    final cleanKey = key.trim();
+    final cleanUrl = url.trim();
+    if (cleanKey.isEmpty || cleanUrl.isEmpty) {
+      return Future<String?>.value();
+    }
+    return _download(cleanKey, cleanUrl);
+  }
+
+  Future<String?> _download(String key, String url) async {
+    await directory.create(recursive: true);
     final client = this.client ?? http.Client();
     try {
       final response = await client
@@ -210,7 +229,16 @@ class CoverCache {
         final type? when type.contains('webp') => 'webp',
         _ => 'jpg',
       };
-      final file = File(p.join(directory.path, '$id.$extension'));
+      for (final other in _extensions) {
+        if (other == extension) {
+          continue;
+        }
+        final stale = File(p.join(directory.path, '$key.$other'));
+        if (stale.existsSync()) {
+          await stale.delete();
+        }
+      }
+      final file = File(p.join(directory.path, '$key.$extension'));
       final tmp = File('${file.path}.tmp');
       await tmp.writeAsBytes(response.bodyBytes);
       await tmp.rename(file.path);
