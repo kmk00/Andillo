@@ -1401,6 +1401,7 @@ class _ErrorBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.andillo;
+    final l10n = AppLocalizations.of(context);
 
     return Material(
       color: colors.coral.withValues(alpha: 0.16),
@@ -1417,6 +1418,7 @@ class _ErrorBanner extends StatelessWidget {
               ),
             ),
             IconButton(
+              tooltip: l10n.dictionaryClose,
               onPressed: onDismiss,
               icon: const Icon(Icons.close),
               color: colors.textMuted,

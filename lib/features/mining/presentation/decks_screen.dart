@@ -8,6 +8,7 @@ import 'package:andillo/features/mining/domain/mining_models.dart';
 import 'package:andillo/features/mining/presentation/mining_labels.dart';
 import 'package:andillo/features/mining/presentation/note_media_dialog.dart';
 import 'package:andillo/features/review/presentation/deck_options_dialog.dart';
+import 'package:andillo/shared/background/banner_backdrop.dart';
 import 'package:andillo/shared/widgets/home_button.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -371,9 +372,8 @@ class _DecksScreenState extends ConsumerState<DecksScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final colors = context.andillo;
 
-    return Scaffold(
+    return BannerScaffold(
       appBar: AppBar(
         title: Text(l10n.navDecks),
         actions: [
@@ -402,40 +402,31 @@ class _DecksScreenState extends ConsumerState<DecksScreen> {
           ),
         ],
       ),
-      body: DecoratedBox(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [colors.bgDeep, colors.bg, colors.surfaceAlt],
-          ),
-        ),
-        child: _loading
-            ? const Center(child: CircularProgressIndicator())
-            : Padding(
-                padding: const EdgeInsets.all(20),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    SizedBox(
-                      width: 340,
-                      child: _DeckList(
-                        decks: _decks,
-                        selectedId: _selectedDeckId,
-                        l10n: l10n,
-                        onSelect: _selectDeck,
-                        onRename: _renameDeck,
-                        onDelete: _deleteDeck,
-                        onOptions: _openOptions,
-                        onCreate: _createDeck,
-                      ),
+      body: _loading
+          ? const Center(child: CircularProgressIndicator())
+          : Padding(
+              padding: const EdgeInsets.all(20),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(
+                    width: 340,
+                    child: _DeckList(
+                      decks: _decks,
+                      selectedId: _selectedDeckId,
+                      l10n: l10n,
+                      onSelect: _selectDeck,
+                      onRename: _renameDeck,
+                      onDelete: _deleteDeck,
+                      onOptions: _openOptions,
+                      onCreate: _createDeck,
                     ),
-                    const SizedBox(width: 16),
-                    Expanded(child: _buildNotes(l10n)),
-                  ],
-                ),
+                  ),
+                  const SizedBox(width: 16),
+                  Expanded(child: _buildNotes(l10n)),
+                ],
               ),
-      ),
+            ),
     );
   }
 
@@ -703,88 +694,98 @@ class _NoteCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.andillo;
     final theme = Theme.of(context);
-    return MouseRegion(
-      cursor: SystemMouseCursors.click,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: onOpen,
-        child: Container(
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            color: colors.surface,
-            borderRadius: BorderRadius.circular(AndilloRadii.md),
-            border: Border.all(color: colors.border),
-          ),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Text(
-                          note.expression,
-                          style: theme.textTheme.titleMedium?.copyWith(
-                            fontFamily: 'NotoSansJP',
-                            color: colors.primarySoft,
-                          ),
-                        ),
-                        if (note.reading != null) ...[
-                          const SizedBox(width: 8),
-                          Text(
-                            note.reading!,
-                            style: theme.textTheme.bodySmall?.copyWith(
-                              color: colors.textMuted,
-                            ),
-                          ),
-                        ],
-                        const SizedBox(width: 10),
-                        for (final type in note.cardTypes.take(2))
-                          Padding(
-                            padding: const EdgeInsets.only(right: 4),
-                            child: _Chip(
-                              label: cardTypeLabel(
-                                l10n,
-                                CardType.fromValue(type),
-                              ),
-                              color: colors.primary,
-                            ),
-                          ),
-                      ],
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      note.sentence,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        fontFamily: 'NotoSansJP',
-                      ),
-                    ),
-                    if (note.tags.isNotEmpty) ...[
-                      const SizedBox(height: 6),
-                      Wrap(
-                        spacing: 4,
-                        runSpacing: 4,
-                        children: [
-                          for (final tag in note.tags)
-                            _Chip(label: tag, color: colors.sky),
-                        ],
-                      ),
-                    ],
-                  ],
+    final radius = BorderRadius.circular(AndilloRadii.md);
+    return Semantics(
+      button: true,
+      label: note.expression,
+      child: Material(
+        color: Colors.transparent,
+        borderRadius: radius,
+        child: InkWell(
+          borderRadius: radius,
+          onTap: onOpen,
+          child: Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: colors.surface.withValues(alpha: 0.72),
+              borderRadius: radius,
+              border: Border.all(
+                color: colors.primary.withValues(
+                  alpha: AndilloGlass.borderAlpha,
                 ),
               ),
-              IconButton(
-                tooltip: l10n.decksDeleteNote,
-                onPressed: onDelete,
-                icon: const Icon(Icons.delete_outline, size: 18),
-                color: colors.coral,
-                visualDensity: VisualDensity.compact,
-              ),
-            ],
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Text(
+                            note.expression,
+                            style: theme.textTheme.titleMedium?.copyWith(
+                              fontFamily: 'NotoSansJP',
+                              color: colors.primarySoft,
+                            ),
+                          ),
+                          if (note.reading != null) ...[
+                            const SizedBox(width: 8),
+                            Text(
+                              note.reading!,
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: colors.textMuted,
+                              ),
+                            ),
+                          ],
+                          const SizedBox(width: 10),
+                          for (final type in note.cardTypes.take(2))
+                            Padding(
+                              padding: const EdgeInsets.only(right: 4),
+                              child: _Chip(
+                                label: cardTypeLabel(
+                                  l10n,
+                                  CardType.fromValue(type),
+                                ),
+                                color: colors.primary,
+                              ),
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        note.sentence,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          fontFamily: 'NotoSansJP',
+                        ),
+                      ),
+                      if (note.tags.isNotEmpty) ...[
+                        const SizedBox(height: 6),
+                        Wrap(
+                          spacing: 4,
+                          runSpacing: 4,
+                          children: [
+                            for (final tag in note.tags)
+                              _Chip(label: tag, color: colors.sky),
+                          ],
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+                IconButton(
+                  tooltip: l10n.decksDeleteNote,
+                  onPressed: onDelete,
+                  icon: const Icon(Icons.delete_outline, size: 18),
+                  color: colors.coral,
+                  visualDensity: VisualDensity.compact,
+                ),
+              ],
+            ),
           ),
         ),
       ),

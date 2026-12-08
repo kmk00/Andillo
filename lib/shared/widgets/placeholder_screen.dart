@@ -1,4 +1,5 @@
 import 'package:andillo/app/theme/theme_extensions.dart';
+import 'package:andillo/shared/background/banner_backdrop.dart';
 import 'package:material_ui/material_ui.dart';
 
 class PlaceholderScreen extends StatelessWidget {
@@ -12,7 +13,7 @@ class PlaceholderScreen extends StatelessWidget {
     final colors = context.andillo;
     final theme = Theme.of(context);
 
-    return Scaffold(
+    return BannerScaffold(
       appBar: AppBar(title: Text(title)),
       body: Center(
         child: ConstrainedBox(

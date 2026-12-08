@@ -2806,6 +2806,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not load embedded subtitles: {error}'**
   String playerSubtitlesFailed(String error);
+
+  /// Tooltip for overflow/icon-only action menus
+  ///
+  /// In en, this message translates to:
+  /// **'More actions'**
+  String get commonMoreActions;
+
+  /// Mascot speech bubble in the idle AI tutor state
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m here — pick an action or ask a question.'**
+  String get aiMascotIdle;
+
+  /// Mascot speech bubble while the AI is streaming
+  ///
+  /// In en, this message translates to:
+  /// **'Thinking…'**
+  String get aiMascotThinking;
+
+  /// Mascot speech bubble when an answer is ready
+  ///
+  /// In en, this message translates to:
+  /// **'Here\'s what I found.'**
+  String get aiMascotAnswer;
+
+  /// Mascot speech bubble for a correct quiz answer
+  ///
+  /// In en, this message translates to:
+  /// **'Nice! That\'s correct.'**
+  String get aiMascotQuizCorrect;
+
+  /// Mascot speech bubble for an incorrect quiz answer
+  ///
+  /// In en, this message translates to:
+  /// **'Not quite — let\'s see why.'**
+  String get aiMascotQuizIncorrect;
+
+  /// Mascot speech bubble for AI tutor errors
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Try again or check the settings.'**
+  String get aiMascotError;
+
+  /// Accessibility settings section title
+  ///
+  /// In en, this message translates to:
+  /// **'Accessibility'**
+  String get settingsAccessibility;
+
+  /// Toggle for AI mascot decorations
+  ///
+  /// In en, this message translates to:
+  /// **'Mascot in the AI panel'**
+  String get settingsMascot;
+
+  /// Description of the AI mascot toggle
+  ///
+  /// In en, this message translates to:
+  /// **'Show the crocodile and hint bubbles in the AI tutor.'**
+  String get settingsMascotDesc;
+
+  /// Toggle for reduced motion
+  ///
+  /// In en, this message translates to:
+  /// **'Reduce motion'**
+  String get settingsReducedMotion;
+
+  /// Description of the reduced motion option
+  ///
+  /// In en, this message translates to:
+  /// **'Stop banner rotation and non-essential animations.'**
+  String get settingsReducedMotionDesc;
+
+  /// Toggle for high contrast mode
+  ///
+  /// In en, this message translates to:
+  /// **'High contrast'**
+  String get settingsHighContrast;
+
+  /// Description of high contrast mode
+  ///
+  /// In en, this message translates to:
+  /// **'Brighten text and borders over banner artwork.'**
+  String get settingsHighContrastDesc;
+
+  /// UI text scale slider label
+  ///
+  /// In en, this message translates to:
+  /// **'Text scale: {value}×'**
+  String settingsTextScale(String value);
 }
 
 class _AppLocalizationsDelegate

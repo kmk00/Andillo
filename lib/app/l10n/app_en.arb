@@ -1938,5 +1938,70 @@
         "type": "String"
       }
     }
+  },
+  "commonMoreActions": "More actions",
+  "@commonMoreActions": {
+    "description": "Tooltip for overflow/icon-only action menus"
+  },
+  "aiMascotIdle": "I'm here — pick an action or ask a question.",
+  "@aiMascotIdle": {
+    "description": "Mascot speech bubble in the idle AI tutor state"
+  },
+  "aiMascotThinking": "Thinking…",
+  "@aiMascotThinking": {
+    "description": "Mascot speech bubble while the AI is streaming"
+  },
+  "aiMascotAnswer": "Here's what I found.",
+  "@aiMascotAnswer": {
+    "description": "Mascot speech bubble when an answer is ready"
+  },
+  "aiMascotQuizCorrect": "Nice! That's correct.",
+  "@aiMascotQuizCorrect": {
+    "description": "Mascot speech bubble for a correct quiz answer"
+  },
+  "aiMascotQuizIncorrect": "Not quite — let's see why.",
+  "@aiMascotQuizIncorrect": {
+    "description": "Mascot speech bubble for an incorrect quiz answer"
+  },
+  "aiMascotError": "Something went wrong. Try again or check the settings.",
+  "@aiMascotError": {
+    "description": "Mascot speech bubble for AI tutor errors"
+  },
+  "settingsAccessibility": "Accessibility",
+  "@settingsAccessibility": {
+    "description": "Accessibility settings section title"
+  },
+  "settingsMascot": "Mascot in the AI panel",
+  "@settingsMascot": {
+    "description": "Toggle for AI mascot decorations"
+  },
+  "settingsMascotDesc": "Show the crocodile and hint bubbles in the AI tutor.",
+  "@settingsMascotDesc": {
+    "description": "Description of the AI mascot toggle"
+  },
+  "settingsReducedMotion": "Reduce motion",
+  "@settingsReducedMotion": {
+    "description": "Toggle for reduced motion"
+  },
+  "settingsReducedMotionDesc": "Stop banner rotation and non-essential animations.",
+  "@settingsReducedMotionDesc": {
+    "description": "Description of the reduced motion option"
+  },
+  "settingsHighContrast": "High contrast",
+  "@settingsHighContrast": {
+    "description": "Toggle for high contrast mode"
+  },
+  "settingsHighContrastDesc": "Brighten text and borders over banner artwork.",
+  "@settingsHighContrastDesc": {
+    "description": "Description of high contrast mode"
+  },
+  "settingsTextScale": "Text scale: {value}×",
+  "@settingsTextScale": {
+    "description": "UI text scale slider label",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
   }
 }

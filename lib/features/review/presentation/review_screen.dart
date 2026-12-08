@@ -12,6 +12,7 @@ import 'package:andillo/features/review/presentation/deck_options_dialog.dart';
 import 'package:andillo/features/review/presentation/review_card_view.dart';
 import 'package:andillo/features/settings/data/preferences_repository.dart';
 import 'package:andillo/features/settings/domain/shortcuts.dart';
+import 'package:andillo/shared/background/banner_backdrop.dart';
 import 'package:andillo/shared/widgets/home_button.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -174,7 +175,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
     final l10n = AppLocalizations.of(context);
     final colors = context.andillo;
 
-    return Scaffold(
+    return BannerScaffold(
       appBar: AppBar(
         title: Text(_deckName ?? l10n.reviewTitle),
         actions: [
@@ -185,6 +186,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
             icon: const Icon(Icons.undo),
           ),
           PopupMenuButton<String>(
+            tooltip: l10n.commonMoreActions,
             onSelected: _action,
             itemBuilder: (context) => [
               PopupMenuItem(value: 'suspend', child: Text(l10n.reviewSuspend)),
@@ -196,22 +198,13 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
           ),
         ],
       ),
-      body: DecoratedBox(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [colors.bgDeep, colors.bg, colors.surfaceAlt],
-          ),
-        ),
-        child: _loading
-            ? const Center(child: CircularProgressIndicator())
-            : _error != null
-            ? Center(
-                child: Text(_error!, style: TextStyle(color: colors.coral)),
-              )
-            : _buildBody(l10n),
-      ),
+      body: _loading
+          ? const Center(child: CircularProgressIndicator())
+          : _error != null
+          ? Center(
+              child: Text(_error!, style: TextStyle(color: colors.coral)),
+            )
+          : _buildBody(l10n),
     );
   }
 

@@ -15,14 +15,26 @@ void main() {
     expect(prefs.subtitleFontSize, 30);
     expect(prefs.showFurigana, isTrue);
     expect(prefs.dayCutoverHour, 4);
+    expect(prefs.mascotEnabled, isTrue);
+    expect(prefs.reducedMotion, isFalse);
+    expect(prefs.highContrast, isFalse);
+    expect(prefs.uiTextScale, 1);
 
     await repository.setSubtitleFontSize(34);
     await repository.setShowFurigana(false);
     await repository.setDayCutover(6);
+    await repository.setMascotEnabled(false);
+    await repository.setReducedMotion(true);
+    await repository.setHighContrast(true);
+    await repository.setUiTextScale(1.2);
     prefs = await repository.load();
     expect(prefs.subtitleFontSize, 34);
     expect(prefs.showFurigana, isFalse);
     expect(prefs.dayCutoverHour, 6);
+    expect(prefs.mascotEnabled, isFalse);
+    expect(prefs.reducedMotion, isTrue);
+    expect(prefs.highContrast, isTrue);
+    expect(prefs.uiTextScale, 1.2);
 
     var map = await repository.loadShortcuts();
     expect(map.binding(ShortcutAction.reveal), 'space');

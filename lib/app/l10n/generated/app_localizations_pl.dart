@@ -1457,4 +1457,55 @@ class AppLocalizationsPl extends AppLocalizations {
   String playerSubtitlesFailed(String error) {
     return 'Nie udało się wczytać napisów z pliku: $error';
   }
+
+  @override
+  String get commonMoreActions => 'Więcej akcji';
+
+  @override
+  String get aiMascotIdle => 'Jestem tutaj — wybierz akcję albo zadaj pytanie.';
+
+  @override
+  String get aiMascotThinking => 'Myślę…';
+
+  @override
+  String get aiMascotAnswer => 'Oto, co znalazłem.';
+
+  @override
+  String get aiMascotQuizCorrect => 'Świetnie! To poprawna odpowiedź.';
+
+  @override
+  String get aiMascotQuizIncorrect => 'Nie do końca — zobaczmy dlaczego.';
+
+  @override
+  String get aiMascotError =>
+      'Coś poszło nie tak. Spróbuj ponownie albo sprawdź ustawienia.';
+
+  @override
+  String get settingsAccessibility => 'Dostępność';
+
+  @override
+  String get settingsMascot => 'Maskotka w panelu AI';
+
+  @override
+  String get settingsMascotDesc =>
+      'Pokazuj krokodylka i dymki podpowiedzi w tutorze AI.';
+
+  @override
+  String get settingsReducedMotion => 'Ogranicz animacje';
+
+  @override
+  String get settingsReducedMotionDesc =>
+      'Zatrzymaj obrót banerów i nieistotne animacje.';
+
+  @override
+  String get settingsHighContrast => 'Wysoki kontrast';
+
+  @override
+  String get settingsHighContrastDesc =>
+      'Rozjaśnij tekst i obramowania nad banerami.';
+
+  @override
+  String settingsTextScale(String value) {
+    return 'Skala tekstu: $value×';
+  }
 }

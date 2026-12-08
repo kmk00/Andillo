@@ -34,6 +34,10 @@ class PreferencesRepository {
   static const _paddingKey = 'mining.paddingMs';
   static const _aiPreviousKey = 'ai.includePreviousLines';
   static const _cutoverKey = 'srs.dayCutoverHour';
+  static const _mascotKey = 'ui.mascotEnabled';
+  static const _reducedMotionKey = 'ui.reducedMotion';
+  static const _highContrastKey = 'ui.highContrast';
+  static const _uiTextScaleKey = 'ui.textScale';
   static const _userFontPathKey = 'fonts.userPath';
   static const _userFontFamilyKey = 'fonts.userFamily';
   static const _shortcutsKey = 'shortcuts.review';
@@ -56,6 +60,10 @@ class PreferencesRepository {
         defaultValue: true,
       ),
       dayCutoverHour: await _settings.getInt(_cutoverKey) ?? 4,
+      mascotEnabled: await _settings.getBool(_mascotKey, defaultValue: true),
+      reducedMotion: await _settings.getBool(_reducedMotionKey),
+      highContrast: await _settings.getBool(_highContrastKey),
+      uiTextScale: await _settings.getDouble(_uiTextScaleKey) ?? 1,
       userFontPath: await _settings.getString(_userFontPathKey),
       userFontFamily: await _settings.getString(_userFontFamilyKey),
     );
@@ -87,6 +95,18 @@ class PreferencesRepository {
 
   Future<void> setDayCutover(int value) =>
       _settings.setInt(_cutoverKey, value: value);
+
+  Future<void> setMascotEnabled(bool value) =>
+      _settings.setBool(_mascotKey, value: value);
+
+  Future<void> setReducedMotion(bool value) =>
+      _settings.setBool(_reducedMotionKey, value: value);
+
+  Future<void> setHighContrast(bool value) =>
+      _settings.setBool(_highContrastKey, value: value);
+
+  Future<void> setUiTextScale(double value) =>
+      _settings.setDouble(_uiTextScaleKey, value: value);
 
   Future<void> setUserFont(String path, String family) async {
     await _settings.setString(_userFontPathKey, path);

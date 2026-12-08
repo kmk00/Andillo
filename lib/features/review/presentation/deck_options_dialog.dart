@@ -124,6 +124,7 @@ class _DeckOptionsDialogState extends ConsumerState<DeckOptionsDialog> {
                           ),
                         ),
                         IconButton(
+                          tooltip: l10n.dictionaryClose,
                           onPressed: () => Navigator.of(context).pop(),
                           icon: const Icon(Icons.close),
                         ),

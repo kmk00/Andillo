@@ -6,6 +6,7 @@ import 'package:andillo/core/database/app_database.dart';
 import 'package:andillo/core/settings/settings_repository.dart';
 import 'package:andillo/features/library/data/library_repository.dart';
 import 'package:andillo/features/library/domain/library_models.dart';
+import 'package:andillo/shared/background/banner_backdrop.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -36,6 +37,6 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.byKey(const ValueKey('home-banner-backdrop')), findsOneWidget);
+    expect(find.byKey(BannerBackdrop.backdropKey), findsOneWidget);
   });
 }

@@ -1449,4 +1449,55 @@ class AppLocalizationsEn extends AppLocalizations {
   String playerSubtitlesFailed(String error) {
     return 'Could not load embedded subtitles: $error';
   }
+
+  @override
+  String get commonMoreActions => 'More actions';
+
+  @override
+  String get aiMascotIdle => 'I\'m here — pick an action or ask a question.';
+
+  @override
+  String get aiMascotThinking => 'Thinking…';
+
+  @override
+  String get aiMascotAnswer => 'Here\'s what I found.';
+
+  @override
+  String get aiMascotQuizCorrect => 'Nice! That\'s correct.';
+
+  @override
+  String get aiMascotQuizIncorrect => 'Not quite — let\'s see why.';
+
+  @override
+  String get aiMascotError =>
+      'Something went wrong. Try again or check the settings.';
+
+  @override
+  String get settingsAccessibility => 'Accessibility';
+
+  @override
+  String get settingsMascot => 'Mascot in the AI panel';
+
+  @override
+  String get settingsMascotDesc =>
+      'Show the crocodile and hint bubbles in the AI tutor.';
+
+  @override
+  String get settingsReducedMotion => 'Reduce motion';
+
+  @override
+  String get settingsReducedMotionDesc =>
+      'Stop banner rotation and non-essential animations.';
+
+  @override
+  String get settingsHighContrast => 'High contrast';
+
+  @override
+  String get settingsHighContrastDesc =>
+      'Brighten text and borders over banner artwork.';
+
+  @override
+  String settingsTextScale(String value) {
+    return 'Text scale: $value×';
+  }
 }

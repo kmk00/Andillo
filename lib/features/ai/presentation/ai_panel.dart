@@ -7,6 +7,7 @@ import 'package:andillo/features/ai/data/ai_conversation_repository.dart';
 import 'package:andillo/features/ai/data/ai_profile_repository.dart';
 import 'package:andillo/features/ai/domain/ai_models.dart';
 import 'package:andillo/features/ai/domain/prompt_builder.dart';
+import 'package:andillo/features/ai/presentation/ai_mascot.dart';
 import 'package:andillo/features/settings/data/preferences_repository.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -352,10 +353,22 @@ class _AiPanelState extends ConsumerState<AiPanel> {
     final l10n = AppLocalizations.of(context);
     final colors = context.andillo;
     final theme = Theme.of(context);
+    final preferences = ref.watch(appPreferencesProvider).value;
+    final mascotEnabled = preferences?.mascotEnabled ?? true;
+    final mascotState = aiMascotStateFor(
+      loadingProfile: _loadingProfile,
+      hasProfile: _profile != null,
+      error: _error,
+      streaming: _streaming,
+      answer: _answer,
+      selectedQuizOption: _selectedQuizOption,
+      quizAnswerIndex: _quiz?.answerIndex,
+    );
+    final reducedMotion = context.andilloReducedMotion;
 
     return Container(
       decoration: BoxDecoration(
-        color: colors.bgDeep,
+        color: colors.bgDeep.withValues(alpha: 0.94),
         border: Border(left: BorderSide(color: colors.border)),
       ),
       child: Column(
@@ -364,7 +377,14 @@ class _AiPanelState extends ConsumerState<AiPanel> {
             padding: const EdgeInsets.fromLTRB(12, 8, 6, 8),
             child: Row(
               children: [
-                Icon(Icons.auto_awesome, color: colors.primary, size: 18),
+                if (mascotEnabled)
+                  AiMascot(
+                    state: mascotState,
+                    size: 32,
+                    animate: !reducedMotion,
+                  )
+                else
+                  Icon(Icons.auto_awesome, color: colors.primary, size: 18),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Column(
@@ -407,6 +427,11 @@ class _AiPanelState extends ConsumerState<AiPanel> {
             ),
           ),
           const Divider(height: 1),
+          if (mascotEnabled && !_needsSelectedWord)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+              child: AiMascotBubble(state: mascotState),
+            ),
           if (_loadingProfile)
             const Expanded(child: Center(child: CircularProgressIndicator()))
           else if (_profile == null)

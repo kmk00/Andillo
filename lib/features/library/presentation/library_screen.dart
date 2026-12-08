@@ -8,6 +8,7 @@ import 'package:andillo/features/library/domain/library_models.dart';
 import 'package:andillo/features/library/presentation/add_show_dialog.dart';
 import 'package:andillo/features/library/presentation/import_folder_dialog.dart';
 import 'package:andillo/features/library/presentation/show_cover.dart';
+import 'package:andillo/shared/background/banner_backdrop.dart';
 import 'package:andillo/shared/widgets/home_button.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -133,11 +134,10 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final colors = context.andillo;
     final theme = Theme.of(context);
     final visible = _visible;
 
-    return Scaffold(
+    return BannerScaffold(
       appBar: AppBar(
         title: Text(l10n.navLibrary),
         actions: [
@@ -157,143 +157,134 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
           ),
         ],
       ),
-      body: DecoratedBox(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [colors.bgDeep, colors.bg, colors.surfaceAlt],
-          ),
-        ),
-        child: _loading
-            ? const Center(child: CircularProgressIndicator())
-            : ListView(
-                padding: const EdgeInsets.all(20),
-                children: [
-                  Center(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 1180),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Row(
-                            children: [
-                              Expanded(
-                                child: TextField(
-                                  controller: _search,
-                                  onChanged: (_) => setState(() {}),
-                                  decoration: InputDecoration(
-                                    prefixIcon: const Icon(
-                                      Icons.search,
-                                      size: 20,
-                                    ),
-                                    hintText: l10n.librarySearch,
-                                    border: const OutlineInputBorder(),
-                                    isDense: true,
+      body: _loading
+          ? const Center(child: CircularProgressIndicator())
+          : ListView(
+              padding: const EdgeInsets.all(20),
+              children: [
+                Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 1180),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Row(
+                          children: [
+                            Expanded(
+                              child: TextField(
+                                controller: _search,
+                                onChanged: (_) => setState(() {}),
+                                decoration: InputDecoration(
+                                  prefixIcon: const Icon(
+                                    Icons.search,
+                                    size: 20,
                                   ),
+                                  hintText: l10n.librarySearch,
+                                  border: const OutlineInputBorder(),
+                                  isDense: true,
                                 ),
                               ),
-                              const SizedBox(width: 10),
-                              DropdownButton<_LibraryFilter>(
-                                value: _filter,
-                                items: [
-                                  DropdownMenuItem(
-                                    value: _LibraryFilter.all,
-                                    child: Text(l10n.libraryAll),
-                                  ),
-                                  DropdownMenuItem(
-                                    value: _LibraryFilter.watching,
-                                    child: Text(l10n.libraryWatching),
-                                  ),
-                                  DropdownMenuItem(
-                                    value: _LibraryFilter.finished,
-                                    child: Text(l10n.libraryFinished),
-                                  ),
-                                  DropdownMenuItem(
-                                    value: _LibraryFilter.notStarted,
-                                    child: Text(l10n.libraryNotStarted),
-                                  ),
-                                ],
-                                onChanged: (value) => setState(
-                                  () => _filter = value ?? _LibraryFilter.all,
-                                ),
-                              ),
-                              const SizedBox(width: 10),
-                              DropdownButton<_LibrarySort>(
-                                value: _sort,
-                                items: [
-                                  DropdownMenuItem(
-                                    value: _LibrarySort.recent,
-                                    child: Text(l10n.librarySort),
-                                  ),
-                                  DropdownMenuItem(
-                                    value: _LibrarySort.title,
-                                    child: Text(l10n.libraryEditTitle),
-                                  ),
-                                  DropdownMenuItem(
-                                    value: _LibrarySort.year,
-                                    child: Text(l10n.libraryYear),
-                                  ),
-                                  DropdownMenuItem(
-                                    value: _LibrarySort.progress,
-                                    child: Text(l10n.libraryContinue),
-                                  ),
-                                ],
-                                onChanged: (value) => setState(
-                                  () => _sort = value ?? _LibrarySort.recent,
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 16),
-                          if (visible.isEmpty)
-                            _EmptyLibrary(
-                              title: _summaries.isEmpty
-                                  ? l10n.libraryNoShows
-                                  : l10n.libraryNoResults,
-                              body: _summaries.isEmpty
-                                  ? l10n.libraryNoShowsBody
-                                  : null,
-                              onAdd: _addShow,
-                              onImport: _importFolder,
-                              l10n: l10n,
-                            )
-                          else
-                            LayoutBuilder(
-                              builder: (context, constraints) {
-                                final columns = (constraints.maxWidth / 210)
-                                    .floor()
-                                    .clamp(1, 8);
-                                return GridView.builder(
-                                  shrinkWrap: true,
-                                  physics: const NeverScrollableScrollPhysics(),
-                                  itemCount: visible.length,
-                                  gridDelegate:
-                                      SliverGridDelegateWithFixedCrossAxisCount(
-                                        crossAxisCount: columns,
-                                        mainAxisSpacing: 14,
-                                        crossAxisSpacing: 14,
-                                        childAspectRatio: 0.62,
-                                      ),
-                                  itemBuilder: (context, index) {
-                                    final summary = visible[index];
-                                    return _ShowTile(
-                                      summary: summary,
-                                      onTap: () => _openShow(summary.show.id),
-                                    );
-                                  },
-                                );
-                              },
                             ),
-                          if (theme.textTheme.bodySmall != null)
-                            const SizedBox(height: 12),
-                        ],
-                      ),
+                            const SizedBox(width: 10),
+                            DropdownButton<_LibraryFilter>(
+                              value: _filter,
+                              items: [
+                                DropdownMenuItem(
+                                  value: _LibraryFilter.all,
+                                  child: Text(l10n.libraryAll),
+                                ),
+                                DropdownMenuItem(
+                                  value: _LibraryFilter.watching,
+                                  child: Text(l10n.libraryWatching),
+                                ),
+                                DropdownMenuItem(
+                                  value: _LibraryFilter.finished,
+                                  child: Text(l10n.libraryFinished),
+                                ),
+                                DropdownMenuItem(
+                                  value: _LibraryFilter.notStarted,
+                                  child: Text(l10n.libraryNotStarted),
+                                ),
+                              ],
+                              onChanged: (value) => setState(
+                                () => _filter = value ?? _LibraryFilter.all,
+                              ),
+                            ),
+                            const SizedBox(width: 10),
+                            DropdownButton<_LibrarySort>(
+                              value: _sort,
+                              items: [
+                                DropdownMenuItem(
+                                  value: _LibrarySort.recent,
+                                  child: Text(l10n.librarySort),
+                                ),
+                                DropdownMenuItem(
+                                  value: _LibrarySort.title,
+                                  child: Text(l10n.libraryEditTitle),
+                                ),
+                                DropdownMenuItem(
+                                  value: _LibrarySort.year,
+                                  child: Text(l10n.libraryYear),
+                                ),
+                                DropdownMenuItem(
+                                  value: _LibrarySort.progress,
+                                  child: Text(l10n.libraryContinue),
+                                ),
+                              ],
+                              onChanged: (value) => setState(
+                                () => _sort = value ?? _LibrarySort.recent,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 16),
+                        if (visible.isEmpty)
+                          _EmptyLibrary(
+                            title: _summaries.isEmpty
+                                ? l10n.libraryNoShows
+                                : l10n.libraryNoResults,
+                            body: _summaries.isEmpty
+                                ? l10n.libraryNoShowsBody
+                                : null,
+                            onAdd: _addShow,
+                            onImport: _importFolder,
+                            l10n: l10n,
+                          )
+                        else
+                          LayoutBuilder(
+                            builder: (context, constraints) {
+                              final columns = (constraints.maxWidth / 210)
+                                  .floor()
+                                  .clamp(1, 8);
+                              return GridView.builder(
+                                shrinkWrap: true,
+                                physics: const NeverScrollableScrollPhysics(),
+                                itemCount: visible.length,
+                                gridDelegate:
+                                    SliverGridDelegateWithFixedCrossAxisCount(
+                                      crossAxisCount: columns,
+                                      mainAxisSpacing: 14,
+                                      crossAxisSpacing: 14,
+                                      childAspectRatio: 0.62,
+                                    ),
+                                itemBuilder: (context, index) {
+                                  final summary = visible[index];
+                                  return _ShowTile(
+                                    summary: summary,
+                                    onTap: () => _openShow(summary.show.id),
+                                  );
+                                },
+                              );
+                            },
+                          ),
+                        if (theme.textTheme.bodySmall != null)
+                          const SizedBox(height: 12),
+                      ],
                     ),
                   ),
-                ],
-              ),
-      ),
+                ),
+              ],
+            ),
     );
   }
 }
@@ -308,53 +299,60 @@ class _ShowTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.andillo;
     final theme = Theme.of(context);
-    return MouseRegion(
-      cursor: SystemMouseCursors.click,
-      child: GestureDetector(
-        onTap: onTap,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  ShowCover(show: summary.show),
-                  if (summary.progress > 0)
-                    Positioned(
-                      left: 0,
-                      right: 0,
-                      bottom: 0,
-                      child: ClipRRect(
-                        borderRadius: const BorderRadius.only(
-                          bottomLeft: Radius.circular(AndilloRadii.md),
-                          bottomRight: Radius.circular(AndilloRadii.md),
-                        ),
-                        child: LinearProgressIndicator(
-                          value: summary.progress,
-                          minHeight: 5,
-                          backgroundColor: Colors.black45,
+    final radius = BorderRadius.circular(AndilloRadii.md);
+    return Semantics(
+      button: true,
+      label: summary.show.title,
+      child: Material(
+        color: Colors.transparent,
+        borderRadius: radius,
+        child: InkWell(
+          borderRadius: radius,
+          onTap: onTap,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    ShowCover(show: summary.show),
+                    if (summary.progress > 0)
+                      Positioned(
+                        left: 0,
+                        right: 0,
+                        bottom: 0,
+                        child: ClipRRect(
+                          borderRadius: const BorderRadius.only(
+                            bottomLeft: Radius.circular(AndilloRadii.md),
+                            bottomRight: Radius.circular(AndilloRadii.md),
+                          ),
+                          child: LinearProgressIndicator(
+                            value: summary.progress,
+                            minHeight: 5,
+                            backgroundColor: Colors.black45,
+                          ),
                         ),
                       ),
-                    ),
-                ],
+                  ],
+                ),
               ),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              summary.show.title,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: theme.textTheme.titleSmall?.copyWith(color: colors.text),
-            ),
-            Text(
-              '${summary.watchedCount}/${summary.episodeCount} · '
-              '${summary.show.seasonYear ?? ''}',
-              style: theme.textTheme.labelSmall?.copyWith(
-                color: colors.textFaint,
+              const SizedBox(height: 8),
+              Text(
+                summary.show.title,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.titleSmall?.copyWith(color: colors.text),
               ),
-            ),
-          ],
+              Text(
+                '${summary.watchedCount}/${summary.episodeCount} · '
+                '${summary.show.seasonYear ?? ''}',
+                style: theme.textTheme.labelSmall?.copyWith(
+                  color: colors.textFaint,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
