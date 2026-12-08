@@ -91,6 +91,49 @@ void main() {
     );
   });
 
+  testWidgets('renders irregular glossary tables without assertion', (
+    tester,
+  ) async {
+    final nodes = parseGlossaryJson('''
+[{"tag":"table","content":[
+  {"tag":"tr","data":{"content":"forms-header-row"},"content":[
+    {"tag":"th","colSpan":2},
+    {"tag":"th","content":"軽い"}
+  ]},
+  {"tag":"tr","content":[
+    {"tag":"th","content":"＊"},
+    {"tag":"th","content":"かるい"},
+    {"tag":"td","content":"✓"}
+  ]}
+]}]
+''');
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AndilloTheme.dark(),
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: CardDefinitionsView(
+              definitions: [
+                MiningDefinition(
+                  source: 'Jitendex.org',
+                  expression: '軽い',
+                  definitions: const ['light'],
+                  nodes: nodes,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('軽い', findRichText: true), findsWidgets);
+    expect(find.textContaining('かるい', findRichText: true), findsWidgets);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('formats legacy flattened definition text', (tester) async {
     await tester.pumpWidget(
       MaterialApp(

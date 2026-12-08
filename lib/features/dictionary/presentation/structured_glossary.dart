@@ -220,10 +220,28 @@ class StructuredGlossary extends StatelessWidget {
     GlossaryElement element,
     TextStyle? base,
   ) {
-    final rows = element.children.whereType<GlossaryElement>().where(
-      (child) => child.tag.toLowerCase() == 'tr',
-    );
+    final rows = element.children
+        .whereType<GlossaryElement>()
+        .where((child) => child.tag.toLowerCase() == 'tr')
+        .toList(growable: false);
     if (rows.isEmpty) {
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: _blocks(context, element.children, base),
+      );
+    }
+    final rowCells = [
+      for (final row in rows)
+        row.children.whereType<GlossaryElement>().toList(growable: false),
+    ];
+    var columnCount = 0;
+    for (final cells in rowCells) {
+      if (cells.length > columnCount) {
+        columnCount = cells.length;
+      }
+    }
+    if (columnCount == 0) {
       return Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -234,10 +252,10 @@ class StructuredGlossary extends StatelessWidget {
     return Table(
       border: TableBorder.all(color: context.andillo.border, width: 0.5),
       children: [
-        for (final row in rows)
+        for (final cells in rowCells)
           TableRow(
             children: [
-              for (final cell in row.children.whereType<GlossaryElement>())
+              for (final cell in cells)
                 Padding(
                   padding: const EdgeInsets.all(4),
                   child: Column(
@@ -246,6 +264,11 @@ class StructuredGlossary extends StatelessWidget {
                     children: _blocks(context, cell.children, base),
                   ),
                 ),
+              // Yomitan tables may use colSpan or uneven rows. Flutter's
+              // Table requires every row to have the same cell count, so pad
+              // short rows with empty cells instead of asserting.
+              for (var index = cells.length; index < columnCount; index++)
+                const SizedBox.shrink(),
             ],
           ),
       ],
