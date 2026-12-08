@@ -59,6 +59,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get homeFooter => 'Lokalnie. Domyślnie offline.';
 
   @override
+  String get homeMascotLine => 'Zanurzmy się!';
+
+  @override
   String get homeLanguageLabel => 'Język';
 
   @override

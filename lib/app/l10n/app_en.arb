@@ -46,6 +46,10 @@
   "@homeFooter": {
     "description": "Footer note"
   },
+  "homeMascotLine": "Let's immerse!",
+  "@homeMascotLine": {
+    "description": "Speech bubble next to the mascot"
+  },
   "homeLanguageLabel": "Language",
   "@homeLanguageLabel": {
     "description": "Language selector label"

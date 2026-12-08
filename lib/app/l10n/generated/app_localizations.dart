@@ -149,6 +149,12 @@ abstract class AppLocalizations {
   /// **'Local-first. Offline by default.'**
   String get homeFooter;
 
+  /// Speech bubble next to the mascot
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s immerse!'**
+  String get homeMascotLine;
+
   /// Language selector label
   ///
   /// In en, this message translates to:

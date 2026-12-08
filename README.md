@@ -3,8 +3,9 @@
 Lokalna aplikacja do immersyjnej nauki japońskiego: odtwarzacz anime z napisami,
 słownik na hover, mining kart i powtórki SRS.
 
-> **Status:** P0.1 — scaffold projektu. Pełny plan techniczny i implementacyjny
-> znajduje się w lokalnym katalogu `.docs/` (celowo poza GitHubem).
+> **Status:** P0.3b — scaffold, motyw krokodyla, fonty, EN/PL i routing.
+> Pełny plan techniczny i implementacyjny znajduje się w lokalnym katalogu
+> `.docs/` (celowo poza GitHubem).
 
 ## Wymagania
 
@@ -28,6 +29,7 @@ sudo pacman -S --needed base-devel clang cmake ninja pkgconf gtk3 \
 ```bash
 flutter pub get
 flutter gen-l10n
+dart run build_runner build
 flutter run -d linux
 ```
 
@@ -47,7 +49,8 @@ lib/
 ├── core/                # DB, napisy, słownik, SRS, media, AI, settings
 ├── features/            # home, library, player, dictionary, mining, decks, review, ...
 └── shared/              # wspólne widgety
-assets/fonts/            # Komika Display, TikTok Sans, Noto Sans JP (P0.3)
+assets/fonts/            # Komika Display, TikTok Sans, Noto Sans JP
+assets/images/           # ramka, maskotka, sticker, ikona (motyw krokodyla)
 test/                    # unit, widget, fixtures
 integration_test/        # testy integracyjne
 tool/                    # skrypty pomocnicze (np. generator fixture'ów)

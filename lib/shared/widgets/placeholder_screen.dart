@@ -26,15 +26,15 @@ class PlaceholderScreen extends StatelessWidget {
                   width: 64,
                   height: 64,
                   decoration: BoxDecoration(
-                    color: colors.sakura.withValues(alpha: 0.12),
+                    color: colors.primary.withValues(alpha: 0.12),
                     shape: BoxShape.circle,
                     border: Border.all(
-                      color: colors.sakura.withValues(alpha: 0.35),
+                      color: colors.primary.withValues(alpha: 0.35),
                     ),
                   ),
                   child: Icon(
                     Icons.auto_awesome_outlined,
-                    color: colors.sakura,
+                    color: colors.primary,
                     size: 30,
                   ),
                 ),

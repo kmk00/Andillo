@@ -55,6 +55,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeFooter => 'Local-first. Offline by default.';
 
   @override
+  String get homeMascotLine => 'Let\'s immerse!';
+
+  @override
   String get homeLanguageLabel => 'Language';
 
   @override

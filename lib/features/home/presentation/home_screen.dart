@@ -8,137 +8,397 @@ import 'package:material_ui/material_ui.dart';
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
+  static const _frameAsset = 'assets/images/croc_frame.png';
+  static const _mascotAsset = 'assets/images/croc_mascot.png';
+  static const _stickerAsset = 'assets/images/croc_sticker.png';
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final colors = context.andillo;
-    final theme = Theme.of(context);
     final locale = Localizations.localeOf(context);
 
     return Scaffold(
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(
-            AndilloSpacing.xl,
-            AndilloSpacing.lg,
-            AndilloSpacing.xl,
-            AndilloSpacing.lg,
+      body: Stack(
+        fit: StackFit.expand,
+        children: [
+          DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [colors.bgDeep, colors.bg, colors.surfaceAlt],
+              ),
+            ),
           ),
-          child: Column(
+          Positioned.fill(
+            child: IgnorePointer(
+              child: Image.asset(_frameAsset, fit: BoxFit.fill),
+            ),
+          ),
+          SafeArea(
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final compact =
+                    constraints.maxWidth < 1000 || constraints.maxHeight < 700;
+                final insets = compact
+                    ? const EdgeInsets.fromLTRB(24, 96, 24, 28)
+                    : EdgeInsets.fromLTRB(
+                        constraints.maxWidth * 0.085,
+                        constraints.maxHeight * 0.235,
+                        constraints.maxWidth * 0.07,
+                        constraints.maxHeight * 0.105,
+                      );
+
+                return Padding(
+                  padding: insets,
+                  child: Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 1180),
+                      child: _CrocPanel(
+                        child: _HomePanelContent(
+                          compact: compact,
+                          l10n: l10n,
+                          locale: locale,
+                          onLocaleChanged: (next) {
+                            ref.read(localeProvider.notifier).locale = next;
+                          },
+                        ),
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  static String get mascotAsset => _mascotAsset;
+
+  static String get stickerAsset => _stickerAsset;
+}
+
+class _HomePanelContent extends StatelessWidget {
+  const _HomePanelContent({
+    required this.compact,
+    required this.l10n,
+    required this.locale,
+    required this.onLocaleChanged,
+  });
+
+  final bool compact;
+  final AppLocalizations l10n;
+  final Locale locale;
+  final ValueChanged<Locale> onLocaleChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.andillo;
+    final theme = Theme.of(context);
+
+    final immerseCard = _ActionCard(
+      title: l10n.homeImmerseTitle,
+      subtitle: l10n.homeImmerseSubtitle,
+      icon: Icons.play_circle_outline,
+      accent: colors.primary,
+      onTap: () => context.push('/library'),
+    );
+    final studyCard = _ActionCard(
+      title: l10n.homeStudyTitle,
+      subtitle: l10n.homeStudySubtitle,
+      icon: Icons.menu_book_outlined,
+      accent: colors.secondary,
+      footer: '${l10n.homeDueLabel(0)} · ${l10n.homeNewLabel(0)}',
+      onTap: () => context.push('/decks'),
+    );
+
+    final cards = compact
+        ? Column(
+            mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Row(
-                children: [
-                  Text(
-                    l10n.appTitle,
-                    style: theme.textTheme.displaySmall?.copyWith(
-                      color: colors.sakura,
-                    ),
-                  ),
-                  const SizedBox(width: AndilloSpacing.md),
-                  Expanded(
-                    child: Text(
-                      l10n.appTagline,
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: colors.textMuted,
-                      ),
-                    ),
-                  ),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 4,
-                    ),
-                    decoration: BoxDecoration(
-                      color: colors.sakura.withValues(alpha: 0.08),
-                      borderRadius: BorderRadius.circular(AndilloRadii.pill),
-                      border: Border.all(
-                        color: colors.sakura.withValues(alpha: 0.2),
-                      ),
-                    ),
-                    child: Text(
-                      '日本語',
-                      style: theme.textTheme.labelSmall?.copyWith(
-                        fontFamily: 'NotoSansJP',
-                        color: colors.sakuraSoft,
-                        letterSpacing: 0.5,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: AndilloSpacing.sm),
-                  _LanguageToggle(
-                    selected: locale,
-                    onChanged: (next) {
-                      ref.read(localeProvider.notifier).locale = next;
-                    },
-                  ),
-                ],
-              ),
-              const SizedBox(height: AndilloSpacing.xl),
-              Expanded(
-                child: Center(
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 980),
-                    child: LayoutBuilder(
-                      builder: (context, constraints) {
-                        final compact = constraints.maxWidth < 760;
-                        final cards = [
-                          _ActionCard(
-                            title: l10n.homeImmerseTitle,
-                            subtitle: l10n.homeImmerseSubtitle,
-                            icon: Icons.play_circle_outline,
-                            accent: colors.sakura,
-                            onTap: () => context.push('/library'),
-                          ),
-                          _ActionCard(
-                            title: l10n.homeStudyTitle,
-                            subtitle: l10n.homeStudySubtitle,
-                            icon: Icons.style_outlined,
-                            accent: colors.lavender,
-                            footer:
-                                '${l10n.homeDueLabel(0)} · '
-                                '${l10n.homeNewLabel(0)}',
-                            onTap: () => context.push('/decks'),
-                          ),
-                        ];
-
-                        if (compact) {
-                          return Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              SizedBox(height: 180, child: cards[0]),
-                              const SizedBox(height: AndilloSpacing.md),
-                              SizedBox(height: 180, child: cards[1]),
-                            ],
-                          );
-                        }
-
-                        return SizedBox(
-                          height: 230,
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              Expanded(child: cards[0]),
-                              const SizedBox(width: AndilloSpacing.lg),
-                              Expanded(child: cards[1]),
-                            ],
-                          ),
-                        );
-                      },
-                    ),
-                  ),
-                ),
-              ),
+              SizedBox(height: 170, child: immerseCard),
               const SizedBox(height: AndilloSpacing.md),
-              Text(
-                l10n.homeFooter,
-                textAlign: TextAlign.center,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: colors.textFaint,
+              SizedBox(height: 170, child: studyCard),
+            ],
+          )
+        : SizedBox(
+            height: 220,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(child: immerseCard),
+                const SizedBox(width: AndilloSpacing.md),
+                Expanded(child: studyCard),
+              ],
+            ),
+          );
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        _HomeHeader(
+          l10n: l10n,
+          locale: locale,
+          onLocaleChanged: onLocaleChanged,
+          compact: compact,
+        ),
+        const SizedBox(height: AndilloSpacing.lg),
+        if (compact) ...[
+          cards,
+          const SizedBox(height: AndilloSpacing.md),
+          Text(
+            l10n.homeFooter,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.bodySmall?.copyWith(color: colors.textFaint),
+          ),
+        ] else
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    cards,
+                    const SizedBox(height: AndilloSpacing.md),
+                    Text(
+                      l10n.homeFooter,
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: colors.textFaint,
+                      ),
+                    ),
+                  ],
                 ),
+              ),
+              const SizedBox(width: AndilloSpacing.lg),
+              SizedBox(
+                width: 200,
+                child: _MascotCompanion(message: l10n.homeMascotLine),
               ),
             ],
           ),
+      ],
+    );
+  }
+}
+
+class _HomeHeader extends StatelessWidget {
+  const _HomeHeader({
+    required this.l10n,
+    required this.locale,
+    required this.onLocaleChanged,
+    required this.compact,
+  });
+
+  final AppLocalizations l10n;
+  final Locale locale;
+  final ValueChanged<Locale> onLocaleChanged;
+  final bool compact;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.andillo;
+    final theme = Theme.of(context);
+    final titleStyle = compact
+        ? theme.textTheme.headlineLarge
+        : theme.textTheme.displaySmall;
+
+    return Row(
+      children: [
+        _StickerAvatar(asset: HomeScreen.stickerAsset),
+        const SizedBox(width: AndilloSpacing.md),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Flexible(
+                    child: Text(
+                      l10n.appTitle,
+                      style: titleStyle?.copyWith(color: colors.primary),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  const SizedBox(width: AndilloSpacing.sm),
+                  _JapaneseBadge(),
+                ],
+              ),
+              const SizedBox(height: 2),
+              Text(
+                l10n.appTagline,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: colors.textMuted,
+                ),
+                overflow: TextOverflow.ellipsis,
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(width: AndilloSpacing.sm),
+        _LanguageToggle(selected: locale, onChanged: onLocaleChanged),
+      ],
+    );
+  }
+}
+
+class _StickerAvatar extends StatelessWidget {
+  const _StickerAvatar({required this.asset});
+
+  final String asset;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.andillo;
+
+    return Container(
+      width: 48,
+      height: 48,
+      decoration: BoxDecoration(
+        color: colors.surfaceHi,
+        shape: BoxShape.circle,
+        border: Border.all(
+          color: colors.primary.withValues(alpha: 0.5),
+          width: 1.5,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: colors.primary.withValues(alpha: 0.2),
+            blurRadius: 18,
+          ),
+        ],
+      ),
+      child: ClipOval(child: Image.asset(asset, fit: BoxFit.cover)),
+    );
+  }
+}
+
+class _JapaneseBadge extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.andillo;
+    final theme = Theme.of(context);
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(
+        color: colors.primary.withValues(alpha: 0.1),
+        borderRadius: BorderRadius.circular(AndilloRadii.pill),
+        border: Border.all(color: colors.primary.withValues(alpha: 0.25)),
+      ),
+      child: Text(
+        '日本語',
+        style: theme.textTheme.labelSmall?.copyWith(
+          fontFamily: 'NotoSansJP',
+          color: colors.primarySoft,
+          letterSpacing: 0.5,
+        ),
+      ),
+    );
+  }
+}
+
+class _MascotCompanion extends StatelessWidget {
+  const _MascotCompanion({required this.message});
+
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.andillo;
+    final theme = Theme.of(context);
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        SizedBox(
+          height: 250,
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              Container(
+                width: 210,
+                height: 210,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: RadialGradient(
+                    colors: [
+                      colors.primary.withValues(alpha: 0.22),
+                      colors.primary.withValues(alpha: 0),
+                    ],
+                  ),
+                ),
+              ),
+              Image.asset(HomeScreen.mascotAsset, fit: BoxFit.contain),
+            ],
+          ),
+        ),
+        const SizedBox(height: AndilloSpacing.sm),
+        Container(
+          padding: const EdgeInsets.symmetric(
+            horizontal: AndilloSpacing.md,
+            vertical: AndilloSpacing.sm,
+          ),
+          decoration: BoxDecoration(
+            color: colors.surfaceHi,
+            borderRadius: BorderRadius.circular(AndilloRadii.lg),
+            border: Border.all(color: colors.primary.withValues(alpha: 0.35)),
+          ),
+          child: Text(
+            message,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: colors.primarySoft,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _CrocPanel extends StatelessWidget {
+  const _CrocPanel({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.andillo;
+    final radius = BorderRadius.circular(32);
+
+    return Container(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            colors.surfaceAlt.withValues(alpha: 0.96),
+            colors.surface.withValues(alpha: 0.96),
+          ],
+        ),
+        borderRadius: radius,
+        border: Border.all(color: colors.primary.withValues(alpha: 0.28)),
+        boxShadow: [
+          BoxShadow(
+            color: colors.primary.withValues(alpha: 0.12),
+            blurRadius: 40,
+            spreadRadius: 2,
+            offset: const Offset(0, 18),
+          ),
+        ],
+      ),
+      child: ClipRRect(
+        borderRadius: radius,
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(AndilloSpacing.lg),
+          child: child,
         ),
       ),
     );
@@ -191,14 +451,14 @@ class _ActionCardState extends State<_ActionCard> {
           borderRadius: radius,
           border: Border.all(
             color: _hovered
-                ? widget.accent.withValues(alpha: 0.75)
+                ? widget.accent.withValues(alpha: 0.8)
                 : colors.border,
             width: _hovered ? 1.5 : 1,
           ),
           boxShadow: [
             BoxShadow(
-              color: widget.accent.withValues(alpha: _hovered ? 0.18 : 0.05),
-              blurRadius: _hovered ? 28 : 16,
+              color: widget.accent.withValues(alpha: _hovered ? 0.2 : 0.06),
+              blurRadius: _hovered ? 30 : 16,
               offset: const Offset(0, 10),
             ),
           ],
@@ -210,7 +470,7 @@ class _ActionCardState extends State<_ActionCard> {
             borderRadius: radius,
             onTap: widget.onTap,
             child: Padding(
-              padding: const EdgeInsets.all(AndilloSpacing.lg),
+              padding: const EdgeInsets.all(20),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -318,7 +578,7 @@ class _LanguageButton extends StatelessWidget {
 
     return Material(
       color: selected
-          ? colors.sakura.withValues(alpha: 0.16)
+          ? colors.primary.withValues(alpha: 0.16)
           : Colors.transparent,
       borderRadius: radius,
       child: InkWell(
@@ -332,7 +592,7 @@ class _LanguageButton extends StatelessWidget {
           child: Text(
             label,
             style: theme.textTheme.labelMedium?.copyWith(
-              color: selected ? colors.sakura : colors.textMuted,
+              color: selected ? colors.primary : colors.textMuted,
               fontWeight: FontWeight.w600,
             ),
           ),

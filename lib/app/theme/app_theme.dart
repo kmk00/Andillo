@@ -1,4 +1,4 @@
-import 'package:andillo/app/theme/sakura_palette.dart';
+import 'package:andillo/app/theme/crocodile_palette.dart';
 import 'package:andillo/app/theme/theme_extensions.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -6,41 +6,41 @@ abstract final class AndilloTheme {
   static ThemeData dark() {
     final colorScheme =
         ColorScheme.fromSeed(
-          seedColor: SakuraPalette.sakura,
+          seedColor: CrocodilePalette.primary,
           brightness: Brightness.dark,
         ).copyWith(
-          primary: SakuraPalette.sakura,
-          onPrimary: SakuraPalette.bg,
-          secondary: SakuraPalette.lavender,
-          onSecondary: SakuraPalette.bg,
-          surface: SakuraPalette.surface,
-          onSurface: SakuraPalette.text,
-          outline: SakuraPalette.border,
-          error: SakuraPalette.coral,
+          primary: CrocodilePalette.primary,
+          onPrimary: CrocodilePalette.bgDeep,
+          secondary: CrocodilePalette.secondary,
+          onSecondary: CrocodilePalette.bgDeep,
+          surface: CrocodilePalette.surface,
+          onSurface: CrocodilePalette.text,
+          outline: CrocodilePalette.border,
+          error: CrocodilePalette.coral,
         );
 
     final base = ThemeData(
       brightness: Brightness.dark,
       colorScheme: colorScheme,
-      scaffoldBackgroundColor: SakuraPalette.bg,
+      scaffoldBackgroundColor: CrocodilePalette.bg,
       fontFamily: 'TikTokSans',
       fontFamilyFallback: const ['NotoSansJP'],
       extensions: const [AndilloColors.dark],
       appBarTheme: const AppBarTheme(
-        backgroundColor: SakuraPalette.bg,
-        foregroundColor: SakuraPalette.text,
+        backgroundColor: CrocodilePalette.bg,
+        foregroundColor: CrocodilePalette.text,
         elevation: 0,
         centerTitle: false,
       ),
-      dividerColor: SakuraPalette.border,
+      dividerColor: CrocodilePalette.border,
     );
 
     final textTheme = base.textTheme
         .apply(
           fontFamily: 'TikTokSans',
           fontFamilyFallback: const ['NotoSansJP'],
-          bodyColor: SakuraPalette.text,
-          displayColor: SakuraPalette.text,
+          bodyColor: CrocodilePalette.text,
+          displayColor: CrocodilePalette.text,
         )
         .copyWith(
           displayLarge: _display(base.textTheme.displayLarge, 56),
@@ -53,24 +53,24 @@ abstract final class AndilloTheme {
             fontFamily: 'TikTokSans',
             fontFamilyFallback: const ['NotoSansJP'],
             fontWeight: FontWeight.w600,
-            color: SakuraPalette.text,
+            color: CrocodilePalette.text,
           ),
           bodyLarge: base.textTheme.bodyLarge?.copyWith(
             fontFamily: 'TikTokSans',
             fontFamilyFallback: const ['NotoSansJP'],
             height: 1.4,
-            color: SakuraPalette.text,
+            color: CrocodilePalette.text,
           ),
           bodyMedium: base.textTheme.bodyMedium?.copyWith(
             fontFamily: 'TikTokSans',
             fontFamilyFallback: const ['NotoSansJP'],
             height: 1.4,
-            color: SakuraPalette.text,
+            color: CrocodilePalette.text,
           ),
           bodySmall: base.textTheme.bodySmall?.copyWith(
             fontFamily: 'TikTokSans',
             fontFamilyFallback: const ['NotoSansJP'],
-            color: SakuraPalette.textMuted,
+            color: CrocodilePalette.textMuted,
           ),
           labelLarge: base.textTheme.labelLarge?.copyWith(
             fontFamily: 'TikTokSans',
@@ -79,7 +79,14 @@ abstract final class AndilloTheme {
           ),
         );
 
-    return base.copyWith(textTheme: textTheme);
+    return base.copyWith(
+      textTheme: textTheme,
+      dividerTheme: const DividerThemeData(
+        color: CrocodilePalette.border,
+        thickness: 1,
+        space: 1,
+      ),
+    );
   }
 
   static TextStyle? _display(TextStyle? style, double size) {
@@ -88,7 +95,7 @@ abstract final class AndilloTheme {
       fontWeight: FontWeight.w700,
       fontSize: size,
       letterSpacing: 0.6,
-      color: SakuraPalette.text,
+      color: CrocodilePalette.text,
     );
   }
 }
