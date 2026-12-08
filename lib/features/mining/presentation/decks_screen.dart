@@ -644,10 +644,13 @@ class _DeckList extends StatelessWidget {
                             trailing: PopupMenuButton<String>(
                               tooltip: l10n.commonRename,
                               onSelected: (value) {
-                                if (value == 'rename') {
-                                  onRename(deck);
-                                } else {
-                                  onDelete(deck);
+                                switch (value) {
+                                  case 'rename':
+                                    onRename(deck);
+                                  case 'options':
+                                    onOptions(deck);
+                                  case 'delete':
+                                    onDelete(deck);
                                 }
                               },
                               itemBuilder: (context) => [
