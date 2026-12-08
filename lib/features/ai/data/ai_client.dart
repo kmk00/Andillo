@@ -103,7 +103,9 @@ class OpenAiCompatibleClient {
           ..headers.addAll({
             ..._headers(
               key,
-              openCodeSession: profile.provider == AiProvider.opencodeGo
+              openCodeSession:
+                  profile.provider == AiProvider.opencodeGo ||
+                      profile.baseUrl.contains('opencode.ai')
                   ? (sessionId ?? profile.id)
                   : null,
             ),
