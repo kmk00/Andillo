@@ -1,0 +1,66 @@
+# ---------------------------------------------------------------------------
+# Andillo — lokalne plany i notatki (celowo poza GitHubem)
+# ---------------------------------------------------------------------------
+.docs/
+
+# ---------------------------------------------------------------------------
+# Flutter / Dart
+# ---------------------------------------------------------------------------
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.buildlog/
+.history
+.svn/
+migrate_working_dir/
+
+# IntelliJ / Android Studio
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# VS Code — zostawiamy możliwość commitowania .vscode, jeśli kiedyś będzie trzeba
+#.vscode/
+
+# Flutter/Dart/Pub
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+
+# Symbolication / obfuscation
+app.*.symbols
+app.*.map.json
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# ---------------------------------------------------------------------------
+# Andillo — lokalne dane, duże fixture'y i artefakty
+# ---------------------------------------------------------------------------
+# Duże pliki testowe generujemy lokalnie (tool/make_fixtures.sh), nie commitujemy ich.
+/test/fixtures/generated/
+/test/fixtures/media/*.mkv
+/test/fixtures/media/*.mp4
+/test/fixtures/media/*.webm
+/test/fixtures/media/*.m4a
+/test/fixtures/screenshots/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db
+*.db-wal
+*.db-shm
+
+# Lokalne buildy paczek
+/dist/
+/release/
