@@ -1091,6 +1091,42 @@ abstract class AppLocalizations {
   /// **'No decks yet'**
   String get decksNoDecks;
 
+  /// Preview cards button
+  ///
+  /// In en, this message translates to:
+  /// **'Preview cards'**
+  String get decksPreview;
+
+  /// Card preview screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Card preview'**
+  String get decksPreviewTitle;
+
+  /// Empty card preview
+  ///
+  /// In en, this message translates to:
+  /// **'No cards to preview in this deck.'**
+  String get decksPreviewEmpty;
+
+  /// Card preview navigation hint
+  ///
+  /// In en, this message translates to:
+  /// **'Use ← / → to switch cards.'**
+  String get decksPreviewHint;
+
+  /// Preview previous card tooltip
+  ///
+  /// In en, this message translates to:
+  /// **'Previous card'**
+  String get decksPreviewPrevious;
+
+  /// Preview next card tooltip
+  ///
+  /// In en, this message translates to:
+  /// **'Next card'**
+  String get decksPreviewNext;
+
   /// Common cancel
   ///
   /// In en, this message translates to:

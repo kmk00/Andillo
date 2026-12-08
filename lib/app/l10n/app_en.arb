@@ -734,6 +734,30 @@
   "@decksNoDecks": {
     "description": "Empty decks"
   },
+  "decksPreview": "Preview cards",
+  "@decksPreview": {
+    "description": "Preview cards button"
+  },
+  "decksPreviewTitle": "Card preview",
+  "@decksPreviewTitle": {
+    "description": "Card preview screen title"
+  },
+  "decksPreviewEmpty": "No cards to preview in this deck.",
+  "@decksPreviewEmpty": {
+    "description": "Empty card preview"
+  },
+  "decksPreviewHint": "Use ← / → to switch cards.",
+  "@decksPreviewHint": {
+    "description": "Card preview navigation hint"
+  },
+  "decksPreviewPrevious": "Previous card",
+  "@decksPreviewPrevious": {
+    "description": "Preview previous card tooltip"
+  },
+  "decksPreviewNext": "Next card",
+  "@decksPreviewNext": {
+    "description": "Preview next card tooltip"
+  },
   "commonCancel": "Cancel",
   "@commonCancel": {
     "description": "Common cancel"

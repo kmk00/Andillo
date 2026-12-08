@@ -360,6 +360,14 @@ class _DecksScreenState extends ConsumerState<DecksScreen> {
     _searchDebounce = Timer(const Duration(milliseconds: 250), _loadNotes);
   }
 
+  Future<void> _openPreview() async {
+    final deckId = _selectedDeckId;
+    final path = deckId == null
+        ? '/decks/preview'
+        : '/decks/preview?deckId=${Uri.encodeQueryComponent(deckId)}';
+    await context.push(path);
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -495,9 +503,13 @@ class _DecksScreenState extends ConsumerState<DecksScreen> {
         const SizedBox(height: 10),
         Row(
           children: [
-            Text(
-              selected?.displayPath ?? l10n.decksAllNotes,
-              style: theme.textTheme.titleMedium,
+            Expanded(
+              child: Text(
+                selected?.displayPath ?? l10n.decksAllNotes,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.titleMedium,
+              ),
             ),
             const SizedBox(width: 8),
             Text(
@@ -505,6 +517,12 @@ class _DecksScreenState extends ConsumerState<DecksScreen> {
               style: theme.textTheme.labelMedium?.copyWith(
                 color: colors.textFaint,
               ),
+            ),
+            const SizedBox(width: 12),
+            OutlinedButton.icon(
+              onPressed: _openPreview,
+              icon: const Icon(Icons.view_carousel_outlined, size: 16),
+              label: Text(l10n.decksPreview),
             ),
           ],
         ),

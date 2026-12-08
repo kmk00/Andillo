@@ -200,6 +200,28 @@ AND (c.buried_until IS NULL OR c.buried_until <= ?)
     );
   }
 
+  Future<List<ReviewItem>> browseCards({
+    String? deckId,
+    int limit = 500,
+  }) async {
+    final ids = await _cardIds(
+      deckId: deckId,
+      sql: '1 = 1',
+      variables: <Variable<Object>>[],
+      orderBy:
+          'COALESCE(n.source_timestamp_ms, n.created_at) ASC, c.created_at ASC',
+      limit: limit,
+    );
+    final items = <ReviewItem>[];
+    for (final id in ids) {
+      final item = await getItem(id);
+      if (item != null) {
+        items.add(item);
+      }
+    }
+    return items;
+  }
+
   Future<List<String>> _cardIds({
     required String? deckId,
     required String sql,

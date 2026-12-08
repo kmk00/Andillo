@@ -57,6 +57,22 @@ void main() {
     expect(preview[SrsRating.good], const Duration(minutes: 10));
   });
 
+  test('browseCards returns all cards regardless of schedule', () async {
+    final deckId = await createDeckWithNote();
+    final queue = await reviews.buildQueue(deckId: deckId, now: now);
+    expect(queue.items, hasLength(2));
+
+    await reviews.answer(queue.items.first, SrsRating.good, now: now);
+    await reviews.suspend(queue.items.last.card.id, suspended: true);
+
+    final items = await reviews.browseCards(deckId: deckId);
+    expect(items, hasLength(2));
+    expect(
+      items.map((item) => item.card.id),
+      containsAll(queue.items.map((item) => item.card.id)),
+    );
+  });
+
   test('session reveals, answers, undoes and updates stats', () async {
     final deckId = await createDeckWithNote();
     final queue = await reviews.buildQueue(deckId: deckId, now: now);

@@ -560,6 +560,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get decksNoDecks => 'No decks yet';
 
   @override
+  String get decksPreview => 'Preview cards';
+
+  @override
+  String get decksPreviewTitle => 'Card preview';
+
+  @override
+  String get decksPreviewEmpty => 'No cards to preview in this deck.';
+
+  @override
+  String get decksPreviewHint => 'Use ← / → to switch cards.';
+
+  @override
+  String get decksPreviewPrevious => 'Previous card';
+
+  @override
+  String get decksPreviewNext => 'Next card';
+
+  @override
   String get commonCancel => 'Cancel';
 
   @override

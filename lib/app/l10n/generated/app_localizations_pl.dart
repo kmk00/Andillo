@@ -566,6 +566,24 @@ class AppLocalizationsPl extends AppLocalizations {
   String get decksNoDecks => 'Brak talii';
 
   @override
+  String get decksPreview => 'Podgląd kart';
+
+  @override
+  String get decksPreviewTitle => 'Podgląd kart';
+
+  @override
+  String get decksPreviewEmpty => 'Brak kart do podglądu w tej talii.';
+
+  @override
+  String get decksPreviewHint => 'Używaj ← / →, aby przełączać karty.';
+
+  @override
+  String get decksPreviewPrevious => 'Poprzednia karta';
+
+  @override
+  String get decksPreviewNext => 'Następna karta';
+
+  @override
   String get commonCancel => 'Anuluj';
 
   @override

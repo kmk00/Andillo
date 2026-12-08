@@ -12,6 +12,7 @@ import 'package:andillo/features/mining/domain/mining_models.dart';
 import 'package:andillo/features/mining/presentation/composer_screen.dart';
 import 'package:andillo/features/mining/presentation/decks_screen.dart';
 import 'package:andillo/features/player/presentation/player_spike_screen.dart';
+import 'package:andillo/features/review/presentation/card_preview_screen.dart';
 import 'package:andillo/features/review/presentation/review_screen.dart';
 import 'package:andillo/features/review/presentation/stats_screen.dart';
 import 'package:andillo/features/settings/presentation/settings_screen.dart';
@@ -39,6 +40,11 @@ GoRouter createAppRouter() {
             ShowDetailScreen(showId: state.pathParameters['showId'] ?? ''),
       ),
       GoRoute(path: '/decks', builder: (context, state) => const DecksScreen()),
+      GoRoute(
+        path: '/decks/preview',
+        builder: (context, state) =>
+            CardPreviewScreen(deckId: state.uri.queryParameters['deckId']),
+      ),
       GoRoute(
         path: '/mining/compose',
         builder: (context, state) {

@@ -12,7 +12,10 @@ import 'package:andillo/core/media/media_store.dart';
 import 'package:andillo/core/settings/settings_repository.dart';
 import 'package:andillo/features/mining/data/mining_repository.dart';
 import 'package:andillo/features/mining/domain/mining_models.dart';
+import 'package:andillo/features/review/presentation/card_preview_screen.dart';
+import 'package:andillo/features/review/presentation/review_card_view.dart';
 import 'package:andillo/features/review/presentation/review_screen.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -59,6 +62,52 @@ void main() {
       ),
     );
   }
+
+  testWidgets('previews cards and navigates with arrow keys', (tester) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final deckId = (await tester.runAsync(mining.ensureDefaultDeck))!;
+    for (final expression in const ['映画', '本']) {
+      await tester.runAsync(
+        () => mining.createNote(
+          NoteInput(
+            deckId: deckId,
+            draft: MiningDraft(
+              expression: expression,
+              sentence: '$expression を見た。',
+            ),
+          ),
+        ),
+      );
+    }
+
+    await tester.pumpWidget(wrap(CardPreviewScreen(deckId: deckId)));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('Card preview'), findsOneWidget);
+    expect(find.text('1 / 2'), findsWidgets);
+    expect(find.byIcon(Icons.image_outlined), findsNWidgets(2));
+
+    final first = tester
+        .widget<ReviewCardView>(find.byType(ReviewCardView))
+        .item
+        .card
+        .id;
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+    await tester.pumpAndSettle();
+
+    final second = tester
+        .widget<ReviewCardView>(find.byType(ReviewCardView))
+        .item
+        .card
+        .id;
+    expect(second, isNot(first));
+    expect(find.text('2 / 2'), findsWidgets);
+  });
 
   testWidgets('runs a one-card review session reveal, rate and summary', (
     tester,
