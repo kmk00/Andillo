@@ -371,6 +371,12 @@ abstract class AppLocalizations {
   /// **'Playback error'**
   String get playerError;
 
+  /// Shown in the player while a new card's media is generated
+  ///
+  /// In en, this message translates to:
+  /// **'Generating card…'**
+  String get playerGeneratingCard;
+
   /// Enter fullscreen button tooltip
   ///
   /// In en, this message translates to:

@@ -163,6 +163,18 @@ class MediaJobService {
     return rows.map(_fromRow).toList(growable: false);
   }
 
+  Stream<List<MediaJob>> watchJobs({String? noteId, int limit = 100}) {
+    final query = _db.select(_db.mediaJobs)
+      ..orderBy([(table) => OrderingTerm.desc(table.createdAt)])
+      ..limit(limit);
+    if (noteId != null) {
+      query.where((table) => table.noteId.equals(noteId));
+    }
+    return query.watch().map(
+      (rows) => rows.map(_fromRow).toList(growable: false),
+    );
+  }
+
   Future<void> cancel(String id) async {
     _cancelRequests.add(id);
     await (_db.update(

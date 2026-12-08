@@ -174,6 +174,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get playerError => 'Błąd odtwarzania';
 
   @override
+  String get playerGeneratingCard => 'Generowanie karty…';
+
+  @override
   String get playerFullscreen => 'Pełny ekran';
 
   @override

@@ -6,6 +6,8 @@ import 'package:andillo/app/theme/theme_extensions.dart';
 import 'package:andillo/core/dictionary/models.dart';
 import 'package:andillo/core/media/embedded_subtitle_extractor.dart';
 import 'package:andillo/core/media/ffmpeg_locator.dart';
+import 'package:andillo/core/media/media_job_service.dart';
+import 'package:andillo/core/media/media_models.dart';
 import 'package:andillo/core/media/media_probe.dart';
 import 'package:andillo/core/playback/playback_clock.dart';
 import 'package:andillo/core/subtitles/models.dart';
@@ -86,10 +88,31 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
   final _playerFocusNode = FocusNode(debugLabel: 'player');
   bool _isFullscreen = false;
   double _lastVolume = 100;
+  late final Stream<List<MediaJob>> _cardGenerationJobs;
 
   List<AudioTrack> get _audioTracks => _tracks.audio
       .where((track) => track.id != 'auto' && track.id != 'no')
       .toList(growable: false);
+
+  Stream<List<MediaJob>> _activeCardJobs() {
+    try {
+      return ref
+          .read(mediaJobServiceProvider)
+          .watchJobs(limit: 30)
+          .map(
+            (jobs) => jobs
+                .where(
+                  (job) =>
+                      job.status == MediaJobStatus.pending ||
+                      job.status == MediaJobStatus.running,
+                )
+                .toList(growable: false),
+          );
+    } on Object {
+      // The player can run with an in-memory database in tests.
+      return const Stream<List<MediaJob>>.empty();
+    }
+  }
 
   @override
   void initState() {
@@ -97,6 +120,7 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
     WidgetsBinding.instance.addObserver(this);
     MediaKit.ensureInitialized();
     _library = ref.read(libraryRepositoryProvider);
+    _cardGenerationJobs = _activeCardJobs();
     _player = Player();
     _videoController = VideoController(_player);
     _clock = PlaybackClock();
@@ -1008,6 +1032,7 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
                 onPressed: _showPlayerSettings,
                 icon: const Icon(Icons.settings_outlined),
               ),
+              _CardGenerationIndicator(jobs: _cardGenerationJobs),
             ],
           ),
           body: Column(
@@ -1397,6 +1422,60 @@ class _ErrorBanner extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+class _CardGenerationIndicator extends StatelessWidget {
+  const _CardGenerationIndicator({required this.jobs});
+
+  final Stream<List<MediaJob>> jobs;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final colors = context.andillo;
+    final theme = Theme.of(context);
+    return StreamBuilder<List<MediaJob>>(
+      stream: jobs,
+      builder: (context, snapshot) {
+        final active = snapshot.data;
+        if (active == null || active.isEmpty) {
+          return const SizedBox.shrink();
+        }
+        return Tooltip(
+          message: l10n.playerGeneratingCard,
+          child: Container(
+            margin: const EdgeInsets.only(left: 2, right: 10),
+            padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+            decoration: BoxDecoration(
+              color: colors.primary.withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(AndilloRadii.pill),
+              border: Border.all(color: colors.primary.withValues(alpha: 0.3)),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                SizedBox(
+                  width: 14,
+                  height: 14,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                    color: colors.primary,
+                  ),
+                ),
+                const SizedBox(width: 7),
+                Text(
+                  l10n.playerGeneratingCard,
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: colors.primarySoft,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 }

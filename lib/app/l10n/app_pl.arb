@@ -67,6 +67,7 @@
   "playerDiagnostics": "Diagnostyka",
   "playerNoAudioTracks": "Brak ścieżek audio",
   "playerError": "Błąd odtwarzania",
+  "playerGeneratingCard": "Generowanie karty…",
   "playerFullscreen": "Pełny ekran",
   "playerExitFullscreen": "Wyjdź z pełnego ekranu",
   "playerShortcuts": "Skróty odtwarzacza",

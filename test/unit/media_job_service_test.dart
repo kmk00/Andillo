@@ -120,6 +120,10 @@ void main() {
         role: 'sentence_audio',
       ),
     );
+    final watched = await service.watchJobs().first.timeout(
+      const Duration(seconds: 2),
+    );
+    expect(watched.single.id, id);
     await service.cancel(id);
     var job = (await service.getJobs()).single;
     expect(job.status, MediaJobStatus.cancelled);

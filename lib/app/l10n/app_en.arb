@@ -199,6 +199,10 @@
   "@playerError": {
     "description": "Playback error title"
   },
+  "playerGeneratingCard": "Generating card…",
+  "@playerGeneratingCard": {
+    "description": "Shown in the player while a new card's media is generated"
+  },
   "playerFullscreen": "Fullscreen",
   "@playerFullscreen": {
     "description": "Enter fullscreen button tooltip"

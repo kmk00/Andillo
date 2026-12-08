@@ -170,6 +170,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get playerError => 'Playback error';
 
   @override
+  String get playerGeneratingCard => 'Generating card…';
+
+  @override
   String get playerFullscreen => 'Fullscreen';
 
   @override
