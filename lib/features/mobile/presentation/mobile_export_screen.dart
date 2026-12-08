@@ -11,6 +11,7 @@ import 'package:andillo/shared/widgets/glass_surface.dart';
 import 'package:andillo/shared/widgets/home_button.dart';
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 class MobileExportScreen extends ConsumerStatefulWidget {
@@ -169,6 +170,14 @@ class _MobileExportScreenState extends ConsumerState<MobileExportScreen> {
                           onPressed: _busy ? null : _export,
                           icon: const Icon(Icons.phone_android_outlined),
                           label: Text(l10n.mobileExportButton),
+                        ),
+                        const SizedBox(height: 8),
+                        OutlinedButton.icon(
+                          onPressed: _busy
+                              ? null
+                              : () => context.push('/settings/phone'),
+                          icon: const Icon(Icons.wifi_outlined),
+                          label: Text(l10n.mobileBrowseOnPhone),
                         ),
                       ],
                     ),

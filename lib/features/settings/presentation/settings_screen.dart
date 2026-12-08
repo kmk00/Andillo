@@ -35,6 +35,7 @@ enum SettingsSection {
   dictionary,
   ai,
   library,
+  phone,
   data,
   shortcuts,
   about,
@@ -460,6 +461,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           onTap: () => context.push('/library'),
         ),
       ]),
+      SettingsSection.phone => _phone(l10n),
       SettingsSection.data => _data(l10n),
       SettingsSection.shortcuts => _shortcuts(l10n),
       SettingsSection.about => _about(l10n),
@@ -862,6 +864,30 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     return _Panel(title: title, children: children);
   }
 
+  Widget _phone(AppLocalizations l10n) {
+    return _Panel(
+      title: l10n.settingsPhone,
+      children: [
+        Text(
+          l10n.mobileServerDescription,
+          style: Theme.of(context).textTheme.bodySmall
+              ?.copyWith(color: context.andillo.textMuted),
+        ),
+        const SizedBox(height: 8),
+        _LinkTile(
+          title: l10n.mobileServerTitle,
+          icon: Icons.phone_iphone_outlined,
+          onTap: () => context.push('/settings/phone'),
+        ),
+        _LinkTile(
+          title: l10n.mobileExportTitle,
+          icon: Icons.download_outlined,
+          onTap: () => context.push('/decks/export'),
+        ),
+      ],
+    );
+  }
+
   Widget _data(AppLocalizations l10n) {
     final usage = _usage;
     return _Panel(
@@ -1237,6 +1263,7 @@ class _SectionTile extends StatelessWidget {
       SettingsSection.dictionary => Icons.translate_outlined,
       SettingsSection.ai => Icons.auto_awesome,
       SettingsSection.library => Icons.video_library_outlined,
+      SettingsSection.phone => Icons.phone_iphone_outlined,
       SettingsSection.data => Icons.storage_outlined,
       SettingsSection.shortcuts => Icons.keyboard_outlined,
       SettingsSection.about => Icons.info_outline,
@@ -1253,6 +1280,7 @@ class _SectionTile extends StatelessWidget {
       SettingsSection.dictionary => l10n.settingsDictionary,
       SettingsSection.ai => l10n.settingsAi,
       SettingsSection.library => l10n.settingsLibrary,
+      SettingsSection.phone => l10n.settingsPhone,
       SettingsSection.data => l10n.settingsData,
       SettingsSection.shortcuts => l10n.settingsShortcuts,
       SettingsSection.about => l10n.settingsAbout,

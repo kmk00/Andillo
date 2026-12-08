@@ -23,6 +23,11 @@
   status and stage a restore for the next start.
 - Read-only mobile card export as a self-contained HTML file with search, card
   detail, definitions, tags, source and embedded images.
+- Phone access: start a token-gated HTTP card browser on the LAN from Settings,
+  copy the phone link, and add it to the home screen with the included manifest
+  and mobile meta tags. The server is read-only, stops from the UI or on app
+  exit, and is documented as a browser companion rather than a native app in
+  `docs/MOBILE.md`.
 
 ### Anki interoperability
 - Import `.apkg` packages with decks, notes, cards, tags, media and best-effort

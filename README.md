@@ -148,6 +148,9 @@ text context.
   folder, check status and stage a restore on the next start.
 - Read-only mobile card export: one self-contained HTML file with search, card
   detail, definitions, tags and embedded images.
+- Phone access: a token-gated LAN card server with a PWA manifest, mobile meta
+  tags and home-screen shortcut support. It is a browser companion, not a
+  native mobile app; see `docs/MOBILE.md`.
 - Subtitle size/font, custom font import, furigana and playback preferences.
 - SRS, dictionary, AI and library settings in one place.
 - Review shortcut editor with conflict detection.
@@ -221,6 +224,7 @@ ANDILLO_START_ROUTE=/decks flutter run -d linux
 ANDILLO_START_ROUTE=/review/all flutter run -d linux
 ANDILLO_START_ROUTE=/stats flutter run -d linux
 ANDILLO_START_ROUTE=/settings flutter run -d linux
+ANDILLO_START_ROUTE=/settings/phone flutter run -d linux
 ANDILLO_START_ROUTE=/settings/ai flutter run -d linux
 ```
 
@@ -305,6 +309,8 @@ docs/             # public architecture, testing and screenshots
 - Linux desktop is the primary target. The Windows packaging script is prepared
   but has not been verified on a Windows VM.
 - Mobile review and multi-device sync are out of scope for the current release.
+  The read-only LAN/PWA browser is a companion to the desktop app, not the
+  native mobile app or live sync protocol.
 - Anki import/export has documented mapping limits: modern zstd
   `collection.anki21b` needs `zstd`, rich templates/deck options are not
   imported, and exporting one Andillo note with multiple card types produces

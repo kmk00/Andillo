@@ -19,6 +19,7 @@ class AppPreferences {
     this.userFontFamily,
     this.asrWhisperExecutable,
     this.asrWhisperModelPath,
+    this.mobileServerPort = 8642,
   });
 
   final double subtitleFontSize;
@@ -40,4 +41,5 @@ class AppPreferences {
   final String? userFontFamily;
   final String? asrWhisperExecutable;
   final String? asrWhisperModelPath;
+  final int mobileServerPort;
 }

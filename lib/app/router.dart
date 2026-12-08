@@ -13,6 +13,7 @@ import 'package:andillo/features/mining/domain/mining_models.dart';
 import 'package:andillo/features/mining/presentation/composer_screen.dart';
 import 'package:andillo/features/mining/presentation/decks_screen.dart';
 import 'package:andillo/features/mobile/presentation/mobile_export_screen.dart';
+import 'package:andillo/features/mobile/presentation/mobile_server_screen.dart';
 import 'package:andillo/features/onboarding/data/onboarding_repository.dart';
 import 'package:andillo/features/onboarding/presentation/onboarding_screen.dart';
 import 'package:andillo/features/player/presentation/player_spike_screen.dart';
@@ -66,6 +67,10 @@ GoRouter createAppRouter({Future<bool> Function()? shouldShowOnboarding}) {
       GoRoute(
         path: '/decks/export',
         builder: (context, state) => const MobileExportScreen(),
+      ),
+      GoRoute(
+        path: '/settings/phone',
+        builder: (context, state) => const MobileServerScreen(),
       ),
       GoRoute(
         path: '/mining/compose',

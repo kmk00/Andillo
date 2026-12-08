@@ -45,6 +45,7 @@ class PreferencesRepository {
   static const _shortcutsKey = 'shortcuts.review';
   static const _asrExecutableKey = 'asr.whisperExecutable';
   static const _asrModelKey = 'asr.whisperModelPath';
+  static const _mobileServerPortKey = 'mobile.serverPort';
 
   Future<AppPreferences> load() async {
     return AppPreferences(
@@ -77,6 +78,7 @@ class PreferencesRepository {
       userFontFamily: await _settings.getString(_userFontFamilyKey),
       asrWhisperExecutable: await _settings.getString(_asrExecutableKey),
       asrWhisperModelPath: await _settings.getString(_asrModelKey),
+      mobileServerPort: await _settings.getInt(_mobileServerPortKey) ?? 8642,
     );
   }
 
@@ -136,6 +138,9 @@ class PreferencesRepository {
         ? _settings.remove(_asrModelKey)
         : _settings.setString(_asrModelKey, path);
   }
+
+  Future<void> setMobileServerPort(int port) =>
+      _settings.setInt(_mobileServerPortKey, value: port);
 
   Future<void> setUserFont(String path, String family) async {
     await _settings.setString(_userFontPathKey, path);

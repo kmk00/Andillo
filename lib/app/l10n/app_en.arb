@@ -2195,6 +2195,108 @@
   "@mobileExportWarning": {
     "description": "Mobile export limitation note"
   },
+  "mobileBrowseOnPhone": "Browse on phone",
+  "@mobileBrowseOnPhone": {
+    "description": "Open the phone access screen from the mobile export screen"
+  },
+  "settingsPhone": "Phone access",
+  "@settingsPhone": {
+    "description": "Settings section for the LAN phone card browser"
+  },
+  "mobileServerTitle": "Phone access",
+  "@mobileServerTitle": {
+    "description": "Phone access screen title"
+  },
+  "mobileServerDescription": "Browse this deck from your phone's browser over the local network. The phone can only read cards.",
+  "@mobileServerDescription": {
+    "description": "Phone access screen explanation"
+  },
+  "mobileServerChooseDeck": "Deck",
+  "@mobileServerChooseDeck": {
+    "description": "Deck selection label for phone access"
+  },
+  "mobileServerPort": "Port",
+  "@mobileServerPort": {
+    "description": "HTTP port field label"
+  },
+  "mobileServerInvalidPort": "Enter a port between 1 and 65535.",
+  "@mobileServerInvalidPort": {
+    "description": "Invalid phone server port warning"
+  },
+  "mobileServerStart": "Start phone server",
+  "@mobileServerStart": {
+    "description": "Start the LAN card server"
+  },
+  "mobileServerStop": "Stop server",
+  "@mobileServerStop": {
+    "description": "Stop the LAN card server"
+  },
+  "mobileServerStarting": "Starting server…",
+  "@mobileServerStarting": {
+    "description": "Server startup progress label"
+  },
+  "mobileServerRunning": "Server running on port {port}",
+  "@mobileServerRunning": {
+    "description": "Server running status with the actual port",
+    "placeholders": {
+      "port": {
+        "type": "int"
+      }
+    }
+  },
+  "mobileServerStopped": "Server stopped",
+  "@mobileServerStopped": {
+    "description": "Server stopped status"
+  },
+  "mobileServerLanUrl": "LAN address",
+  "@mobileServerLanUrl": {
+    "description": "Label for a local network URL"
+  },
+  "mobileServerTokenUrl": "Phone link (includes access token)",
+  "@mobileServerTokenUrl": {
+    "description": "Label for the tokenized phone URL"
+  },
+  "mobileServerLocalUrl": "This computer",
+  "@mobileServerLocalUrl": {
+    "description": "Label for the loopback URL"
+  },
+  "mobileServerCopy": "Copy link",
+  "@mobileServerCopy": {
+    "description": "Copy the tokenized phone link"
+  },
+  "mobileServerCopied": "Phone link copied",
+  "@mobileServerCopied": {
+    "description": "Phone link copied confirmation"
+  },
+  "mobileServerNoDeck": "Create or import a deck before starting phone access.",
+  "@mobileServerNoDeck": {
+    "description": "Phone access empty deck state"
+  },
+  "mobileServerOpenDecks": "Open decks",
+  "@mobileServerOpenDecks": {
+    "description": "Open the decks screen from phone access"
+  },
+  "mobileServerNoNetwork": "No LAN address was detected. Connect to Wi-Fi or Ethernet, or use this computer's local address.",
+  "@mobileServerNoNetwork": {
+    "description": "No LAN interface warning"
+  },
+  "mobileServerReadOnly": "Read-only: grading, editing, mining and settings stay on the desktop.",
+  "@mobileServerReadOnly": {
+    "description": "Phone server read-only reminder"
+  },
+  "mobileServerPwaHint": "On the phone, open the link and choose “Add to Home Screen”. Full offline caching needs HTTPS; over plain LAN HTTP the browser may add a simple shortcut instead.",
+  "@mobileServerPwaHint": {
+    "description": "PWA and home-screen shortcut guidance"
+  },
+  "mobileServerError": "Could not start the phone server: {error}",
+  "@mobileServerError": {
+    "description": "Phone server startup error",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "onboardingTitle": "Set up Andillo",
   "onboardingSkipSetup": "Skip setup",
   "onboardingBack": "Back",

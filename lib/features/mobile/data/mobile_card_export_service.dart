@@ -42,6 +42,45 @@ class MobileCardExportService {
     String? deckName,
     int limit = 200,
   }) async {
+    final built = await _build(
+      deckId: deckId,
+      deckName: deckName,
+      limit: limit,
+    );
+    await output.parent.create(recursive: true);
+    await output.writeAsString(built.html);
+    return MobileExportResult(
+      file: output,
+      cards: built.cards,
+      bytes: built.html.length,
+    );
+  }
+
+  /// Builds the self-contained read-only browser HTML without writing a file.
+  ///
+  /// The LAN server uses this directly so it can reuse the exact same card
+  /// rendering, search and offline data as the downloadable export.
+  Future<String> buildHtml({
+    required String deckId,
+    String? deckName,
+    int limit = 200,
+    bool pwa = false,
+  }) async {
+    final built = await _build(
+      deckId: deckId,
+      deckName: deckName,
+      limit: limit,
+      pwa: pwa,
+    );
+    return built.html;
+  }
+
+  Future<({String html, int cards})> _build({
+    required String deckId,
+    String? deckName,
+    int limit = 200,
+    bool pwa = false,
+  }) async {
     final items = await reviews.browseCards(deckId: deckId, limit: limit);
     final cards = <Map<String, Object?>>[];
     for (final item in items) {
@@ -83,24 +122,25 @@ class MobileCardExportService {
       'deck': deckName ?? 'Andillo',
       'cards': cards,
       'exportedAt': DateTime.now().toIso8601String(),
+      'readOnly': true,
     }).replaceAll('<', r'\u003c');
-    final html = _html(data);
-    await output.parent.create(recursive: true);
-    await output.writeAsString(html);
-    return MobileExportResult(
-      file: output,
-      cards: cards.length,
-      bytes: html.length,
-    );
+    return (html: _html(data, pwa: pwa), cards: cards.length);
   }
 
-  static String _html(String data) {
+  static String _html(String data, {required bool pwa}) {
     return '''
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07120c">
+<meta name="description" content="Read-only Andillo card browser">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Andillo">
+${pwa ? '<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon" href="icon-512.png">' : ''}
 <title>Andillo cards</title>
 <style>
 :root { color-scheme: dark; --bg:#07120c; --panel:#10251a; --line:#24402e;
@@ -152,6 +192,7 @@ dialog { width:min(680px,92vw); max-height:86vh; padding:0; border:1px solid var
 <script id="data" type="application/json">$data</script>
 <script>
 const payload = JSON.parse(document.getElementById('data').textContent);
+const pwa = $pwa;
 const list = document.getElementById('list');
 const dialog = document.getElementById('dialog');
 const detail = document.getElementById('detail');
@@ -159,7 +200,12 @@ document.getElementById('title').textContent = payload.deck;
 function esc(value) { return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function render(cards) {
   list.innerHTML = '';
-  if (!cards.length) { list.innerHTML = '<div class="empty">No cards match this search.</div>'; return; }
+  if (!cards.length) {
+    list.innerHTML = '<div class="empty">' + (payload.cards.length
+      ? 'No cards match this search.'
+      : 'No cards in this deck yet.') + '</div>';
+    return;
+  }
   for (const [index, card] of cards.entries()) {
     const button = document.createElement('button');
     button.className = 'card';
@@ -192,6 +238,11 @@ search.addEventListener('input', () => {
     card.translation, ...(card.tags || [])].join(' ').toLowerCase().includes(q)));
 });
 render(payload.cards);
+if (pwa && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
 </script>
 </body>
 </html>

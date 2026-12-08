@@ -1645,6 +1645,84 @@ class AppLocalizationsEn extends AppLocalizations {
       'This export is read-only and works offline. It is not the native mobile app yet.';
 
   @override
+  String get mobileBrowseOnPhone => 'Browse on phone';
+
+  @override
+  String get settingsPhone => 'Phone access';
+
+  @override
+  String get mobileServerTitle => 'Phone access';
+
+  @override
+  String get mobileServerDescription =>
+      'Browse this deck from your phone\'s browser over the local network. The phone can only read cards.';
+
+  @override
+  String get mobileServerChooseDeck => 'Deck';
+
+  @override
+  String get mobileServerPort => 'Port';
+
+  @override
+  String get mobileServerInvalidPort => 'Enter a port between 1 and 65535.';
+
+  @override
+  String get mobileServerStart => 'Start phone server';
+
+  @override
+  String get mobileServerStop => 'Stop server';
+
+  @override
+  String get mobileServerStarting => 'Starting server…';
+
+  @override
+  String mobileServerRunning(int port) {
+    return 'Server running on port $port';
+  }
+
+  @override
+  String get mobileServerStopped => 'Server stopped';
+
+  @override
+  String get mobileServerLanUrl => 'LAN address';
+
+  @override
+  String get mobileServerTokenUrl => 'Phone link (includes access token)';
+
+  @override
+  String get mobileServerLocalUrl => 'This computer';
+
+  @override
+  String get mobileServerCopy => 'Copy link';
+
+  @override
+  String get mobileServerCopied => 'Phone link copied';
+
+  @override
+  String get mobileServerNoDeck =>
+      'Create or import a deck before starting phone access.';
+
+  @override
+  String get mobileServerOpenDecks => 'Open decks';
+
+  @override
+  String get mobileServerNoNetwork =>
+      'No LAN address was detected. Connect to Wi-Fi or Ethernet, or use this computer\'s local address.';
+
+  @override
+  String get mobileServerReadOnly =>
+      'Read-only: grading, editing, mining and settings stay on the desktop.';
+
+  @override
+  String get mobileServerPwaHint =>
+      'On the phone, open the link and choose “Add to Home Screen”. Full offline caching needs HTTPS; over plain LAN HTTP the browser may add a simple shortcut instead.';
+
+  @override
+  String mobileServerError(String error) {
+    return 'Could not start the phone server: $error';
+  }
+
+  @override
   String get onboardingTitle => 'Set up Andillo';
 
   @override
