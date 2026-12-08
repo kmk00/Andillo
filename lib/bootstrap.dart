@@ -1,0 +1,77 @@
+// window_manager 0.7.2 still exposes the legacy bridge; keep it for the
+// smallest cross-platform window setup and migrate to the native API later.
+// ignore_for_file: deprecated_member_use
+import 'dart:async';
+import 'dart:ui';
+
+import 'package:andillo/app/locale_provider.dart';
+import 'package:andillo/core/app_paths.dart';
+import 'package:andillo/core/database/app_database.dart';
+import 'package:andillo/core/logging/app_logger.dart';
+import 'package:andillo/core/settings/settings_repository.dart';
+import 'package:logging/logging.dart';
+import 'package:media_kit/media_kit.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:window_manager/legacy.dart';
+
+class AppBootstrapResult {
+  const AppBootstrapResult({
+    required this.database,
+    required this.initialLocale,
+  });
+
+  final AppDatabase database;
+  final Locale? initialLocale;
+}
+
+Future<AppBootstrapResult> bootstrapApp() async {
+  final supportDirectory = await getApplicationSupportDirectory();
+  final paths = AppPaths(supportDirectory);
+  await paths.ensureDirectories();
+  await AppLogger.initialize(paths.logsDirectory);
+
+  final database = AppDatabase.open(paths.databaseFile);
+  final settings = SettingsRepository(database);
+  final initialLocale = _parseLocale(
+    await settings.getString(localeSettingKey),
+  );
+
+  MediaKit.ensureInitialized();
+  await _configureWindow();
+
+  return AppBootstrapResult(database: database, initialLocale: initialLocale);
+}
+
+Locale? _parseLocale(String? code) {
+  return switch (code) {
+    'en' => const Locale('en'),
+    'pl' => const Locale('pl'),
+    _ => null,
+  };
+}
+
+Future<void> _configureWindow() async {
+  await windowManager.ensureInitialized();
+
+  const options = WindowOptions(
+    size: Size(1280, 720),
+    minimumSize: Size(900, 600),
+    center: true,
+    title: 'Andillo',
+  );
+
+  unawaited(
+    windowManager.waitUntilReadyToShow(options, () async {
+      try {
+        // window_manager resolves this against data/flutter_assets on supported
+        // platforms. On Linux the icon is finalized during packaging (P8).
+        await windowManager.setIcon('assets/images/app_icon.png');
+      } on Object catch (error, stackTrace) {
+        Logger('Bootstrap')
+            .warning('Could not set window icon', error, stackTrace);
+      }
+      await windowManager.show();
+      await windowManager.focus();
+    }),
+  );
+}

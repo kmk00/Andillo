@@ -1,0 +1,35 @@
+import 'dart:io';
+
+import 'package:path/path.dart' as p;
+
+class AppPaths {
+  const AppPaths(this.supportDirectory);
+
+  final Directory supportDirectory;
+
+  String get databaseFile => p.join(supportDirectory.path, 'andillo.sqlite');
+
+  Directory get mediaDirectory =>
+      Directory(p.join(supportDirectory.path, 'media'));
+
+  Directory get coversDirectory =>
+      Directory(p.join(supportDirectory.path, 'covers'));
+
+  Directory get logsDirectory =>
+      Directory(p.join(supportDirectory.path, 'logs'));
+
+  Directory get backupsDirectory =>
+      Directory(p.join(supportDirectory.path, 'backups'));
+
+  Future<void> ensureDirectories() async {
+    await supportDirectory.create(recursive: true);
+    for (final directory in <Directory>[
+      mediaDirectory,
+      coversDirectory,
+      logsDirectory,
+      backupsDirectory,
+    ]) {
+      await directory.create(recursive: true);
+    }
+  }
+}
