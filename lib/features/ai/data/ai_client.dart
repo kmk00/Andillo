@@ -97,6 +97,8 @@ class OpenAiCompatibleClient {
       'stream': true,
       'temperature': temperature ?? profile.temperature,
       'max_tokens': maxTokens ?? profile.maxTokens,
+      if (profile.reasoningEffort != null)
+        'reasoning_effort': profile.reasoningEffort,
     });
     final request =
         http.Request('POST', _uri(profile.baseUrl, 'chat/completions'))

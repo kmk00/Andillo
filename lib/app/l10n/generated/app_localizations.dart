@@ -311,6 +311,30 @@ abstract class AppLocalizations {
   /// **'Subtitles off'**
   String get playerSubtitlesOff;
 
+  /// Subtitle track selector label
+  ///
+  /// In en, this message translates to:
+  /// **'Subtitles'**
+  String get playerSubtitles;
+
+  /// Label for an external subtitle track
+  ///
+  /// In en, this message translates to:
+  /// **'External file'**
+  String get playerSubtitlesExternal;
+
+  /// Shown while extracting an embedded subtitle track
+  ///
+  /// In en, this message translates to:
+  /// **'Extracting embedded subtitles…'**
+  String get playerSubtitlesExtracting;
+
+  /// Shown when the video has no usable embedded text subtitles
+  ///
+  /// In en, this message translates to:
+  /// **'No supported embedded text subtitles found. Bitmap subtitles (PGS/DVD) are not supported by the overlay.'**
+  String get playerSubtitlesNoEmbedded;
+
   /// Open an external subtitle file
   ///
   /// In en, this message translates to:
@@ -422,6 +446,24 @@ abstract class AppLocalizations {
   /// Keyboard shortcut action
   ///
   /// In en, this message translates to:
+  /// **'Toggle furigana'**
+  String get playerShortcutToggleFurigana;
+
+  /// Confirmation shown after enabling furigana
+  ///
+  /// In en, this message translates to:
+  /// **'Furigana on'**
+  String get playerFuriganaOn;
+
+  /// Confirmation shown after disabling furigana
+  ///
+  /// In en, this message translates to:
+  /// **'Furigana off'**
+  String get playerFuriganaOff;
+
+  /// Keyboard shortcut action
+  ///
+  /// In en, this message translates to:
   /// **'Speed down / up'**
   String get playerShortcutSpeedDownUp;
 
@@ -442,6 +484,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show this help'**
   String get playerShortcutHelp;
+
+  /// Open the AI panel and explain the current subtitle line
+  ///
+  /// In en, this message translates to:
+  /// **'Explain current line with tutor'**
+  String get playerShortcutTutor;
+
+  /// Shown when the tutor shortcut is used without an active subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'No active subtitle line to explain.'**
+  String get playerTutorNoLine;
 
   /// Keyboard shortcuts help note
   ///
@@ -1643,6 +1697,42 @@ abstract class AppLocalizations {
   /// **'Quiz'**
   String get aiQuiz;
 
+  /// Shown while the AI creates an interactive quiz
+  ///
+  /// In en, this message translates to:
+  /// **'Generating a quiz question…'**
+  String get aiQuizGenerating;
+
+  /// Correct quiz answer feedback
+  ///
+  /// In en, this message translates to:
+  /// **'Correct!'**
+  String get aiQuizCorrect;
+
+  /// Incorrect quiz answer feedback
+  ///
+  /// In en, this message translates to:
+  /// **'Not quite.'**
+  String get aiQuizIncorrect;
+
+  /// Quiz explanation heading
+  ///
+  /// In en, this message translates to:
+  /// **'Explanation'**
+  String get aiQuizExplanation;
+
+  /// Generate another quiz question
+  ///
+  /// In en, this message translates to:
+  /// **'Next question'**
+  String get aiQuizNext;
+
+  /// Shown when an AI quiz response cannot be parsed
+  ///
+  /// In en, this message translates to:
+  /// **'The AI did not return a structured quiz, so the raw answer is shown below.'**
+  String get aiQuizFallback;
+
   /// aiAsk
   ///
   /// In en, this message translates to:
@@ -1714,6 +1804,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ask about this line…'**
   String get aiQuestionHint;
+
+  /// Hint shown for word actions without a selected word
+  ///
+  /// In en, this message translates to:
+  /// **'Pause playback, hold Shift and hover a word in the subtitle. Then choose Ask AI in the dictionary.'**
+  String get aiSelectWordHint;
 
   /// aiSend
   ///
@@ -1787,11 +1883,65 @@ abstract class AppLocalizations {
   /// **'Temperature'**
   String get aiTemperature;
 
+  /// Reasoning effort selector label
+  ///
+  /// In en, this message translates to:
+  /// **'Thinking effort'**
+  String get aiThinkingEffort;
+
+  /// Reasoning effort helper text
+  ///
+  /// In en, this message translates to:
+  /// **'Default uses the provider setting. OpenCode Go DeepSeek supports low, high and max; unsupported levels may be rejected by the server.'**
+  String get aiThinkingEffortHint;
+
+  /// Use the provider default reasoning effort
+  ///
+  /// In en, this message translates to:
+  /// **'Default (provider)'**
+  String get aiThinkingDefault;
+
+  /// Disable reasoning when supported
+  ///
+  /// In en, this message translates to:
+  /// **'Off / none'**
+  String get aiThinkingNone;
+
+  /// Low reasoning effort
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get aiThinkingLow;
+
+  /// Medium reasoning effort
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get aiThinkingMedium;
+
+  /// High reasoning effort
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get aiThinkingHigh;
+
+  /// Maximum reasoning effort
+  ///
+  /// In en, this message translates to:
+  /// **'Max'**
+  String get aiThinkingMax;
+
   /// aiMaxTokens
   ///
   /// In en, this message translates to:
   /// **'Max tokens'**
   String get aiMaxTokens;
+
+  /// aiMaxTokensHint
+  ///
+  /// In en, this message translates to:
+  /// **'Default: 4096. Increase it if responses get cut off.'**
+  String get aiMaxTokensHint;
 
   /// aiLocalHint
   ///
@@ -1820,7 +1970,7 @@ abstract class AppLocalizations {
   /// aiThinking
   ///
   /// In en, this message translates to:
-  /// **'Thinking'**
+  /// **'AI is thinking…'**
   String get aiThinking;
 
   /// aiHistory
@@ -2596,6 +2746,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Generate all thumbnails'**
   String get libraryGenerateThumbnails;
+
+  /// Embedded subtitle source label
+  ///
+  /// In en, this message translates to:
+  /// **'Embedded subtitles'**
+  String get playerSubtitlesEmbedded;
+
+  /// Embedded subtitle extraction failure
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load embedded subtitles: {error}'**
+  String playerSubtitlesFailed(String error);
 }
 
 class _AppLocalizationsDelegate

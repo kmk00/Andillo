@@ -19,9 +19,11 @@ class MiningRepository {
   final Uuid _uuid;
 
   Future<String> ensureDefaultDeck() async {
-    final existing = await (_db.select(
-      _db.decks,
-    )..orderBy([(table) => OrderingTerm.asc(table.path)])).getSingleOrNull();
+    final existing =
+        await (_db.select(_db.decks)
+              ..orderBy([(table) => OrderingTerm.asc(table.path)])
+              ..limit(1))
+            .getSingleOrNull();
     if (existing != null) {
       return existing.id;
     }

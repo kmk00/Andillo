@@ -66,8 +66,8 @@ Future<void> _configureWindow() async {
   await windowManager.ensureInitialized();
 
   const options = WindowOptions(
-    size: Size(1280, 720),
-    minimumSize: Size(900, 600),
+    size: Size(1600, 900),
+    minimumSize: Size(1000, 640),
     center: true,
     title: 'Andillo',
   );

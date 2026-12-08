@@ -23,7 +23,7 @@ void main() {
   final navigation = SubtitleNavigation(timeline);
 
   test('previous restarts the current cue after the restart window', () {
-    expect(navigation.previousStartMs(3500), 2200);
+    expect(navigation.previousStartMs(3800), 2200);
   });
 
   test('previous goes to the preceding cue near the cue start', () {

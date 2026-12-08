@@ -62,10 +62,13 @@ class _DictionaryHoverTextState extends ConsumerState<DictionaryHoverText> {
   var _demoShown = false;
   AnnotatedLine? _lastLine;
   var _lastMatchedIndex = -1;
+  int? _hoveredIndex;
+  BuildContext? _hoveredContext;
 
   @override
   void initState() {
     super.initState();
+    HardwareKeyboard.instance.addHandler(_onHardwareKey);
     if (widget.demo || Platform.environment['ANDILLO_DICT_DEMO'] == '1') {
       WidgetsBinding.instance.addPostFrameCallback((_) => _maybeShowDemo());
     }
@@ -76,15 +79,20 @@ class _DictionaryHoverTextState extends ConsumerState<DictionaryHoverText> {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.text != widget.text) {
       _annotation = null;
+      _hoveredIndex = null;
+      _hoveredContext = null;
       _closePopup(refresh: false);
     }
     if (oldWidget.hoverEnabled && !widget.hoverEnabled) {
+      _hoveredIndex = null;
+      _hoveredContext = null;
       _closePopup(refresh: false);
     }
   }
 
   @override
   void dispose() {
+    HardwareKeyboard.instance.removeHandler(_onHardwareKey);
     for (final timer in _hideTimers) {
       timer.cancel();
     }
@@ -136,7 +144,43 @@ class _DictionaryHoverTextState extends ConsumerState<DictionaryHoverText> {
     Future<void>.delayed(const Duration(milliseconds: 600), _maybeShowDemo);
   }
 
-  void _onTokenEnter(AnnotatedToken token, BuildContext tokenContext) {
+  bool _onHardwareKey(KeyEvent event) {
+    if (event is! KeyDownEvent || !mounted) {
+      return false;
+    }
+    final key = event.logicalKey;
+    if (key != LogicalKeyboardKey.shiftLeft &&
+        key != LogicalKeyboardKey.shiftRight) {
+      return false;
+    }
+    if (!widget.hoverEnabled || !widget.requireShift) {
+      return false;
+    }
+    final index = _hoveredIndex;
+    final tokenContext = _hoveredContext;
+    final token = index == null ? null : _lastLine?.tokens[index];
+    final match = token?.match;
+    if (match == null || tokenContext == null || !tokenContext.mounted) {
+      return false;
+    }
+    if (_pinned || _activeMatch == match) {
+      return false;
+    }
+    // Shift was pressed after the pointer already entered the token. The
+    // MouseRegion onEnter callback already ran without Shift, so open the
+    // lookup here as if the pointer entered while Shift was held.
+    _cancelHide();
+    _openPopup(match, tokenContext);
+    return false;
+  }
+
+  void _onTokenEnter(
+    int index,
+    AnnotatedToken token,
+    BuildContext tokenContext,
+  ) {
+    _hoveredIndex = index;
+    _hoveredContext = tokenContext;
     if (token.match == null || !widget.hoverEnabled) {
       return;
     }
@@ -150,7 +194,11 @@ class _DictionaryHoverTextState extends ConsumerState<DictionaryHoverText> {
     _openPopup(token.match!, tokenContext);
   }
 
-  void _onTokenExit(AnnotatedToken token) {
+  void _onTokenExit(int index, AnnotatedToken token) {
+    if (_hoveredIndex == index) {
+      _hoveredIndex = null;
+      _hoveredContext = null;
+    }
     if (_pinned || _activeMatch != token.match) {
       return;
     }
@@ -396,8 +444,8 @@ class _DictionaryHoverTextState extends ConsumerState<DictionaryHoverText> {
             cursor: widget.hoverEnabled
                 ? SystemMouseCursors.click
                 : SystemMouseCursors.basic,
-            onEnter: (_) => _onTokenEnter(token, tokenContext),
-            onExit: (_) => _onTokenExit(token),
+            onEnter: (_) => _onTokenEnter(index, token, tokenContext),
+            onExit: (_) => _onTokenExit(index, token),
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: () => _onTokenTap(token, tokenContext),

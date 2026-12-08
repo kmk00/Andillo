@@ -25,6 +25,20 @@ ffmpeg -hide_banner -loglevel error -y \
   -c copy \
   "$OUT/sample_5s.mkv"
 
+echo "== video: MKV with embedded ASS subtitles"
+ffmpeg -hide_banner -loglevel error -y \
+  -f lavfi -i "testsrc2=size=640x360:rate=24" \
+  -f lavfi -i "sine=frequency=440:sample_rate=48000" \
+  -f ass -i "$ROOT/test/fixtures/subtitles/spike.ass" \
+  -t 8 \
+  -map 0:v:0 -map 1:a:0 -map 2:s:0 \
+  -c:v libx264 -preset ultrafast -crf 30 -pix_fmt yuv420p \
+  -c:a aac -b:a 96k \
+  -c:s ass \
+  -metadata:s:s:0 language=jpn \
+  -metadata:s:s:0 title="Japanese" \
+  "$OUT/sample_embedded_subs.mkv"
+
 echo "== subtitles: Shift_JIS SRT"
 python3 - "$OUT/shift_jis.srt" <<'PY'
 import sys

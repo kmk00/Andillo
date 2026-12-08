@@ -37,6 +37,13 @@ void main() {
     );
   }
 
+  test('ensureDefaultDeck still resolves when child decks exist', () async {
+    final root = await repository.ensureDefaultDeck();
+    await repository.createDeck('Frieren', parentId: root);
+
+    expect(await repository.ensureDefaultDeck(), root);
+  });
+
   test('creates decks, renames paths and moves subtrees', () async {
     final root = await repository.ensureDefaultDeck();
     final child = await repository.createDeck('Frieren', parentId: root);

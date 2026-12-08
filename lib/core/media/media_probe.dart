@@ -22,6 +22,9 @@ class MediaStreamInfo {
     this.height,
     this.channels,
     this.language,
+    this.title,
+    this.isDefault = false,
+    this.isForced = false,
   });
 
   final int index;
@@ -31,9 +34,27 @@ class MediaStreamInfo {
   final int? height;
   final int? channels;
   final String? language;
+  final String? title;
+  final bool isDefault;
+  final bool isForced;
 
   bool get isAudio => type == 'audio';
   bool get isVideo => type == 'video';
+  bool get isSubtitle => type == 'subtitle';
+
+  /// Text subtitle codecs that can be converted to ASS and rendered by our
+  /// overlay. Bitmap formats (PGS/DVD) are deliberately excluded.
+  static const textSubtitleCodecs = {
+    'ass',
+    'ssa',
+    'subrip',
+    'srt',
+    'mov_text',
+    'webvtt',
+    'text',
+  };
+
+  bool get isTextSubtitle => isSubtitle && textSubtitleCodecs.contains(codec);
 }
 
 class MediaInfo {
@@ -54,6 +75,9 @@ class MediaInfo {
 
   List<MediaStreamInfo> get videoStreams =>
       streams.where((stream) => stream.isVideo).toList(growable: false);
+
+  List<MediaStreamInfo> get subtitleStreams =>
+      streams.where((stream) => stream.isSubtitle).toList(growable: false);
 }
 
 class MediaProbe {
@@ -70,11 +94,16 @@ class MediaProbe {
     if (!File(path).existsSync()) {
       throw MediaProbeFailure('Media file not found: $path');
     }
+    const showEntries =
+        'format=duration,size:'
+        'stream=index,codec_type,codec_name,width,height,channels:'
+        'stream_tags=language,title:'
+        'stream_disposition=default,forced';
     final result = await Process.run(ffprobe, [
       '-v',
       'error',
       '-show_entries',
-      'format=duration,size:stream=index,codec_type,codec_name,width,height,channels:stream_tags=language',
+      showEntries,
       '-of',
       'json',
       path,
@@ -103,6 +132,9 @@ class MediaProbe {
         final tags = stream['tags'] is Map
             ? Map<String, dynamic>.from(stream['tags'] as Map)
             : const <String, dynamic>{};
+        final disposition = stream['disposition'] is Map
+            ? Map<String, dynamic>.from(stream['disposition'] as Map)
+            : const <String, dynamic>{};
         streams.add(
           MediaStreamInfo(
             index: stream['index'] is int ? stream['index'] as int : 0,
@@ -114,6 +146,9 @@ class MediaProbe {
                 ? stream['channels'] as int
                 : null,
             language: tags['language'] as String?,
+            title: tags['title'] as String?,
+            isDefault: disposition['default'] == 1,
+            isForced: disposition['forced'] == 1,
           ),
         );
       }

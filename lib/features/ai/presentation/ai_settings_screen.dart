@@ -285,7 +285,8 @@ class _AiProfileDialogState extends ConsumerState<AiProfileDialog> {
   late final TextEditingController _maxTokensController;
   late AiProvider _provider;
   var _temperature = 0.3;
-  var _maxTokens = 800;
+  var _reasoningEffort = '';
+  int _maxTokens = defaultAiMaxTokens;
   var _saving = false;
   var _obscure = true;
   String? _error;
@@ -301,7 +302,8 @@ class _AiProfileDialogState extends ConsumerState<AiProfileDialog> {
     );
     _model = TextEditingController(text: profile?.model ?? '');
     _temperature = profile?.temperature ?? 0.3;
-    _maxTokens = profile?.maxTokens ?? 800;
+    _reasoningEffort = profile?.reasoningEffort ?? '';
+    _maxTokens = profile?.maxTokens ?? defaultAiMaxTokens;
     _maxTokensController = TextEditingController(text: '$_maxTokens');
   }
 
@@ -333,7 +335,11 @@ class _AiProfileDialogState extends ConsumerState<AiProfileDialog> {
         provider: _provider,
         baseUrl: base,
         model: model.isEmpty ? 'placeholder' : model,
-        params: {'temperature': _temperature, 'max_tokens': _maxTokens},
+        params: {
+          'temperature': _temperature,
+          'max_tokens': _maxTokens,
+          if (_reasoningEffort.isNotEmpty) 'reasoning_effort': _reasoningEffort,
+        },
       );
       final key = _key.text.trim();
       if (key.isNotEmpty) {
@@ -370,7 +376,12 @@ class _AiProfileDialogState extends ConsumerState<AiProfileDialog> {
           provider: _provider,
           baseUrl: base,
           model: selected,
-          params: {'temperature': _temperature, 'max_tokens': _maxTokens},
+          params: {
+            'temperature': _temperature,
+            'max_tokens': _maxTokens,
+            if (_reasoningEffort.isNotEmpty)
+              'reasoning_effort': _reasoningEffort,
+          },
         );
       }
     } on AiFailure catch (error) {
@@ -395,7 +406,12 @@ class _AiProfileDialogState extends ConsumerState<AiProfileDialog> {
             provider: _provider,
             baseUrl: _baseUrl.text,
             model: _model.text,
-            params: {'temperature': _temperature, 'max_tokens': _maxTokens},
+            params: {
+              'temperature': _temperature,
+              'max_tokens': _maxTokens,
+              if (_reasoningEffort.isNotEmpty)
+                'reasoning_effort': _reasoningEffort,
+            },
           );
       final key = _key.text.trim();
       if (key.isNotEmpty) {
@@ -532,11 +548,48 @@ class _AiProfileDialogState extends ConsumerState<AiProfileDialog> {
                 value: _temperature,
                 onChanged: (value) => setState(() => _temperature = value),
               ),
+              DropdownButtonFormField<String>(
+                initialValue: _reasoningEffort,
+                decoration: InputDecoration(
+                  labelText: l10n.aiThinkingEffort,
+                  helperText: l10n.aiThinkingEffortHint,
+                  border: const OutlineInputBorder(),
+                ),
+                items: [
+                  DropdownMenuItem(
+                    value: '',
+                    child: Text(l10n.aiThinkingDefault),
+                  ),
+                  DropdownMenuItem(
+                    value: 'none',
+                    child: Text(l10n.aiThinkingNone),
+                  ),
+                  DropdownMenuItem(
+                    value: 'low',
+                    child: Text(l10n.aiThinkingLow),
+                  ),
+                  DropdownMenuItem(
+                    value: 'medium',
+                    child: Text(l10n.aiThinkingMedium),
+                  ),
+                  DropdownMenuItem(
+                    value: 'high',
+                    child: Text(l10n.aiThinkingHigh),
+                  ),
+                  DropdownMenuItem(
+                    value: 'max',
+                    child: Text(l10n.aiThinkingMax),
+                  ),
+                ],
+                onChanged: (value) =>
+                    setState(() => _reasoningEffort = value ?? ''),
+              ),
               TextField(
                 controller: _maxTokensController,
                 keyboardType: TextInputType.number,
                 decoration: InputDecoration(
                   labelText: l10n.aiMaxTokens,
+                  helperText: l10n.aiMaxTokensHint,
                   border: const OutlineInputBorder(),
                 ),
                 onChanged: (value) =>

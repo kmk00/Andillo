@@ -102,6 +102,25 @@ void main() {
     expect(updated.finished, isTrue);
   });
 
+  test('continue watching exposes the saved position for resuming', () async {
+    await repository.upsertShow(makeShow());
+    await repository.upsertEpisode(makeEpisode());
+
+    await repository.updateProgress(
+      episodeId: 'ep-1',
+      position: const Duration(minutes: 7, seconds: 30),
+      watched: const Duration(minutes: 7, seconds: 30),
+      finished: false,
+    );
+
+    final entries = await repository.continueWatching();
+    expect(entries, hasLength(1));
+    expect(
+      entries.single.episode.lastPosition,
+      const Duration(minutes: 7, seconds: 30),
+    );
+  });
+
   test('persists tracks and subtitle lines atomically', () async {
     await repository.upsertShow(makeShow());
     await repository.upsertEpisode(makeEpisode());

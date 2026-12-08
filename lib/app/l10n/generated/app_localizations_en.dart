@@ -139,6 +139,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get playerSubtitlesOff => 'Subtitles off';
 
   @override
+  String get playerSubtitles => 'Subtitles';
+
+  @override
+  String get playerSubtitlesExternal => 'External file';
+
+  @override
+  String get playerSubtitlesExtracting => 'Extracting embedded subtitles…';
+
+  @override
+  String get playerSubtitlesNoEmbedded =>
+      'No supported embedded text subtitles found. Bitmap subtitles (PGS/DVD) are not supported by the overlay.';
+
+  @override
   String get playerOpenSubtitles => 'Open subtitles';
 
   @override
@@ -193,6 +206,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get playerShortcutMute => 'Mute / unmute';
 
   @override
+  String get playerShortcutToggleFurigana => 'Toggle furigana';
+
+  @override
+  String get playerFuriganaOn => 'Furigana on';
+
+  @override
+  String get playerFuriganaOff => 'Furigana off';
+
+  @override
   String get playerShortcutSpeedDownUp => 'Speed down / up';
 
   @override
@@ -203,6 +225,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get playerShortcutHelp => 'Show this help';
+
+  @override
+  String get playerShortcutTutor => 'Explain current line with tutor';
+
+  @override
+  String get playerTutorNoLine => 'No active subtitle line to explain.';
 
   @override
   String get playerShortcutAiNote =>
@@ -842,6 +870,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aiQuiz => 'Quiz';
 
   @override
+  String get aiQuizGenerating => 'Generating a quiz question…';
+
+  @override
+  String get aiQuizCorrect => 'Correct!';
+
+  @override
+  String get aiQuizIncorrect => 'Not quite.';
+
+  @override
+  String get aiQuizExplanation => 'Explanation';
+
+  @override
+  String get aiQuizNext => 'Next question';
+
+  @override
+  String get aiQuizFallback =>
+      'The AI did not return a structured quiz, so the raw answer is shown below.';
+
+  @override
   String get aiAsk => 'Ask AI';
 
   @override
@@ -877,6 +924,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aiQuestionHint => 'Ask about this line…';
+
+  @override
+  String get aiSelectWordHint =>
+      'Pause playback, hold Shift and hover a word in the subtitle. Then choose Ask AI in the dictionary.';
 
   @override
   String get aiSend => 'Send';
@@ -919,7 +970,36 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aiTemperature => 'Temperature';
 
   @override
+  String get aiThinkingEffort => 'Thinking effort';
+
+  @override
+  String get aiThinkingEffortHint =>
+      'Default uses the provider setting. OpenCode Go DeepSeek supports low, high and max; unsupported levels may be rejected by the server.';
+
+  @override
+  String get aiThinkingDefault => 'Default (provider)';
+
+  @override
+  String get aiThinkingNone => 'Off / none';
+
+  @override
+  String get aiThinkingLow => 'Low';
+
+  @override
+  String get aiThinkingMedium => 'Medium';
+
+  @override
+  String get aiThinkingHigh => 'High';
+
+  @override
+  String get aiThinkingMax => 'Max';
+
+  @override
   String get aiMaxTokens => 'Max tokens';
+
+  @override
+  String get aiMaxTokensHint =>
+      'Default: 4096. Increase it if responses get cut off.';
 
   @override
   String get aiLocalHint => 'Ollama and LM Studio run locally.';
@@ -934,7 +1014,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aiNoModels => 'No models returned.';
 
   @override
-  String get aiThinking => 'Thinking';
+  String get aiThinking => 'AI is thinking…';
 
   @override
   String get aiHistory => 'History';
@@ -1337,4 +1417,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get libraryGenerateThumbnails => 'Generate all thumbnails';
+
+  @override
+  String get playerSubtitlesEmbedded => 'Embedded subtitles';
+
+  @override
+  String playerSubtitlesFailed(String error) {
+    return 'Could not load embedded subtitles: $error';
+  }
 }

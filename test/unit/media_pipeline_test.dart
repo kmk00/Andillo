@@ -2,9 +2,11 @@ import 'dart:io';
 
 import 'package:andillo/core/media/clip_generator.dart';
 import 'package:andillo/core/media/clip_spec.dart';
+import 'package:andillo/core/media/embedded_subtitle_extractor.dart';
 import 'package:andillo/core/media/ffmpeg_locator.dart';
 import 'package:andillo/core/media/ffmpeg_runner.dart';
 import 'package:andillo/core/media/media_probe.dart';
+import 'package:andillo/core/subtitles/subtitle_loader.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 
@@ -32,6 +34,31 @@ void main() {
     expect(info.videoStreams, isNotEmpty);
     expect(info.audioStreams, isNotEmpty);
     expect(info.audioStreams.first.channels, greaterThanOrEqualTo(1));
+  });
+
+  test('probe discovers embedded text subtitle streams', () async {
+    final info = await probe.probe(embeddedSubtitleFixture);
+    expect(info.subtitleStreams, isNotEmpty);
+    final track = info.subtitleStreams.first;
+    expect(track.isTextSubtitle, isTrue);
+    expect(track.language, 'jpn');
+    expect(track.title, 'Japanese');
+  });
+
+  test('extracts embedded subtitles into a parseable ASS file', () async {
+    final info = await probe.probe(embeddedSubtitleFixture);
+    final track = info.subtitleStreams.first;
+    final work = await Directory.systemTemp.createTemp('andillo-subs-');
+    addTearDown(() async {
+      if (work.existsSync()) {
+        await work.delete(recursive: true);
+      }
+    });
+    final file = await EmbeddedSubtitleExtractor(locator)
+        .extractTrack(embeddedSubtitleFixture, track, workDirectory: work);
+    final document = await SubtitleLoader.load(file.path);
+    expect(document.lines, isNotEmpty);
+    expect(document.lines.first.text, contains('おはよう'));
   });
 
   test('clip spec pads, clamps and enforces minimum length', () async {

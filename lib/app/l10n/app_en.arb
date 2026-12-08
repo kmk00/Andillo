@@ -159,6 +159,22 @@
   "@playerSubtitlesOff": {
     "description": "Subtitle state shown in player settings"
   },
+  "playerSubtitles": "Subtitles",
+  "@playerSubtitles": {
+    "description": "Subtitle track selector label"
+  },
+  "playerSubtitlesExternal": "External file",
+  "@playerSubtitlesExternal": {
+    "description": "Label for an external subtitle track"
+  },
+  "playerSubtitlesExtracting": "Extracting embedded subtitles…",
+  "@playerSubtitlesExtracting": {
+    "description": "Shown while extracting an embedded subtitle track"
+  },
+  "playerSubtitlesNoEmbedded": "No supported embedded text subtitles found. Bitmap subtitles (PGS/DVD) are not supported by the overlay.",
+  "@playerSubtitlesNoEmbedded": {
+    "description": "Shown when the video has no usable embedded text subtitles"
+  },
   "playerOpenSubtitles": "Open subtitles",
   "@playerOpenSubtitles": {
     "description": "Open an external subtitle file"
@@ -231,6 +247,18 @@
   "@playerShortcutMute": {
     "description": "Keyboard shortcut action"
   },
+  "playerShortcutToggleFurigana": "Toggle furigana",
+  "@playerShortcutToggleFurigana": {
+    "description": "Keyboard shortcut action"
+  },
+  "playerFuriganaOn": "Furigana on",
+  "@playerFuriganaOn": {
+    "description": "Confirmation shown after enabling furigana"
+  },
+  "playerFuriganaOff": "Furigana off",
+  "@playerFuriganaOff": {
+    "description": "Confirmation shown after disabling furigana"
+  },
   "playerShortcutSpeedDownUp": "Speed down / up",
   "@playerShortcutSpeedDownUp": {
     "description": "Keyboard shortcut action"
@@ -246,6 +274,14 @@
   "playerShortcutHelp": "Show this help",
   "@playerShortcutHelp": {
     "description": "Keyboard shortcut action"
+  },
+  "playerShortcutTutor": "Explain current line with tutor",
+  "@playerShortcutTutor": {
+    "description": "Open the AI panel and explain the current subtitle line"
+  },
+  "playerTutorNoLine": "No active subtitle line to explain.",
+  "@playerTutorNoLine": {
+    "description": "Shown when the tutor shortcut is used without an active subtitle"
   },
   "playerShortcutAiNote": "Player shortcuts are disabled while the AI panel is open.",
   "@playerShortcutAiNote": {
@@ -1120,6 +1156,30 @@
   "@aiQuiz": {
     "description": "aiQuiz"
   },
+  "aiQuizGenerating": "Generating a quiz question…",
+  "@aiQuizGenerating": {
+    "description": "Shown while the AI creates an interactive quiz"
+  },
+  "aiQuizCorrect": "Correct!",
+  "@aiQuizCorrect": {
+    "description": "Correct quiz answer feedback"
+  },
+  "aiQuizIncorrect": "Not quite.",
+  "@aiQuizIncorrect": {
+    "description": "Incorrect quiz answer feedback"
+  },
+  "aiQuizExplanation": "Explanation",
+  "@aiQuizExplanation": {
+    "description": "Quiz explanation heading"
+  },
+  "aiQuizNext": "Next question",
+  "@aiQuizNext": {
+    "description": "Generate another quiz question"
+  },
+  "aiQuizFallback": "The AI did not return a structured quiz, so the raw answer is shown below.",
+  "@aiQuizFallback": {
+    "description": "Shown when an AI quiz response cannot be parsed"
+  },
   "aiAsk": "Ask AI",
   "@aiAsk": {
     "description": "aiAsk"
@@ -1167,6 +1227,10 @@
   "aiQuestionHint": "Ask about this line…",
   "@aiQuestionHint": {
     "description": "aiQuestionHint"
+  },
+  "aiSelectWordHint": "Pause playback, hold Shift and hover a word in the subtitle. Then choose Ask AI in the dictionary.",
+  "@aiSelectWordHint": {
+    "description": "Hint shown for word actions without a selected word"
   },
   "aiSend": "Send",
   "@aiSend": {
@@ -1229,9 +1293,45 @@
   "@aiTemperature": {
     "description": "aiTemperature"
   },
+  "aiThinkingEffort": "Thinking effort",
+  "@aiThinkingEffort": {
+    "description": "Reasoning effort selector label"
+  },
+  "aiThinkingEffortHint": "Default uses the provider setting. OpenCode Go DeepSeek supports low, high and max; unsupported levels may be rejected by the server.",
+  "@aiThinkingEffortHint": {
+    "description": "Reasoning effort helper text"
+  },
+  "aiThinkingDefault": "Default (provider)",
+  "@aiThinkingDefault": {
+    "description": "Use the provider default reasoning effort"
+  },
+  "aiThinkingNone": "Off / none",
+  "@aiThinkingNone": {
+    "description": "Disable reasoning when supported"
+  },
+  "aiThinkingLow": "Low",
+  "@aiThinkingLow": {
+    "description": "Low reasoning effort"
+  },
+  "aiThinkingMedium": "Medium",
+  "@aiThinkingMedium": {
+    "description": "Medium reasoning effort"
+  },
+  "aiThinkingHigh": "High",
+  "@aiThinkingHigh": {
+    "description": "High reasoning effort"
+  },
+  "aiThinkingMax": "Max",
+  "@aiThinkingMax": {
+    "description": "Maximum reasoning effort"
+  },
   "aiMaxTokens": "Max tokens",
   "@aiMaxTokens": {
     "description": "aiMaxTokens"
+  },
+  "aiMaxTokensHint": "Default: 4096. Increase it if responses get cut off.",
+  "@aiMaxTokensHint": {
+    "description": "aiMaxTokensHint"
   },
   "aiLocalHint": "Ollama and LM Studio run locally.",
   "@aiLocalHint": {
@@ -1249,7 +1349,7 @@
   "@aiNoModels": {
     "description": "aiNoModels"
   },
-  "aiThinking": "Thinking",
+  "aiThinking": "AI is thinking…",
   "@aiThinking": {
     "description": "aiThinking"
   },
@@ -1793,5 +1893,18 @@
   "libraryGenerateThumbnails": "Generate all thumbnails",
   "@libraryGenerateThumbnails": {
     "description": "libraryGenerateThumbnails"
+  },
+  "playerSubtitlesEmbedded": "Embedded subtitles",
+  "@playerSubtitlesEmbedded": {
+    "description": "Embedded subtitle source label"
+  },
+  "playerSubtitlesFailed": "Could not load embedded subtitles: {error}",
+  "@playerSubtitlesFailed": {
+    "description": "Embedded subtitle extraction failure",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
   }
 }

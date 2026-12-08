@@ -3,6 +3,9 @@ import 'package:andillo/app/theme/app_theme.dart';
 import 'package:andillo/core/database/app_database.dart';
 import 'package:andillo/core/settings/secret_store.dart';
 import 'package:andillo/core/settings/settings_repository.dart';
+import 'package:andillo/features/ai/data/ai_profile_repository.dart';
+import 'package:andillo/features/ai/domain/ai_models.dart';
+import 'package:andillo/features/ai/presentation/ai_panel.dart';
 import 'package:andillo/features/ai/presentation/ai_settings_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -36,6 +39,56 @@ void main() {
       ),
     );
   }
+
+  testWidgets('word action without a selected word shows the Shift hint', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final repository = AiProfileRepository(
+      database,
+      secrets,
+      SettingsRepository(database),
+    );
+    await tester.runAsync(
+      () => repository.save(
+        name: 'Local test',
+        provider: AiProvider.ollama,
+        baseUrl: 'http://localhost:11434/v1',
+        model: 'demo-model',
+      ),
+    );
+
+    await tester.pumpWidget(
+      wrap(
+        Scaffold(
+          body: SizedBox(
+            width: 400,
+            height: 800,
+            child: AiPanel(
+              locale: 'en',
+              currentLine: const AiLine(text: '映画を見た。'),
+              previousLines: const [],
+              onClose: () {},
+              onConfigure: () {},
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Word'));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('hold Shift'), findsOneWidget);
+    expect(find.text('Retry'), findsNothing);
+    expect(find.text('Configure AI'), findsNothing);
+    expect(find.byType(TextField), findsNothing);
+  });
 
   testWidgets('AI settings adds a profile', (tester) async {
     tester.view.physicalSize = const Size(1400, 1000);

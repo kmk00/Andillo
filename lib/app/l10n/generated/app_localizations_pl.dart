@@ -143,6 +143,19 @@ class AppLocalizationsPl extends AppLocalizations {
   String get playerSubtitlesOff => 'Napisy wyłączone';
 
   @override
+  String get playerSubtitles => 'Napisy';
+
+  @override
+  String get playerSubtitlesExternal => 'Plik zewnętrzny';
+
+  @override
+  String get playerSubtitlesExtracting => 'Wyodrębnianie wbudowanych napisów…';
+
+  @override
+  String get playerSubtitlesNoEmbedded =>
+      'Nie znaleziono obsługiwanych wbudowanych napisów tekstowych. Napisy bitmapowe (PGS/DVD) nie są obsługiwane przez overlay.';
+
+  @override
   String get playerOpenSubtitles => 'Otwórz napisy';
 
   @override
@@ -197,6 +210,15 @@ class AppLocalizationsPl extends AppLocalizations {
   String get playerShortcutMute => 'Wycisz / włącz dźwięk';
 
   @override
+  String get playerShortcutToggleFurigana => 'Pokaż / ukryj furiganę';
+
+  @override
+  String get playerFuriganaOn => 'Furigana włączona';
+
+  @override
+  String get playerFuriganaOff => 'Furigana wyłączona';
+
+  @override
   String get playerShortcutSpeedDownUp => 'Zwolnij / przyspiesz';
 
   @override
@@ -207,6 +229,13 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get playerShortcutHelp => 'Pokaż tę pomoc';
+
+  @override
+  String get playerShortcutTutor => 'Wyjaśnij bieżącą kwestię z tutorem';
+
+  @override
+  String get playerTutorNoLine =>
+      'Brak aktywnej kwestii napisów do wyjaśnienia.';
 
   @override
   String get playerShortcutAiNote =>
@@ -847,6 +876,25 @@ class AppLocalizationsPl extends AppLocalizations {
   String get aiQuiz => 'Quiz';
 
   @override
+  String get aiQuizGenerating => 'Generowanie pytania quizu…';
+
+  @override
+  String get aiQuizCorrect => 'Dobrze!';
+
+  @override
+  String get aiQuizIncorrect => 'Nie tym razem.';
+
+  @override
+  String get aiQuizExplanation => 'Wyjaśnienie';
+
+  @override
+  String get aiQuizNext => 'Następne pytanie';
+
+  @override
+  String get aiQuizFallback =>
+      'AI nie zwróciło strukturalnego quizu, więc poniżej pokazano surową odpowiedź.';
+
+  @override
   String get aiAsk => 'Zapytaj AI';
 
   @override
@@ -882,6 +930,10 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get aiQuestionHint => 'Zapytaj o tę kwestię…';
+
+  @override
+  String get aiSelectWordHint =>
+      'Zatrzymaj odtwarzanie, przytrzymaj Shift i najedź na słowo w napisach. Następnie wybierz „Zapytaj AI” w słowniku.';
 
   @override
   String get aiSend => 'Wyślij';
@@ -924,7 +976,36 @@ class AppLocalizationsPl extends AppLocalizations {
   String get aiTemperature => 'Temperatura';
 
   @override
+  String get aiThinkingEffort => 'Poziom myślenia';
+
+  @override
+  String get aiThinkingEffortHint =>
+      'Domyślnie używane jest ustawienie providera. OpenCode Go DeepSeek obsługuje low, high i max; nieobsługiwany poziom może zostać odrzucony przez serwer.';
+
+  @override
+  String get aiThinkingDefault => 'Domyślny (provider)';
+
+  @override
+  String get aiThinkingNone => 'Wyłączone / none';
+
+  @override
+  String get aiThinkingLow => 'Niski';
+
+  @override
+  String get aiThinkingMedium => 'Średni';
+
+  @override
+  String get aiThinkingHigh => 'Wysoki';
+
+  @override
+  String get aiThinkingMax => 'Maksymalny';
+
+  @override
   String get aiMaxTokens => 'Maks. tokenów';
+
+  @override
+  String get aiMaxTokensHint =>
+      'Domyślnie 4096. Zwiększ, jeśli odpowiedzi się urywają.';
 
   @override
   String get aiLocalHint => 'Ollama i LM Studio działają lokalnie.';
@@ -939,7 +1020,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get aiNoModels => 'Brak zwróconych modeli.';
 
   @override
-  String get aiThinking => 'Myślenie';
+  String get aiThinking => 'AI myśli…';
 
   @override
   String get aiHistory => 'Historia';
@@ -1344,4 +1425,12 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get libraryGenerateThumbnails => 'Wygeneruj wszystkie miniatury';
+
+  @override
+  String get playerSubtitlesEmbedded => 'Napisy w pliku';
+
+  @override
+  String playerSubtitlesFailed(String error) {
+    return 'Nie udało się wczytać napisów z pliku: $error';
+  }
 }

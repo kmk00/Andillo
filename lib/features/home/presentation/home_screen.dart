@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:io';
 
 import 'package:andillo/app/l10n/generated/app_localizations.dart';
@@ -645,15 +644,37 @@ class _LanguageButton extends StatelessWidget {
   }
 }
 
-class _ContinueWatching extends ConsumerWidget {
+class _ContinueWatching extends ConsumerStatefulWidget {
   const _ContinueWatching();
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_ContinueWatching> createState() => _ContinueWatchingState();
+}
+
+class _ContinueWatchingState extends ConsumerState<_ContinueWatching> {
+  late Future<List<ContinueWatchingEntry>> _entries;
+
+  @override
+  void initState() {
+    super.initState();
+    _entries = ref.read(libraryRepositoryProvider).continueWatching();
+  }
+
+  void _reload() {
+    if (!mounted) {
+      return;
+    }
+    setState(() {
+      _entries = ref.read(libraryRepositoryProvider).continueWatching();
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final colors = context.andillo;
     return FutureBuilder<List<ContinueWatchingEntry>>(
-      future: ref.read(libraryRepositoryProvider).continueWatching(),
+      future: _entries,
       builder: (context, snapshot) {
         final entries = snapshot.data;
         if (entries == null || entries.isEmpty) {
@@ -686,7 +707,7 @@ class _ContinueWatching extends ConsumerWidget {
                 separatorBuilder: (context, index) => const SizedBox(width: 8),
                 itemBuilder: (context, index) {
                   final entry = entries[index];
-                  return _ContinueCard(entry: entry);
+                  return _ContinueCard(entry: entry, onReturned: _reload);
                 },
               ),
             ),
@@ -698,34 +719,35 @@ class _ContinueWatching extends ConsumerWidget {
 }
 
 class _ContinueCard extends ConsumerWidget {
-  const _ContinueCard({required this.entry});
+  const _ContinueCard({required this.entry, required this.onReturned});
 
   final ContinueWatchingEntry entry;
+  final VoidCallback onReturned;
 
   Future<void> _play(BuildContext context, WidgetRef ref) async {
     if (!File(entry.episode.videoPath).existsSync()) {
       return;
     }
-    final track = await ref
-        .read(libraryRepositoryProvider)
-        .getPrimaryTrack(entry.episode.id);
+    final repository = ref.read(libraryRepositoryProvider);
+    final track = await repository.getPrimaryTrack(entry.episode.id);
+    final episode = await repository.getEpisode(entry.episode.id);
     if (!context.mounted) {
       return;
     }
-    unawaited(
-      context.push(
-        '/player/spike',
-        extra: LibraryPlayback(
-          episodeId: entry.episode.id,
-          videoPath: entry.episode.videoPath,
-          subtitlePath: track?.path,
-          title: entry.episode.title,
-          showTitle: entry.show.title,
-          number: entry.episode.number,
-          startPosition: entry.episode.lastPosition,
-        ),
+    final latest = episode ?? entry.episode;
+    await context.push(
+      '/player/spike',
+      extra: LibraryPlayback(
+        episodeId: latest.id,
+        videoPath: latest.videoPath,
+        subtitlePath: track?.path,
+        title: latest.title,
+        showTitle: entry.show.title,
+        number: latest.number,
+        startPosition: latest.lastPosition,
       ),
     );
+    onReturned();
   }
 
   @override

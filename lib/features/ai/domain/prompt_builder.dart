@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:andillo/features/ai/domain/ai_models.dart';
 
-const aiPromptVersion = 1;
+const aiPromptVersion = 4;
 
 class PromptBuilder {
   const PromptBuilder();
@@ -46,6 +46,7 @@ The user is watching anime with Japanese subtitles and asks about the current li
 
 Rules:
 - Respond in $language unless the user asks otherwise.
+- Return only the final answer. Do not include chain-of-thought or internal reasoning.
 - Be concise, precise, and practical.
 - Use the provided dictionary data; do not invent definitions. If data is missing, say so.
 - Japanese examples must include reading (kana) and a translation.
@@ -68,8 +69,10 @@ Rules:
             'deinflection, nuance, and 2 original examples with readings and '
             'translations. Use the dictionary senses provided.',
       AiAction.kanjiBreakdown =>
-        'Break down every kanji in the selected word: readings, meanings, '
-            'radicals/components, role in the word, and an optional mnemonic.',
+        'Break down every kanji in the selected word: on/kun readings, meanings, '
+            'radicals/components, role in the word, and an optional mnemonic. '
+            'For each kanji, list 2-3 other common words that contain it, with '
+            'reading and $language translation.',
       AiAction.translate =>
         'Give a natural $language translation of the current line, then a literal '
             'gloss. Mark anything that is an inference.',
@@ -77,10 +80,15 @@ Rules:
         'Write 3 original Japanese sentences using the selected word or grammar, '
             'in different registers. Include reading and $language translation.',
       AiAction.quiz =>
-        'Create 3 short questions (multiple choice or fill-in-the-blank) based on '
-            'the current line and selected word. Do not reveal the answers until '
-            'the user asks; add a short "Answers" section at the end separated by '
-            'a horizontal rule.',
+        'Create one short multiple-choice question based on the current line and '
+            'selected word when present. Test understanding, grammar, or the '
+            'selected word. Use exactly 4 options and exactly one correct answer. '
+            'Write question, options and explanation in $language. '
+            'Return ONLY a single valid JSON object, with no markdown fences and '
+            'no text before or after it, in this shape: '
+            '{"question":"...","options":["...","...","...","..."],'
+            '"answer":0,"explanation":"..."}. '
+            'The answer field is the zero-based index of the correct option.',
       AiAction.custom =>
         'Answer the user question using the provided context. If the question is '
             'unrelated to Japanese learning, answer briefly and return to the '

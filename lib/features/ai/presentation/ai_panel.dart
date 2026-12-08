@@ -25,6 +25,7 @@ class AiPanel extends ConsumerStatefulWidget {
     this.selectedWord,
     this.initialAction = AiAction.explainLine,
     this.autoRun = false,
+    this.runRequest = 0,
     super.key,
   });
 
@@ -36,6 +37,7 @@ class AiPanel extends ConsumerStatefulWidget {
   final AiWordContext? selectedWord;
   final AiAction initialAction;
   final bool autoRun;
+  final int runRequest;
   final VoidCallback onClose;
   final VoidCallback onConfigure;
 
@@ -50,10 +52,11 @@ class _AiPanelState extends ConsumerState<AiPanel> {
   var _hasKey = false;
   late AiAction _action = widget.initialAction;
   var _answer = '';
-  var _reasoning = '';
   var _error = '';
   var _streaming = false;
   var _cacheHit = false;
+  AiQuiz? _quiz;
+  int? _selectedQuizOption;
   Map<String, dynamic>? _usage;
   AiCancelToken? _token;
   StreamSubscription<AiChunk>? _subscription;
@@ -69,6 +72,13 @@ class _AiPanelState extends ConsumerState<AiPanel> {
   @override
   void didUpdateWidget(covariant AiPanel oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (oldWidget.runRequest != widget.runRequest) {
+      _action = widget.initialAction;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        unawaited(_run(_action));
+      });
+      return;
+    }
     final wordChanged =
         oldWidget.selectedWord?.expression != widget.selectedWord?.expression ||
         oldWidget.currentLine.text != widget.currentLine.text;
@@ -115,6 +125,14 @@ class _AiPanelState extends ConsumerState<AiPanel> {
         action == AiAction.quiz;
   }
 
+  bool get _needsSelectedWord => _needsWordFor(_action);
+
+  bool _needsWordFor(AiAction action) {
+    return _usesSelectedWord(action) &&
+        widget.selectedWord == null &&
+        action != AiAction.quiz;
+  }
+
   AiContext _context({required AiAction action, String? question}) {
     return AiContext(
       locale: widget.locale,
@@ -146,8 +164,16 @@ class _AiPanelState extends ConsumerState<AiPanel> {
       setState(() => _error = l10n.aiNoKey);
       return;
     }
-    if (action == AiAction.explainWord && widget.selectedWord == null) {
-      setState(() => _error = l10n.aiQuestionHint);
+    if (_needsWordFor(action)) {
+      setState(() {
+        _action = action;
+        _error = '';
+        _answer = '';
+        _quiz = null;
+        _selectedQuizOption = null;
+        _cacheHit = false;
+        _streaming = false;
+      });
       return;
     }
     _token?.cancel();
@@ -165,7 +191,8 @@ class _AiPanelState extends ConsumerState<AiPanel> {
       _action = action;
       _error = '';
       _answer = '';
-      _reasoning = '';
+      _quiz = null;
+      _selectedQuizOption = null;
       _usage = null;
       _cacheHit = false;
       _streaming = true;
@@ -176,6 +203,8 @@ class _AiPanelState extends ConsumerState<AiPanel> {
       if (cached != null && cached.isNotEmpty && mounted) {
         setState(() {
           _answer = cached;
+          _quiz = action == AiAction.quiz ? AiQuiz.tryParse(cached) : null;
+          _selectedQuizOption = null;
           _cacheHit = true;
           _streaming = false;
         });
@@ -207,7 +236,6 @@ class _AiPanelState extends ConsumerState<AiPanel> {
         content: userLine,
       );
       final buffer = StringBuffer();
-      final reasoningBuffer = StringBuffer();
       _subscription = ref
           .read(aiClientProvider)
           .streamChat(profile: profile, messages: messages, cancelToken: token)
@@ -219,12 +247,8 @@ class _AiPanelState extends ConsumerState<AiPanel> {
               if (chunk.delta.isNotEmpty) {
                 buffer.write(chunk.delta);
               }
-              if (chunk.reasoning.isNotEmpty) {
-                reasoningBuffer.write(chunk.reasoning);
-              }
               setState(() {
                 _answer = buffer.toString();
-                _reasoning = reasoningBuffer.toString();
                 _usage = chunk.usage ?? _usage;
                 if (chunk.done) {
                   _streaming = false;
@@ -243,7 +267,12 @@ class _AiPanelState extends ConsumerState<AiPanel> {
             onDone: () {
               final text = buffer.toString();
               if (mounted) {
-                setState(() => _streaming = false);
+                setState(() {
+                  _streaming = false;
+                  if (action == AiAction.quiz) {
+                    _quiz = AiQuiz.tryParse(text);
+                  }
+                });
               }
               if (text.isNotEmpty) {
                 unawaited(
@@ -457,79 +486,113 @@ class _AiPanelState extends ConsumerState<AiPanel> {
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(12, 10, 12, 0),
-                child: _buildResponse(l10n, colors, theme),
+                child: _needsSelectedWord
+                    ? _buildSelectWordHint(l10n, colors, theme)
+                    : _buildResponse(l10n, colors, theme),
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
-              child: Column(
-                children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: TextField(
-                          controller: _question,
-                          enabled: !_streaming,
-                          onSubmitted: (_) => _sendQuestion(),
-                          decoration: InputDecoration(
-                            hintText: l10n.aiQuestionHint,
-                            border: const OutlineInputBorder(),
-                            isDense: true,
+            if (!_needsSelectedWord)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
+                child: Column(
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: TextField(
+                            controller: _question,
+                            enabled: !_streaming,
+                            onSubmitted: (_) => _sendQuestion(),
+                            decoration: InputDecoration(
+                              hintText: l10n.aiQuestionHint,
+                              border: const OutlineInputBorder(),
+                              isDense: true,
+                            ),
                           ),
                         ),
-                      ),
-                      const SizedBox(width: 6),
-                      IconButton.filled(
-                        onPressed: _streaming ? _stop : _sendQuestion,
-                        icon: Icon(_streaming ? Icons.stop : Icons.send),
-                        tooltip: _streaming ? l10n.aiStop : l10n.aiSend,
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 4),
-                  Row(
-                    children: [
-                      if (_cacheHit)
-                        Text(
-                          l10n.aiCacheHit,
-                          style: theme.textTheme.labelSmall?.copyWith(
-                            color: colors.amber,
-                          ),
+                        const SizedBox(width: 6),
+                        IconButton.filled(
+                          onPressed: _streaming ? _stop : _sendQuestion,
+                          icon: Icon(_streaming ? Icons.stop : Icons.send),
+                          tooltip: _streaming ? l10n.aiStop : l10n.aiSend,
                         ),
-                      const Spacer(),
-                      if (_answer.isNotEmpty)
+                      ],
+                    ),
+                    const SizedBox(height: 4),
+                    Row(
+                      children: [
+                        if (_cacheHit)
+                          Text(
+                            l10n.aiCacheHit,
+                            style: theme.textTheme.labelSmall?.copyWith(
+                              color: colors.amber,
+                            ),
+                          ),
+                        const Spacer(),
+                        if (_answer.isNotEmpty)
+                          IconButton(
+                            onPressed: _copy,
+                            tooltip: l10n.aiCopy,
+                            icon: const Icon(Icons.copy_all_outlined, size: 18),
+                            visualDensity: VisualDensity.compact,
+                          ),
                         IconButton(
-                          onPressed: _copy,
-                          tooltip: l10n.aiCopy,
-                          icon: const Icon(Icons.copy_all_outlined, size: 18),
+                          onPressed: _streaming
+                              ? null
+                              : () =>
+                                    unawaited(_run(_action, regenerate: true)),
+                          tooltip: l10n.aiRegenerate,
+                          icon: const Icon(Icons.refresh, size: 18),
                           visualDensity: VisualDensity.compact,
                         ),
-                      IconButton(
-                        onPressed: _streaming
-                            ? null
-                            : () => unawaited(_run(_action, regenerate: true)),
-                        tooltip: l10n.aiRegenerate,
-                        icon: const Icon(Icons.refresh, size: 18),
-                        visualDensity: VisualDensity.compact,
-                      ),
-                      IconButton(
-                        onPressed: () => setState(() {
-                          _answer = '';
-                          _reasoning = '';
-                          _error = '';
-                          _cacheHit = false;
-                        }),
-                        tooltip: l10n.aiClear,
-                        icon: const Icon(Icons.delete_sweep_outlined, size: 18),
-                        visualDensity: VisualDensity.compact,
-                      ),
-                    ],
-                  ),
-                ],
+                        IconButton(
+                          onPressed: () => setState(() {
+                            _answer = '';
+                            _error = '';
+                            _quiz = null;
+                            _selectedQuizOption = null;
+                            _cacheHit = false;
+                          }),
+                          tooltip: l10n.aiClear,
+                          icon: const Icon(
+                            Icons.delete_sweep_outlined,
+                            size: 18,
+                          ),
+                          visualDensity: VisualDensity.compact,
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _buildSelectWordHint(
+    AppLocalizations l10n,
+    AndilloColors colors,
+    ThemeData theme,
+  ) {
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 300),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.keyboard_outlined, color: colors.primary, size: 38),
+            const SizedBox(height: 10),
+            Text(
+              l10n.aiSelectWordHint,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: colors.textMuted,
               ),
             ),
           ],
-        ],
+        ),
       ),
     );
   }
@@ -569,27 +632,73 @@ class _AiPanelState extends ConsumerState<AiPanel> {
         ),
       );
     }
+    if (_streaming && _answer.isEmpty) {
+      return Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const SizedBox(
+              width: 24,
+              height: 24,
+              child: CircularProgressIndicator(strokeWidth: 2.5),
+            ),
+            const SizedBox(height: 10),
+            Text(
+              l10n.aiThinking,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: colors.textMuted,
+              ),
+            ),
+          ],
+        ),
+      );
+    }
     if (_answer.isEmpty && !_streaming) {
       return Center(
-        child: Text(l10n.aiAsk, style: TextStyle(color: colors.textFaint)),
+        child: FilledButton.icon(
+          onPressed: () => unawaited(_run(_action)),
+          icon: const Icon(Icons.auto_awesome, size: 18),
+          label: Text(l10n.aiAsk),
+        ),
+      );
+    }
+    if (_action == AiAction.quiz && _quiz != null) {
+      return SingleChildScrollView(
+        child: _buildQuiz(_quiz!, l10n, colors, theme),
+      );
+    }
+    if (_action == AiAction.quiz && _streaming) {
+      return Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const SizedBox(
+              width: 24,
+              height: 24,
+              child: CircularProgressIndicator(strokeWidth: 2.5),
+            ),
+            const SizedBox(height: 10),
+            Text(
+              l10n.aiQuizGenerating,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: colors.textMuted,
+              ),
+            ),
+          ],
+        ),
       );
     }
     return SingleChildScrollView(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (_reasoning.isNotEmpty)
-            Container(
-              margin: const EdgeInsets.only(bottom: 8),
-              padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
-                color: colors.surfaceAlt.withValues(alpha: 0.6),
-                borderRadius: BorderRadius.circular(AndilloRadii.sm),
-              ),
+          if (_action == AiAction.quiz)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
               child: Text(
-                '${l10n.aiThinking}\n$_reasoning',
+                l10n.aiQuizFallback,
                 style: theme.textTheme.labelSmall?.copyWith(
-                  color: colors.textFaint,
+                  color: colors.amber,
                 ),
               ),
             ),
@@ -624,6 +733,154 @@ class _AiPanelState extends ConsumerState<AiPanel> {
               ),
             ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildQuiz(
+    AiQuiz quiz,
+    AppLocalizations l10n,
+    AndilloColors colors,
+    ThemeData theme,
+  ) {
+    final answered = _selectedQuizOption != null;
+    final correct = _selectedQuizOption == quiz.answerIndex;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            Icon(Icons.quiz_outlined, size: 18, color: colors.primary),
+            const SizedBox(width: 8),
+            Text(
+              l10n.aiQuiz,
+              style: theme.textTheme.titleSmall?.copyWith(
+                color: colors.primary,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 10),
+        SelectableText(
+          quiz.question,
+          style: theme.textTheme.titleMedium?.copyWith(height: 1.35),
+        ),
+        const SizedBox(height: 12),
+        for (var index = 0; index < quiz.options.length; index++)
+          _buildQuizOption(
+            quiz: quiz,
+            index: index,
+            colors: colors,
+            theme: theme,
+          ),
+        if (answered) ...[
+          const SizedBox(height: 4),
+          Text(
+            correct ? l10n.aiQuizCorrect : l10n.aiQuizIncorrect,
+            style: theme.textTheme.titleSmall?.copyWith(
+              color: correct ? colors.primary : colors.coral,
+            ),
+          ),
+          if (quiz.explanation.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            Container(
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: colors.surface,
+                borderRadius: BorderRadius.circular(AndilloRadii.md),
+                border: Border.all(color: colors.border),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l10n.aiQuizExplanation,
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: colors.textMuted,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    quiz.explanation,
+                    style: theme.textTheme.bodySmall?.copyWith(height: 1.35),
+                  ),
+                ],
+              ),
+            ),
+          ],
+          const SizedBox(height: 12),
+          FilledButton.icon(
+            onPressed: _streaming
+                ? null
+                : () => unawaited(_run(AiAction.quiz, regenerate: true)),
+            icon: const Icon(Icons.refresh, size: 18),
+            label: Text(l10n.aiQuizNext),
+          ),
+        ],
+      ],
+    );
+  }
+
+  Widget _buildQuizOption({
+    required AiQuiz quiz,
+    required int index,
+    required AndilloColors colors,
+    required ThemeData theme,
+  }) {
+    final answered = _selectedQuizOption != null;
+    final isCorrect = index == quiz.answerIndex;
+    final isSelected = index == _selectedQuizOption;
+    final showCorrect = answered && isCorrect;
+    final showWrong = answered && isSelected && !isCorrect;
+    final accent = showCorrect
+        ? colors.primary
+        : showWrong
+        ? colors.coral
+        : colors.border;
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 6),
+      child: Material(
+        color: accent.withValues(alpha: showCorrect || showWrong ? 0.16 : 0.04),
+        borderRadius: BorderRadius.circular(AndilloRadii.md),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(AndilloRadii.md),
+          onTap: answered
+              ? null
+              : () => setState(() => _selectedQuizOption = index),
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(AndilloRadii.md),
+              border: Border.all(color: accent),
+            ),
+            child: Row(
+              children: [
+                Text(
+                  String.fromCharCode(65 + index),
+                  style: theme.textTheme.labelLarge?.copyWith(
+                    color: showCorrect
+                        ? colors.primary
+                        : showWrong
+                        ? colors.coral
+                        : colors.textMuted,
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    quiz.options[index],
+                    style: theme.textTheme.bodyMedium,
+                  ),
+                ),
+                if (showCorrect)
+                  Icon(Icons.check_circle, color: colors.primary, size: 20)
+                else if (showWrong)
+                  Icon(Icons.cancel, color: colors.coral, size: 20),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

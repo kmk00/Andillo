@@ -4,6 +4,9 @@ import 'dart:io';
 import 'package:andillo/app/l10n/generated/app_localizations.dart';
 import 'package:andillo/app/theme/theme_extensions.dart';
 import 'package:andillo/core/dictionary/models.dart';
+import 'package:andillo/core/media/embedded_subtitle_extractor.dart';
+import 'package:andillo/core/media/ffmpeg_locator.dart';
+import 'package:andillo/core/media/media_probe.dart';
 import 'package:andillo/core/playback/playback_clock.dart';
 import 'package:andillo/core/subtitles/models.dart';
 import 'package:andillo/core/subtitles/subtitle_loader.dart';
@@ -36,7 +39,8 @@ class PlayerSpikeScreen extends ConsumerStatefulWidget {
   ConsumerState<PlayerSpikeScreen> createState() => _PlayerSpikeScreenState();
 }
 
-class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen> {
+class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
+    with WidgetsBindingObserver {
   late final Player _player;
   late final VideoController _videoController;
   late final PlaybackClock _clock;
@@ -44,7 +48,9 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen> {
   late final LibraryRepository _library;
   Timer? _subtitleTimer;
   Timer? _progressTimer;
-  bool _progressSaving = false;
+  Future<void>? _progressSave;
+  bool _videoReady = false;
+  Duration? _resumePending;
 
   Tracks _tracks = const Tracks();
   String? _selectedAudioId;
@@ -63,14 +69,19 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen> {
   VideoParams? _videoParams;
   SubtitleTimeline? _timeline;
   String? _subtitlePath;
+  String? _subtitleSource;
+  List<MediaStreamInfo> _embeddedSubtitles = const [];
+  MediaStreamInfo? _selectedEmbeddedSubtitle;
+  Directory? _extractedSubtitleDirectory;
+  bool _subtitleBusy = false;
   SubtitleLine? _activeSubtitle;
-  List<SubtitleLine> _upcoming = const [];
   int _subtitleOffsetMs = 0;
   String _subtitleKey = '';
   bool _showAiPanel = false;
   AiWordContext? _aiSelectedWord;
   bool _aiAutoRun = false;
   bool _aiDemoStarted = false;
+  int _aiRunRequest = 0;
   String? _episodeLabel;
   final _playerFocusNode = FocusNode(debugLabel: 'player');
   bool _isFullscreen = false;
@@ -83,6 +94,7 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     MediaKit.ensureInitialized();
     _library = ref.read(libraryRepositoryProvider);
     _player = Player();
@@ -227,7 +239,10 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen> {
     }
   }
 
-  Future<void> _loadSubtitles(String path) async {
+  Future<void> _loadSubtitles(String path, {String? sourceLabel}) async {
+    if (sourceLabel == null) {
+      _cleanupExtractedSubtitle();
+    }
     try {
       final document = await SubtitleLoader.load(path);
       if (!mounted) {
@@ -236,8 +251,11 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen> {
       setState(() {
         _timeline = SubtitleTimeline(document.lines);
         _subtitlePath = path;
+        _subtitleSource = sourceLabel ?? p.basename(path);
+        if (sourceLabel == null) {
+          _selectedEmbeddedSubtitle = null;
+        }
         _activeSubtitle = null;
-        _upcoming = const [];
         _subtitleKey = '';
         _error = null;
       });
@@ -249,6 +267,123 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen> {
     }
   }
 
+  Future<void> _discoverEmbeddedSubtitles(String videoPath) async {
+    try {
+      final info = await MediaProbe(FfmpegLocator()).probe(videoPath);
+      final tracks = info.subtitleStreams
+          .where((track) => track.isTextSubtitle)
+          .toList(growable: false);
+      if (!mounted || _path != videoPath) {
+        return;
+      }
+      setState(() => _embeddedSubtitles = tracks);
+      if (_subtitlePath == null && tracks.isNotEmpty) {
+        final preferred = tracks.firstWhere(
+          (track) => track.language == 'jpn' || track.language == 'ja',
+          orElse: () => tracks.first,
+        );
+        await _selectEmbeddedSubtitle(preferred);
+      }
+    } on Object {
+      // Embedded subtitles are optional; the video remains usable without them.
+    }
+  }
+
+  Future<void> _selectEmbeddedSubtitle(MediaStreamInfo? track) async {
+    if (track == null) {
+      _clearSubtitles();
+      return;
+    }
+    final videoPath = _path;
+    if (videoPath == null) {
+      return;
+    }
+    setState(() {
+      _subtitleBusy = true;
+      _selectedEmbeddedSubtitle = track;
+      _error = null;
+    });
+    try {
+      final file = await EmbeddedSubtitleExtractor(FfmpegLocator())
+          .extractTrack(videoPath, track);
+      if (!mounted) {
+        return;
+      }
+      _cleanupExtractedSubtitle();
+      _extractedSubtitleDirectory = file.parent;
+      final l10n = AppLocalizations.of(context);
+      await _loadSubtitles(
+        file.path,
+        sourceLabel:
+            '${l10n.playerSubtitlesEmbedded} · '
+            '${_embeddedSubtitleLabel(track)}',
+      );
+      if (mounted) {
+        setState(() => _selectedEmbeddedSubtitle = track);
+      }
+    } on Object catch (error) {
+      if (mounted) {
+        final l10n = AppLocalizations.of(context);
+        setState(() {
+          _selectedEmbeddedSubtitle = null;
+          _error = l10n.playerSubtitlesFailed(error.toString());
+        });
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _subtitleBusy = false);
+      }
+    }
+  }
+
+  void _clearSubtitles() {
+    _cleanupExtractedSubtitle();
+    setState(() {
+      _timeline = null;
+      _subtitlePath = null;
+      _subtitleSource = null;
+      _selectedEmbeddedSubtitle = null;
+      _activeSubtitle = null;
+      _subtitleKey = '';
+      _subtitleOffsetMs = 0;
+    });
+  }
+
+  void _cleanupExtractedSubtitle() {
+    final directory = _extractedSubtitleDirectory;
+    _extractedSubtitleDirectory = null;
+    if (directory == null || !directory.existsSync()) {
+      return;
+    }
+    try {
+      directory.deleteSync(recursive: true);
+    } on Object {
+      // Temp files are best-effort cleanup.
+    }
+  }
+
+  String _embeddedSubtitleLabel(MediaStreamInfo track) {
+    final parts = <String>[
+      '${track.index}',
+      track.language ?? '?',
+      track.codec ?? '?',
+      if (track.title != null && track.title!.trim().isNotEmpty)
+        track.title!.trim(),
+    ];
+    return parts.join(' · ');
+  }
+
+  String _subtitleStatus(AppLocalizations l10n) {
+    if (_selectedEmbeddedSubtitle != null) {
+      return '${l10n.playerSubtitlesEmbedded} · '
+          '${_embeddedSubtitleLabel(_selectedEmbeddedSubtitle!)}';
+    }
+    if (_subtitlePath != null) {
+      return _subtitleSource ?? p.basename(_subtitlePath!);
+    }
+    return l10n.playerSubtitlesOff;
+  }
+
   void _updateSubtitle() {
     final timeline = _timeline;
     if (!mounted || timeline == null) {
@@ -256,10 +391,7 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen> {
     }
     final positionMs = _clock.position.inMilliseconds + _subtitleOffsetMs;
     final active = timeline.activeAt(positionMs);
-    final upcoming = timeline.upcomingAt(positionMs);
-    final key =
-        '${active?.index ?? -1}|'
-        '${upcoming.map((line) => line.index).join(',')}';
+    final key = '${active?.index ?? -1}';
     if (key == _subtitleKey) {
       return;
     }
@@ -275,7 +407,6 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen> {
         _aiAutoRun = true;
       }
       _activeSubtitle = active;
-      _upcoming = upcoming;
       _subtitleKey = key;
     });
   }
@@ -292,12 +423,23 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen> {
     if (_loading) {
       return;
     }
+    _cleanupExtractedSubtitle();
     setState(() {
       _loading = true;
       _error = null;
       _path = path;
       _position = Duration.zero;
       _duration = Duration.zero;
+      _videoReady = false;
+      _resumePending = null;
+      _timeline = null;
+      _subtitlePath = null;
+      _subtitleSource = null;
+      _embeddedSubtitles = const [];
+      _selectedEmbeddedSubtitle = null;
+      _activeSubtitle = null;
+      _subtitleKey = '';
+      _subtitleOffsetMs = 0;
     });
 
     try {
@@ -309,26 +451,37 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen> {
       if (platform is NativePlayer && hwdec != null && hwdec.isNotEmpty) {
         await platform.setProperty('hwdec', hwdec);
       }
-      await _player.open(Media(Uri.file(path).toString()));
-      _clock.onSeek(Duration.zero);
       final resume =
           widget.playback != null && widget.playback!.videoPath == path
           ? widget.playback!.startPosition
           : Duration.zero;
-      if (resume > Duration.zero) {
-        await _player.seek(resume);
-        _clock.onSeek(resume);
-        if (mounted) {
-          setState(() => _position = resume);
-        }
+      _resumePending = resume > Duration.zero ? resume : null;
+      // Pass the start offset to mpv while loading the file. Seeking right
+      // after open() can run before the demuxer is ready and silently land on
+      // the beginning of the video.
+      await _player.open(
+        Media(
+          Uri.file(path).toString(),
+          // Always set start so mpv resets it between different files.
+          start: resume,
+        ),
+      );
+      _clock.onSeek(resume);
+      if (mounted) {
+        setState(() => _position = resume);
       }
       await _player.setSubtitleTrack(SubtitleTrack.no());
       if (platform is NativePlayer) {
         await platform.setProperty('sub-auto', 'no');
         await platform.setProperty('sub-visibility', 'no');
       }
+      _videoReady = true;
       if (mounted) {
         setState(() => _loading = false);
+      }
+      unawaited(_discoverEmbeddedSubtitles(path));
+      if (resume > Duration.zero) {
+        unawaited(_verifyResume(resume, path));
       }
       await Future<void>.delayed(const Duration(milliseconds: 1200));
       await _refreshDiagnostics();
@@ -338,6 +491,40 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen> {
           _loading = false;
           _error = error.toString();
         });
+      }
+    }
+  }
+
+  /// Fallback for containers where mpv ignores the initial `start` offset.
+  /// Waits for the duration to be known, then seeks forward only when playback
+  /// still clearly sits before the saved position.
+  Future<void> _verifyResume(Duration target, String path) async {
+    try {
+      if (_player.state.duration <= Duration.zero) {
+        try {
+          await _player.stream.duration
+              .firstWhere((value) => value > Duration.zero)
+              .timeout(const Duration(seconds: 6));
+        } on Object {
+          return;
+        }
+      }
+      if (!mounted || _path != path) {
+        return;
+      }
+      final current = _player.state.position;
+      if (current + const Duration(seconds: 5) < target) {
+        await _player.seek(target);
+        _clock.onSeek(target);
+        if (mounted && _path == path) {
+          setState(() => _position = target);
+        }
+      }
+    } on Object {
+      // Restoring the position is best effort.
+    } finally {
+      if (_resumePending == target) {
+        _resumePending = null;
       }
     }
   }
@@ -408,11 +595,31 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen> {
     await _player.setVolume(_lastVolume <= 0 ? 100 : _lastVolume);
   }
 
+  Future<void> _toggleFurigana() async {
+    final current =
+        ref.read(appPreferencesProvider).value?.showFurigana ?? true;
+    final next = !current;
+    await ref.read(preferencesRepositoryProvider).setShowFurigana(next);
+    if (!mounted) {
+      return;
+    }
+    ref.invalidate(appPreferencesProvider);
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    messenger?.hideCurrentSnackBar();
+    messenger?.showSnackBar(
+      SnackBar(
+        content: Text(next ? l10n.playerFuriganaOn : l10n.playerFuriganaOff),
+        duration: const Duration(milliseconds: 900),
+      ),
+    );
+  }
+
   Future<void> _changeRate(int direction) async {
     const rates = [0.5, 0.75, 1.0, 1.25, 1.5, 2.0];
     var index = rates.indexWhere((value) => (value - _rate).abs() < 0.01);
     if (index < 0) {
-      index = rates.indexOf(1.0);
+      index = rates.indexOf(1);
     }
     final next = (index + direction).clamp(0, rates.length - 1);
     if (next != index) {
@@ -434,9 +641,7 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen> {
       return;
     }
     final seekMs = targetMs - _subtitleOffsetMs;
-    unawaited(
-      _seekTo(Duration(milliseconds: seekMs < 0 ? 0 : seekMs)),
-    );
+    unawaited(_seekTo(Duration(milliseconds: seekMs < 0 ? 0 : seekMs)));
   }
 
   void _toggleFullscreen() {
@@ -448,9 +653,7 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen> {
   }
 
   void _exitFullscreen() {
-    if (_isFullscreen) {
-      _setFullscreen(false);
-    }
+    _setFullscreen(false);
   }
 
   void _setFullscreen(bool value) {
@@ -465,9 +668,8 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen> {
       }
     } on Object catch (error) {
       if (mounted) {
-        ScaffoldMessenger.maybeOf(
-          context,
-        )?.showSnackBar(SnackBar(content: Text('$error')));
+        ScaffoldMessenger.maybeOf(context)
+            ?.showSnackBar(SnackBar(content: Text('$error')));
       }
     }
   }
@@ -480,14 +682,45 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen> {
     );
   }
 
+  Future<void> _showPlayerSettings() {
+    final l10n = AppLocalizations.of(context);
+    return showDialog<void>(
+      context: context,
+      builder: (context) => _PlayerSettingsDialog(
+        path: _path,
+        audioTracks: _audioTracks,
+        selectedAudioId: _selectedAudioId,
+        onAudioChanged: _selectAudio,
+        videoParams: _videoParams,
+        hwdecCurrent: _hwdecCurrent,
+        videoCodec: _videoCodec,
+        audioCodec: _audioCodec,
+        subtitleCount: _tracks.subtitle
+            .where((track) => track.id != 'auto' && track.id != 'no')
+            .length,
+        embeddedSubtitles: _embeddedSubtitles,
+        selectedEmbeddedSubtitleIndex: _selectedEmbeddedSubtitle?.index,
+        externalSubtitleName: _selectedEmbeddedSubtitle == null
+            ? (_subtitlePath == null
+                  ? null
+                  : _subtitleSource ?? p.basename(_subtitlePath!))
+            : null,
+        subtitleBusy: _subtitleBusy,
+        onSubtitleSelected: _selectEmbeddedSubtitle,
+        onPickSubtitle: _pickSubtitle,
+        l10n: l10n,
+      ),
+    );
+  }
+
   Map<ShortcutActivator, VoidCallback> _shortcutBindings() {
     final bindings = <ShortcutActivator, VoidCallback>{
       const SingleActivator(LogicalKeyboardKey.f11): _toggleFullscreen,
-      if (_isFullscreen)
-        const SingleActivator(LogicalKeyboardKey.escape): _exitFullscreen,
+      const SingleActivator(LogicalKeyboardKey.escape): _exitFullscreen,
     };
-    // The AI prompt contains a text field. Do not intercept typing there.
-    if (_showAiPanel) {
+    // While the AI question field is focused, let it receive typing. Clicking
+    // the video moves focus back to the player and restores all shortcuts.
+    if (_showAiPanel && !_playerFocusNode.hasPrimaryFocus) {
       return bindings;
     }
     bindings.addAll({
@@ -513,6 +746,8 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen> {
           unawaited(_changeVolume(-5)),
       const SingleActivator(LogicalKeyboardKey.keyM): () =>
           unawaited(_toggleMute()),
+      const SingleActivator(LogicalKeyboardKey.keyR): () =>
+          unawaited(_toggleFurigana()),
       const SingleActivator(LogicalKeyboardKey.keyF): _toggleFullscreen,
       const SingleActivator(LogicalKeyboardKey.bracketLeft): () =>
           unawaited(_changeRate(-1)),
@@ -520,6 +755,8 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen> {
           unawaited(_changeRate(1)),
       const SingleActivator(LogicalKeyboardKey.keyH): () =>
           unawaited(_showShortcutHelp()),
+      const SingleActivator(LogicalKeyboardKey.keyT, shift: true): () =>
+          _openAiPanel(autoRunLine: true),
       const SingleActivator(LogicalKeyboardKey.slash, shift: true): () =>
           unawaited(_showShortcutHelp()),
     });
@@ -554,11 +791,23 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen> {
     );
   }
 
-  void _openAiPanel({DictionaryMatch? word}) {
+  void _openAiPanel({DictionaryMatch? word, bool autoRunLine = false}) {
+    if (autoRunLine && _activeSubtitle == null) {
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+        SnackBar(
+          content: Text(AppLocalizations.of(context).playerTutorNoLine),
+          duration: const Duration(seconds: 2),
+        ),
+      );
+      return;
+    }
     setState(() {
       _showAiPanel = true;
       _aiSelectedWord = word == null ? null : _toAiWord(word);
-      _aiAutoRun = word != null;
+      _aiAutoRun = word != null || autoRunLine;
+      if (autoRunLine) {
+        _aiRunRequest++;
+      }
     });
   }
 
@@ -587,6 +836,9 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen> {
     final line = _activeSubtitle;
     final path = _path;
     if (line == null || path == null) {
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+        SnackBar(content: Text(AppLocalizations.of(context).libraryMissing)),
+      );
       return;
     }
     final audioIndex = _audioTracks.indexWhere(
@@ -622,12 +874,25 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen> {
     return hours > 0 ? '$hours:$minutes:$seconds' : '$minutes:$seconds';
   }
 
-  Future<void> _saveProgress() async {
+  Future<void> _saveProgress() {
     final playback = widget.playback;
-    if (playback == null || _progressSaving) {
-      return;
+    if (playback == null || !_videoReady || _resumePending != null) {
+      return Future<void>.value();
     }
-    _progressSaving = true;
+    final active = _progressSave;
+    if (active != null) {
+      return active;
+    }
+    final save = _writeProgress(playback);
+    _progressSave = save;
+    return save.whenComplete(() {
+      if (identical(_progressSave, save)) {
+        _progressSave = null;
+      }
+    });
+  }
+
+  Future<void> _writeProgress(LibraryPlayback playback) async {
     try {
       final durationMs = _duration.inMilliseconds;
       final finished =
@@ -640,16 +905,36 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen> {
       );
     } on Object {
       // Progress saving is best effort during playback.
-    } finally {
-      _progressSaving = false;
+    }
+  }
+
+  Future<void> _closePlayer() async {
+    await _saveProgress();
+    // Make sure the final position is persisted even if a timer save was
+    // already running when the user left the player.
+    await _saveProgress();
+    if (mounted) {
+      Navigator.of(context).maybePop();
+    }
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.inactive ||
+        state == AppLifecycleState.paused ||
+        state == AppLifecycleState.hidden ||
+        state == AppLifecycleState.detached) {
+      unawaited(_saveProgress());
     }
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _subtitleTimer?.cancel();
     _progressTimer?.cancel();
     _playerFocusNode.dispose();
+    _cleanupExtractedSubtitle();
     unawaited(_saveProgress());
     for (final subscription in _subscriptions) {
       unawaited(subscription.cancel());
@@ -664,13 +949,16 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen> {
     final colors = context.andillo;
     final prefs = ref.watch(appPreferencesProvider).value;
 
-    return CallbackShortcuts(
-      bindings: _shortcutBindings(),
+    return ListenableBuilder(
+      listenable: _playerFocusNode,
+      builder: (context, child) =>
+          CallbackShortcuts(bindings: _shortcutBindings(), child: child!),
       child: Focus(
         focusNode: _playerFocusNode,
         autofocus: true,
         child: Scaffold(
           appBar: AppBar(
+            leading: BackButton(onPressed: _closePlayer),
             title: Text(_episodeLabel ?? l10n.playerSpikeTitle),
             actions: [
               IconButton(
@@ -698,133 +986,140 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen> {
                 onPressed: _pickVideo,
                 icon: const Icon(Icons.folder_open_outlined),
               ),
+              IconButton(
+                tooltip: l10n.playerSettings,
+                onPressed: _showPlayerSettings,
+                icon: const Icon(Icons.settings_outlined),
+              ),
             ],
           ),
-      body: Column(
-        children: [
-          if (_error != null)
-            _ErrorBanner(
-              title: l10n.playerError,
-              message: _error!,
-              onDismiss: () => setState(() => _error = null),
-            ),
-          Expanded(
-            child: Row(
-              children: [
-                Expanded(
-                  child: _path == null
-                      ? _EmptyPlayer(
-                          onOpen: _pickVideo,
-                          title: l10n.playerNoVideoTitle,
-                          body: l10n.playerNoVideoBody,
-                          action: l10n.playerOpenVideo,
-                        )
-                      : Stack(
-                          fit: StackFit.expand,
-                          children: [
-                            Video(controller: _videoController, controls: null),
-                            if (_loading || _buffering)
-                              const Center(child: CircularProgressIndicator()),
-                            if (_subtitlePath != null)
-                              Positioned(
-                                top: 12,
-                                left: 12,
-                                child: _SubtitleToolbar(
-                                  fileName: p.basename(_subtitlePath!),
-                                  offsetMs: _subtitleOffsetMs,
-                                  onOpen: _pickSubtitle,
-                                  onEarlier: () => _changeSubtitleOffset(-100),
-                                  onLater: () => _changeSubtitleOffset(100),
-                                  l10n: l10n,
-                                ),
-                              ),
-                            if (_upcoming.isNotEmpty)
-                              Positioned(
-                                top: 12,
-                                right: 12,
-                                width: 280,
-                                child: _UpcomingSubtitles(
-                                  lines: _upcoming,
-                                  title: l10n.playerNextSubtitles,
-                                ),
-                              ),
-                            if (_activeSubtitle != null)
-                              Positioned(
-                                left: 16,
-                                right: 16,
-                                bottom: 16,
-                                child: _SubtitleOverlay(
-                                  line: _activeSubtitle!,
-                                  fontSize: prefs?.subtitleFontSize ?? 30,
-                                  fontFamily:
-                                      prefs?.subtitleFontFamily ?? 'NotoSansJP',
-                                  showFurigana: prefs?.showFurigana ?? true,
-                                  hoverEnabled: !_playing,
-                                  requireShift: true,
-                                  hint: _playing
-                                      ? null
-                                      : l10n.playerPausedLookupHint,
-                                  onAddToDeck: _openComposer,
-                                  onAskAi: (match) => _openAiPanel(word: match),
-                                ),
-                              ),
-                          ],
-                        ),
+          body: Column(
+            children: [
+              if (_error != null)
+                _ErrorBanner(
+                  title: l10n.playerError,
+                  message: _error!,
+                  onDismiss: () => setState(() => _error = null),
                 ),
-                if (_showAiPanel)
-                  SizedBox(
-                    width: 400,
-                    child: AiPanel(
-                      locale: Localizations.localeOf(context).languageCode,
-                      showTitle: _path == null
-                          ? null
-                          : p.basenameWithoutExtension(_path!),
-                      currentLine: AiLine(text: _activeSubtitle?.text ?? ''),
-                      previousLines: _aiPreviousLines(),
-                      selectedWord: _aiSelectedWord,
-                      autoRun: _aiAutoRun,
-                      initialAction: _aiSelectedWord == null
-                          ? AiAction.explainLine
-                          : AiAction.explainWord,
-                      onClose: () => setState(() => _showAiPanel = false),
-                      onConfigure: () {
-                        unawaited(context.push('/settings/ai'));
-                      },
+              Expanded(
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: _path == null
+                          ? _EmptyPlayer(
+                              onOpen: _pickVideo,
+                              title: l10n.playerNoVideoTitle,
+                              body: l10n.playerNoVideoBody,
+                              action: l10n.playerOpenVideo,
+                            )
+                          : Stack(
+                              fit: StackFit.expand,
+                              children: [
+                                GestureDetector(
+                                  behavior: HitTestBehavior.opaque,
+                                  onTap: _playerFocusNode.requestFocus,
+                                  child: Video(
+                                    controller: _videoController,
+                                    controls: null,
+                                  ),
+                                ),
+                                if (_loading || _buffering)
+                                  const Center(
+                                    child: CircularProgressIndicator(),
+                                  ),
+                                if (_subtitlePath != null)
+                                  Positioned(
+                                    top: 12,
+                                    left: 12,
+                                    child: _SubtitleToolbar(
+                                      fileName:
+                                          _subtitleSource ??
+                                          p.basename(_subtitlePath!),
+                                      offsetMs: _subtitleOffsetMs,
+                                      onOpen: _pickSubtitle,
+                                      onEarlier: () =>
+                                          _changeSubtitleOffset(-100),
+                                      onLater: () => _changeSubtitleOffset(100),
+                                      l10n: l10n,
+                                    ),
+                                  ),
+                                if (_activeSubtitle != null)
+                                  Positioned(
+                                    left: 16,
+                                    right: 16,
+                                    bottom: 16,
+                                    child: _SubtitleOverlay(
+                                      line: _activeSubtitle!,
+                                      fontSize: prefs?.subtitleFontSize ?? 30,
+                                      fontFamily:
+                                          prefs?.subtitleFontFamily ??
+                                          'NotoSansJP',
+                                      showFurigana: prefs?.showFurigana ?? true,
+                                      hoverEnabled: !_playing,
+                                      requireShift: true,
+                                      hint: _playing
+                                          ? null
+                                          : l10n.playerPausedLookupHint,
+                                      onAddToDeck: _openComposer,
+                                      onAskAi: (match) =>
+                                          _openAiPanel(word: match),
+                                    ),
+                                  ),
+                              ],
+                            ),
                     ),
-                  ),
-              ],
-            ),
+                    if (_showAiPanel)
+                      SizedBox(
+                        width: 400,
+                        child: AiPanel(
+                          locale: Localizations.localeOf(context).languageCode,
+                          showTitle: _path == null
+                              ? null
+                              : p.basenameWithoutExtension(_path!),
+                          currentLine: AiLine(
+                            text: _activeSubtitle?.text ?? '',
+                          ),
+                          previousLines: _aiPreviousLines(),
+                          selectedWord: _aiSelectedWord,
+                          autoRun: _aiAutoRun,
+                          runRequest: _aiRunRequest,
+                          initialAction: _aiSelectedWord == null
+                              ? AiAction.explainLine
+                              : AiAction.explainWord,
+                          onClose: () => setState(() => _showAiPanel = false),
+                          onConfigure: () {
+                            unawaited(context.push('/settings/ai'));
+                          },
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              if (_path != null)
+                _PlayerControls(
+                  player: _player,
+                  position: _position,
+                  duration: _duration,
+                  playing: _playing,
+                  volume: _volume,
+                  rate: _rate,
+                  onOpen: _pickVideo,
+                  onTogglePlay: _togglePlay,
+                  onSeekBy: _seekBy,
+                  onSeek: (value) =>
+                      _seekTo(Duration(milliseconds: value.round())),
+                  onVolumeChanged: (value) => _player.setVolume(value),
+                  onRateChanged: (value) => _player.setRate(value),
+                  isFullscreen: _isFullscreen,
+                  onToggleFullscreen: _toggleFullscreen,
+                  subtitleStatus: _subtitleStatus(l10n),
+                  formatDuration: _formatDuration,
+                  colors: colors,
+                  l10n: l10n,
+                ),
+            ],
           ),
-          if (_path != null)
-            _PlayerControls(
-              player: _player,
-              path: _path!,
-              position: _position,
-              duration: _duration,
-              playing: _playing,
-              volume: _volume,
-              rate: _rate,
-              audioTracks: _audioTracks,
-              selectedAudioId: _selectedAudioId,
-              videoParams: _videoParams,
-              hwdecCurrent: _hwdecCurrent,
-              videoCodec: _videoCodec,
-              audioCodec: _audioCodec,
-              subtitleCount: _tracks.subtitle
-                  .where((track) => track.id != 'auto' && track.id != 'no')
-                  .length,
-              onOpen: _pickVideo,
-              onTogglePlay: _togglePlay,
-              onSeekBy: _seekBy,
-              onSeek: (value) => _seekTo(Duration(milliseconds: value.round())),
-              onVolumeChanged: (value) => _player.setVolume(value),
-              onRateChanged: (value) => _player.setRate(value),
-              onAudioChanged: _selectAudio,
-              formatDuration: _formatDuration,
-              colors: colors,
-              l10n: l10n,
-            ),
-        ],
+        ),
       ),
     );
   }
@@ -922,57 +1217,6 @@ class _SubtitleToolbar extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 6),
-        ],
-      ),
-    );
-  }
-}
-
-class _UpcomingSubtitles extends StatelessWidget {
-  const _UpcomingSubtitles({required this.lines, required this.title});
-
-  final List<SubtitleLine> lines;
-  final String title;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.andillo;
-    final theme = Theme.of(context);
-
-    return Container(
-      padding: const EdgeInsets.all(10),
-      decoration: BoxDecoration(
-        color: Colors.black.withValues(alpha: 0.58),
-        borderRadius: BorderRadius.circular(AndilloRadii.md),
-        border: Border.all(color: colors.primary.withValues(alpha: 0.25)),
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            title,
-            style: theme.textTheme.labelSmall?.copyWith(
-              color: colors.primary,
-              letterSpacing: 0.4,
-            ),
-          ),
-          const SizedBox(height: 6),
-          for (final line in lines)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 4),
-              child: Text(
-                line.text,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  fontFamily: 'NotoSansJP',
-                  fontSize: 12,
-                  height: 1.3,
-                  color: Color(0xFFD8FFE0),
-                ),
-              ),
-            ),
         ],
       ),
     );
@@ -1143,52 +1387,40 @@ class _ErrorBanner extends StatelessWidget {
 class _PlayerControls extends StatelessWidget {
   const _PlayerControls({
     required this.player,
-    required this.path,
     required this.position,
     required this.duration,
     required this.playing,
     required this.volume,
     required this.rate,
-    required this.audioTracks,
-    required this.selectedAudioId,
-    required this.videoParams,
-    required this.hwdecCurrent,
-    required this.videoCodec,
-    required this.audioCodec,
-    required this.subtitleCount,
     required this.onOpen,
     required this.onTogglePlay,
     required this.onSeekBy,
     required this.onSeek,
     required this.onVolumeChanged,
     required this.onRateChanged,
-    required this.onAudioChanged,
+    required this.isFullscreen,
+    required this.onToggleFullscreen,
+    required this.subtitleStatus,
     required this.formatDuration,
     required this.colors,
     required this.l10n,
   });
 
   final Player player;
-  final String path;
   final Duration position;
   final Duration duration;
   final bool playing;
   final double volume;
   final double rate;
-  final List<AudioTrack> audioTracks;
-  final String? selectedAudioId;
-  final VideoParams? videoParams;
-  final String? hwdecCurrent;
-  final String? videoCodec;
-  final String? audioCodec;
-  final int subtitleCount;
   final VoidCallback onOpen;
   final Future<void> Function() onTogglePlay;
   final Future<void> Function(Duration) onSeekBy;
   final ValueChanged<double> onSeek;
   final ValueChanged<double> onVolumeChanged;
   final ValueChanged<double> onRateChanged;
-  final ValueChanged<String?> onAudioChanged;
+  final bool isFullscreen;
+  final VoidCallback onToggleFullscreen;
+  final String subtitleStatus;
   final String Function(Duration) formatDuration;
   final AndilloColors colors;
   final AppLocalizations l10n;
@@ -1274,89 +1506,14 @@ class _PlayerControls extends StatelessWidget {
                   }
                 },
               ),
-            ],
-          ),
-          const SizedBox(height: 4),
-          Row(
-            children: [
-              const Icon(Icons.audiotrack_outlined, size: 18),
-              const SizedBox(width: 8),
-              Text(
-                l10n.playerAudioTrack,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: colors.textMuted,
+              IconButton(
+                tooltip: isFullscreen
+                    ? l10n.playerExitFullscreen
+                    : l10n.playerFullscreen,
+                onPressed: onToggleFullscreen,
+                icon: Icon(
+                  isFullscreen ? Icons.fullscreen_exit : Icons.fullscreen,
                 ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: audioTracks.isEmpty
-                    ? Text(
-                        l10n.playerNoAudioTracks,
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: colors.textMuted,
-                        ),
-                      )
-                    : DropdownButton<String>(
-                        value: selectedAudioId,
-                        isExpanded: true,
-                        underline: const SizedBox.shrink(),
-                        items: audioTracks
-                            .map(
-                              (track) => DropdownMenuItem(
-                                value: track.id,
-                                child: Text(
-                                  '${track.id} · '
-                                  '${track.language ?? '?'} · '
-                                  '${track.codec ?? '?'}',
-                                ),
-                              ),
-                            )
-                            .toList(),
-                        onChanged: onAudioChanged,
-                      ),
-              ),
-              const SizedBox(width: 16),
-              const Icon(Icons.subtitles_off_outlined, size: 18),
-              const SizedBox(width: 6),
-              Text(
-                l10n.playerSubtitlesOff,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: colors.textMuted,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 6),
-          Text(
-            p.basename(path),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: theme.textTheme.bodySmall?.copyWith(color: colors.textFaint),
-          ),
-          const SizedBox(height: 6),
-          Wrap(
-            spacing: 14,
-            runSpacing: 4,
-            children: [
-              _Diagnostic(
-                label: l10n.playerDiagnostics,
-                value: _videoSummary(),
-                colors: colors,
-              ),
-              _Diagnostic(
-                label: 'hwdec',
-                value: hwdecCurrent ?? '—',
-                colors: colors,
-              ),
-              _Diagnostic(
-                label: 'codec',
-                value: '${videoCodec ?? '—'} / ${audioCodec ?? '—'}',
-                colors: colors,
-              ),
-              _Diagnostic(
-                label: 'subtitles',
-                value: '$subtitleCount',
-                colors: colors,
               ),
             ],
           ),
@@ -1364,15 +1521,299 @@ class _PlayerControls extends StatelessWidget {
       ),
     );
   }
+}
+
+class _PlayerSettingsDialog extends StatefulWidget {
+  const _PlayerSettingsDialog({
+    required this.path,
+    required this.audioTracks,
+    required this.selectedAudioId,
+    required this.onAudioChanged,
+    required this.videoParams,
+    required this.hwdecCurrent,
+    required this.videoCodec,
+    required this.audioCodec,
+    required this.subtitleCount,
+    required this.embeddedSubtitles,
+    required this.selectedEmbeddedSubtitleIndex,
+    required this.externalSubtitleName,
+    required this.subtitleBusy,
+    required this.onSubtitleSelected,
+    required this.onPickSubtitle,
+    required this.l10n,
+  });
+
+  final String? path;
+  final List<AudioTrack> audioTracks;
+  final String? selectedAudioId;
+  final ValueChanged<String?> onAudioChanged;
+  final VideoParams? videoParams;
+  final String? hwdecCurrent;
+  final String? videoCodec;
+  final String? audioCodec;
+  final int subtitleCount;
+  final List<MediaStreamInfo> embeddedSubtitles;
+  final int? selectedEmbeddedSubtitleIndex;
+  final String? externalSubtitleName;
+  final bool subtitleBusy;
+  final Future<void> Function(MediaStreamInfo?) onSubtitleSelected;
+  final Future<void> Function() onPickSubtitle;
+  final AppLocalizations l10n;
+
+  @override
+  State<_PlayerSettingsDialog> createState() => _PlayerSettingsDialogState();
+}
+
+class _PlayerSettingsDialogState extends State<_PlayerSettingsDialog> {
+  late String? _selectedAudioId = widget.selectedAudioId;
+  late String _subtitleSelection = widget.selectedEmbeddedSubtitleIndex != null
+      ? 'embedded:${widget.selectedEmbeddedSubtitleIndex}'
+      : (widget.externalSubtitleName != null ? 'external' : 'off');
+
+  String get _effectiveSubtitleSelection {
+    if (_subtitleSelection == 'external' &&
+        widget.externalSubtitleName == null) {
+      return 'off';
+    }
+    if (_subtitleSelection.startsWith('embedded:')) {
+      final index = int.tryParse(
+        _subtitleSelection.substring('embedded:'.length),
+      );
+      if (!widget.embeddedSubtitles.any((track) => track.index == index)) {
+        return 'off';
+      }
+    }
+    return _subtitleSelection;
+  }
+
+  String _subtitleTrackLabel(MediaStreamInfo track) {
+    final parts = <String>[
+      '${track.index}',
+      track.language ?? '?',
+      track.codec ?? '?',
+      if (track.title != null && track.title!.trim().isNotEmpty)
+        track.title!.trim(),
+    ];
+    return parts.join(' · ');
+  }
 
   String _videoSummary() {
-    final params = videoParams;
+    final params = widget.videoParams;
     if (params == null) {
       return '—';
     }
     final size = '${params.w ?? '?'}x${params.h ?? '?'}';
     final pixel = params.hwPixelformat ?? params.pixelformat ?? '?';
     return '$size · $pixel';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.andillo;
+    final theme = Theme.of(context);
+    final l10n = widget.l10n;
+    final audioTracks = widget.audioTracks;
+
+    return AlertDialog(
+      title: Text(l10n.playerSettings),
+      content: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 520),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  const Icon(Icons.audiotrack_outlined, size: 18),
+                  const SizedBox(width: 8),
+                  Text(
+                    l10n.playerAudioTrack,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: colors.textMuted,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: audioTracks.isEmpty
+                        ? Text(
+                            l10n.playerNoAudioTracks,
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: colors.textMuted,
+                            ),
+                          )
+                        : DropdownButton<String>(
+                            value: _selectedAudioId,
+                            isExpanded: true,
+                            underline: const SizedBox.shrink(),
+                            items: audioTracks
+                                .map(
+                                  (track) => DropdownMenuItem(
+                                    value: track.id,
+                                    child: Text(
+                                      '${track.id} · '
+                                      '${track.language ?? '?'} · '
+                                      '${track.codec ?? '?'}',
+                                    ),
+                                  ),
+                                )
+                                .toList(),
+                            onChanged: (value) {
+                              setState(() => _selectedAudioId = value);
+                              widget.onAudioChanged(value);
+                            },
+                          ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  const Icon(Icons.subtitles_outlined, size: 18),
+                  const SizedBox(width: 8),
+                  Text(
+                    l10n.playerSubtitles,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: colors.textMuted,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: DropdownButton<String>(
+                      value: _effectiveSubtitleSelection,
+                      isExpanded: true,
+                      underline: const SizedBox.shrink(),
+                      items: [
+                        DropdownMenuItem(
+                          value: 'off',
+                          child: Text(l10n.playerSubtitlesOff),
+                        ),
+                        if (widget.externalSubtitleName != null)
+                          DropdownMenuItem(
+                            value: 'external',
+                            child: Text(
+                              '${l10n.playerSubtitlesExternal}: '
+                              '${widget.externalSubtitleName}',
+                            ),
+                          ),
+                        for (final track in widget.embeddedSubtitles)
+                          DropdownMenuItem(
+                            value: 'embedded:${track.index}',
+                            child: Text(_subtitleTrackLabel(track)),
+                          ),
+                      ],
+                      onChanged: widget.subtitleBusy
+                          ? null
+                          : (value) {
+                              if (value == null) {
+                                return;
+                              }
+                              setState(() => _subtitleSelection = value);
+                              if (value == 'off') {
+                                unawaited(widget.onSubtitleSelected(null));
+                                return;
+                              }
+                              if (value == 'external') {
+                                return;
+                              }
+                              final index = int.tryParse(
+                                value.substring('embedded:'.length),
+                              );
+                              for (final track in widget.embeddedSubtitles) {
+                                if (track.index == index) {
+                                  unawaited(widget.onSubtitleSelected(track));
+                                  break;
+                                }
+                              }
+                            },
+                    ),
+                  ),
+                ],
+              ),
+              if (widget.subtitleBusy) ...[
+                const SizedBox(height: 6),
+                Text(
+                  l10n.playerSubtitlesExtracting,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: colors.textMuted,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                const LinearProgressIndicator(minHeight: 2),
+              ],
+              if (widget.embeddedSubtitles.isEmpty &&
+                  widget.externalSubtitleName == null) ...[
+                const SizedBox(height: 4),
+                Text(
+                  l10n.playerSubtitlesNoEmbedded,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: colors.textFaint,
+                  ),
+                ),
+              ],
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton.icon(
+                  onPressed: widget.subtitleBusy
+                      ? null
+                      : () {
+                          Navigator.of(context).pop();
+                          unawaited(widget.onPickSubtitle());
+                        },
+                  icon: const Icon(Icons.folder_open_outlined, size: 18),
+                  label: Text(l10n.playerOpenSubtitles),
+                ),
+              ),
+              const SizedBox(height: 4),
+              if (widget.path != null)
+                Text(
+                  p.basename(widget.path!),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: colors.textFaint,
+                  ),
+                ),
+              const SizedBox(height: 6),
+              Wrap(
+                spacing: 14,
+                runSpacing: 4,
+                children: [
+                  _Diagnostic(
+                    label: l10n.playerDiagnostics,
+                    value: _videoSummary(),
+                    colors: colors,
+                  ),
+                  _Diagnostic(
+                    label: 'hwdec',
+                    value: widget.hwdecCurrent ?? '—',
+                    colors: colors,
+                  ),
+                  _Diagnostic(
+                    label: 'codec',
+                    value:
+                        '${widget.videoCodec ?? '—'} / '
+                        '${widget.audioCodec ?? '—'}',
+                    colors: colors,
+                  ),
+                  _Diagnostic(
+                    label: 'subtitles',
+                    value: '${widget.subtitleCount}',
+                    colors: colors,
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l10n.commonDone),
+        ),
+      ],
+    );
   }
 }
 
@@ -1406,6 +1847,85 @@ class _Diagnostic extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+class _ShortcutHelpDialog extends StatelessWidget {
+  const _ShortcutHelpDialog({required this.l10n});
+
+  final AppLocalizations l10n;
+
+  @override
+  Widget build(BuildContext context) {
+    final rows = <(String, String)>[
+      ('Space / K', l10n.playerShortcutPlayPause),
+      ('←', l10n.playerShortcutSeekBack15),
+      ('→', l10n.playerShortcutSeekForward15),
+      ('J', l10n.playerShortcutSeekBack10),
+      ('L', l10n.playerShortcutSeekForward10),
+      ('A / ,', l10n.playerShortcutPreviousLine),
+      ('D / .', l10n.playerShortcutNextLine),
+      ('↑ / ↓', l10n.playerShortcutVolumeUpDown),
+      ('M', l10n.playerShortcutMute),
+      ('R', l10n.playerShortcutToggleFurigana),
+      ('[ / ]', l10n.playerShortcutSpeedDownUp),
+      ('Shift + T', l10n.playerShortcutTutor),
+      ('F / F11', l10n.playerShortcutToggleFullscreen),
+      ('Esc', l10n.playerShortcutExitFullscreen),
+      ('H / ?', l10n.playerShortcutHelp),
+    ];
+    final colors = context.andillo;
+    final theme = Theme.of(context);
+
+    return AlertDialog(
+      title: Text(l10n.playerShortcuts),
+      content: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 520),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final row in rows)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 6),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(
+                        width: 92,
+                        child: Text(
+                          row.$1,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            fontFamily: 'monospace',
+                            color: colors.primarySoft,
+                          ),
+                        ),
+                      ),
+                      Expanded(
+                        child: Text(row.$2, style: theme.textTheme.bodySmall),
+                      ),
+                    ],
+                  ),
+                ),
+              const SizedBox(height: 8),
+              Text(
+                l10n.playerShortcutAiNote,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: colors.textMuted,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l10n.commonDone),
+        ),
+      ],
     );
   }
 }

@@ -25,6 +25,30 @@ void main() {
     updatedAt: DateTime.utc(2026),
   );
 
+  group('profile token limits', () {
+    AiProfile withTokens(int tokens) {
+      return AiProfile(
+        id: 'tokens',
+        name: 'Tokens',
+        provider: AiProvider.custom,
+        baseUrl: 'http://127.0.0.1:1/v1',
+        model: 'model',
+        enabled: true,
+        createdAt: DateTime.utc(2026),
+        updatedAt: DateTime.utc(2026),
+        params: {'max_tokens': tokens},
+      );
+    }
+
+    test('raises the legacy 800 token default', () {
+      expect(withTokens(legacyAiMaxTokens).maxTokens, defaultAiMaxTokens);
+    });
+
+    test('keeps an explicitly configured token limit', () {
+      expect(withTokens(1500).maxTokens, 1500);
+    });
+  });
+
   group('prompt builder', () {
     test('includes line, selected word, dictionary and locale', () {
       const context = AiContext(
@@ -91,6 +115,20 @@ void main() {
       );
       expect(messages.last.content, isNot(contains('selectedWord')));
       expect(messages.last.content, contains('currentLine'));
+    });
+
+    test('kanji breakdown asks for other words with the kanji', () {
+      const context = AiContext(
+        locale: 'en',
+        currentLine: AiLine(text: '映画を見ました。'),
+        selectedWord: AiWordContext(expression: '映画', matchedForm: '映画'),
+      );
+      final messages = const PromptBuilder().build(
+        context: context,
+        action: AiAction.kanjiBreakdown,
+      );
+      expect(messages.last.content, contains('other common words'));
+      expect(messages.last.content, contains('reading'));
     });
 
     test('truncates long definitions', () {
@@ -164,6 +202,56 @@ void main() {
             messages: const [AiMessage(role: 'user', content: 'hi')],
             keyOverride: 'secret',
             sessionId: 'thread-1',
+          )
+          .toList();
+    });
+
+    test('sends reasoning effort when configured', () async {
+      final server = await MockHttpServer.start((request) async {
+        final payload = jsonDecode(
+          await utf8.decoder.bind(request).join(),
+        ) as Map<String, dynamic>;
+        expect(payload['reasoning_effort'], 'high');
+        await MockHttpServer.respondSse(
+          request,
+          'data: {"choices":[{"delta":{"content":"ok"}}]}\n\n'
+          'data: [DONE]\n\n',
+        );
+      });
+      addTearDown(server.close);
+      final client = OpenAiCompatibleClient(http.Client(), MemorySecretStore());
+      await client
+          .streamChat(
+            profile: profile
+                .withBase('${server.baseUri}/v1')
+                .copyWith(
+                  params: {'temperature': 0.3, 'reasoning_effort': 'high'},
+                ),
+            messages: const [AiMessage(role: 'user', content: 'hi')],
+            keyOverride: 'secret',
+          )
+          .toList();
+    });
+
+    test('omits reasoning effort by default', () async {
+      final server = await MockHttpServer.start((request) async {
+        final payload = jsonDecode(
+          await utf8.decoder.bind(request).join(),
+        ) as Map<String, dynamic>;
+        expect(payload.containsKey('reasoning_effort'), isFalse);
+        await MockHttpServer.respondSse(
+          request,
+          'data: {"choices":[{"delta":{"content":"ok"}}]}\n\n'
+          'data: [DONE]\n\n',
+        );
+      });
+      addTearDown(server.close);
+      final client = OpenAiCompatibleClient(http.Client(), MemorySecretStore());
+      await client
+          .streamChat(
+            profile: profile.withBase('${server.baseUri}/v1'),
+            messages: const [AiMessage(role: 'user', content: 'hi')],
+            keyOverride: 'secret',
           )
           .toList();
     });

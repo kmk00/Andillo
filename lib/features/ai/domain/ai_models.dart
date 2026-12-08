@@ -1,5 +1,11 @@
 import 'dart:convert';
 
+const defaultAiMaxTokens = 4096;
+
+/// Previous default that was stored in profiles created before the limit was
+/// raised. Treated as "unset" so existing profiles get the new default.
+const legacyAiMaxTokens = 800;
+
 enum AiProvider {
   opencodeGo(
     'opencode_go',
@@ -89,9 +95,21 @@ class AiProfile {
     return value is num ? value.toDouble() : 0.3;
   }
 
+  String? get reasoningEffort {
+    final value = params['reasoning_effort'];
+    if (value is! String) {
+      return null;
+    }
+    final clean = value.trim();
+    return clean.isEmpty ? null : clean;
+  }
+
   int get maxTokens {
     final value = params['max_tokens'];
-    return value is int ? value : 800;
+    if (value is int && value > 0) {
+      return value == legacyAiMaxTokens ? defaultAiMaxTokens : value;
+    }
+    return defaultAiMaxTokens;
   }
 
   AiProfile copyWith({
@@ -228,6 +246,99 @@ class AiChunk {
   final String reasoning;
   final bool done;
   final Map<String, dynamic>? usage;
+}
+
+class AiQuiz {
+  const AiQuiz({
+    required this.question,
+    required this.options,
+    required this.answerIndex,
+    this.explanation = '',
+  });
+
+  final String question;
+  final List<String> options;
+  final int answerIndex;
+  final String explanation;
+
+  static AiQuiz? tryParse(String raw) {
+    var text = raw.trim();
+    if (text.isEmpty) {
+      return null;
+    }
+    text = text.replaceAll(
+      RegExp(r'^```(?:json)?\s*', caseSensitive: false, multiLine: true),
+      '',
+    );
+    text = text.replaceAll(RegExp(r'\s*```\s*$'), '');
+    final start = text.indexOf('{');
+    final end = text.lastIndexOf('}');
+    if (start < 0 || end <= start) {
+      return null;
+    }
+    Object? decoded;
+    try {
+      decoded = jsonDecode(text.substring(start, end + 1));
+    } on FormatException {
+      return null;
+    }
+    if (decoded is! Map) {
+      return null;
+    }
+    final question = decoded['question'];
+    final rawOptions =
+        decoded['options'] ?? decoded['answers'] ?? decoded['choices'];
+    if (question is! String || question.trim().isEmpty) {
+      return null;
+    }
+    if (rawOptions is! List) {
+      return null;
+    }
+    final options = <String>[];
+    for (final option in rawOptions) {
+      if (option is String && option.trim().isNotEmpty) {
+        options.add(option.trim());
+      } else if (option is Map) {
+        final text = option['text'] ?? option['label'] ?? option['option'];
+        if (text is String && text.trim().isNotEmpty) {
+          options.add(text.trim());
+        }
+      }
+    }
+    if (options.length < 2) {
+      return null;
+    }
+    final rawAnswer =
+        decoded['answer'] ??
+        decoded['answerIndex'] ??
+        decoded['correct'] ??
+        decoded['correctIndex'];
+    int? answerIndex;
+    if (rawAnswer is num) {
+      answerIndex = rawAnswer.toInt();
+    } else if (rawAnswer is String) {
+      final clean = rawAnswer.trim();
+      answerIndex = int.tryParse(clean);
+      if (answerIndex == null && clean.length == 1) {
+        final code = clean.toUpperCase().codeUnitAt(0);
+        if (code >= 65 && code <= 90) {
+          answerIndex = code - 65;
+        }
+      }
+    }
+    if (answerIndex == null ||
+        answerIndex < 0 ||
+        answerIndex >= options.length) {
+      return null;
+    }
+    final explanation = decoded['explanation'] ?? decoded['why'] ?? '';
+    return AiQuiz(
+      question: question.trim(),
+      options: List.unmodifiable(options),
+      answerIndex: answerIndex,
+      explanation: explanation is String ? explanation.trim() : '',
+    );
+  }
 }
 
 enum AiFailureType {

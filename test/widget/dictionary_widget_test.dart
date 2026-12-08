@@ -97,6 +97,7 @@ void main() {
     final service = (await tester.runAsync(importAndLoad))!;
     final line = (await tester.runAsync(() => service.annotate('映画')))!;
     final match = line.tokens.first.match!;
+    var addToDeckTapped = false;
 
     await tester.pumpWidget(
       wrap(
@@ -106,6 +107,7 @@ void main() {
               match: match,
               service: service,
               onClose: () {},
+              onAddToDeck: () => addToDeckTapped = true,
             ),
           ),
         ),
@@ -119,6 +121,12 @@ void main() {
     expect(find.text('LHH'), findsOneWidget);
     expect(find.text('Kanji'), findsOneWidget);
     expect(find.text('映'), findsOneWidget);
+
+    final addButton = find.widgetWithText(TextButton, 'Add to deck');
+    expect(addButton, findsOneWidget);
+    await tester.tap(addButton);
+    await tester.pump();
+    expect(addToDeckTapped, isTrue);
   });
 
   testWidgets('hovering a token opens the dictionary popup', (tester) async {
@@ -185,6 +193,42 @@ void main() {
     await simulateKeyDownEvent(LogicalKeyboardKey.shiftLeft);
     addTearDown(() => simulateKeyUpEvent(LogicalKeyboardKey.shiftLeft));
     await gesture.moveTo(center);
+    await tester.pump(const Duration(milliseconds: 250));
+    await tester.pumpAndSettle();
+    expect(find.text('Mini Test Dictionary'), findsWidgets);
+  });
+
+  testWidgets('pressing Shift after hovering opens the popup', (tester) async {
+    useDesktopSurface(tester);
+    final service = (await tester.runAsync(importAndLoad))!;
+
+    await tester.pumpWidget(
+      wrap(
+        const Scaffold(
+          body: Center(
+            child: DictionaryHoverText(
+              text: '映画',
+              style: TextStyle(fontSize: 28),
+              requireShift: true,
+            ),
+          ),
+        ),
+        service: service,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final gesture = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    await gesture.addPointer(location: Offset.zero);
+    addTearDown(gesture.removePointer);
+    final center = tester.getCenter(find.text('映画'));
+
+    await gesture.moveTo(center);
+    await tester.pump(const Duration(milliseconds: 250));
+    expect(find.text('Mini Test Dictionary'), findsNothing);
+
+    await simulateKeyDownEvent(LogicalKeyboardKey.shiftLeft);
+    addTearDown(() => simulateKeyUpEvent(LogicalKeyboardKey.shiftLeft));
     await tester.pump(const Duration(milliseconds: 250));
     await tester.pumpAndSettle();
     expect(find.text('Mini Test Dictionary'), findsWidgets);

@@ -45,32 +45,41 @@ class _DecksScreenState extends ConsumerState<DecksScreen> {
   }
 
   Future<void> _loadAll() async {
-    final repository = ref.read(miningRepositoryProvider);
-    await repository.ensureDefaultDeck();
-    final decks = await repository.getDecks();
-    final tags = await repository.getTags();
-    final filters = await repository.getSavedFilters();
-    if (!mounted) {
-      return;
-    }
-    final selected = decks.any((deck) => deck.id == _selectedDeckId)
-        ? _selectedDeckId
-        : (decks.isEmpty ? null : decks.first.id);
-    setState(() {
-      _decks = decks;
-      _tags = tags;
-      _savedFilters = filters;
-      _selectedDeckId = selected;
-      _loading = false;
-    });
-    await _loadNotes();
-    if (Platform.environment['ANDILLO_OPEN_FIRST_NOTE'] == '1' &&
-        _notes.isNotEmpty) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) {
-          unawaited(_openNote(_notes.first));
-        }
+    try {
+      final repository = ref.read(miningRepositoryProvider);
+      await repository.ensureDefaultDeck();
+      final decks = await repository.getDecks();
+      final tags = await repository.getTags();
+      final filters = await repository.getSavedFilters();
+      if (!mounted) {
+        return;
+      }
+      final selected = decks.any((deck) => deck.id == _selectedDeckId)
+          ? _selectedDeckId
+          : (decks.isEmpty ? null : decks.first.id);
+      setState(() {
+        _decks = decks;
+        _tags = tags;
+        _savedFilters = filters;
+        _selectedDeckId = selected;
+        _loading = false;
       });
+      await _loadNotes();
+      if (Platform.environment['ANDILLO_OPEN_FIRST_NOTE'] == '1' &&
+          _notes.isNotEmpty) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) {
+            unawaited(_openNote(_notes.first));
+          }
+        });
+      }
+    } on Object catch (error) {
+      if (!mounted) {
+        return;
+      }
+      setState(() => _loading = false);
+      ScaffoldMessenger.maybeOf(context)
+          ?.showSnackBar(SnackBar(content: Text('$error')));
     }
   }
 

@@ -1,4 +1,4 @@
-import 'subtitle_timeline.dart';
+import 'package:andillo/core/subtitles/subtitle_timeline.dart';
 
 /// Resolves subtitle-line navigation targets for the player.
 ///
