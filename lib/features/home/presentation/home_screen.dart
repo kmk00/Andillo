@@ -1,8 +1,11 @@
+import 'dart:async';
 import 'dart:io';
+import 'dart:ui';
 
 import 'package:andillo/app/l10n/generated/app_localizations.dart';
 import 'package:andillo/app/locale_provider.dart';
 import 'package:andillo/app/theme/theme_extensions.dart';
+import 'package:andillo/features/library/data/anilist_client.dart';
 import 'package:andillo/features/library/data/library_repository.dart';
 import 'package:andillo/features/library/domain/library_models.dart';
 import 'package:andillo/features/library/presentation/show_cover.dart';
@@ -36,6 +39,9 @@ class HomeScreen extends ConsumerWidget {
                 colors: [colors.bgDeep, colors.bg, colors.surfaceAlt],
               ),
             ),
+          ),
+          const Positioned.fill(
+            child: IgnorePointer(child: _HomeBannerBackdrop()),
           ),
           Positioned.fill(
             child: IgnorePointer(
@@ -85,6 +91,156 @@ class HomeScreen extends ConsumerWidget {
   static String get mascotAsset => _mascotAsset;
 
   static String get stickerAsset => _stickerAsset;
+}
+
+class _HomeBannerBackdrop extends ConsumerStatefulWidget {
+  const _HomeBannerBackdrop();
+
+  @override
+  ConsumerState<_HomeBannerBackdrop> createState() =>
+      _HomeBannerBackdropState();
+}
+
+class _HomeBannerBackdropState extends ConsumerState<_HomeBannerBackdrop> {
+  static const _rotationInterval = Duration(seconds: 9);
+
+  List<String> _banners = const [];
+  Timer? _timer;
+  var _index = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => unawaited(_load()));
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  Future<void> _load() async {
+    try {
+      final shows = await ref.read(libraryRepositoryProvider).getShows();
+      CoverCache? cache;
+      try {
+        cache = ref.read(coverCacheProvider);
+      } on Object {
+        // The app can run with an in-memory database in tests.
+        cache = null;
+      }
+      final banners = <String>[];
+      for (final show in shows.take(12)) {
+        final local = show.bannerPath;
+        if (local != null && File(local).existsSync()) {
+          banners.add(local);
+          continue;
+        }
+        final anilist = show.metadata['anilist'];
+        final url = anilist is Map ? anilist['banner'] : null;
+        if (url is! String || url.trim().isEmpty || cache == null) {
+          continue;
+        }
+        final key = 'banner_${show.anilistId ?? show.id}';
+        final path = await cache.cacheStable(key, url);
+        if (path != null && File(path).existsSync()) {
+          banners.add(path);
+        }
+      }
+      if (!mounted) {
+        return;
+      }
+      setState(() {
+        _banners = banners;
+        _index = 0;
+      });
+      _timer?.cancel();
+      if (banners.length > 1) {
+        _timer = Timer.periodic(_rotationInterval, (_) {
+          if (!mounted || _banners.length < 2) {
+            return;
+          }
+          setState(() => _index = (_index + 1) % _banners.length);
+        });
+      }
+    } on Object {
+      // Banner artwork is decorative; keep the gradient fallback.
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_banners.isEmpty) {
+      return const SizedBox.shrink();
+    }
+    final colors = context.andillo;
+
+    return ClipRect(
+      key: const ValueKey('home-banner-backdrop'),
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          ImageFiltered(
+            imageFilter: ImageFilter.blur(sigmaX: 2.4, sigmaY: 2.4),
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final rows = constraints.maxHeight >= 820 ? 4 : 3;
+                return AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 900),
+                  switchInCurve: Curves.easeOut,
+                  switchOutCurve: Curves.easeIn,
+                  child: Column(
+                    key: ValueKey(_index),
+                    children: [
+                      for (var row = 0; row < rows; row++)
+                        Expanded(
+                          child: ClipRect(
+                            child: Transform(
+                              alignment: Alignment.center,
+                              transform: Matrix4.diagonal3Values(
+                                1,
+                                row.isOdd ? -1 : 1,
+                                1,
+                              ),
+                              child: Image.file(
+                                File(
+                                  _banners[(_index + row) % _banners.length],
+                                ),
+                                width: double.infinity,
+                                height: double.infinity,
+                                fit: BoxFit.cover,
+                                gaplessPlayback: true,
+                                errorBuilder: (context, error, stackTrace) =>
+                                    const SizedBox.shrink(),
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                );
+              },
+            ),
+          ),
+          const ColoredBox(color: Color(0x66000000)),
+          DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  colors.bgDeep.withValues(alpha: 0.62),
+                  colors.bg.withValues(alpha: 0.40),
+                  colors.bgDeep.withValues(alpha: 0.78),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 class _HomeScrollView extends StatefulWidget {

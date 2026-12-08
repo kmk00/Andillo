@@ -214,6 +214,22 @@ class CoverCache {
     return _download(cleanKey, cleanUrl);
   }
 
+  /// Returns an existing cached image for [key] or downloads it once.
+  Future<String?> cacheStable(String key, String url) {
+    final cleanKey = key.trim();
+    final cleanUrl = url.trim();
+    if (cleanKey.isEmpty || cleanUrl.isEmpty) {
+      return Future<String?>.value();
+    }
+    for (final extension in _extensions) {
+      final existing = File(p.join(directory.path, '$cleanKey.$extension'));
+      if (existing.existsSync()) {
+        return Future<String?>.syncValue(existing.path);
+      }
+    }
+    return _download(cleanKey, cleanUrl);
+  }
+
   Future<String?> _download(String key, String url) async {
     await directory.create(recursive: true);
     final client = this.client ?? http.Client();

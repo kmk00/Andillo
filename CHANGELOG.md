@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Player and library
+- Home menu now uses a rotating collage of AniList banners from the library, mirrored across the background with a dark overlay and a subtle blur.
 - Embedded text subtitles: detect tracks with `ffprobe`, extract them with
   `ffmpeg`, render them through the Andillo overlay and switch them from the
   player settings.
