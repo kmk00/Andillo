@@ -39,6 +39,7 @@ class DictionaryService {
   final _annotationCache = <String, AnnotatedLine>{};
   final _deinflectCache = <String, List<DeinflectedForm>>{};
   final _entryCache = <String, List<DictionaryEntry>>{};
+  int _revision = 0;
 
   Future<void> initialize() => refresh();
 
@@ -54,9 +55,18 @@ class DictionaryService {
     _annotationCache.clear();
     _deinflectCache.clear();
     _entryCache.clear();
+    _revision++;
   }
 
   List<DictionarySource> get sources => _sources;
+
+  /// Whether at least one imported source is enabled. The player uses this to
+  /// avoid starting an annotation pass when no dictionary can answer lookups.
+  bool get hasEnabledSources => _enabledSourceIds.isNotEmpty;
+
+  /// Bumped whenever dictionary sources or known words change. Caches keyed by
+  /// this value are invalidated after imports, refresh or known-word toggles.
+  int get revision => _revision;
 
   Future<AnnotatedLine> annotate(String text) async {
     final cached = _annotationCache[text];
@@ -184,12 +194,14 @@ class DictionaryService {
     );
     _knownExpressions = {..._knownExpressions, entry.expression};
     _annotationCache.clear();
+    _revision++;
   }
 
   Future<void> unmarkKnown(String expression) async {
     await _repository.unmarkKnown(expression);
     _knownExpressions = {..._knownExpressions}..remove(expression);
     _annotationCache.clear();
+    _revision++;
   }
 
   List<DictionaryEntry> _entriesFor(

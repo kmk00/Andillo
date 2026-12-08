@@ -87,6 +87,42 @@
   "playerLoopActive": "Pętla kwestii",
   "playerLoopOn": "Zapętlono bieżącą kwestię",
   "playerLoopOff": "Pętla kwestii wyłączona",
+  "playerHeatmapTitle": "Nieznane słowa",
+  "playerHeatmapSummary": "{unknown} z {total} słów nieznanych",
+  "@playerHeatmapSummary": {
+    "placeholders": {
+      "unknown": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "playerHeatmapLoading": "Analizowanie napisów…",
+  "playerHeatmapNoDictionary": "Zainstaluj słownik, aby zobaczyć nieznane słowa w tym odcinku.",
+  "playerHeatmapUnavailable": "Brak dopasowań słownika w tych napisach.",
+  "playerHeatmapFailed": "Nie udało się przeanalizować tych napisów.",
+  "playerHeatmapIPlusOne": "kwestia i+1",
+  "playerHeatmapLowUnknown": "Kwestia z małą liczbą nieznanych",
+  "playerHeatmapSuggestionHint": "Przejdź do pobliskiej kwestii z jednym nieznanym słowem.",
+  "playerHeatmapBucketTooltip": "{time} · {unknown}/{total} nieznanych",
+  "@playerHeatmapBucketTooltip": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "unknown": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "playerTranslationSubtitles": "Napisy tłumaczenia",
+  "playerTranslationOpen": "Otwórz napisy tłumaczenia",
+  "playerTranslationClear": "Wyłącz napisy tłumaczenia",
   "playerShortcutLoopLine": "Zapętl bieżącą kwestię",
   "playerShortcutSpeedDownUp": "Zwolnij / przyspiesz",
   "playerShortcutToggleFullscreen": "Przełącz pełny ekran",

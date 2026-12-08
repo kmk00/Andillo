@@ -491,6 +491,84 @@ abstract class AppLocalizations {
   /// **'Line loop off'**
   String get playerLoopOff;
 
+  /// Title of the per-episode unknown-word heatmap strip
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown words'**
+  String get playerHeatmapTitle;
+
+  /// Total unknown-word count in the current subtitle track
+  ///
+  /// In en, this message translates to:
+  /// **'{unknown} of {total} words unknown'**
+  String playerHeatmapSummary(int unknown, int total);
+
+  /// Shown while the unknown-word heatmap is computed
+  ///
+  /// In en, this message translates to:
+  /// **'Analyzing subtitles…'**
+  String get playerHeatmapLoading;
+
+  /// Heatmap empty state when no dictionary is enabled
+  ///
+  /// In en, this message translates to:
+  /// **'Install a dictionary to see unknown words in this episode.'**
+  String get playerHeatmapNoDictionary;
+
+  /// Heatmap empty state when dictionary lookups found no words
+  ///
+  /// In en, this message translates to:
+  /// **'No dictionary matches in this subtitle track.'**
+  String get playerHeatmapUnavailable;
+
+  /// Heatmap failure state
+  ///
+  /// In en, this message translates to:
+  /// **'Could not analyze this subtitle track.'**
+  String get playerHeatmapFailed;
+
+  /// Suggestion label for a nearby line with exactly one unknown word
+  ///
+  /// In en, this message translates to:
+  /// **'i+1 line'**
+  String get playerHeatmapIPlusOne;
+
+  /// Suggestion label when no exact i+1 line is available
+  ///
+  /// In en, this message translates to:
+  /// **'Low-unknown line'**
+  String get playerHeatmapLowUnknown;
+
+  /// Tooltip for the i+1 suggestion chip
+  ///
+  /// In en, this message translates to:
+  /// **'Jump to a nearby line with one unknown word.'**
+  String get playerHeatmapSuggestionHint;
+
+  /// Tooltip for one heatmap time bucket
+  ///
+  /// In en, this message translates to:
+  /// **'{time} · {unknown}/{total} unknown'**
+  String playerHeatmapBucketTooltip(String time, int unknown, int total);
+
+  /// Label for the optional secondary translation subtitle track
+  ///
+  /// In en, this message translates to:
+  /// **'Translation subtitles'**
+  String get playerTranslationSubtitles;
+
+  /// Open a second subtitle file used as a translation track
+  ///
+  /// In en, this message translates to:
+  /// **'Open translation subtitles'**
+  String get playerTranslationOpen;
+
+  /// Unload the secondary translation subtitle track
+  ///
+  /// In en, this message translates to:
+  /// **'Clear translation subtitles'**
+  String get playerTranslationClear;
+
   /// Keyboard shortcut action
   ///
   /// In en, this message translates to:
