@@ -3119,6 +3119,132 @@ abstract class AppLocalizations {
   /// **'Snapshot sync replaces the whole database. Close Andillo on other devices before uploading.'**
   String get syncWarning;
 
+  /// Folder sync backend option
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud folder'**
+  String get syncBackendFolder;
+
+  /// WebDAV sync backend option
+  ///
+  /// In en, this message translates to:
+  /// **'WebDAV'**
+  String get syncBackendWebDav;
+
+  /// WebDAV sync explanation
+  ///
+  /// In en, this message translates to:
+  /// **'Upload a whole-database snapshot to a WebDAV server such as Nextcloud or ownCloud. The password is kept in the system keychain, never in the database.'**
+  String get syncDescriptionWebDav;
+
+  /// WebDAV server URL field label
+  ///
+  /// In en, this message translates to:
+  /// **'Server URL'**
+  String get syncWebDavServerUrl;
+
+  /// WebDAV server URL field hint
+  ///
+  /// In en, this message translates to:
+  /// **'For example https://cloud.example.com/remote.php/dav/files/me'**
+  String get syncWebDavServerUrlHint;
+
+  /// WebDAV remote folder field label
+  ///
+  /// In en, this message translates to:
+  /// **'Remote folder'**
+  String get syncWebDavRemotePath;
+
+  /// WebDAV remote folder field hint
+  ///
+  /// In en, this message translates to:
+  /// **'Folder inside the WebDAV account, for example Andillo'**
+  String get syncWebDavRemotePathHint;
+
+  /// WebDAV username field label
+  ///
+  /// In en, this message translates to:
+  /// **'Username'**
+  String get syncWebDavUsername;
+
+  /// WebDAV password field label
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get syncWebDavPassword;
+
+  /// WebDAV password stored indicator
+  ///
+  /// In en, this message translates to:
+  /// **'A password is stored in the system keychain.'**
+  String get syncWebDavPasswordStored;
+
+  /// WebDAV password missing indicator
+  ///
+  /// In en, this message translates to:
+  /// **'No password stored yet.'**
+  String get syncWebDavPasswordMissing;
+
+  /// Save WebDAV settings button
+  ///
+  /// In en, this message translates to:
+  /// **'Save WebDAV settings'**
+  String get syncWebDavSave;
+
+  /// WebDAV settings saved confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'WebDAV settings saved'**
+  String get syncWebDavSaved;
+
+  /// Clear stored WebDAV password button
+  ///
+  /// In en, this message translates to:
+  /// **'Clear password'**
+  String get syncWebDavClearPassword;
+
+  /// WebDAV password removed confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'Stored WebDAV password removed'**
+  String get syncWebDavPasswordCleared;
+
+  /// Test WebDAV connection button
+  ///
+  /// In en, this message translates to:
+  /// **'Test connection'**
+  String get syncWebDavTest;
+
+  /// WebDAV test success message
+  ///
+  /// In en, this message translates to:
+  /// **'Connection works and the remote folder exists.'**
+  String get syncWebDavTestOk;
+
+  /// WebDAV server reachable but remote folder missing
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in, but the remote folder does not exist. Create it in your cloud app or adjust the path.'**
+  String get syncWebDavTestPathMissing;
+
+  /// WebDAV test failure prefix
+  ///
+  /// In en, this message translates to:
+  /// **'Connection failed'**
+  String get syncWebDavTestFailed;
+
+  /// WebDAV plain HTTP security warning
+  ///
+  /// In en, this message translates to:
+  /// **'Plain HTTP is only allowed for localhost. Use HTTPS for remote servers.'**
+  String get syncWebDavHttpWarning;
+
+  /// WebDAV remote snapshot size label
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud snapshot size'**
+  String get syncWebDavRemoteSize;
+
   /// Mobile export screen title
   ///
   /// In en, this message translates to:

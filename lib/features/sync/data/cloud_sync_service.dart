@@ -13,9 +13,14 @@ final Provider<CloudSyncService> cloudSyncServiceProvider =
       ),
     );
 
+const syncFileNameSettingKey = 'sync.filename';
+const defaultSyncFileName = 'andillo-sync.zip';
+
 const _syncFolderKey = 'sync.folder';
-const _syncFileKey = 'sync.filename';
+const _syncBackendKey = 'sync.backend';
 const _syncLastUploadKey = 'sync.lastUploadAt';
+
+enum SyncBackend { folder, webdav }
 
 class CloudSyncStatus {
   const CloudSyncStatus({
@@ -61,6 +66,17 @@ class CloudSyncService {
   final BackupService backups;
   final SettingsRepository settings;
 
+  Future<SyncBackend> backend() async {
+    final value = await settings.getString(_syncBackendKey);
+    return value == SyncBackend.webdav.name
+        ? SyncBackend.webdav
+        : SyncBackend.folder;
+  }
+
+  Future<void> setBackend(SyncBackend value) {
+    return settings.setString(_syncBackendKey, value.name);
+  }
+
   Future<String?> folderPath() async {
     final value = await settings.getString(_syncFolderKey);
     if (value == null || value.trim().isEmpty) {
@@ -78,9 +94,9 @@ class CloudSyncService {
   }
 
   Future<String> fileName() async {
-    final value = await settings.getString(_syncFileKey);
+    final value = await settings.getString(syncFileNameSettingKey);
     if (value == null || value.trim().isEmpty) {
-      return 'andillo-sync.zip';
+      return defaultSyncFileName;
     }
     return value;
   }
@@ -88,10 +104,10 @@ class CloudSyncService {
   Future<void> setFileName(String value) async {
     final clean = value.trim();
     if (clean.isEmpty) {
-      await settings.remove(_syncFileKey);
+      await settings.remove(syncFileNameSettingKey);
       return;
     }
-    await settings.setString(_syncFileKey, clean);
+    await settings.setString(syncFileNameSettingKey, clean);
   }
 
   Future<CloudSyncStatus> status() async {

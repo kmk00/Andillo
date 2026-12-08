@@ -1625,6 +1625,76 @@ class AppLocalizationsEn extends AppLocalizations {
       'Snapshot sync replaces the whole database. Close Andillo on other devices before uploading.';
 
   @override
+  String get syncBackendFolder => 'Cloud folder';
+
+  @override
+  String get syncBackendWebDav => 'WebDAV';
+
+  @override
+  String get syncDescriptionWebDav =>
+      'Upload a whole-database snapshot to a WebDAV server such as Nextcloud or ownCloud. The password is kept in the system keychain, never in the database.';
+
+  @override
+  String get syncWebDavServerUrl => 'Server URL';
+
+  @override
+  String get syncWebDavServerUrlHint =>
+      'For example https://cloud.example.com/remote.php/dav/files/me';
+
+  @override
+  String get syncWebDavRemotePath => 'Remote folder';
+
+  @override
+  String get syncWebDavRemotePathHint =>
+      'Folder inside the WebDAV account, for example Andillo';
+
+  @override
+  String get syncWebDavUsername => 'Username';
+
+  @override
+  String get syncWebDavPassword => 'Password';
+
+  @override
+  String get syncWebDavPasswordStored =>
+      'A password is stored in the system keychain.';
+
+  @override
+  String get syncWebDavPasswordMissing => 'No password stored yet.';
+
+  @override
+  String get syncWebDavSave => 'Save WebDAV settings';
+
+  @override
+  String get syncWebDavSaved => 'WebDAV settings saved';
+
+  @override
+  String get syncWebDavClearPassword => 'Clear password';
+
+  @override
+  String get syncWebDavPasswordCleared => 'Stored WebDAV password removed';
+
+  @override
+  String get syncWebDavTest => 'Test connection';
+
+  @override
+  String get syncWebDavTestOk =>
+      'Connection works and the remote folder exists.';
+
+  @override
+  String get syncWebDavTestPathMissing =>
+      'Signed in, but the remote folder does not exist. Create it in your cloud app or adjust the path.';
+
+  @override
+  String get syncWebDavTestFailed => 'Connection failed';
+
+  @override
+  String get syncWebDavHttpWarning =>
+      'Plain HTTP is only allowed for localhost. Use HTTPS for remote servers.';
+
+  @override
+  String get syncWebDavRemoteSize => 'Cloud snapshot size';
+
+  @override
   String get mobileExportTitle => 'Mobile export';
 
   @override

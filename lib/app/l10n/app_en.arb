@@ -2171,6 +2171,90 @@
   "@syncWarning": {
     "description": "Snapshot sync warning"
   },
+  "syncBackendFolder": "Cloud folder",
+  "@syncBackendFolder": {
+    "description": "Folder sync backend option"
+  },
+  "syncBackendWebDav": "WebDAV",
+  "@syncBackendWebDav": {
+    "description": "WebDAV sync backend option"
+  },
+  "syncDescriptionWebDav": "Upload a whole-database snapshot to a WebDAV server such as Nextcloud or ownCloud. The password is kept in the system keychain, never in the database.",
+  "@syncDescriptionWebDav": {
+    "description": "WebDAV sync explanation"
+  },
+  "syncWebDavServerUrl": "Server URL",
+  "@syncWebDavServerUrl": {
+    "description": "WebDAV server URL field label"
+  },
+  "syncWebDavServerUrlHint": "For example https://cloud.example.com/remote.php/dav/files/me",
+  "@syncWebDavServerUrlHint": {
+    "description": "WebDAV server URL field hint"
+  },
+  "syncWebDavRemotePath": "Remote folder",
+  "@syncWebDavRemotePath": {
+    "description": "WebDAV remote folder field label"
+  },
+  "syncWebDavRemotePathHint": "Folder inside the WebDAV account, for example Andillo",
+  "@syncWebDavRemotePathHint": {
+    "description": "WebDAV remote folder field hint"
+  },
+  "syncWebDavUsername": "Username",
+  "@syncWebDavUsername": {
+    "description": "WebDAV username field label"
+  },
+  "syncWebDavPassword": "Password",
+  "@syncWebDavPassword": {
+    "description": "WebDAV password field label"
+  },
+  "syncWebDavPasswordStored": "A password is stored in the system keychain.",
+  "@syncWebDavPasswordStored": {
+    "description": "WebDAV password stored indicator"
+  },
+  "syncWebDavPasswordMissing": "No password stored yet.",
+  "@syncWebDavPasswordMissing": {
+    "description": "WebDAV password missing indicator"
+  },
+  "syncWebDavSave": "Save WebDAV settings",
+  "@syncWebDavSave": {
+    "description": "Save WebDAV settings button"
+  },
+  "syncWebDavSaved": "WebDAV settings saved",
+  "@syncWebDavSaved": {
+    "description": "WebDAV settings saved confirmation"
+  },
+  "syncWebDavClearPassword": "Clear password",
+  "@syncWebDavClearPassword": {
+    "description": "Clear stored WebDAV password button"
+  },
+  "syncWebDavPasswordCleared": "Stored WebDAV password removed",
+  "@syncWebDavPasswordCleared": {
+    "description": "WebDAV password removed confirmation"
+  },
+  "syncWebDavTest": "Test connection",
+  "@syncWebDavTest": {
+    "description": "Test WebDAV connection button"
+  },
+  "syncWebDavTestOk": "Connection works and the remote folder exists.",
+  "@syncWebDavTestOk": {
+    "description": "WebDAV test success message"
+  },
+  "syncWebDavTestPathMissing": "Signed in, but the remote folder does not exist. Create it in your cloud app or adjust the path.",
+  "@syncWebDavTestPathMissing": {
+    "description": "WebDAV server reachable but remote folder missing"
+  },
+  "syncWebDavTestFailed": "Connection failed",
+  "@syncWebDavTestFailed": {
+    "description": "WebDAV test failure prefix"
+  },
+  "syncWebDavHttpWarning": "Plain HTTP is only allowed for localhost. Use HTTPS for remote servers.",
+  "@syncWebDavHttpWarning": {
+    "description": "WebDAV plain HTTP security warning"
+  },
+  "syncWebDavRemoteSize": "Cloud snapshot size",
+  "@syncWebDavRemoteSize": {
+    "description": "WebDAV remote snapshot size label"
+  },
   "mobileExportTitle": "Mobile export",
   "@mobileExportTitle": {
     "description": "Mobile export screen title"

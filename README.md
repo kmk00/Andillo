@@ -54,8 +54,9 @@ extension, Anki and a chat window into one local desktop workflow:
 4. **Ask** an optional AI tutor about the current line, word, kanji or grammar.
 5. Keep everything **local**: SQLite, media files, settings and backups.
 
-There is no account, cloud sync or telemetry. AI is optional and only receives
-text context.
+There is no account, managed cloud service or telemetry. Optional snapshot sync
+uses a folder you control or your own WebDAV server; AI is optional and only
+receives text context.
 
 ## Features
 
@@ -144,8 +145,9 @@ text context.
 
 - English/Polish UI, dark crocodile theme and bundled Japanese fonts.
 - First-run onboarding wizard, resumable from Settings.
-- Cloud-folder snapshot sync: upload a full backup to a user-managed cloud
-  folder, check status and stage a restore on the next start.
+- Snapshot sync to a user-managed cloud folder or a self-hosted WebDAV server
+  (Nextcloud/ownCloud): upload a full backup, inspect remote size/timestamp and
+  stage a restore on the next start. See [docs/SYNC.md](docs/SYNC.md).
 - Read-only mobile card export: one self-contained HTML file with search, card
   detail, definitions, tags and embedded images.
 - Subtitle size/font, custom font import, furigana and playback preferences.
@@ -298,13 +300,17 @@ docs/             # public architecture, testing and screenshots
   dictionary definitions); no video, audio or file paths are sent.
 - Backups contain the database, media and covers. They do **not** contain logs,
   API keys or user-imported fonts.
-- No telemetry, accounts or cloud sync.
+- No telemetry or managed accounts. Optional snapshot sync writes a backup ZIP
+  to a folder or WebDAV server chosen by the user.
 
 ## Known limitations
 
 - Linux desktop is the primary target. The Windows packaging script is prepared
   but has not been verified on a Windows VM.
-- Mobile review and multi-device sync are out of scope for the current release.
+- Mobile review is out of scope for the current release. Multi-device sync is
+  snapshot-only: no incremental merge or conflict resolution.
+- WebDAV sync is tested against a loopback mock server, not a live
+  Nextcloud/ownCloud install. The remote folder must already exist.
 - Anki import/export has documented mapping limits: modern zstd
   `collection.anki21b` needs `zstd`, rich templates/deck options are not
   imported, and exporting one Andillo note with multiple card types produces
