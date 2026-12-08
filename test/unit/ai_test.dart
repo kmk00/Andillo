@@ -89,8 +89,37 @@ void main() {
       expect(sent['previousLines'], hasLength(3));
       final word = sent['selectedWord'] as Map<String, dynamic>;
       expect(word['expression'], '映画');
+      expect(payload['responseLanguage'], 'Polish');
+      expect(
+        payload['instruction'],
+        contains('Use Polish for the whole answer'),
+      );
       expect(messages.last.content, contains('Explain the selected word'));
-      expect(messages.first.content, contains('Polish'));
+      expect(
+        messages.first.content,
+        contains('Write the entire response in Polish'),
+      );
+    });
+
+    test('uses English when the app locale is English', () {
+      const context = AiContext(
+        locale: 'en',
+        currentLine: AiLine(text: '映画を見ました。'),
+      );
+      final messages = const PromptBuilder().build(
+        context: context,
+        action: AiAction.explainLine,
+      );
+      final payload = jsonDecode(messages.last.content) as Map<String, dynamic>;
+      expect(payload['responseLanguage'], 'English');
+      expect(
+        payload['instruction'],
+        contains('Use English for the whole answer'),
+      );
+      expect(
+        messages.first.content,
+        contains('Write the entire response in English'),
+      );
     });
 
     test('explain line ignores a selected word from a previous action', () {

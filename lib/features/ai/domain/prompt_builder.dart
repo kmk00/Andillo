@@ -29,6 +29,7 @@ class PromptBuilder {
     final payload = const JsonEncoder.withIndent('  ').convert({
       'context': trimmed.toJson(),
       'action': action.value,
+      'responseLanguage': _language(context.locale),
       'instruction': _instruction(action, context.locale),
     });
     return [
@@ -38,18 +39,29 @@ class PromptBuilder {
     ];
   }
 
+  static String _language(String locale) {
+    return locale == 'pl' ? 'Polish' : 'English';
+  }
+
   String systemPrompt(String locale) {
-    final language = locale == 'pl' ? 'Polish' : 'English';
+    final language = _language(locale);
     return '''
 You are a Japanese language tutor inside Andillo, an immersion learning app.
 The user is watching anime with Japanese subtitles and asks about the current line.
 
+Language rules (highest priority):
+- The app UI language is $language. Write the entire response in $language.
+- Keep Japanese source text, readings, dictionary headwords and example
+  sentences in Japanese.
+- Translate Japanese examples and explanations into $language.
+- Only answer in another language if the user explicitly asks you to.
+
 Rules:
-- Respond in $language unless the user asks otherwise.
 - Return only the final answer. Do not include chain-of-thought or internal reasoning.
 - Be concise, precise, and practical.
 - Use the provided dictionary data; do not invent definitions. If data is missing, say so.
-- Japanese examples must include reading (kana) and a translation.
+- If dictionary data is in another language, translate the relevant senses into $language instead of quoting them verbatim.
+- Japanese examples must include reading (kana) and a translation in $language.
 - Explain grammar with the actual forms from the line, not generic textbook examples.
 - If the line is ambiguous, list the most likely interpretation first, then alternatives.
 - Format with short headings and bullets; avoid walls of text.
@@ -58,8 +70,12 @@ Rules:
   }
 
   String _instruction(AiAction action, String locale) {
-    final language = locale == 'pl' ? 'Polish' : 'English';
-    return switch (action) {
+    final language = _language(locale);
+    final prefix =
+        'Use $language for the whole answer unless the user explicitly asks '
+        'for another language. Keep Japanese source text and readings in '
+        'Japanese. ';
+    final instruction = switch (action) {
       AiAction.explainLine =>
         'Explain the syntax and grammar of the current line, break down forms and '
             'particles, give a natural $language translation, and add 1-2 short '
@@ -94,6 +110,7 @@ Rules:
             'unrelated to Japanese learning, answer briefly and return to the '
             'line context when useful.',
     };
+    return '$prefix$instruction';
   }
 
   AiWordContext? _trimWord(AiWordContext? word) {
