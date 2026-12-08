@@ -491,6 +491,12 @@ abstract class AppLocalizations {
   /// **'Explain current line with tutor'**
   String get playerShortcutTutor;
 
+  /// Keyboard shortcut action
+  ///
+  /// In en, this message translates to:
+  /// **'Open / close tutor panel'**
+  String get playerShortcutToggleTutor;
+
   /// Shown when the tutor shortcut is used without an active subtitle
   ///
   /// In en, this message translates to:
@@ -500,7 +506,7 @@ abstract class AppLocalizations {
   /// Keyboard shortcuts help note
   ///
   /// In en, this message translates to:
-  /// **'Player shortcuts are disabled while the AI panel is open.'**
+  /// **'While the AI question field is focused, typing is not intercepted. Ctrl+T opens or closes the tutor panel.'**
   String get playerShortcutAiNote;
 
   /// Debug hover performance screen title

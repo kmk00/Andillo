@@ -279,11 +279,15 @@
   "@playerShortcutTutor": {
     "description": "Open the AI panel and explain the current subtitle line"
   },
+  "playerShortcutToggleTutor": "Open / close tutor panel",
+  "@playerShortcutToggleTutor": {
+    "description": "Keyboard shortcut action"
+  },
   "playerTutorNoLine": "No active subtitle line to explain.",
   "@playerTutorNoLine": {
     "description": "Shown when the tutor shortcut is used without an active subtitle"
   },
-  "playerShortcutAiNote": "Player shortcuts are disabled while the AI panel is open.",
+  "playerShortcutAiNote": "While the AI question field is focused, typing is not intercepted. Ctrl+T opens or closes the tutor panel.",
   "@playerShortcutAiNote": {
     "description": "Keyboard shortcuts help note"
   },

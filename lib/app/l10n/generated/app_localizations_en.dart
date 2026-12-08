@@ -230,11 +230,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get playerShortcutTutor => 'Explain current line with tutor';
 
   @override
+  String get playerShortcutToggleTutor => 'Open / close tutor panel';
+
+  @override
   String get playerTutorNoLine => 'No active subtitle line to explain.';
 
   @override
   String get playerShortcutAiNote =>
-      'Player shortcuts are disabled while the AI panel is open.';
+      'While the AI question field is focused, typing is not intercepted. Ctrl+T opens or closes the tutor panel.';
 
   @override
   String get hoverSpikeTitle => 'Hover spike';

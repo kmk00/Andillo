@@ -717,6 +717,10 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
     final bindings = <ShortcutActivator, VoidCallback>{
       const SingleActivator(LogicalKeyboardKey.f11): _toggleFullscreen,
       const SingleActivator(LogicalKeyboardKey.escape): _exitFullscreen,
+      // Available even while the AI prompt has focus: Ctrl is not used for
+      // typing, so it cannot interfere with the question field.
+      const SingleActivator(LogicalKeyboardKey.keyT, control: true):
+          _toggleTutorPanel,
     };
     // While the AI question field is focused, let it receive typing. Clicking
     // the video moves focus back to the player and restores all shortcuts.
@@ -809,6 +813,19 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
         _aiRunRequest++;
       }
     });
+  }
+
+  void _toggleTutorPanel() {
+    if (_showAiPanel) {
+      setState(() => _showAiPanel = false);
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          _playerFocusNode.requestFocus();
+        }
+      });
+      return;
+    }
+    _openAiPanel();
   }
 
   List<AiLine> _aiPreviousLines() {
@@ -1871,6 +1888,7 @@ class _ShortcutHelpDialog extends StatelessWidget {
       ('R', l10n.playerShortcutToggleFurigana),
       ('[ / ]', l10n.playerShortcutSpeedDownUp),
       ('Shift + T', l10n.playerShortcutTutor),
+      ('Ctrl + T', l10n.playerShortcutToggleTutor),
       ('F / F11', l10n.playerShortcutToggleFullscreen),
       ('Esc', l10n.playerShortcutExitFullscreen),
       ('H / ?', l10n.playerShortcutHelp),

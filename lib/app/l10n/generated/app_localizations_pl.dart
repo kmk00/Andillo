@@ -234,12 +234,15 @@ class AppLocalizationsPl extends AppLocalizations {
   String get playerShortcutTutor => 'Wyjaśnij bieżącą kwestię z tutorem';
 
   @override
+  String get playerShortcutToggleTutor => 'Otwórz / zamknij panel korepetytora';
+
+  @override
   String get playerTutorNoLine =>
       'Brak aktywnej kwestii napisów do wyjaśnienia.';
 
   @override
   String get playerShortcutAiNote =>
-      'Skróty odtwarzacza są wyłączone, gdy panel AI jest otwarty.';
+      'Gdy aktywne jest pole pytania w panelu AI, wpisywanie tekstu nie jest przechwytywane. Ctrl+T otwiera i zamyka panel korepetytora.';
 
   @override
   String get hoverSpikeTitle => 'Test hovera';
