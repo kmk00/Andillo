@@ -19,6 +19,11 @@ final Provider<ReviewRepository> reviewRepositoryProvider =
       ),
     );
 
+final FutureProvider<ReviewStats> reviewStatsProvider =
+    FutureProvider.autoDispose<ReviewStats>(
+      (ref) => ref.watch(reviewRepositoryProvider).getStats(),
+    );
+
 DateTime dayStart(DateTime now, {int cutoverHour = 4}) {
   final local = now.toLocal();
   var start = DateTime(local.year, local.month, local.day, cutoverHour);

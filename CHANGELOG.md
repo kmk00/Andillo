@@ -11,6 +11,7 @@
 - `Ctrl+T` toggles the AI tutor panel; `Shift+T` opens it and explains the
   current subtitle line.
 - Card generation progress is shown in the player.
+- Home “Study” card now shows real due/new counts from the review queue.
 - Default window size increased to 1600×900.
 - Playback resume and library polish.
 

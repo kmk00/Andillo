@@ -6,6 +6,7 @@ import 'package:andillo/app/theme/theme_extensions.dart';
 import 'package:andillo/features/library/data/library_repository.dart';
 import 'package:andillo/features/library/domain/library_models.dart';
 import 'package:andillo/features/library/presentation/show_cover.dart';
+import 'package:andillo/features/review/data/review_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -118,7 +119,7 @@ class _HomeScrollViewState extends State<_HomeScrollView> {
   }
 }
 
-class _HomePanelContent extends StatelessWidget {
+class _HomePanelContent extends ConsumerWidget {
   const _HomePanelContent({
     required this.compact,
     required this.l10n,
@@ -132,8 +133,9 @@ class _HomePanelContent extends StatelessWidget {
   final ValueChanged<Locale> onLocaleChanged;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final colors = context.andillo;
+    final stats = ref.watch(reviewStatsProvider).value;
 
     final immerseCard = _ActionCard(
       title: l10n.homeImmerseTitle,
@@ -147,7 +149,10 @@ class _HomePanelContent extends StatelessWidget {
       subtitle: l10n.homeStudySubtitle,
       icon: Icons.menu_book_outlined,
       accent: colors.secondary,
-      footer: '${l10n.homeDueLabel(0)} · ${l10n.homeNewLabel(0)}',
+      footer: stats == null
+          ? null
+          : '${l10n.homeDueLabel(stats.dueNow)} · '
+                '${l10n.homeNewLabel(stats.newCards)}',
       onTap: () => context.push('/decks'),
     );
 

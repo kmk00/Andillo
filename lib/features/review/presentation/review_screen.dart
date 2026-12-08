@@ -108,6 +108,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
     if (!mounted) {
       return;
     }
+    ref.invalidate(reviewStatsProvider);
     setState(() {});
     await _loadPreviews();
   }
@@ -119,6 +120,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
     }
     final undone = await session.undo();
     if (undone && mounted) {
+      ref.invalidate(reviewStatsProvider);
       setState(() {});
       await _loadPreviews();
     }
@@ -155,6 +157,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
     }
     session.skip();
     if (mounted) {
+      ref.invalidate(reviewStatsProvider);
       setState(() {});
       await _loadPreviews();
     }
