@@ -6,6 +6,7 @@ import 'package:andillo/features/dictionary/presentation/dictionary_hover_text.d
 import 'package:andillo/features/mining/data/mining_repository.dart';
 import 'package:andillo/features/mining/domain/mining_models.dart';
 import 'package:andillo/features/mining/presentation/mining_labels.dart';
+import 'package:andillo/shared/background/banner_backdrop.dart';
 import 'package:andillo/shared/widgets/card_definitions_view.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -186,7 +187,7 @@ class _ComposerScreenState extends ConsumerState<ComposerScreen> {
     final theme = Theme.of(context);
     final draft = widget.draft;
 
-    return Scaffold(
+    return BannerScaffold(
       appBar: AppBar(
         title: Text(l10n.miningComposeTitle),
         actions: [
@@ -200,334 +201,314 @@ class _ComposerScreenState extends ConsumerState<ComposerScreen> {
           ),
         ],
       ),
-      body: DecoratedBox(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [colors.bgDeep, colors.bg, colors.surfaceAlt],
-          ),
-        ),
-        child: _loading
-            ? const Center(child: CircularProgressIndicator())
-            : ListView(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 24,
-                  vertical: 20,
-                ),
-                children: [
-                  Center(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 980),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          _Preview(
-                            draft: draft,
-                            expression: _expression.text,
-                            reading: _reading.text,
-                            sentence: _sentence.text,
-                            l10n: l10n,
-                          ),
-                          const SizedBox(height: 14),
-                          _Panel(
-                            title: l10n.miningComposeHint,
-                            child: Column(
-                              children: [
-                                Row(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Expanded(
-                                      flex: 3,
-                                      child: TextField(
-                                        controller: _expression,
-                                        onChanged: (_) => setState(() {}),
-                                        decoration: InputDecoration(
-                                          labelText: l10n.miningExpression,
-                                          border: const OutlineInputBorder(),
-                                        ),
-                                      ),
-                                    ),
-                                    const SizedBox(width: 10),
-                                    Expanded(
-                                      flex: 2,
-                                      child: TextField(
-                                        controller: _reading,
-                                        onChanged: (_) => setState(() {}),
-                                        decoration: InputDecoration(
-                                          labelText: l10n.miningReading,
-                                          border: const OutlineInputBorder(),
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                const SizedBox(height: 10),
-                                TextField(
-                                  controller: _sentence,
-                                  onChanged: (_) => setState(() {}),
-                                  minLines: 1,
-                                  maxLines: 3,
-                                  decoration: InputDecoration(
-                                    labelText: l10n.miningSentence,
-                                    border: const OutlineInputBorder(),
-                                  ),
-                                ),
-                                const SizedBox(height: 10),
-                                TextField(
-                                  controller: _translation,
-                                  decoration: InputDecoration(
-                                    labelText: l10n.miningTranslation,
-                                    border: const OutlineInputBorder(),
-                                  ),
-                                ),
-                                const SizedBox(height: 10),
-                                TextField(
-                                  controller: _notes,
-                                  minLines: 1,
-                                  maxLines: 3,
-                                  decoration: InputDecoration(
-                                    labelText: l10n.miningNotes,
-                                    border: const OutlineInputBorder(),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(height: 14),
-                          Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+      body: _loading
+          ? const Center(child: CircularProgressIndicator())
+          : ListView(
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
+              children: [
+                Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 980),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        _Preview(
+                          draft: draft,
+                          expression: _expression.text,
+                          reading: _reading.text,
+                          sentence: _sentence.text,
+                          l10n: l10n,
+                        ),
+                        const SizedBox(height: 14),
+                        _Panel(
+                          title: l10n.miningComposeHint,
+                          child: Column(
                             children: [
-                              Expanded(
-                                child: _Panel(
-                                  title: l10n.miningCardTypes,
-                                  child: Column(
-                                    children: [
-                                      for (final type in CardType.values)
-                                        CheckboxListTile(
-                                          contentPadding: EdgeInsets.zero,
-                                          dense: true,
-                                          value: _cardTypes.contains(type),
-                                          title: Text(
-                                            cardTypeLabel(l10n, type),
-                                          ),
-                                          onChanged: (checked) {
-                                            setState(() {
-                                              if (checked ?? false) {
-                                                _cardTypes.add(type);
-                                              } else {
-                                                _cardTypes.remove(type);
-                                              }
-                                            });
-                                          },
-                                        ),
-                                    ],
+                              Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Expanded(
+                                    flex: 3,
+                                    child: TextField(
+                                      controller: _expression,
+                                      onChanged: (_) => setState(() {}),
+                                      decoration: InputDecoration(
+                                        labelText: l10n.miningExpression,
+                                        border: const OutlineInputBorder(),
+                                      ),
+                                    ),
                                   ),
+                                  const SizedBox(width: 10),
+                                  Expanded(
+                                    flex: 2,
+                                    child: TextField(
+                                      controller: _reading,
+                                      onChanged: (_) => setState(() {}),
+                                      decoration: InputDecoration(
+                                        labelText: l10n.miningReading,
+                                        border: const OutlineInputBorder(),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 10),
+                              TextField(
+                                controller: _sentence,
+                                onChanged: (_) => setState(() {}),
+                                minLines: 1,
+                                maxLines: 3,
+                                decoration: InputDecoration(
+                                  labelText: l10n.miningSentence,
+                                  border: const OutlineInputBorder(),
                                 ),
                               ),
-                              const SizedBox(width: 14),
-                              Expanded(
-                                child: _Panel(
-                                  title: l10n.miningMedia,
-                                  child: Column(
-                                    children: [
-                                      SwitchListTile(
-                                        contentPadding: EdgeInsets.zero,
-                                        dense: true,
-                                        value: _includeAudio,
-                                        title: Text(l10n.miningAudio),
-                                        subtitle: Text(l10n.miningAudioAlways),
-                                        onChanged: (value) => setState(
-                                          () => _includeAudio = value,
-                                        ),
-                                      ),
-                                      SwitchListTile(
-                                        contentPadding: EdgeInsets.zero,
-                                        dense: true,
-                                        value: _includeImage,
-                                        title: Text(l10n.miningImage),
-                                        onChanged: (value) => setState(
-                                          () => _includeImage = value,
-                                        ),
-                                      ),
-                                      SwitchListTile(
-                                        contentPadding: EdgeInsets.zero,
-                                        dense: true,
-                                        value: _includeVideo,
-                                        title: Text(l10n.miningVideo),
-                                        onChanged: (value) => setState(
-                                          () => _includeVideo = value,
-                                        ),
-                                      ),
-                                      if (!draft.canGenerateAudio)
-                                        Padding(
-                                          padding: const EdgeInsets.only(
-                                            top: 6,
-                                          ),
-                                          child: Text(
-                                            l10n.miningMediaUnavailable,
-                                            style: theme.textTheme.bodySmall
-                                                ?.copyWith(
-                                                  color: colors.textFaint,
-                                                ),
-                                          ),
-                                        )
-                                      else
-                                        Row(
-                                          children: [
-                                            Text(
-                                              l10n.miningVideoHeight,
-                                              style: theme.textTheme.bodySmall
-                                                  ?.copyWith(
-                                                    color: colors.textMuted,
-                                                  ),
-                                            ),
-                                            const SizedBox(width: 8),
-                                            DropdownButton<int>(
-                                              value: _videoHeight,
-                                              items: const [
-                                                DropdownMenuItem(
-                                                  value: 360,
-                                                  child: Text('360p'),
-                                                ),
-                                                DropdownMenuItem(
-                                                  value: 480,
-                                                  child: Text('480p'),
-                                                ),
-                                                DropdownMenuItem(
-                                                  value: 540,
-                                                  child: Text('540p'),
-                                                ),
-                                                DropdownMenuItem(
-                                                  value: 720,
-                                                  child: Text('720p'),
-                                                ),
-                                              ],
-                                              onChanged: (value) => setState(
-                                                () =>
-                                                    _videoHeight = value ?? 540,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                    ],
-                                  ),
+                              const SizedBox(height: 10),
+                              TextField(
+                                controller: _translation,
+                                decoration: InputDecoration(
+                                  labelText: l10n.miningTranslation,
+                                  border: const OutlineInputBorder(),
+                                ),
+                              ),
+                              const SizedBox(height: 10),
+                              TextField(
+                                controller: _notes,
+                                minLines: 1,
+                                maxLines: 3,
+                                decoration: InputDecoration(
+                                  labelText: l10n.miningNotes,
+                                  border: const OutlineInputBorder(),
                                 ),
                               ),
                             ],
                           ),
-                          const SizedBox(height: 14),
-                          _Panel(
-                            title: l10n.miningDeck,
-                            child: DropdownButtonFormField<String>(
-                              initialValue: _deckId,
-                              decoration: const InputDecoration(
-                                border: OutlineInputBorder(),
-                                isDense: true,
-                              ),
-                              items: [
-                                for (final deck in _decks)
-                                  DropdownMenuItem(
-                                    value: deck.id,
-                                    child: Text(deck.displayPath),
-                                  ),
-                              ],
-                              onChanged: (value) =>
-                                  setState(() => _deckId = value),
-                            ),
-                          ),
-                          const SizedBox(height: 14),
-                          _Panel(
-                            title: l10n.miningTags,
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Wrap(
-                                  spacing: 6,
-                                  runSpacing: 6,
+                        ),
+                        const SizedBox(height: 14),
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(
+                              child: _Panel(
+                                title: l10n.miningCardTypes,
+                                child: Column(
                                   children: [
-                                    for (final tag in _tags)
-                                      InputChip(
-                                        label: Text(tag),
-                                        onDeleted: () =>
-                                            setState(() => _tags.remove(tag)),
+                                    for (final type in CardType.values)
+                                      CheckboxListTile(
+                                        contentPadding: EdgeInsets.zero,
+                                        dense: true,
+                                        value: _cardTypes.contains(type),
+                                        title: Text(cardTypeLabel(l10n, type)),
+                                        onChanged: (checked) {
+                                          setState(() {
+                                            if (checked ?? false) {
+                                              _cardTypes.add(type);
+                                            } else {
+                                              _cardTypes.remove(type);
+                                            }
+                                          });
+                                        },
                                       ),
                                   ],
                                 ),
-                                const SizedBox(height: 8),
-                                TextField(
-                                  controller: _tagController,
-                                  decoration: InputDecoration(
-                                    hintText: l10n.miningTagsHint,
-                                    border: const OutlineInputBorder(),
-                                    isDense: true,
-                                  ),
-                                  onSubmitted: _addTag,
-                                ),
-                                if (_existingTags.isNotEmpty) ...[
-                                  const SizedBox(height: 8),
-                                  Text(
-                                    l10n.miningTagSuggestions,
-                                    style: theme.textTheme.labelSmall?.copyWith(
-                                      color: colors.textFaint,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 4),
-                                  Wrap(
-                                    spacing: 4,
-                                    runSpacing: 4,
-                                    children: [
-                                      for (final tag in _existingTags.take(20))
-                                        FilterChip(
-                                          label: Text(tag),
-                                          selected: _tags.contains(tag),
-                                          onSelected: (selected) {
-                                            setState(() {
-                                              if (selected) {
-                                                _tags.add(tag);
-                                              } else {
-                                                _tags.remove(tag);
-                                              }
-                                            });
-                                          },
-                                        ),
-                                    ],
-                                  ),
-                                ],
-                              ],
+                              ),
                             ),
-                          ),
-                          const SizedBox(height: 14),
-                          _Panel(
-                            title: l10n.miningDefinition,
-                            child: draft.definitions.isEmpty
-                                ? Text(
-                                    l10n.miningNoDefinitions,
-                                    style: theme.textTheme.bodyMedium?.copyWith(
-                                      color: colors.textMuted,
+                            const SizedBox(width: 14),
+                            Expanded(
+                              child: _Panel(
+                                title: l10n.miningMedia,
+                                child: Column(
+                                  children: [
+                                    SwitchListTile(
+                                      contentPadding: EdgeInsets.zero,
+                                      dense: true,
+                                      value: _includeAudio,
+                                      title: Text(l10n.miningAudio),
+                                      subtitle: Text(l10n.miningAudioAlways),
+                                      onChanged: (value) =>
+                                          setState(() => _includeAudio = value),
                                     ),
-                                  )
-                                : CardDefinitionsView(
-                                    definitions: draft.definitions,
-                                  ),
-                          ),
-                          if (draft.sourcePath != null) ...[
-                            const SizedBox(height: 10),
-                            Text(
-                              '${l10n.miningSource}: ${draft.sourceTitle ?? draft.sourcePath}',
-                              style: theme.textTheme.bodySmall?.copyWith(
-                                color: colors.textFaint,
+                                    SwitchListTile(
+                                      contentPadding: EdgeInsets.zero,
+                                      dense: true,
+                                      value: _includeImage,
+                                      title: Text(l10n.miningImage),
+                                      onChanged: (value) =>
+                                          setState(() => _includeImage = value),
+                                    ),
+                                    SwitchListTile(
+                                      contentPadding: EdgeInsets.zero,
+                                      dense: true,
+                                      value: _includeVideo,
+                                      title: Text(l10n.miningVideo),
+                                      onChanged: (value) =>
+                                          setState(() => _includeVideo = value),
+                                    ),
+                                    if (!draft.canGenerateAudio)
+                                      Padding(
+                                        padding: const EdgeInsets.only(top: 6),
+                                        child: Text(
+                                          l10n.miningMediaUnavailable,
+                                          style: theme.textTheme.bodySmall
+                                              ?.copyWith(
+                                                color: colors.textFaint,
+                                              ),
+                                        ),
+                                      )
+                                    else
+                                      Row(
+                                        children: [
+                                          Text(
+                                            l10n.miningVideoHeight,
+                                            style: theme.textTheme.bodySmall
+                                                ?.copyWith(
+                                                  color: colors.textMuted,
+                                                ),
+                                          ),
+                                          const SizedBox(width: 8),
+                                          DropdownButton<int>(
+                                            value: _videoHeight,
+                                            items: const [
+                                              DropdownMenuItem(
+                                                value: 360,
+                                                child: Text('360p'),
+                                              ),
+                                              DropdownMenuItem(
+                                                value: 480,
+                                                child: Text('480p'),
+                                              ),
+                                              DropdownMenuItem(
+                                                value: 540,
+                                                child: Text('540p'),
+                                              ),
+                                              DropdownMenuItem(
+                                                value: 720,
+                                                child: Text('720p'),
+                                              ),
+                                            ],
+                                            onChanged: (value) => setState(
+                                              () => _videoHeight = value ?? 540,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                  ],
+                                ),
                               ),
                             ),
                           ],
-                          const SizedBox(height: 40),
+                        ),
+                        const SizedBox(height: 14),
+                        _Panel(
+                          title: l10n.miningDeck,
+                          child: DropdownButtonFormField<String>(
+                            initialValue: _deckId,
+                            decoration: const InputDecoration(
+                              border: OutlineInputBorder(),
+                              isDense: true,
+                            ),
+                            items: [
+                              for (final deck in _decks)
+                                DropdownMenuItem(
+                                  value: deck.id,
+                                  child: Text(deck.displayPath),
+                                ),
+                            ],
+                            onChanged: (value) =>
+                                setState(() => _deckId = value),
+                          ),
+                        ),
+                        const SizedBox(height: 14),
+                        _Panel(
+                          title: l10n.miningTags,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Wrap(
+                                spacing: 6,
+                                runSpacing: 6,
+                                children: [
+                                  for (final tag in _tags)
+                                    InputChip(
+                                      label: Text(tag),
+                                      onDeleted: () =>
+                                          setState(() => _tags.remove(tag)),
+                                    ),
+                                ],
+                              ),
+                              const SizedBox(height: 8),
+                              TextField(
+                                controller: _tagController,
+                                decoration: InputDecoration(
+                                  hintText: l10n.miningTagsHint,
+                                  border: const OutlineInputBorder(),
+                                  isDense: true,
+                                ),
+                                onSubmitted: _addTag,
+                              ),
+                              if (_existingTags.isNotEmpty) ...[
+                                const SizedBox(height: 8),
+                                Text(
+                                  l10n.miningTagSuggestions,
+                                  style: theme.textTheme.labelSmall?.copyWith(
+                                    color: colors.textFaint,
+                                  ),
+                                ),
+                                const SizedBox(height: 4),
+                                Wrap(
+                                  spacing: 4,
+                                  runSpacing: 4,
+                                  children: [
+                                    for (final tag in _existingTags.take(20))
+                                      FilterChip(
+                                        label: Text(tag),
+                                        selected: _tags.contains(tag),
+                                        onSelected: (selected) {
+                                          setState(() {
+                                            if (selected) {
+                                              _tags.add(tag);
+                                            } else {
+                                              _tags.remove(tag);
+                                            }
+                                          });
+                                        },
+                                      ),
+                                  ],
+                                ),
+                              ],
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 14),
+                        _Panel(
+                          title: l10n.miningDefinition,
+                          child: draft.definitions.isEmpty
+                              ? Text(
+                                  l10n.miningNoDefinitions,
+                                  style: theme.textTheme.bodyMedium?.copyWith(
+                                    color: colors.textMuted,
+                                  ),
+                                )
+                              : CardDefinitionsView(
+                                  definitions: draft.definitions,
+                                ),
+                        ),
+                        if (draft.sourcePath != null) ...[
+                          const SizedBox(height: 10),
+                          Text(
+                            '${l10n.miningSource}: ${draft.sourceTitle ?? draft.sourcePath}',
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: colors.textFaint,
+                            ),
+                          ),
                         ],
-                      ),
+                        const SizedBox(height: 40),
+                      ],
                     ),
                   ),
-                ],
-              ),
-      ),
+                ),
+              ],
+            ),
     );
   }
 }

@@ -8,6 +8,7 @@ import 'package:andillo/features/mining/domain/mining_models.dart';
 import 'package:andillo/features/mining/presentation/mining_labels.dart';
 import 'package:andillo/features/review/data/review_repository.dart';
 import 'package:andillo/shared/widgets/card_definitions_view.dart';
+import 'package:andillo/shared/widgets/glass_surface.dart';
 import 'package:markdown_widget/markdown_widget.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:media_kit/media_kit.dart';
@@ -50,206 +51,198 @@ class ReviewCardView extends StatelessWidget {
     final showMedia = cardType != CardType.listening || revealed;
     final isCloze = cardType == CardType.cloze && !revealed;
 
-    return Container(
+    return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 820),
-      padding: const EdgeInsets.all(22),
-      decoration: BoxDecoration(
-        color: colors.surface,
-        borderRadius: BorderRadius.circular(AndilloRadii.xl),
-        border: Border.all(color: colors.primary.withValues(alpha: 0.3)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.35),
-            blurRadius: 24,
-            offset: const Offset(0, 12),
-          ),
-        ],
-      ),
-      child: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(
-              children: [
-                _Pill(
-                  label: cardTypeLabel(l10n, cardType),
-                  color: colors.primary,
-                ),
-                const SizedBox(width: 8),
-                if (item.card.state != 'new')
-                  _Pill(label: item.card.state, color: colors.textMuted),
-                const Spacer(),
-                if (item.tags.isNotEmpty)
-                  Flexible(
-                    child: Wrap(
-                      spacing: 4,
-                      runSpacing: 4,
-                      alignment: WrapAlignment.end,
-                      children: [
-                        for (final tag in item.tags.take(4))
-                          _Pill(label: tag, color: colors.sky),
-                      ],
-                    ),
-                  ),
-              ],
-            ),
-            const SizedBox(height: 14),
-            if (showMedia)
-              ReviewMedia(
-                item: item,
-                store: store,
-                showVideo: cardType != CardType.listening,
-              )
-            else
-              Container(
-                padding: const EdgeInsets.all(20),
-                decoration: BoxDecoration(
-                  color: colors.surfaceAlt.withValues(alpha: 0.6),
-                  borderRadius: BorderRadius.circular(AndilloRadii.lg),
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(Icons.headphones, color: colors.primary),
-                    const SizedBox(width: 10),
-                    Text(l10n.reviewListeningHint),
-                  ],
-                ),
-              ),
-            const SizedBox(height: 18),
-            if (cardType == CardType.wordRecognition && !revealed)
-              Center(
-                child: Column(
-                  children: [
-                    Text(
-                      note.expression,
-                      style: theme.textTheme.displaySmall?.copyWith(
-                        fontFamily: 'NotoSansJP',
-                        color: colors.primarySoft,
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-                    Text(
-                      note.sentence,
-                      textAlign: TextAlign.center,
-                      style: theme.textTheme.bodyLarge?.copyWith(
-                        fontFamily: 'NotoSansJP',
-                        color: colors.textMuted,
-                      ),
-                    ),
-                  ],
-                ),
-              )
-            else if (showSentence)
-              DictionaryHoverText(
-                text: isCloze
-                    ? note.sentence.replaceFirst(note.expression, '［…］')
-                    : note.sentence,
-                textAlign: TextAlign.center,
-                hoverEnabled: revealed,
-                highlightExpression:
-                    isCloze || cardType == CardType.wordRecognition
-                    ? null
-                    : note.expression,
-                style: TextStyle(
-                  fontFamily: 'NotoSansJP',
-                  fontSize: cardType == CardType.listening ? 24 : 30,
-                  height: 1.55,
-                  color: colors.text,
-                ),
-              ),
-            if (revealed) ...[
-              const SizedBox(height: 18),
-              Divider(color: colors.border),
-              const SizedBox(height: 12),
+      child: GlassSurface(
+        padding: const EdgeInsets.all(22),
+        radius: AndilloRadii.xl,
+        borderColor: colors.primary.withValues(alpha: 0.3),
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
               Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          children: [
-                            Text(
-                              note.expression,
-                              style: theme.textTheme.headlineMedium?.copyWith(
-                                fontFamily: 'NotoSansJP',
-                                color: colors.primarySoft,
-                              ),
-                            ),
-                            if (note.reading != null) ...[
-                              const SizedBox(width: 8),
-                              Text(
-                                note.reading!,
-                                style: theme.textTheme.titleMedium?.copyWith(
-                                  color: colors.textMuted,
-                                ),
-                              ),
-                            ],
-                          ],
-                        ),
-                        if (note.translation != null &&
-                            note.translation!.isNotEmpty) ...[
-                          const SizedBox(height: 8),
-                          Text(
-                            note.translation!,
-                            style: theme.textTheme.bodyMedium?.copyWith(
-                              color: colors.textMuted,
-                            ),
-                          ),
-                        ],
-                      ],
-                    ),
+                  _Pill(
+                    label: cardTypeLabel(l10n, cardType),
+                    color: colors.primary,
                   ),
-                  if (item.media['image'] != null)
-                    Padding(
-                      padding: const EdgeInsets.only(left: 16),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(AndilloRadii.md),
-                        child: Image.file(
-                          store.fileFor(item.media['image']!),
-                          width: 220,
-                          fit: BoxFit.cover,
-                          errorBuilder: (context, error, stackTrace) =>
-                              const SizedBox.shrink(),
-                        ),
+                  const SizedBox(width: 8),
+                  if (item.card.state != 'new')
+                    _Pill(label: item.card.state, color: colors.textMuted),
+                  const Spacer(),
+                  if (item.tags.isNotEmpty)
+                    Flexible(
+                      child: Wrap(
+                        spacing: 4,
+                        runSpacing: 4,
+                        alignment: WrapAlignment.end,
+                        children: [
+                          for (final tag in item.tags.take(4))
+                            _Pill(label: tag, color: colors.sky),
+                        ],
                       ),
                     ),
                 ],
               ),
-              const SizedBox(height: 12),
-              if (definitions.isNotEmpty)
-                CardDefinitionsView(definitions: definitions),
-              if (note.notes != null && note.notes!.isNotEmpty) ...[
-                const SizedBox(height: 4),
-                MarkdownBlock(
-                  data: note.notes!,
-                  config: markdownConfig,
-                  selectable: false,
-                ),
-                const SizedBox(height: 8),
-              ],
-              if (note.sourceTitle != null ||
-                  note.sourceEpisodeLabel != null ||
-                  note.sourceTimestampMs != null)
-                Text(
-                  [
-                    l10n.reviewSource,
-                    if (note.sourceTitle != null) note.sourceTitle!,
-                    if (note.sourceEpisodeLabel != null)
-                      note.sourceEpisodeLabel!,
-                    if (note.sourceTimestampMs != null)
-                      _timestamp(note.sourceTimestampMs!),
-                  ].join(' · '),
-                  style: theme.textTheme.labelSmall?.copyWith(
-                    color: colors.textFaint,
+              const SizedBox(height: 14),
+              if (showMedia)
+                ReviewMedia(
+                  item: item,
+                  store: store,
+                  showVideo: cardType != CardType.listening,
+                )
+              else
+                Container(
+                  padding: const EdgeInsets.all(20),
+                  decoration: BoxDecoration(
+                    color: colors.surfaceAlt.withValues(alpha: 0.6),
+                    borderRadius: BorderRadius.circular(AndilloRadii.lg),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(Icons.headphones, color: colors.primary),
+                      const SizedBox(width: 10),
+                      Text(l10n.reviewListeningHint),
+                    ],
                   ),
                 ),
-              const SizedBox(height: 6),
+              const SizedBox(height: 18),
+              if (cardType == CardType.wordRecognition && !revealed)
+                Center(
+                  child: Column(
+                    children: [
+                      Text(
+                        note.expression,
+                        style: theme.textTheme.displaySmall?.copyWith(
+                          fontFamily: 'NotoSansJP',
+                          color: colors.primarySoft,
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      Text(
+                        note.sentence,
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.bodyLarge?.copyWith(
+                          fontFamily: 'NotoSansJP',
+                          color: colors.textMuted,
+                        ),
+                      ),
+                    ],
+                  ),
+                )
+              else if (showSentence)
+                DictionaryHoverText(
+                  text: isCloze
+                      ? note.sentence.replaceFirst(note.expression, '［…］')
+                      : note.sentence,
+                  textAlign: TextAlign.center,
+                  hoverEnabled: revealed,
+                  highlightExpression:
+                      isCloze || cardType == CardType.wordRecognition
+                      ? null
+                      : note.expression,
+                  style: TextStyle(
+                    fontFamily: 'NotoSansJP',
+                    fontSize: cardType == CardType.listening ? 24 : 30,
+                    height: 1.55,
+                    color: colors.text,
+                  ),
+                ),
+              if (revealed) ...[
+                const SizedBox(height: 18),
+                Divider(color: colors.border),
+                const SizedBox(height: 12),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: [
+                              Text(
+                                note.expression,
+                                style: theme.textTheme.headlineMedium?.copyWith(
+                                  fontFamily: 'NotoSansJP',
+                                  color: colors.primarySoft,
+                                ),
+                              ),
+                              if (note.reading != null) ...[
+                                const SizedBox(width: 8),
+                                Text(
+                                  note.reading!,
+                                  style: theme.textTheme.titleMedium?.copyWith(
+                                    color: colors.textMuted,
+                                  ),
+                                ),
+                              ],
+                            ],
+                          ),
+                          if (note.translation != null &&
+                              note.translation!.isNotEmpty) ...[
+                            const SizedBox(height: 8),
+                            Text(
+                              note.translation!,
+                              style: theme.textTheme.bodyMedium?.copyWith(
+                                color: colors.textMuted,
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                    if (item.media['image'] != null)
+                      Padding(
+                        padding: const EdgeInsets.only(left: 16),
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(AndilloRadii.md),
+                          child: Image.file(
+                            store.fileFor(item.media['image']!),
+                            width: 220,
+                            fit: BoxFit.cover,
+                            errorBuilder: (context, error, stackTrace) =>
+                                const SizedBox.shrink(),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                if (definitions.isNotEmpty)
+                  CardDefinitionsView(definitions: definitions),
+                if (note.notes != null && note.notes!.isNotEmpty) ...[
+                  const SizedBox(height: 4),
+                  MarkdownBlock(
+                    data: note.notes!,
+                    config: markdownConfig,
+                    selectable: false,
+                  ),
+                  const SizedBox(height: 8),
+                ],
+                if (note.sourceTitle != null ||
+                    note.sourceEpisodeLabel != null ||
+                    note.sourceTimestampMs != null)
+                  Text(
+                    [
+                      l10n.reviewSource,
+                      if (note.sourceTitle != null) note.sourceTitle!,
+                      if (note.sourceEpisodeLabel != null)
+                        note.sourceEpisodeLabel!,
+                      if (note.sourceTimestampMs != null)
+                        _timestamp(note.sourceTimestampMs!),
+                    ].join(' · '),
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: colors.textFaint,
+                    ),
+                  ),
+                const SizedBox(height: 6),
+              ],
             ],
-          ],
+          ),
         ),
       ),
     );
@@ -394,6 +387,7 @@ class _ReviewMediaState extends State<ReviewMedia> {
           ),
           const SizedBox(height: 6),
           IconButton(
+            tooltip: _playing ? l10n.playerPause : l10n.playerPlay,
             onPressed: _toggle,
             icon: Icon(_playing ? Icons.pause_circle : Icons.play_circle),
             iconSize: 34,
@@ -405,6 +399,7 @@ class _ReviewMediaState extends State<ReviewMedia> {
     return Row(
       children: [
         IconButton.filledTonal(
+          tooltip: _playing ? l10n.playerPause : l10n.playerPlay,
           onPressed: _ready ? _toggle : null,
           icon: Icon(_playing ? Icons.pause : Icons.play_arrow),
         ),

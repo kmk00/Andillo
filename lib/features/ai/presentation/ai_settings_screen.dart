@@ -4,6 +4,7 @@ import 'package:andillo/features/ai/data/ai_client.dart';
 import 'package:andillo/features/ai/data/ai_conversation_repository.dart';
 import 'package:andillo/features/ai/data/ai_profile_repository.dart';
 import 'package:andillo/features/ai/domain/ai_models.dart';
+import 'package:andillo/shared/background/banner_backdrop.dart';
 import 'package:andillo/shared/widgets/home_button.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -148,7 +149,7 @@ class _AiSettingsScreenState extends ConsumerState<AiSettingsScreen> {
     final colors = context.andillo;
     final theme = Theme.of(context);
 
-    return Scaffold(
+    return BannerScaffold(
       appBar: AppBar(
         title: Text(l10n.aiSettings),
         actions: [
@@ -181,89 +182,80 @@ class _AiSettingsScreenState extends ConsumerState<AiSettingsScreen> {
           ),
         ],
       ),
-      body: DecoratedBox(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [colors.bgDeep, colors.bg, colors.surfaceAlt],
-          ),
-        ),
-        child: _loading
-            ? const Center(child: CircularProgressIndicator())
-            : ListView(
-                padding: const EdgeInsets.all(24),
-                children: [
-                  Center(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 980),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Text(
-                            l10n.aiProfiles,
-                            style: theme.textTheme.titleMedium,
-                          ),
-                          const SizedBox(height: 8),
-                          if (_profiles.isEmpty)
-                            _EmptyProfiles(
-                              text: l10n.aiNoProfiles,
-                              onAdd: _addProfile,
+      body: _loading
+          ? const Center(child: CircularProgressIndicator())
+          : ListView(
+              padding: const EdgeInsets.all(24),
+              children: [
+                Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 980),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(
+                          l10n.aiProfiles,
+                          style: theme.textTheme.titleMedium,
+                        ),
+                        const SizedBox(height: 8),
+                        if (_profiles.isEmpty)
+                          _EmptyProfiles(
+                            text: l10n.aiNoProfiles,
+                            onAdd: _addProfile,
+                            l10n: l10n,
+                          )
+                        else
+                          for (final profile in _profiles)
+                            _ProfileCard(
+                              profile: profile,
+                              active: profile.id == _activeId,
+                              hasKey: _hasKey[profile.id] ?? false,
                               l10n: l10n,
-                            )
-                          else
-                            for (final profile in _profiles)
-                              _ProfileCard(
-                                profile: profile,
-                                active: profile.id == _activeId,
-                                hasKey: _hasKey[profile.id] ?? false,
-                                l10n: l10n,
-                                onActivate: () async {
-                                  await ref
-                                      .read(aiProfileRepositoryProvider)
-                                      .setActive(profile.id);
-                                  await _reload();
-                                },
-                                onEdit: () => _editProfile(profile),
-                                onFetch: () => _fetchModels(profile),
-                                onDelete: () => _deleteProfile(profile),
-                              ),
-                          const SizedBox(height: 20),
-                          Container(
-                            padding: const EdgeInsets.all(14),
-                            decoration: BoxDecoration(
-                              color: colors.surface.withValues(alpha: 0.6),
-                              borderRadius: BorderRadius.circular(
-                                AndilloRadii.md,
-                              ),
-                              border: Border.all(color: colors.border),
+                              onActivate: () async {
+                                await ref
+                                    .read(aiProfileRepositoryProvider)
+                                    .setActive(profile.id);
+                                await _reload();
+                              },
+                              onEdit: () => _editProfile(profile),
+                              onFetch: () => _fetchModels(profile),
+                              onDelete: () => _deleteProfile(profile),
                             ),
-                            child: Row(
-                              children: [
-                                Icon(
-                                  Icons.lock_outline,
-                                  size: 18,
-                                  color: colors.primary,
-                                ),
-                                const SizedBox(width: 8),
-                                Expanded(
-                                  child: Text(
-                                    l10n.aiPrivacy,
-                                    style: theme.textTheme.bodySmall?.copyWith(
-                                      color: colors.textMuted,
-                                    ),
+                        const SizedBox(height: 20),
+                        Container(
+                          padding: const EdgeInsets.all(14),
+                          decoration: BoxDecoration(
+                            color: colors.surface.withValues(alpha: 0.6),
+                            borderRadius: BorderRadius.circular(
+                              AndilloRadii.md,
+                            ),
+                            border: Border.all(color: colors.border),
+                          ),
+                          child: Row(
+                            children: [
+                              Icon(
+                                Icons.lock_outline,
+                                size: 18,
+                                color: colors.primary,
+                              ),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: Text(
+                                  l10n.aiPrivacy,
+                                  style: theme.textTheme.bodySmall?.copyWith(
+                                    color: colors.textMuted,
                                   ),
                                 ),
-                              ],
-                            ),
+                              ),
+                            ],
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
                   ),
-                ],
-              ),
-      ),
+                ),
+              ],
+            ),
     );
   }
 }
@@ -529,6 +521,7 @@ class _AiProfileDialogState extends ConsumerState<AiProfileDialog> {
                   helperText: l10n.aiApiKeyHint,
                   border: const OutlineInputBorder(),
                   suffixIcon: IconButton(
+                    tooltip: l10n.aiApiKey,
                     onPressed: () => setState(() => _obscure = !_obscure),
                     icon: Icon(
                       _obscure ? Icons.visibility : Icons.visibility_off,

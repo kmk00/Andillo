@@ -10,6 +10,7 @@ import 'package:andillo/features/library/data/library_repository.dart';
 import 'package:andillo/features/library/domain/library_models.dart';
 import 'package:andillo/features/library/presentation/add_episode_dialog.dart';
 import 'package:andillo/features/library/presentation/show_cover.dart';
+import 'package:andillo/shared/background/banner_backdrop.dart';
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -544,7 +545,7 @@ class _ShowDetailScreenState extends ConsumerState<ShowDetailScreen> {
         .where((episode) => !File(episode.videoPath).existsSync())
         .length;
 
-    return Scaffold(
+    return BannerScaffold(
       appBar: AppBar(
         title: Text(show.title),
         actions: [
@@ -582,137 +583,128 @@ class _ShowDetailScreenState extends ConsumerState<ShowDetailScreen> {
           ),
         ],
       ),
-      body: DecoratedBox(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [colors.bgDeep, colors.bg, colors.surfaceAlt],
-          ),
-        ),
-        child: ListView(
-          padding: const EdgeInsets.all(22),
-          children: [
-            Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 1040),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        ShowCover(show: show, width: 150, height: 210),
-                        const SizedBox(width: 18),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
+      body: ListView(
+        padding: const EdgeInsets.all(22),
+        children: [
+          Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 1040),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      ShowCover(show: show, width: 150, height: 210),
+                      const SizedBox(width: 18),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              show.title,
+                              style: theme.textTheme.headlineMedium,
+                            ),
+                            if (show.titleNative != null) ...[
+                              const SizedBox(height: 2),
                               Text(
-                                show.title,
-                                style: theme.textTheme.headlineMedium,
+                                show.titleNative!,
+                                style: theme.textTheme.titleMedium?.copyWith(
+                                  fontFamily: 'NotoSansJP',
+                                  color: colors.textMuted,
+                                ),
                               ),
-                              if (show.titleNative != null) ...[
-                                const SizedBox(height: 2),
-                                Text(
-                                  show.titleNative!,
-                                  style: theme.textTheme.titleMedium?.copyWith(
-                                    fontFamily: 'NotoSansJP',
-                                    color: colors.textMuted,
-                                  ),
-                                ),
-                              ],
-                              const SizedBox(height: 8),
-                              Wrap(
-                                spacing: 6,
-                                runSpacing: 6,
-                                children: [
-                                  if (show.seasonYear != null)
-                                    _Chip(label: '${show.seasonYear}'),
-                                  if (show.format != null)
-                                    _Chip(label: show.format!),
-                                  if (show.status != null)
-                                    _Chip(label: show.status!),
-                                  for (final genre in show.genres)
-                                    _Chip(label: genre),
-                                ],
-                              ),
-                              if (show.description != null &&
-                                  show.description!.isNotEmpty) ...[
-                                const SizedBox(height: 10),
-                                Text(
-                                  show.description!,
-                                  maxLines: 5,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: theme.textTheme.bodyMedium?.copyWith(
-                                    color: colors.textMuted,
-                                    height: 1.45,
-                                  ),
-                                ),
-                              ],
-                              if (missing > 0) ...[
-                                const SizedBox(height: 10),
-                                Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 10,
-                                    vertical: 6,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: colors.coral.withValues(alpha: 0.14),
-                                    borderRadius: BorderRadius.circular(
-                                      AndilloRadii.md,
-                                    ),
-                                  ),
-                                  child: Text(
-                                    '${l10n.libraryMissing}: $missing',
-                                    style: TextStyle(color: colors.coral),
-                                  ),
-                                ),
-                              ],
                             ],
-                          ),
+                            const SizedBox(height: 8),
+                            Wrap(
+                              spacing: 6,
+                              runSpacing: 6,
+                              children: [
+                                if (show.seasonYear != null)
+                                  _Chip(label: '${show.seasonYear}'),
+                                if (show.format != null)
+                                  _Chip(label: show.format!),
+                                if (show.status != null)
+                                  _Chip(label: show.status!),
+                                for (final genre in show.genres)
+                                  _Chip(label: genre),
+                              ],
+                            ),
+                            if (show.description != null &&
+                                show.description!.isNotEmpty) ...[
+                              const SizedBox(height: 10),
+                              Text(
+                                show.description!,
+                                maxLines: 5,
+                                overflow: TextOverflow.ellipsis,
+                                style: theme.textTheme.bodyMedium?.copyWith(
+                                  color: colors.textMuted,
+                                  height: 1.45,
+                                ),
+                              ),
+                            ],
+                            if (missing > 0) ...[
+                              const SizedBox(height: 10),
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 10,
+                                  vertical: 6,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: colors.coral.withValues(alpha: 0.14),
+                                  borderRadius: BorderRadius.circular(
+                                    AndilloRadii.md,
+                                  ),
+                                ),
+                                child: Text(
+                                  '${l10n.libraryMissing}: $missing',
+                                  style: TextStyle(color: colors.coral),
+                                ),
+                              ),
+                            ],
+                          ],
                         ),
-                      ],
-                    ),
-                    const SizedBox(height: 20),
-                    Text(
-                      l10n.libraryEpisodes,
-                      style: theme.textTheme.titleMedium,
-                    ),
-                    const SizedBox(height: 8),
-                    if (_episodes.isEmpty)
-                      Container(
-                        padding: const EdgeInsets.all(24),
-                        decoration: BoxDecoration(
-                          color: colors.surface,
-                          borderRadius: BorderRadius.circular(AndilloRadii.lg),
-                          border: Border.all(color: colors.border),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 20),
+                  Text(
+                    l10n.libraryEpisodes,
+                    style: theme.textTheme.titleMedium,
+                  ),
+                  const SizedBox(height: 8),
+                  if (_episodes.isEmpty)
+                    Container(
+                      padding: const EdgeInsets.all(24),
+                      decoration: BoxDecoration(
+                        color: colors.surface,
+                        borderRadius: BorderRadius.circular(AndilloRadii.lg),
+                        border: Border.all(color: colors.border),
+                      ),
+                      child: Center(
+                        child: Text(
+                          l10n.libraryNoEpisodes,
+                          style: TextStyle(color: colors.textMuted),
                         ),
-                        child: Center(
-                          child: Text(
-                            l10n.libraryNoEpisodes,
-                            style: TextStyle(color: colors.textMuted),
-                          ),
-                        ),
-                      )
-                    else
-                      for (final episode in _episodes)
-                        _EpisodeRow(
-                          episode: episode,
-                          tracks: _tracks[episode.id] ?? const [],
-                          l10n: l10n,
-                          onPlay: () => _play(episode),
-                          onRelink: () => _relink(episode),
-                          onRemove: () => _removeEpisode(episode),
-                          onReset: () => _resetProgress(episode),
-                          onThumbnail: () => _generateThumbnail(episode),
-                        ),
-                  ],
-                ),
+                      ),
+                    )
+                  else
+                    for (final episode in _episodes)
+                      _EpisodeRow(
+                        episode: episode,
+                        tracks: _tracks[episode.id] ?? const [],
+                        l10n: l10n,
+                        onPlay: () => _play(episode),
+                        onRelink: () => _relink(episode),
+                        onRemove: () => _removeEpisode(episode),
+                        onReset: () => _resetProgress(episode),
+                        onThumbnail: () => _generateThumbnail(episode),
+                      ),
+                ],
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -843,6 +835,7 @@ class _EpisodeRow extends StatelessWidget {
             color: missing ? colors.coral : colors.primary,
           ),
           PopupMenuButton<String>(
+            tooltip: l10n.commonMoreActions,
             onSelected: (value) {
               switch (value) {
                 case 'relink':

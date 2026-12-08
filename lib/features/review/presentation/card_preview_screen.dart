@@ -9,6 +9,7 @@ import 'package:andillo/features/mining/domain/mining_models.dart';
 import 'package:andillo/features/mining/presentation/mining_labels.dart';
 import 'package:andillo/features/review/data/review_repository.dart';
 import 'package:andillo/features/review/presentation/review_card_view.dart';
+import 'package:andillo/shared/background/banner_backdrop.dart';
 import 'package:andillo/shared/widgets/home_button.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -135,7 +136,7 @@ class _CardPreviewScreenState extends ConsumerState<CardPreviewScreen> {
     final l10n = AppLocalizations.of(context);
     final colors = context.andillo;
 
-    return Scaffold(
+    return BannerScaffold(
       appBar: AppBar(
         title: Text(
           _deckName == null
@@ -146,24 +147,15 @@ class _CardPreviewScreenState extends ConsumerState<CardPreviewScreen> {
         ),
         actions: const [HomeButton()],
       ),
-      body: DecoratedBox(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [colors.bgDeep, colors.bg, colors.surfaceAlt],
-          ),
-        ),
-        child: _loading
-            ? const Center(child: CircularProgressIndicator())
-            : _error != null
-            ? Center(
-                child: Text(_error!, style: TextStyle(color: colors.coral)),
-              )
-            : _items.isEmpty
-            ? _EmptyPreview(l10n: l10n)
-            : _buildContent(l10n, colors),
-      ),
+      body: _loading
+          ? const Center(child: CircularProgressIndicator())
+          : _error != null
+          ? Center(
+              child: Text(_error!, style: TextStyle(color: colors.coral)),
+            )
+          : _items.isEmpty
+          ? _EmptyPreview(l10n: l10n)
+          : _buildContent(l10n, colors),
     );
   }
 

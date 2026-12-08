@@ -10,6 +10,7 @@ import 'package:andillo/core/dictionary/yomitan_importer.dart';
 import 'package:andillo/core/settings/settings_repository.dart';
 import 'package:andillo/features/dictionary/presentation/dictionary_hover_text.dart';
 import 'package:andillo/features/mining/domain/mining_models.dart';
+import 'package:andillo/shared/background/banner_backdrop.dart';
 import 'package:andillo/shared/widgets/home_button.dart';
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -177,7 +178,7 @@ class _DictionaryScreenState extends ConsumerState<DictionaryScreen> {
     final colors = context.andillo;
     final sources = _sources ?? const <DictionarySource>[];
 
-    return Scaffold(
+    return BannerScaffold(
       appBar: AppBar(
         title: Text(l10n.dictionaryTitle),
         actions: [
@@ -194,98 +195,89 @@ class _DictionaryScreenState extends ConsumerState<DictionaryScreen> {
           ),
         ],
       ),
-      body: DecoratedBox(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [colors.bgDeep, colors.bg, colors.surfaceAlt],
-          ),
-        ),
-        child: ListView(
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
-          children: [
-            Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 1040),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    if (_error != null) ...[
-                      _ErrorBanner(
-                        title: l10n.dictionaryImportFailed,
-                        message: _error!,
-                        onDismiss: () => setState(() => _error = null),
-                      ),
-                      const SizedBox(height: 12),
-                    ],
-                    if (_importing) ...[
-                      _ImportProgress(
-                        progress: _progress,
-                        message: _progressMessage,
-                        l10n: l10n,
-                        onCancel: () => setState(() => _cancelRequested = true),
-                      ),
-                      const SizedBox(height: 12),
-                    ],
-                    _PreviewCard(
-                      l10n: l10n,
-                      query: _query,
-                      onQuery: (value) {
-                        setState(() => _query = value);
-                      },
+      body: ListView(
+        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
+        children: [
+          Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 1040),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (_error != null) ...[
+                    _ErrorBanner(
+                      title: l10n.dictionaryImportFailed,
+                      message: _error!,
+                      onDismiss: () => setState(() => _error = null),
                     ),
-                    const SizedBox(height: 16),
-                    Row(
-                      children: [
-                        Text(
-                          l10n.dictionarySources,
-                          style: Theme.of(context).textTheme.titleMedium,
-                        ),
-                        const SizedBox(width: 8),
-                        Text(
-                          '${sources.length}',
-                          style: Theme.of(context).textTheme.labelMedium
-                              ?.copyWith(color: colors.textFaint),
-                        ),
-                        const Spacer(),
-                        Text(
-                          l10n.dictionaryImportHint,
-                          style: Theme.of(context).textTheme.bodySmall
-                              ?.copyWith(color: colors.textFaint),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 8),
-                    if (_loading)
-                      const Padding(
-                        padding: EdgeInsets.all(32),
-                        child: Center(child: CircularProgressIndicator()),
-                      )
-                    else if (sources.isEmpty)
-                      _EmptySources(l10n: l10n)
-                    else
-                      for (var index = 0; index < sources.length; index++) ...[
-                        _SourceCard(
-                          source: sources[index],
-                          first: index == 0,
-                          last: index == sources.length - 1,
-                          l10n: l10n,
-                          onEnabled: (enabled) =>
-                              _toggleSource(sources[index], enabled: enabled),
-                          onMoveUp: () => _moveSource(sources[index], -1),
-                          onMoveDown: () => _moveSource(sources[index], 1),
-                          onDelete: () => _deleteSource(sources[index]),
-                        ),
-                        if (index != sources.length - 1)
-                          const SizedBox(height: 10),
-                      ],
+                    const SizedBox(height: 12),
                   ],
-                ),
+                  if (_importing) ...[
+                    _ImportProgress(
+                      progress: _progress,
+                      message: _progressMessage,
+                      l10n: l10n,
+                      onCancel: () => setState(() => _cancelRequested = true),
+                    ),
+                    const SizedBox(height: 12),
+                  ],
+                  _PreviewCard(
+                    l10n: l10n,
+                    query: _query,
+                    onQuery: (value) {
+                      setState(() => _query = value);
+                    },
+                  ),
+                  const SizedBox(height: 16),
+                  Row(
+                    children: [
+                      Text(
+                        l10n.dictionarySources,
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        '${sources.length}',
+                        style: Theme.of(context).textTheme.labelMedium
+                            ?.copyWith(color: colors.textFaint),
+                      ),
+                      const Spacer(),
+                      Text(
+                        l10n.dictionaryImportHint,
+                        style: Theme.of(context).textTheme.bodySmall
+                            ?.copyWith(color: colors.textFaint),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  if (_loading)
+                    const Padding(
+                      padding: EdgeInsets.all(32),
+                      child: Center(child: CircularProgressIndicator()),
+                    )
+                  else if (sources.isEmpty)
+                    _EmptySources(l10n: l10n)
+                  else
+                    for (var index = 0; index < sources.length; index++) ...[
+                      _SourceCard(
+                        source: sources[index],
+                        first: index == 0,
+                        last: index == sources.length - 1,
+                        l10n: l10n,
+                        onEnabled: (enabled) =>
+                            _toggleSource(sources[index], enabled: enabled),
+                        onMoveUp: () => _moveSource(sources[index], -1),
+                        onMoveDown: () => _moveSource(sources[index], 1),
+                        onDelete: () => _deleteSource(sources[index]),
+                      ),
+                      if (index != sources.length - 1)
+                        const SizedBox(height: 10),
+                    ],
+                ],
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -783,6 +775,7 @@ class _ErrorBanner extends StatelessWidget {
           const SizedBox(width: 10),
           Expanded(child: Text('$title: $message')),
           IconButton(
+            tooltip: AppLocalizations.of(context).dictionaryClose,
             onPressed: onDismiss,
             icon: const Icon(Icons.close),
             color: colors.textMuted,

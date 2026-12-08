@@ -61,6 +61,28 @@ class AndilloColors extends ThemeExtension<AndilloColors> {
   final Color coral;
   final Color sky;
 
+  /// A higher-contrast variant that keeps the crocodile/mint identity while
+  /// brightening text and borders for readability over banner artwork.
+  static const highContrast = AndilloColors(
+    bgDeep: Color(0xFF020B06),
+    bg: Color(0xFF06170E),
+    surface: Color(0xFF0B2416),
+    surfaceAlt: Color(0xFF133A24),
+    surfaceHi: Color(0xFF1C5131),
+    border: Color(0xFF78D998),
+    text: Color(0xFFFFFFFF),
+    textMuted: Color(0xFFE2F8E7),
+    textFaint: Color(0xFFC4E5CD),
+    primary: Color(0xFFC9FFD5),
+    primaryStrong: Color(0xFF7BF09A),
+    primarySoft: Color(0xFFF0FFF3),
+    secondary: Color(0xFF9EF4DD),
+    cream: Color(0xFFFFFBE8),
+    amber: Color(0xFFFFD184),
+    coral: Color(0xFFFF9AA7),
+    sky: Color(0xFFB5DDFF),
+  );
+
   @override
   AndilloColors copyWith({
     Color? bgDeep,
@@ -149,4 +171,25 @@ abstract final class AndilloRadii {
 
 extension AndilloThemeContext on BuildContext {
   AndilloColors get andillo => Theme.of(this).extension<AndilloColors>()!;
+
+  /// True when the OS or the app-level reduced-motion preference asks us to
+  /// avoid non-essential animations.
+  bool get andilloReducedMotion =>
+      MediaQuery.maybeOf(this)?.disableAnimations ?? false;
+
+  Duration get andilloQuickMotion =>
+      andilloReducedMotion ? Duration.zero : const Duration(milliseconds: 180);
+}
+
+/// Shared tokens for the translucent "liquid glass" surfaces layered over the
+/// banner backdrop. Keeping them in one place prevents per-screen gradients.
+abstract final class AndilloGlass {
+  static const bannerBlurSigma = 3.8;
+  static const bannerOverlayAlpha = 0.70;
+  static const panelBlurSigma = 7.0;
+  static const panelTintAlpha = 0.58;
+  static const highContrastPanelTintAlpha = 0.86;
+  static const borderAlpha = 0.28;
+  static const highlightAlpha = 0.18;
+  static const shadowAlpha = 0.28;
 }

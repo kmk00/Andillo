@@ -3,6 +3,8 @@ import 'dart:math' as math;
 import 'package:andillo/app/l10n/generated/app_localizations.dart';
 import 'package:andillo/app/theme/theme_extensions.dart';
 import 'package:andillo/features/review/data/review_repository.dart';
+import 'package:andillo/shared/background/banner_backdrop.dart';
+import 'package:andillo/shared/widgets/glass_surface.dart';
 import 'package:andillo/shared/widgets/home_button.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -42,113 +44,104 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
     final theme = Theme.of(context);
     final stats = _stats;
 
-    return Scaffold(
+    return BannerScaffold(
       appBar: AppBar(
         title: Text(l10n.statsTitle),
         actions: const [HomeButton()],
       ),
-      body: DecoratedBox(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [colors.bgDeep, colors.bg, colors.surfaceAlt],
-          ),
-        ),
-        child: _loading
-            ? const Center(child: CircularProgressIndicator())
-            : stats == null
-            ? Center(child: Text(l10n.statsNoData))
-            : ListView(
-                padding: const EdgeInsets.all(24),
-                children: [
-                  Center(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 1040),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Wrap(
-                            spacing: 12,
-                            runSpacing: 12,
-                            children: [
-                              _MetricCard(
-                                label: l10n.statsDueNow,
-                                value: '${stats.dueNow}',
-                                color: colors.amber,
-                              ),
-                              _MetricCard(
-                                label: l10n.statsNewCards,
-                                value: '${stats.newCards}',
+      body: _loading
+          ? const Center(child: CircularProgressIndicator())
+          : stats == null
+          ? Center(child: Text(l10n.statsNoData))
+          : ListView(
+              padding: const EdgeInsets.all(24),
+              children: [
+                Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 1040),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Wrap(
+                          spacing: 12,
+                          runSpacing: 12,
+                          children: [
+                            _MetricCard(
+                              label: l10n.statsDueNow,
+                              value: '${stats.dueNow}',
+                              color: colors.amber,
+                            ),
+                            _MetricCard(
+                              label: l10n.statsNewCards,
+                              value: '${stats.newCards}',
+                              color: colors.primary,
+                            ),
+                            _MetricCard(
+                              label: l10n.statsCardsTotal,
+                              value: '${stats.cardsTotal}',
+                              color: colors.sky,
+                            ),
+                            _MetricCard(
+                              label: l10n.statsReviewsToday,
+                              value: '${stats.reviewsToday}',
+                              color: colors.primarySoft,
+                            ),
+                            _MetricCard(
+                              label: l10n.statsRetention,
+                              value: '${(stats.retention * 100).round()}%',
+                              color: colors.coral,
+                            ),
+                            _MetricCard(
+                              label: l10n.statsAverageTime,
+                              value:
+                                  '${(stats.averageDurationMs / 1000).toStringAsFixed(1)}s',
+                              color: colors.textMuted,
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 16),
+                        _ChartPanel(
+                          title: l10n.statsForecast,
+                          child: RepaintBoundary(
+                            child: CustomPaint(
+                              painter: _ForecastPainter(
+                                values: stats.forecast.values.toList(),
                                 color: colors.primary,
+                                gridColor: colors.border,
                               ),
-                              _MetricCard(
-                                label: l10n.statsCardsTotal,
-                                value: '${stats.cardsTotal}',
-                                color: colors.sky,
-                              ),
-                              _MetricCard(
-                                label: l10n.statsReviewsToday,
-                                value: '${stats.reviewsToday}',
-                                color: colors.primarySoft,
-                              ),
-                              _MetricCard(
-                                label: l10n.statsRetention,
-                                value: '${(stats.retention * 100).round()}%',
-                                color: colors.coral,
-                              ),
-                              _MetricCard(
-                                label: l10n.statsAverageTime,
-                                value:
-                                    '${(stats.averageDurationMs / 1000).toStringAsFixed(1)}s',
-                                color: colors.textMuted,
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 16),
-                          _ChartPanel(
-                            title: l10n.statsForecast,
-                            child: RepaintBoundary(
-                              child: CustomPaint(
-                                painter: _ForecastPainter(
-                                  values: stats.forecast.values.toList(),
-                                  color: colors.primary,
-                                  gridColor: colors.border,
-                                ),
-                                size: const Size(double.infinity, 220),
-                              ),
+                              size: const Size(double.infinity, 220),
                             ),
                           ),
-                          const SizedBox(height: 16),
-                          _ChartPanel(
-                            title: l10n.statsHeatmap,
-                            child: _Heatmap(
-                              heatmap: stats.heatmap,
-                              color: colors.primary,
-                              empty: colors.surfaceAlt,
-                              labelStyle: theme.textTheme.labelSmall?.copyWith(
+                        ),
+                        const SizedBox(height: 16),
+                        _ChartPanel(
+                          title: l10n.statsHeatmap,
+                          child: _Heatmap(
+                            heatmap: stats.heatmap,
+                            color: colors.primary,
+                            empty: colors.surfaceAlt,
+                            labelStyle: theme.textTheme.labelSmall?.copyWith(
+                              color: colors.textFaint,
+                            ),
+                          ),
+                        ),
+                        if (stats.reviewsToday == 0)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 16),
+                            child: Text(
+                              l10n.statsNoData,
+                              textAlign: TextAlign.center,
+                              style: theme.textTheme.bodySmall?.copyWith(
                                 color: colors.textFaint,
                               ),
                             ),
                           ),
-                          if (stats.reviewsToday == 0)
-                            Padding(
-                              padding: const EdgeInsets.only(top: 16),
-                              child: Text(
-                                l10n.statsNoData,
-                                textAlign: TextAlign.center,
-                                style: theme.textTheme.bodySmall?.copyWith(
-                                  color: colors.textFaint,
-                                ),
-                              ),
-                            ),
-                        ],
-                      ),
+                      ],
                     ),
                   ),
-                ],
-              ),
-      ),
+                ),
+              ],
+            ),
     );
   }
 }
@@ -167,29 +160,27 @@ class _MetricCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.andillo;
-    return Container(
+    return SizedBox(
       width: 200,
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: colors.surface,
-        borderRadius: BorderRadius.circular(AndilloRadii.lg),
-        border: Border.all(color: color.withValues(alpha: 0.3)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            value,
-            style: Theme.of(context).textTheme.headlineMedium
-                ?.copyWith(color: color),
-          ),
-          const SizedBox(height: 2),
-          Text(
-            label,
-            style: Theme.of(context).textTheme.bodySmall
-                ?.copyWith(color: colors.textMuted),
-          ),
-        ],
+      child: GlassSurface(
+        padding: const EdgeInsets.all(16),
+        borderColor: color.withValues(alpha: 0.42),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              value,
+              style: Theme.of(context).textTheme.headlineMedium
+                  ?.copyWith(color: color),
+            ),
+            const SizedBox(height: 2),
+            Text(
+              label,
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(color: colors.textMuted),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -203,15 +194,9 @@ class _ChartPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.andillo;
     final theme = Theme.of(context);
-    return Container(
+    return GlassSurface(
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: colors.surface,
-        borderRadius: BorderRadius.circular(AndilloRadii.lg),
-        border: Border.all(color: colors.border),
-      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

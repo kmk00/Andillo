@@ -9,6 +9,10 @@ class AppPreferences {
     this.miningPaddingMs = 150,
     this.aiIncludePreviousLines = true,
     this.dayCutoverHour = 4,
+    this.mascotEnabled = true,
+    this.reducedMotion = false,
+    this.highContrast = false,
+    this.uiTextScale = 1,
     this.userFontPath,
     this.userFontFamily,
   });
@@ -22,6 +26,10 @@ class AppPreferences {
   final int miningPaddingMs;
   final bool aiIncludePreviousLines;
   final int dayCutoverHour;
+  final bool mascotEnabled;
+  final bool reducedMotion;
+  final bool highContrast;
+  final double uiTextScale;
   final String? userFontPath;
   final String? userFontFamily;
 }

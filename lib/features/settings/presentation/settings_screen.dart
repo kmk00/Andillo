@@ -12,6 +12,8 @@ import 'package:andillo/features/settings/data/diagnostics_service.dart';
 import 'package:andillo/features/settings/data/preferences_repository.dart';
 import 'package:andillo/features/settings/domain/app_preferences.dart';
 import 'package:andillo/features/settings/domain/shortcuts.dart';
+import 'package:andillo/shared/background/banner_backdrop.dart';
+import 'package:andillo/shared/widgets/glass_surface.dart';
 import 'package:andillo/shared/widgets/home_button.dart';
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/services.dart';
@@ -250,69 +252,60 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final colors = context.andillo;
-    return Scaffold(
+    return BannerScaffold(
       appBar: AppBar(
         title: Text(l10n.settingsTitle),
         actions: const [HomeButton()],
       ),
-      body: DecoratedBox(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [colors.bgDeep, colors.bg, colors.surfaceAlt],
+      body: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SizedBox(
+            width: 230,
+            child: ListView(
+              padding: const EdgeInsets.all(12),
+              children: [
+                for (final section in SettingsSection.values)
+                  _SectionTile(
+                    section: section,
+                    selected: _section == section,
+                    l10n: l10n,
+                    onTap: () => setState(() => _section = section),
+                  ),
+              ],
+            ),
           ),
-        ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            SizedBox(
-              width: 230,
-              child: ListView(
-                padding: const EdgeInsets.all(12),
-                children: [
-                  for (final section in SettingsSection.values)
-                    _SectionTile(
-                      section: section,
-                      selected: _section == section,
-                      l10n: l10n,
-                      onTap: () => setState(() => _section = section),
-                    ),
-                ],
-              ),
-            ),
-            VerticalDivider(width: 1, color: colors.border),
-            Expanded(
-              child: FutureBuilder<AppPreferences>(
-                future: ref.watch(appPreferencesProvider.future),
-                builder: (context, snapshot) {
-                  if (!snapshot.hasData) {
-                    return const Center(child: CircularProgressIndicator());
-                  }
-                  final prefs = snapshot.data!;
-                  return ListView(
-                    padding: const EdgeInsets.all(24),
-                    children: [
-                      Center(
-                        child: ConstrainedBox(
-                          constraints: const BoxConstraints(maxWidth: 900),
-                          child: _sectionContent(l10n, prefs),
-                        ),
+          VerticalDivider(width: 1, color: colors.border),
+          Expanded(
+            child: FutureBuilder<AppPreferences>(
+              future: ref.watch(appPreferencesProvider.future),
+              builder: (context, snapshot) {
+                if (!snapshot.hasData) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+                final prefs = snapshot.data!;
+                return ListView(
+                  padding: const EdgeInsets.all(24),
+                  children: [
+                    Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 900),
+                        child: _sectionContent(l10n, prefs),
                       ),
-                    ],
-                  );
-                },
-              ),
+                    ),
+                  ],
+                );
+              },
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
 
   Widget _sectionContent(AppLocalizations l10n, AppPreferences prefs) {
     return switch (_section) {
-      SettingsSection.appearance => _appearance(l10n),
+      SettingsSection.appearance => _appearance(l10n, prefs),
       SettingsSection.player => _player(l10n, prefs),
       SettingsSection.subtitles => _subtitles(l10n, prefs),
       SettingsSection.playback => _playback(l10n, prefs),
@@ -338,7 +331,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     };
   }
 
-  Widget _appearance(AppLocalizations l10n) {
+  Widget _appearance(AppLocalizations l10n, AppPreferences prefs) {
     final locale = ref.watch(localeProvider);
     return _Panel(
       title: l10n.settingsAppearance,
@@ -361,6 +354,54 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           l10n.settingsThemeDark,
           style: Theme.of(context).textTheme.bodySmall
               ?.copyWith(color: context.andillo.textMuted),
+        ),
+        const Divider(height: 28),
+        Text(l10n.settingsAccessibility),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          value: prefs.mascotEnabled,
+          title: Text(l10n.settingsMascot),
+          subtitle: Text(l10n.settingsMascotDesc),
+          onChanged: (value) => unawaited(
+            _savePreference(
+              ref.read(preferencesRepositoryProvider).setMascotEnabled(value),
+            ),
+          ),
+        ),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          value: prefs.reducedMotion,
+          title: Text(l10n.settingsReducedMotion),
+          subtitle: Text(l10n.settingsReducedMotionDesc),
+          onChanged: (value) => unawaited(
+            _savePreference(
+              ref.read(preferencesRepositoryProvider).setReducedMotion(value),
+            ),
+          ),
+        ),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          value: prefs.highContrast,
+          title: Text(l10n.settingsHighContrast),
+          subtitle: Text(l10n.settingsHighContrastDesc),
+          onChanged: (value) => unawaited(
+            _savePreference(
+              ref.read(preferencesRepositoryProvider).setHighContrast(value),
+            ),
+          ),
+        ),
+        const SizedBox(height: 10),
+        Text(l10n.settingsTextScale(prefs.uiTextScale.toStringAsFixed(2))),
+        Slider(
+          min: 0.8,
+          max: 1.5,
+          divisions: 14,
+          value: prefs.uiTextScale.clamp(0.8, 1.5),
+          onChanged: (value) => unawaited(
+            _savePreference(
+              ref.read(preferencesRepositoryProvider).setUiTextScale(value),
+            ),
+          ),
         ),
         const SizedBox(height: 8),
         Text(
@@ -931,23 +972,16 @@ class _Panel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.andillo;
-    return Material(
-      color: colors.surface,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AndilloRadii.lg),
-        side: BorderSide(color: colors.border),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(18),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(title, style: Theme.of(context).textTheme.titleMedium),
-            const SizedBox(height: 12),
-            ...children,
-          ],
-        ),
+    return GlassSurface(
+      padding: const EdgeInsets.all(18),
+      blurred: true,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(title, style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: 12),
+          ...children,
+        ],
       ),
     );
   }

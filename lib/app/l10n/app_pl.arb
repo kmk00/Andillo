@@ -486,5 +486,20 @@
   "libraryGenerateThumbnail": "Wygeneruj miniaturę",
   "libraryGenerateThumbnails": "Wygeneruj wszystkie miniatury",
   "playerSubtitlesEmbedded": "Napisy w pliku",
-  "playerSubtitlesFailed": "Nie udało się wczytać napisów z pliku: {error}"
+  "playerSubtitlesFailed": "Nie udało się wczytać napisów z pliku: {error}",
+  "commonMoreActions": "Więcej akcji",
+  "aiMascotIdle": "Jestem tutaj — wybierz akcję albo zadaj pytanie.",
+  "aiMascotThinking": "Myślę…",
+  "aiMascotAnswer": "Oto, co znalazłem.",
+  "aiMascotQuizCorrect": "Świetnie! To poprawna odpowiedź.",
+  "aiMascotQuizIncorrect": "Nie do końca — zobaczmy dlaczego.",
+  "aiMascotError": "Coś poszło nie tak. Spróbuj ponownie albo sprawdź ustawienia.",
+  "settingsAccessibility": "Dostępność",
+  "settingsMascot": "Maskotka w panelu AI",
+  "settingsMascotDesc": "Pokazuj krokodylka i dymki podpowiedzi w tutorze AI.",
+  "settingsReducedMotion": "Ogranicz animacje",
+  "settingsReducedMotionDesc": "Zatrzymaj obrót banerów i nieistotne animacje.",
+  "settingsHighContrast": "Wysoki kontrast",
+  "settingsHighContrastDesc": "Rozjaśnij tekst i obramowania nad banerami.",
+  "settingsTextScale": "Skala tekstu: {value}×"
 }
