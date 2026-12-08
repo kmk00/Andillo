@@ -3,10 +3,11 @@
 Lokalna aplikacja do immersyjnej nauki japońskiego: odtwarzacz anime z napisami,
 słownik na hover, mining kart i powtórki SRS.
 
-> **Status:** P1 w toku — P0 zakończone; dodane modele biblioteki, drift schema
-> v2, migracja i repozytorium. Następny krok: Library UI (P1.3). Pełny plan
-> techniczny i implementacyjny znajduje się w lokalnym katalogu `.docs/`
-> (celowo poza GitHubem).
+> **Status:** P2 zakończone — słownik Yomitan (import ZIP, deinfleksja, skaner,
+> furigana, popup, znane słowa, kanji/frequency/pitch, ustawienia źródeł) działa
+> w spike playerze i na ekranie `/dictionary`. Następny etap: **P3 — mining,
+> karty i media** (P1.3 Library UI pozostaje odłożone). Pełny plan techniczny i
+> implementacyjny znajduje się w lokalnym katalogu `.docs/` (celowo poza GitHubem).
 
 ## Wymagania
 
@@ -73,6 +74,33 @@ ANDILLO_START_ROUTE=/hover-spike ANDILLO_HOVER_DEMO=1 \
 własny `AssParser`/`SrtParser`; overlay i offset są w spike playerze. Hover ma
 dwa warianty (`WidgetSpan` wybrany). Szczegóły i znane ograniczenia:
 `.docs/12-implementation-plan.md` (P0.5–P0.7).
+
+## Słownik (P2)
+
+Ekran ustawień i podglądu słownika:
+
+```bash
+ANDILLO_START_ROUTE=/dictionary flutter run -d linux
+```
+
+Import ZIP Yomitan (Jitendex, JMdict, KANJIDIC) odbywa się przez ekran
+`/dictionary` lub w tle przez isolate z własnym połączeniem SQLite. Do testów
+lokalnych można zaimportować fixture do bazy aplikacji:
+
+```bash
+dart run tool/seed_dictionary.dart
+```
+
+Aby zobaczyć popup bez ręcznego najeżdżania myszą (np. do screenshota):
+
+```bash
+ANDILLO_START_ROUTE=/dictionary ANDILLO_DICT_DEMO=1 flutter run -d linux
+```
+
+Player ładuje słownik na hoverze napisów; akcje „Mark known” przygaszają znane
+słowa w napisach i podglądzie. Freq/pitch/kanji są renderowane z banków
+`meta_bank`/`kanji_bank`; definicje structured-content obsługują listy, tabele,
+ruby, linki i fallback na tekst.
 
 ## Struktura
 

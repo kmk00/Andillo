@@ -222,5 +222,226 @@
   "hoverSpikeVariantRich": "RichText + hit-test",
   "@hoverSpikeVariantRich": {
     "description": "RichText hit-test variant label"
+  },
+  "dictionaryTitle": "Dictionary",
+  "@dictionaryTitle": {
+    "description": "Dictionary settings screen title"
+  },
+  "dictionaryImport": "Import Yomitan ZIP",
+  "@dictionaryImport": {
+    "description": "Import dictionary button"
+  },
+  "dictionaryImporting": "Importing…",
+  "@dictionaryImporting": {
+    "description": "Import in progress"
+  },
+  "dictionarySources": "Sources",
+  "@dictionarySources": {
+    "description": "Dictionary sources section"
+  },
+  "dictionaryNoSources": "No dictionaries installed",
+  "@dictionaryNoSources": {
+    "description": "Empty dictionary state title"
+  },
+  "dictionaryNoSourcesBody": "Import a Yomitan ZIP such as Jitendex, JMdict or KANJIDIC.",
+  "@dictionaryNoSourcesBody": {
+    "description": "Empty dictionary state body"
+  },
+  "dictionaryTerms": "{count} terms",
+  "@dictionaryTerms": {
+    "description": "Term count",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dictionaryKanjiCount": "{count} kanji",
+  "@dictionaryKanjiCount": {
+    "description": "Kanji count",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dictionaryEnabled": "Enabled",
+  "@dictionaryEnabled": {
+    "description": "Enable dictionary label"
+  },
+  "dictionaryPriorityUp": "Increase priority",
+  "@dictionaryPriorityUp": {
+    "description": "Increase dictionary priority"
+  },
+  "dictionaryPriorityDown": "Decrease priority",
+  "@dictionaryPriorityDown": {
+    "description": "Decrease dictionary priority"
+  },
+  "dictionaryDelete": "Delete dictionary",
+  "@dictionaryDelete": {
+    "description": "Delete dictionary action"
+  },
+  "dictionaryPreview": "Preview",
+  "@dictionaryPreview": {
+    "description": "Dictionary preview section"
+  },
+  "dictionaryPreviewHint": "Hover a word to open the dictionary.",
+  "@dictionaryPreviewHint": {
+    "description": "Dictionary preview hint"
+  },
+  "dictionaryMarkKnown": "Mark known",
+  "@dictionaryMarkKnown": {
+    "description": "Mark word as known"
+  },
+  "dictionaryKnown": "Known",
+  "@dictionaryKnown": {
+    "description": "Known word label"
+  },
+  "dictionaryCopy": "Copy",
+  "@dictionaryCopy": {
+    "description": "Copy dictionary entry"
+  },
+  "dictionaryClose": "Close",
+  "@dictionaryClose": {
+    "description": "Close dictionary popup"
+  },
+  "dictionaryDeinflection": "Deinflection",
+  "@dictionaryDeinflection": {
+    "description": "Deinflection section"
+  },
+  "dictionaryFrequency": "Frequency",
+  "@dictionaryFrequency": {
+    "description": "Frequency label"
+  },
+  "dictionaryPitch": "Pitch",
+  "@dictionaryPitch": {
+    "description": "Pitch accent label"
+  },
+  "dictionaryKanji": "Kanji",
+  "@dictionaryKanji": {
+    "description": "Kanji section"
+  },
+  "dictionaryAddToDeck": "Add to deck (P3)",
+  "@dictionaryAddToDeck": {
+    "description": "Placeholder card action"
+  },
+  "dictionaryMarkUnknown": "Mark unknown",
+  "@dictionaryMarkUnknown": {
+    "description": "Unmark a known word"
+  },
+  "dictionaryCopied": "Copied to clipboard",
+  "@dictionaryCopied": {
+    "description": "Copy confirmation"
+  },
+  "dictionaryNoDefinition": "No definition available",
+  "@dictionaryNoDefinition": {
+    "description": "Empty definition fallback"
+  },
+  "dictionaryStrokes": "Strokes {count}",
+  "@dictionaryStrokes": {
+    "description": "Kanji stroke count",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dictionaryGrade": "Grade {grade}",
+  "@dictionaryGrade": {
+    "description": "Kanji school grade",
+    "placeholders": {
+      "grade": {
+        "type": "String"
+      }
+    }
+  },
+  "dictionaryImportSuccess": "Imported {name}",
+  "@dictionaryImportSuccess": {
+    "description": "Dictionary import success",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dictionaryImportFailed": "Import failed",
+  "@dictionaryImportFailed": {
+    "description": "Dictionary import failure"
+  },
+  "dictionaryImportHint": "Select a Yomitan v3 ZIP (Jitendex, JMdict or KANJIDIC).",
+  "@dictionaryImportHint": {
+    "description": "Import picker hint"
+  },
+  "dictionaryDeleteConfirmTitle": "Delete dictionary?",
+  "@dictionaryDeleteConfirmTitle": {
+    "description": "Delete dictionary confirmation title"
+  },
+  "dictionaryDeleteConfirmBody": "This removes {name} and all of its entries.",
+  "@dictionaryDeleteConfirmBody": {
+    "description": "Delete dictionary confirmation body",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dictionaryCancel": "Cancel",
+  "@dictionaryCancel": {
+    "description": "Cancel action"
+  },
+  "dictionaryDeleteAction": "Delete",
+  "@dictionaryDeleteAction": {
+    "description": "Delete action"
+  },
+  "dictionaryImportProgress": "Importing dictionary…",
+  "@dictionaryImportProgress": {
+    "description": "Dictionary import progress"
+  },
+  "dictionaryPriority": "Priority",
+  "@dictionaryPriority": {
+    "description": "Priority label"
+  },
+  "dictionaryPriorityValue": "Priority {value}",
+  "@dictionaryPriorityValue": {
+    "description": "Priority value",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "dictionaryImportedAt": "Imported {date}",
+  "@dictionaryImportedAt": {
+    "description": "Import timestamp",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dictionaryEmptyPreview": "Import a dictionary to test hover lookups.",
+  "@dictionaryEmptyPreview": {
+    "description": "Empty dictionary preview"
+  },
+  "dictionarySearch": "Lookup",
+  "@dictionarySearch": {
+    "description": "Dictionary lookup title"
+  },
+  "dictionarySearchHint": "Type Japanese to test the dictionary",
+  "@dictionarySearchHint": {
+    "description": "Dictionary lookup field hint"
+  },
+  "dictionaryResultsEmpty": "No matches for \"{query}\"",
+  "@dictionaryResultsEmpty": {
+    "description": "Empty lookup result",
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "dictionaryKnownHint": "Known words are dimmed in subtitles and popups.",
+  "@dictionaryKnownHint": {
+    "description": "Known words hint"
   }
 }

@@ -1,0 +1,282 @@
+import 'dart:convert';
+import 'dart:math' as math;
+
+import 'package:andillo/core/database/app_database.dart';
+import 'package:andillo/core/dictionary/deinflector.dart';
+import 'package:andillo/core/dictionary/dictionary_repository.dart';
+import 'package:andillo/core/dictionary/models.dart';
+import 'package:andillo/core/settings/settings_repository.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+final FutureProvider<DictionaryService> dictionaryServiceProvider =
+    FutureProvider<DictionaryService>((ref) async {
+      final rules = await rootBundle.loadString(
+        'assets/dictionary/deinflect.json',
+      );
+      final deinflector = Deinflector.fromJson(
+        jsonDecode(rules) as Map<String, dynamic>,
+      );
+      final service = DictionaryService(
+        DictionaryRepository(ref.watch(appDatabaseProvider)),
+        deinflector,
+      );
+      await service.initialize();
+      return service;
+    });
+
+class DictionaryService {
+  DictionaryService(this._repository, this._deinflector);
+
+  final DictionaryRepository _repository;
+  final Deinflector _deinflector;
+
+  List<DictionarySource> _sources = const [];
+  Map<String, DictionarySource> _sourceById = const {};
+  Set<String> _enabledSourceIds = const {};
+  Set<String> _expressions = const {};
+  Set<String> _knownExpressions = const {};
+  final _annotationCache = <String, AnnotatedLine>{};
+  final _deinflectCache = <String, List<DeinflectedForm>>{};
+  final _entryCache = <String, List<DictionaryEntry>>{};
+
+  Future<void> initialize() => refresh();
+
+  Future<void> refresh() async {
+    _sources = await _repository.getSources();
+    _sourceById = {for (final source in _sources) source.id: source};
+    _enabledSourceIds = {
+      for (final source in _sources)
+        if (source.enabled) source.id,
+    };
+    _expressions = await _repository.getExpressions(_enabledSourceIds);
+    _knownExpressions = await _repository.getKnownExpressions();
+    _annotationCache.clear();
+    _deinflectCache.clear();
+    _entryCache.clear();
+  }
+
+  List<DictionarySource> get sources => _sources;
+
+  Future<AnnotatedLine> annotate(String text) async {
+    final cached = _annotationCache[text];
+    if (cached != null) {
+      return cached;
+    }
+    if (text.isEmpty) {
+      return AnnotatedLine(text: text, tokens: const []);
+    }
+
+    final rawTokens = <_RawToken>[];
+    final matchedForms = <String>{};
+    var offset = 0;
+
+    while (offset < text.length) {
+      _RawToken? best;
+      final maxLength = math.min(24, text.length - offset);
+      for (var length = maxLength; length >= 1; length--) {
+        final prefix = text.substring(offset, offset + length);
+        final forms = _deinflectCache.putIfAbsent(prefix, () {
+          return _deinflector
+              .deinflect(prefix, maxForms: 120)
+              .where((form) => _expressions.contains(form.text))
+              .toList(growable: false);
+        });
+        if (forms.isEmpty) {
+          continue;
+        }
+        final sorted = [...forms]..sort((a, b) => a.depth.compareTo(b.depth));
+        best = _RawToken(
+          start: offset,
+          end: offset + length,
+          surface: prefix,
+          form: sorted.first,
+        );
+        break;
+      }
+
+      if (best == null) {
+        rawTokens.add(
+          _RawToken(start: offset, end: offset + 1, surface: text[offset]),
+        );
+        offset += 1;
+      } else {
+        rawTokens.add(best);
+        matchedForms.add(best.form!.text);
+        offset = best.end;
+      }
+    }
+
+    final rowsByExpression = await _repository.getTermsForExpressions(
+      matchedForms,
+      _enabledSourceIds,
+    );
+    final tokens = <AnnotatedToken>[];
+    for (final raw in rawTokens) {
+      final form = raw.form;
+      if (form == null) {
+        tokens.add(
+          AnnotatedToken(text: raw.surface, start: raw.start, end: raw.end),
+        );
+        continue;
+      }
+
+      final entries = _entriesFor(form, rowsByExpression);
+      final known = entries.any(
+        (entry) => _knownExpressions.contains(entry.expression),
+      );
+      tokens.add(
+        AnnotatedToken(
+          text: raw.surface,
+          start: raw.start,
+          end: raw.end,
+          match: DictionaryMatch(
+            surface: raw.surface,
+            matchedForm: form.text,
+            start: raw.start,
+            end: raw.end,
+            entries: entries,
+            reasons: form.reasons,
+            isKnown: known,
+            reading: entries.isEmpty ? null : entries.first.reading,
+          ),
+        ),
+      );
+    }
+
+    final annotated = AnnotatedLine(text: text, tokens: tokens);
+    _annotationCache[text] = annotated;
+    return annotated;
+  }
+
+  Future<List<DictionaryKanji>> getKanji(String expression) async {
+    final characters = <String>{
+      for (final rune in expression.runes)
+        if (rune >= 0x3400 && rune <= 0x9FFF) String.fromCharCode(rune),
+    };
+    if (characters.isEmpty) {
+      return const [];
+    }
+    final rows = await _repository.getKanjiFor(characters, _enabledSourceIds);
+    return rows
+        .map(
+          (row) => DictionaryKanji(
+            sourceId: row.sourceId,
+            character: row.character,
+            onyomi: _stringList(row.onyomiJson),
+            kunyomi: _stringList(row.kunyomiJson),
+            tags: _csv(row.tags) ?? const [],
+            meanings: _stringList(row.meaningsJson),
+            stats: _jsonMap(row.statsJson),
+          ),
+        )
+        .toList(growable: false);
+  }
+
+  Future<void> markKnown(DictionaryMatch match) async {
+    if (match.entries.isEmpty) {
+      return;
+    }
+    final entry = match.entries.first;
+    await _repository.markKnown(
+      expression: entry.expression,
+      reading: entry.reading,
+    );
+    _knownExpressions = {..._knownExpressions, entry.expression};
+    _annotationCache.clear();
+  }
+
+  Future<void> unmarkKnown(String expression) async {
+    await _repository.unmarkKnown(expression);
+    _knownExpressions = {..._knownExpressions}..remove(expression);
+    _annotationCache.clear();
+  }
+
+  List<DictionaryEntry> _entriesFor(
+    DeinflectedForm form,
+    Map<String, List<DictTermRow>> rowsByExpression,
+  ) {
+    final cached = _entryCache[form.text];
+    if (cached != null) {
+      return cached;
+    }
+    final rows = rowsByExpression[form.text] ?? const [];
+    final entries = rows.map(_entryFromRow).toList(growable: false)
+      ..sort((a, b) {
+        final priorityA = _sourceById[a.sourceId]?.priority ?? 0;
+        final priorityB = _sourceById[b.sourceId]?.priority ?? 0;
+        final priority = priorityA.compareTo(priorityB);
+        return priority != 0 ? priority : b.score.compareTo(a.score);
+      });
+    _entryCache[form.text] = entries;
+    return entries;
+  }
+
+  DictionaryEntry _entryFromRow(DictTermRow row) {
+    final source = _sourceById[row.sourceId];
+    return DictionaryEntry(
+      sourceId: row.sourceId,
+      sourceName: source?.name ?? 'Dictionary',
+      expression: row.expression,
+      reading: row.reading,
+      definitions: parseGlossaryJson(row.glossaryJson),
+      tags: _csv(row.definitionTags) ?? const [],
+      rules: _csv(row.rules) ?? const [],
+      score: row.score,
+      sequence: row.sequence,
+      frequencyJson: row.frequencyJson,
+      pitchJson: row.pitchJson,
+    );
+  }
+
+  static List<String>? _csv(String? value) {
+    if (value == null || value.isEmpty) {
+      return null;
+    }
+    return value.split(',').map((part) => part.trim()).toList(growable: false);
+  }
+
+  static List<String> _stringList(String? raw) {
+    if (raw == null) {
+      return const [];
+    }
+    try {
+      final decoded = jsonDecode(raw);
+      if (decoded is List) {
+        return decoded.whereType<String>().toList(growable: false);
+      }
+    } on FormatException {
+      // Ignore malformed metadata.
+    }
+    return const [];
+  }
+
+  static Map<String, dynamic> _jsonMap(String? raw) {
+    if (raw == null) {
+      return const {};
+    }
+    try {
+      final decoded = jsonDecode(raw);
+      if (decoded is Map<String, dynamic>) {
+        return decoded;
+      }
+    } on FormatException {
+      // Ignore malformed metadata.
+    }
+    return const {};
+  }
+}
+
+class _RawToken {
+  const _RawToken({
+    required this.start,
+    required this.end,
+    required this.surface,
+    this.form,
+  });
+
+  final int start;
+  final int end;
+  final String surface;
+  final DeinflectedForm? form;
+}

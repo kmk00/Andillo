@@ -72,5 +72,63 @@
   "hoverSpikeFrameStats": "Statystyki klatek",
   "hoverSpikeReset": "Reset statystyk",
   "hoverSpikeVariantWidget": "WidgetSpan",
-  "hoverSpikeVariantRich": "RichText + hit-test"
+  "hoverSpikeVariantRich": "RichText + hit-test",
+  "dictionaryTitle": "Słownik",
+  "dictionaryImport": "Importuj ZIP Yomitan",
+  "dictionaryImporting": "Importowanie…",
+  "dictionarySources": "Źródła",
+  "dictionaryNoSources": "Brak zainstalowanych słowników",
+  "dictionaryNoSourcesBody": "Zaimportuj ZIP Yomitan, np. Jitendex, JMdict lub KANJIDIC.",
+  "dictionaryTerms": "{count} terminów",
+  "@dictionaryTerms": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dictionaryKanjiCount": "{count} kanji",
+  "@dictionaryKanjiCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dictionaryEnabled": "Włączony",
+  "dictionaryPriorityUp": "Zwiększ priorytet",
+  "dictionaryPriorityDown": "Zmniejsz priorytet",
+  "dictionaryDelete": "Usuń słownik",
+  "dictionaryPreview": "Podgląd",
+  "dictionaryPreviewHint": "Najedź na słowo, aby otworzyć słownik.",
+  "dictionaryMarkKnown": "Oznacz jako znane",
+  "dictionaryKnown": "Znane",
+  "dictionaryCopy": "Kopiuj",
+  "dictionaryClose": "Zamknij",
+  "dictionaryDeinflection": "Deinfleksja",
+  "dictionaryFrequency": "Częstotliwość",
+  "dictionaryPitch": "Akcent",
+  "dictionaryKanji": "Kanji",
+  "dictionaryAddToDeck": "Dodaj do talii (P3)",
+  "dictionaryMarkUnknown": "Oznacz jako nieznane",
+  "dictionaryCopied": "Skopiowano do schowka",
+  "dictionaryNoDefinition": "Brak dostępnej definicji",
+  "dictionaryStrokes": "Kreski: {count}",
+  "dictionaryGrade": "Klasa {grade}",
+  "dictionaryImportSuccess": "Zaimportowano {name}",
+  "dictionaryImportFailed": "Import nie powiódł się",
+  "dictionaryImportHint": "Wybierz ZIP Yomitan v3 (Jitendex, JMdict lub KANJIDIC).",
+  "dictionaryDeleteConfirmTitle": "Usunąć słownik?",
+  "dictionaryDeleteConfirmBody": "Spowoduje to usunięcie {name} i wszystkich jego wpisów.",
+  "dictionaryCancel": "Anuluj",
+  "dictionaryDeleteAction": "Usuń",
+  "dictionaryImportProgress": "Importowanie słownika…",
+  "dictionaryPriority": "Priorytet",
+  "dictionaryPriorityValue": "Priorytet {value}",
+  "dictionaryImportedAt": "Zaimportowano {date}",
+  "dictionaryEmptyPreview": "Zaimportuj słownik, aby przetestować podgląd.",
+  "dictionarySearch": "Wyszukiwanie",
+  "dictionarySearchHint": "Wpisz japoński tekst, aby przetestować słownik",
+  "dictionaryResultsEmpty": "Brak wyników dla „{query}”",
+  "dictionaryKnownHint": "Znane słowa są przygaszone w napisach i podglądzie."
 }

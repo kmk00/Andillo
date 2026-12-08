@@ -3114,6 +3114,2217 @@ class SubtitleLinesCompanion extends UpdateCompanion<SubtitleLineRow> {
   }
 }
 
+class $DictionarySourcesTable extends DictionarySources
+    with TableInfo<$DictionarySourcesTable, DictionarySourceRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $DictionarySourcesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _formatVersionMeta = const VerificationMeta(
+    'formatVersion',
+  );
+  @override
+  late final GeneratedColumn<int> formatVersion = GeneratedColumn<int>(
+    'format_version',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _revisionMeta = const VerificationMeta(
+    'revision',
+  );
+  @override
+  late final GeneratedColumn<String> revision = GeneratedColumn<String>(
+    'revision',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _priorityMeta = const VerificationMeta(
+    'priority',
+  );
+  @override
+  late final GeneratedColumn<int> priority = GeneratedColumn<int>(
+    'priority',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _enabledMeta = const VerificationMeta(
+    'enabled',
+  );
+  @override
+  late final GeneratedColumn<bool> enabled = GeneratedColumn<bool>(
+    'enabled',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("enabled" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _termCountMeta = const VerificationMeta(
+    'termCount',
+  );
+  @override
+  late final GeneratedColumn<int> termCount = GeneratedColumn<int>(
+    'term_count',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _kanjiCountMeta = const VerificationMeta(
+    'kanjiCount',
+  );
+  @override
+  late final GeneratedColumn<int> kanjiCount = GeneratedColumn<int>(
+    'kanji_count',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _importedAtMeta = const VerificationMeta(
+    'importedAt',
+  );
+  @override
+  late final GeneratedColumn<int> importedAt = GeneratedColumn<int>(
+    'imported_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _metaJsonMeta = const VerificationMeta(
+    'metaJson',
+  );
+  @override
+  late final GeneratedColumn<String> metaJson = GeneratedColumn<String>(
+    'meta_json',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    name,
+    formatVersion,
+    revision,
+    priority,
+    enabled,
+    termCount,
+    kanjiCount,
+    importedAt,
+    metaJson,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'dictionary_sources';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<DictionarySourceRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('format_version')) {
+      context.handle(
+        _formatVersionMeta,
+        formatVersion.isAcceptableOrUnknown(
+          data['format_version']!,
+          _formatVersionMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_formatVersionMeta);
+    }
+    if (data.containsKey('revision')) {
+      context.handle(
+        _revisionMeta,
+        revision.isAcceptableOrUnknown(data['revision']!, _revisionMeta),
+      );
+    }
+    if (data.containsKey('priority')) {
+      context.handle(
+        _priorityMeta,
+        priority.isAcceptableOrUnknown(data['priority']!, _priorityMeta),
+      );
+    }
+    if (data.containsKey('enabled')) {
+      context.handle(
+        _enabledMeta,
+        enabled.isAcceptableOrUnknown(data['enabled']!, _enabledMeta),
+      );
+    }
+    if (data.containsKey('term_count')) {
+      context.handle(
+        _termCountMeta,
+        termCount.isAcceptableOrUnknown(data['term_count']!, _termCountMeta),
+      );
+    }
+    if (data.containsKey('kanji_count')) {
+      context.handle(
+        _kanjiCountMeta,
+        kanjiCount.isAcceptableOrUnknown(data['kanji_count']!, _kanjiCountMeta),
+      );
+    }
+    if (data.containsKey('imported_at')) {
+      context.handle(
+        _importedAtMeta,
+        importedAt.isAcceptableOrUnknown(data['imported_at']!, _importedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_importedAtMeta);
+    }
+    if (data.containsKey('meta_json')) {
+      context.handle(
+        _metaJsonMeta,
+        metaJson.isAcceptableOrUnknown(data['meta_json']!, _metaJsonMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  DictionarySourceRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return DictionarySourceRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      formatVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}format_version'],
+      )!,
+      revision: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}revision'],
+      ),
+      priority: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}priority'],
+      )!,
+      enabled: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}enabled'],
+      )!,
+      termCount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}term_count'],
+      )!,
+      kanjiCount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}kanji_count'],
+      )!,
+      importedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}imported_at'],
+      )!,
+      metaJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}meta_json'],
+      ),
+    );
+  }
+
+  @override
+  $DictionarySourcesTable createAlias(String alias) {
+    return $DictionarySourcesTable(attachedDatabase, alias);
+  }
+}
+
+class DictionarySourceRow extends DataClass
+    implements Insertable<DictionarySourceRow> {
+  final String id;
+  final String name;
+  final int formatVersion;
+  final String? revision;
+  final int priority;
+  final bool enabled;
+  final int termCount;
+  final int kanjiCount;
+  final int importedAt;
+  final String? metaJson;
+  const DictionarySourceRow({
+    required this.id,
+    required this.name,
+    required this.formatVersion,
+    this.revision,
+    required this.priority,
+    required this.enabled,
+    required this.termCount,
+    required this.kanjiCount,
+    required this.importedAt,
+    this.metaJson,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['name'] = Variable<String>(name);
+    map['format_version'] = Variable<int>(formatVersion);
+    if (!nullToAbsent || revision != null) {
+      map['revision'] = Variable<String>(revision);
+    }
+    map['priority'] = Variable<int>(priority);
+    map['enabled'] = Variable<bool>(enabled);
+    map['term_count'] = Variable<int>(termCount);
+    map['kanji_count'] = Variable<int>(kanjiCount);
+    map['imported_at'] = Variable<int>(importedAt);
+    if (!nullToAbsent || metaJson != null) {
+      map['meta_json'] = Variable<String>(metaJson);
+    }
+    return map;
+  }
+
+  DictionarySourcesCompanion toCompanion(bool nullToAbsent) {
+    return DictionarySourcesCompanion(
+      id: Value(id),
+      name: Value(name),
+      formatVersion: Value(formatVersion),
+      revision: revision == null && nullToAbsent
+          ? const Value.absent()
+          : Value(revision),
+      priority: Value(priority),
+      enabled: Value(enabled),
+      termCount: Value(termCount),
+      kanjiCount: Value(kanjiCount),
+      importedAt: Value(importedAt),
+      metaJson: metaJson == null && nullToAbsent
+          ? const Value.absent()
+          : Value(metaJson),
+    );
+  }
+
+  factory DictionarySourceRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return DictionarySourceRow(
+      id: serializer.fromJson<String>(json['id']),
+      name: serializer.fromJson<String>(json['name']),
+      formatVersion: serializer.fromJson<int>(json['formatVersion']),
+      revision: serializer.fromJson<String?>(json['revision']),
+      priority: serializer.fromJson<int>(json['priority']),
+      enabled: serializer.fromJson<bool>(json['enabled']),
+      termCount: serializer.fromJson<int>(json['termCount']),
+      kanjiCount: serializer.fromJson<int>(json['kanjiCount']),
+      importedAt: serializer.fromJson<int>(json['importedAt']),
+      metaJson: serializer.fromJson<String?>(json['metaJson']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'name': serializer.toJson<String>(name),
+      'formatVersion': serializer.toJson<int>(formatVersion),
+      'revision': serializer.toJson<String?>(revision),
+      'priority': serializer.toJson<int>(priority),
+      'enabled': serializer.toJson<bool>(enabled),
+      'termCount': serializer.toJson<int>(termCount),
+      'kanjiCount': serializer.toJson<int>(kanjiCount),
+      'importedAt': serializer.toJson<int>(importedAt),
+      'metaJson': serializer.toJson<String?>(metaJson),
+    };
+  }
+
+  DictionarySourceRow copyWith({
+    String? id,
+    String? name,
+    int? formatVersion,
+    Value<String?> revision = const Value.absent(),
+    int? priority,
+    bool? enabled,
+    int? termCount,
+    int? kanjiCount,
+    int? importedAt,
+    Value<String?> metaJson = const Value.absent(),
+  }) => DictionarySourceRow(
+    id: id ?? this.id,
+    name: name ?? this.name,
+    formatVersion: formatVersion ?? this.formatVersion,
+    revision: revision.present ? revision.value : this.revision,
+    priority: priority ?? this.priority,
+    enabled: enabled ?? this.enabled,
+    termCount: termCount ?? this.termCount,
+    kanjiCount: kanjiCount ?? this.kanjiCount,
+    importedAt: importedAt ?? this.importedAt,
+    metaJson: metaJson.present ? metaJson.value : this.metaJson,
+  );
+  DictionarySourceRow copyWithCompanion(DictionarySourcesCompanion data) {
+    return DictionarySourceRow(
+      id: data.id.present ? data.id.value : this.id,
+      name: data.name.present ? data.name.value : this.name,
+      formatVersion: data.formatVersion.present
+          ? data.formatVersion.value
+          : this.formatVersion,
+      revision: data.revision.present ? data.revision.value : this.revision,
+      priority: data.priority.present ? data.priority.value : this.priority,
+      enabled: data.enabled.present ? data.enabled.value : this.enabled,
+      termCount: data.termCount.present ? data.termCount.value : this.termCount,
+      kanjiCount: data.kanjiCount.present
+          ? data.kanjiCount.value
+          : this.kanjiCount,
+      importedAt: data.importedAt.present
+          ? data.importedAt.value
+          : this.importedAt,
+      metaJson: data.metaJson.present ? data.metaJson.value : this.metaJson,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DictionarySourceRow(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('formatVersion: $formatVersion, ')
+          ..write('revision: $revision, ')
+          ..write('priority: $priority, ')
+          ..write('enabled: $enabled, ')
+          ..write('termCount: $termCount, ')
+          ..write('kanjiCount: $kanjiCount, ')
+          ..write('importedAt: $importedAt, ')
+          ..write('metaJson: $metaJson')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    name,
+    formatVersion,
+    revision,
+    priority,
+    enabled,
+    termCount,
+    kanjiCount,
+    importedAt,
+    metaJson,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is DictionarySourceRow &&
+          other.id == this.id &&
+          other.name == this.name &&
+          other.formatVersion == this.formatVersion &&
+          other.revision == this.revision &&
+          other.priority == this.priority &&
+          other.enabled == this.enabled &&
+          other.termCount == this.termCount &&
+          other.kanjiCount == this.kanjiCount &&
+          other.importedAt == this.importedAt &&
+          other.metaJson == this.metaJson);
+}
+
+class DictionarySourcesCompanion extends UpdateCompanion<DictionarySourceRow> {
+  final Value<String> id;
+  final Value<String> name;
+  final Value<int> formatVersion;
+  final Value<String?> revision;
+  final Value<int> priority;
+  final Value<bool> enabled;
+  final Value<int> termCount;
+  final Value<int> kanjiCount;
+  final Value<int> importedAt;
+  final Value<String?> metaJson;
+  final Value<int> rowid;
+  const DictionarySourcesCompanion({
+    this.id = const Value.absent(),
+    this.name = const Value.absent(),
+    this.formatVersion = const Value.absent(),
+    this.revision = const Value.absent(),
+    this.priority = const Value.absent(),
+    this.enabled = const Value.absent(),
+    this.termCount = const Value.absent(),
+    this.kanjiCount = const Value.absent(),
+    this.importedAt = const Value.absent(),
+    this.metaJson = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  DictionarySourcesCompanion.insert({
+    required String id,
+    required String name,
+    required int formatVersion,
+    this.revision = const Value.absent(),
+    this.priority = const Value.absent(),
+    this.enabled = const Value.absent(),
+    this.termCount = const Value.absent(),
+    this.kanjiCount = const Value.absent(),
+    required int importedAt,
+    this.metaJson = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       name = Value(name),
+       formatVersion = Value(formatVersion),
+       importedAt = Value(importedAt);
+  static Insertable<DictionarySourceRow> custom({
+    Expression<String>? id,
+    Expression<String>? name,
+    Expression<int>? formatVersion,
+    Expression<String>? revision,
+    Expression<int>? priority,
+    Expression<bool>? enabled,
+    Expression<int>? termCount,
+    Expression<int>? kanjiCount,
+    Expression<int>? importedAt,
+    Expression<String>? metaJson,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (formatVersion != null) 'format_version': formatVersion,
+      if (revision != null) 'revision': revision,
+      if (priority != null) 'priority': priority,
+      if (enabled != null) 'enabled': enabled,
+      if (termCount != null) 'term_count': termCount,
+      if (kanjiCount != null) 'kanji_count': kanjiCount,
+      if (importedAt != null) 'imported_at': importedAt,
+      if (metaJson != null) 'meta_json': metaJson,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  DictionarySourcesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? name,
+    Value<int>? formatVersion,
+    Value<String?>? revision,
+    Value<int>? priority,
+    Value<bool>? enabled,
+    Value<int>? termCount,
+    Value<int>? kanjiCount,
+    Value<int>? importedAt,
+    Value<String?>? metaJson,
+    Value<int>? rowid,
+  }) {
+    return DictionarySourcesCompanion(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      formatVersion: formatVersion ?? this.formatVersion,
+      revision: revision ?? this.revision,
+      priority: priority ?? this.priority,
+      enabled: enabled ?? this.enabled,
+      termCount: termCount ?? this.termCount,
+      kanjiCount: kanjiCount ?? this.kanjiCount,
+      importedAt: importedAt ?? this.importedAt,
+      metaJson: metaJson ?? this.metaJson,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (formatVersion.present) {
+      map['format_version'] = Variable<int>(formatVersion.value);
+    }
+    if (revision.present) {
+      map['revision'] = Variable<String>(revision.value);
+    }
+    if (priority.present) {
+      map['priority'] = Variable<int>(priority.value);
+    }
+    if (enabled.present) {
+      map['enabled'] = Variable<bool>(enabled.value);
+    }
+    if (termCount.present) {
+      map['term_count'] = Variable<int>(termCount.value);
+    }
+    if (kanjiCount.present) {
+      map['kanji_count'] = Variable<int>(kanjiCount.value);
+    }
+    if (importedAt.present) {
+      map['imported_at'] = Variable<int>(importedAt.value);
+    }
+    if (metaJson.present) {
+      map['meta_json'] = Variable<String>(metaJson.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DictionarySourcesCompanion(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('formatVersion: $formatVersion, ')
+          ..write('revision: $revision, ')
+          ..write('priority: $priority, ')
+          ..write('enabled: $enabled, ')
+          ..write('termCount: $termCount, ')
+          ..write('kanjiCount: $kanjiCount, ')
+          ..write('importedAt: $importedAt, ')
+          ..write('metaJson: $metaJson, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $DictTermsTable extends DictTerms
+    with TableInfo<$DictTermsTable, DictTermRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $DictTermsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _sourceIdMeta = const VerificationMeta(
+    'sourceId',
+  );
+  @override
+  late final GeneratedColumn<String> sourceId = GeneratedColumn<String>(
+    'source_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES dictionary_sources (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _expressionMeta = const VerificationMeta(
+    'expression',
+  );
+  @override
+  late final GeneratedColumn<String> expression = GeneratedColumn<String>(
+    'expression',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _readingMeta = const VerificationMeta(
+    'reading',
+  );
+  @override
+  late final GeneratedColumn<String> reading = GeneratedColumn<String>(
+    'reading',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _definitionTagsMeta = const VerificationMeta(
+    'definitionTags',
+  );
+  @override
+  late final GeneratedColumn<String> definitionTags = GeneratedColumn<String>(
+    'definition_tags',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _rulesMeta = const VerificationMeta('rules');
+  @override
+  late final GeneratedColumn<String> rules = GeneratedColumn<String>(
+    'rules',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _scoreMeta = const VerificationMeta('score');
+  @override
+  late final GeneratedColumn<int> score = GeneratedColumn<int>(
+    'score',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _glossaryJsonMeta = const VerificationMeta(
+    'glossaryJson',
+  );
+  @override
+  late final GeneratedColumn<String> glossaryJson = GeneratedColumn<String>(
+    'glossary_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sequenceMeta = const VerificationMeta(
+    'sequence',
+  );
+  @override
+  late final GeneratedColumn<int> sequence = GeneratedColumn<int>(
+    'sequence',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _termTagsMeta = const VerificationMeta(
+    'termTags',
+  );
+  @override
+  late final GeneratedColumn<String> termTags = GeneratedColumn<String>(
+    'term_tags',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _frequencyJsonMeta = const VerificationMeta(
+    'frequencyJson',
+  );
+  @override
+  late final GeneratedColumn<String> frequencyJson = GeneratedColumn<String>(
+    'frequency_json',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _pitchJsonMeta = const VerificationMeta(
+    'pitchJson',
+  );
+  @override
+  late final GeneratedColumn<String> pitchJson = GeneratedColumn<String>(
+    'pitch_json',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    sourceId,
+    expression,
+    reading,
+    definitionTags,
+    rules,
+    score,
+    glossaryJson,
+    sequence,
+    termTags,
+    frequencyJson,
+    pitchJson,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'dict_terms';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<DictTermRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('source_id')) {
+      context.handle(
+        _sourceIdMeta,
+        sourceId.isAcceptableOrUnknown(data['source_id']!, _sourceIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sourceIdMeta);
+    }
+    if (data.containsKey('expression')) {
+      context.handle(
+        _expressionMeta,
+        expression.isAcceptableOrUnknown(data['expression']!, _expressionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_expressionMeta);
+    }
+    if (data.containsKey('reading')) {
+      context.handle(
+        _readingMeta,
+        reading.isAcceptableOrUnknown(data['reading']!, _readingMeta),
+      );
+    }
+    if (data.containsKey('definition_tags')) {
+      context.handle(
+        _definitionTagsMeta,
+        definitionTags.isAcceptableOrUnknown(
+          data['definition_tags']!,
+          _definitionTagsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('rules')) {
+      context.handle(
+        _rulesMeta,
+        rules.isAcceptableOrUnknown(data['rules']!, _rulesMeta),
+      );
+    }
+    if (data.containsKey('score')) {
+      context.handle(
+        _scoreMeta,
+        score.isAcceptableOrUnknown(data['score']!, _scoreMeta),
+      );
+    }
+    if (data.containsKey('glossary_json')) {
+      context.handle(
+        _glossaryJsonMeta,
+        glossaryJson.isAcceptableOrUnknown(
+          data['glossary_json']!,
+          _glossaryJsonMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_glossaryJsonMeta);
+    }
+    if (data.containsKey('sequence')) {
+      context.handle(
+        _sequenceMeta,
+        sequence.isAcceptableOrUnknown(data['sequence']!, _sequenceMeta),
+      );
+    }
+    if (data.containsKey('term_tags')) {
+      context.handle(
+        _termTagsMeta,
+        termTags.isAcceptableOrUnknown(data['term_tags']!, _termTagsMeta),
+      );
+    }
+    if (data.containsKey('frequency_json')) {
+      context.handle(
+        _frequencyJsonMeta,
+        frequencyJson.isAcceptableOrUnknown(
+          data['frequency_json']!,
+          _frequencyJsonMeta,
+        ),
+      );
+    }
+    if (data.containsKey('pitch_json')) {
+      context.handle(
+        _pitchJsonMeta,
+        pitchJson.isAcceptableOrUnknown(data['pitch_json']!, _pitchJsonMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  DictTermRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return DictTermRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      sourceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source_id'],
+      )!,
+      expression: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}expression'],
+      )!,
+      reading: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reading'],
+      ),
+      definitionTags: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}definition_tags'],
+      ),
+      rules: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}rules'],
+      ),
+      score: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}score'],
+      )!,
+      glossaryJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}glossary_json'],
+      )!,
+      sequence: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sequence'],
+      ),
+      termTags: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}term_tags'],
+      ),
+      frequencyJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}frequency_json'],
+      ),
+      pitchJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}pitch_json'],
+      ),
+    );
+  }
+
+  @override
+  $DictTermsTable createAlias(String alias) {
+    return $DictTermsTable(attachedDatabase, alias);
+  }
+}
+
+class DictTermRow extends DataClass implements Insertable<DictTermRow> {
+  final int id;
+  final String sourceId;
+  final String expression;
+  final String? reading;
+  final String? definitionTags;
+  final String? rules;
+  final int score;
+  final String glossaryJson;
+  final int? sequence;
+  final String? termTags;
+  final String? frequencyJson;
+  final String? pitchJson;
+  const DictTermRow({
+    required this.id,
+    required this.sourceId,
+    required this.expression,
+    this.reading,
+    this.definitionTags,
+    this.rules,
+    required this.score,
+    required this.glossaryJson,
+    this.sequence,
+    this.termTags,
+    this.frequencyJson,
+    this.pitchJson,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['source_id'] = Variable<String>(sourceId);
+    map['expression'] = Variable<String>(expression);
+    if (!nullToAbsent || reading != null) {
+      map['reading'] = Variable<String>(reading);
+    }
+    if (!nullToAbsent || definitionTags != null) {
+      map['definition_tags'] = Variable<String>(definitionTags);
+    }
+    if (!nullToAbsent || rules != null) {
+      map['rules'] = Variable<String>(rules);
+    }
+    map['score'] = Variable<int>(score);
+    map['glossary_json'] = Variable<String>(glossaryJson);
+    if (!nullToAbsent || sequence != null) {
+      map['sequence'] = Variable<int>(sequence);
+    }
+    if (!nullToAbsent || termTags != null) {
+      map['term_tags'] = Variable<String>(termTags);
+    }
+    if (!nullToAbsent || frequencyJson != null) {
+      map['frequency_json'] = Variable<String>(frequencyJson);
+    }
+    if (!nullToAbsent || pitchJson != null) {
+      map['pitch_json'] = Variable<String>(pitchJson);
+    }
+    return map;
+  }
+
+  DictTermsCompanion toCompanion(bool nullToAbsent) {
+    return DictTermsCompanion(
+      id: Value(id),
+      sourceId: Value(sourceId),
+      expression: Value(expression),
+      reading: reading == null && nullToAbsent
+          ? const Value.absent()
+          : Value(reading),
+      definitionTags: definitionTags == null && nullToAbsent
+          ? const Value.absent()
+          : Value(definitionTags),
+      rules: rules == null && nullToAbsent
+          ? const Value.absent()
+          : Value(rules),
+      score: Value(score),
+      glossaryJson: Value(glossaryJson),
+      sequence: sequence == null && nullToAbsent
+          ? const Value.absent()
+          : Value(sequence),
+      termTags: termTags == null && nullToAbsent
+          ? const Value.absent()
+          : Value(termTags),
+      frequencyJson: frequencyJson == null && nullToAbsent
+          ? const Value.absent()
+          : Value(frequencyJson),
+      pitchJson: pitchJson == null && nullToAbsent
+          ? const Value.absent()
+          : Value(pitchJson),
+    );
+  }
+
+  factory DictTermRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return DictTermRow(
+      id: serializer.fromJson<int>(json['id']),
+      sourceId: serializer.fromJson<String>(json['sourceId']),
+      expression: serializer.fromJson<String>(json['expression']),
+      reading: serializer.fromJson<String?>(json['reading']),
+      definitionTags: serializer.fromJson<String?>(json['definitionTags']),
+      rules: serializer.fromJson<String?>(json['rules']),
+      score: serializer.fromJson<int>(json['score']),
+      glossaryJson: serializer.fromJson<String>(json['glossaryJson']),
+      sequence: serializer.fromJson<int?>(json['sequence']),
+      termTags: serializer.fromJson<String?>(json['termTags']),
+      frequencyJson: serializer.fromJson<String?>(json['frequencyJson']),
+      pitchJson: serializer.fromJson<String?>(json['pitchJson']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'sourceId': serializer.toJson<String>(sourceId),
+      'expression': serializer.toJson<String>(expression),
+      'reading': serializer.toJson<String?>(reading),
+      'definitionTags': serializer.toJson<String?>(definitionTags),
+      'rules': serializer.toJson<String?>(rules),
+      'score': serializer.toJson<int>(score),
+      'glossaryJson': serializer.toJson<String>(glossaryJson),
+      'sequence': serializer.toJson<int?>(sequence),
+      'termTags': serializer.toJson<String?>(termTags),
+      'frequencyJson': serializer.toJson<String?>(frequencyJson),
+      'pitchJson': serializer.toJson<String?>(pitchJson),
+    };
+  }
+
+  DictTermRow copyWith({
+    int? id,
+    String? sourceId,
+    String? expression,
+    Value<String?> reading = const Value.absent(),
+    Value<String?> definitionTags = const Value.absent(),
+    Value<String?> rules = const Value.absent(),
+    int? score,
+    String? glossaryJson,
+    Value<int?> sequence = const Value.absent(),
+    Value<String?> termTags = const Value.absent(),
+    Value<String?> frequencyJson = const Value.absent(),
+    Value<String?> pitchJson = const Value.absent(),
+  }) => DictTermRow(
+    id: id ?? this.id,
+    sourceId: sourceId ?? this.sourceId,
+    expression: expression ?? this.expression,
+    reading: reading.present ? reading.value : this.reading,
+    definitionTags: definitionTags.present
+        ? definitionTags.value
+        : this.definitionTags,
+    rules: rules.present ? rules.value : this.rules,
+    score: score ?? this.score,
+    glossaryJson: glossaryJson ?? this.glossaryJson,
+    sequence: sequence.present ? sequence.value : this.sequence,
+    termTags: termTags.present ? termTags.value : this.termTags,
+    frequencyJson: frequencyJson.present
+        ? frequencyJson.value
+        : this.frequencyJson,
+    pitchJson: pitchJson.present ? pitchJson.value : this.pitchJson,
+  );
+  DictTermRow copyWithCompanion(DictTermsCompanion data) {
+    return DictTermRow(
+      id: data.id.present ? data.id.value : this.id,
+      sourceId: data.sourceId.present ? data.sourceId.value : this.sourceId,
+      expression: data.expression.present
+          ? data.expression.value
+          : this.expression,
+      reading: data.reading.present ? data.reading.value : this.reading,
+      definitionTags: data.definitionTags.present
+          ? data.definitionTags.value
+          : this.definitionTags,
+      rules: data.rules.present ? data.rules.value : this.rules,
+      score: data.score.present ? data.score.value : this.score,
+      glossaryJson: data.glossaryJson.present
+          ? data.glossaryJson.value
+          : this.glossaryJson,
+      sequence: data.sequence.present ? data.sequence.value : this.sequence,
+      termTags: data.termTags.present ? data.termTags.value : this.termTags,
+      frequencyJson: data.frequencyJson.present
+          ? data.frequencyJson.value
+          : this.frequencyJson,
+      pitchJson: data.pitchJson.present ? data.pitchJson.value : this.pitchJson,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DictTermRow(')
+          ..write('id: $id, ')
+          ..write('sourceId: $sourceId, ')
+          ..write('expression: $expression, ')
+          ..write('reading: $reading, ')
+          ..write('definitionTags: $definitionTags, ')
+          ..write('rules: $rules, ')
+          ..write('score: $score, ')
+          ..write('glossaryJson: $glossaryJson, ')
+          ..write('sequence: $sequence, ')
+          ..write('termTags: $termTags, ')
+          ..write('frequencyJson: $frequencyJson, ')
+          ..write('pitchJson: $pitchJson')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    sourceId,
+    expression,
+    reading,
+    definitionTags,
+    rules,
+    score,
+    glossaryJson,
+    sequence,
+    termTags,
+    frequencyJson,
+    pitchJson,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is DictTermRow &&
+          other.id == this.id &&
+          other.sourceId == this.sourceId &&
+          other.expression == this.expression &&
+          other.reading == this.reading &&
+          other.definitionTags == this.definitionTags &&
+          other.rules == this.rules &&
+          other.score == this.score &&
+          other.glossaryJson == this.glossaryJson &&
+          other.sequence == this.sequence &&
+          other.termTags == this.termTags &&
+          other.frequencyJson == this.frequencyJson &&
+          other.pitchJson == this.pitchJson);
+}
+
+class DictTermsCompanion extends UpdateCompanion<DictTermRow> {
+  final Value<int> id;
+  final Value<String> sourceId;
+  final Value<String> expression;
+  final Value<String?> reading;
+  final Value<String?> definitionTags;
+  final Value<String?> rules;
+  final Value<int> score;
+  final Value<String> glossaryJson;
+  final Value<int?> sequence;
+  final Value<String?> termTags;
+  final Value<String?> frequencyJson;
+  final Value<String?> pitchJson;
+  const DictTermsCompanion({
+    this.id = const Value.absent(),
+    this.sourceId = const Value.absent(),
+    this.expression = const Value.absent(),
+    this.reading = const Value.absent(),
+    this.definitionTags = const Value.absent(),
+    this.rules = const Value.absent(),
+    this.score = const Value.absent(),
+    this.glossaryJson = const Value.absent(),
+    this.sequence = const Value.absent(),
+    this.termTags = const Value.absent(),
+    this.frequencyJson = const Value.absent(),
+    this.pitchJson = const Value.absent(),
+  });
+  DictTermsCompanion.insert({
+    this.id = const Value.absent(),
+    required String sourceId,
+    required String expression,
+    this.reading = const Value.absent(),
+    this.definitionTags = const Value.absent(),
+    this.rules = const Value.absent(),
+    this.score = const Value.absent(),
+    required String glossaryJson,
+    this.sequence = const Value.absent(),
+    this.termTags = const Value.absent(),
+    this.frequencyJson = const Value.absent(),
+    this.pitchJson = const Value.absent(),
+  }) : sourceId = Value(sourceId),
+       expression = Value(expression),
+       glossaryJson = Value(glossaryJson);
+  static Insertable<DictTermRow> custom({
+    Expression<int>? id,
+    Expression<String>? sourceId,
+    Expression<String>? expression,
+    Expression<String>? reading,
+    Expression<String>? definitionTags,
+    Expression<String>? rules,
+    Expression<int>? score,
+    Expression<String>? glossaryJson,
+    Expression<int>? sequence,
+    Expression<String>? termTags,
+    Expression<String>? frequencyJson,
+    Expression<String>? pitchJson,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (sourceId != null) 'source_id': sourceId,
+      if (expression != null) 'expression': expression,
+      if (reading != null) 'reading': reading,
+      if (definitionTags != null) 'definition_tags': definitionTags,
+      if (rules != null) 'rules': rules,
+      if (score != null) 'score': score,
+      if (glossaryJson != null) 'glossary_json': glossaryJson,
+      if (sequence != null) 'sequence': sequence,
+      if (termTags != null) 'term_tags': termTags,
+      if (frequencyJson != null) 'frequency_json': frequencyJson,
+      if (pitchJson != null) 'pitch_json': pitchJson,
+    });
+  }
+
+  DictTermsCompanion copyWith({
+    Value<int>? id,
+    Value<String>? sourceId,
+    Value<String>? expression,
+    Value<String?>? reading,
+    Value<String?>? definitionTags,
+    Value<String?>? rules,
+    Value<int>? score,
+    Value<String>? glossaryJson,
+    Value<int?>? sequence,
+    Value<String?>? termTags,
+    Value<String?>? frequencyJson,
+    Value<String?>? pitchJson,
+  }) {
+    return DictTermsCompanion(
+      id: id ?? this.id,
+      sourceId: sourceId ?? this.sourceId,
+      expression: expression ?? this.expression,
+      reading: reading ?? this.reading,
+      definitionTags: definitionTags ?? this.definitionTags,
+      rules: rules ?? this.rules,
+      score: score ?? this.score,
+      glossaryJson: glossaryJson ?? this.glossaryJson,
+      sequence: sequence ?? this.sequence,
+      termTags: termTags ?? this.termTags,
+      frequencyJson: frequencyJson ?? this.frequencyJson,
+      pitchJson: pitchJson ?? this.pitchJson,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (sourceId.present) {
+      map['source_id'] = Variable<String>(sourceId.value);
+    }
+    if (expression.present) {
+      map['expression'] = Variable<String>(expression.value);
+    }
+    if (reading.present) {
+      map['reading'] = Variable<String>(reading.value);
+    }
+    if (definitionTags.present) {
+      map['definition_tags'] = Variable<String>(definitionTags.value);
+    }
+    if (rules.present) {
+      map['rules'] = Variable<String>(rules.value);
+    }
+    if (score.present) {
+      map['score'] = Variable<int>(score.value);
+    }
+    if (glossaryJson.present) {
+      map['glossary_json'] = Variable<String>(glossaryJson.value);
+    }
+    if (sequence.present) {
+      map['sequence'] = Variable<int>(sequence.value);
+    }
+    if (termTags.present) {
+      map['term_tags'] = Variable<String>(termTags.value);
+    }
+    if (frequencyJson.present) {
+      map['frequency_json'] = Variable<String>(frequencyJson.value);
+    }
+    if (pitchJson.present) {
+      map['pitch_json'] = Variable<String>(pitchJson.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DictTermsCompanion(')
+          ..write('id: $id, ')
+          ..write('sourceId: $sourceId, ')
+          ..write('expression: $expression, ')
+          ..write('reading: $reading, ')
+          ..write('definitionTags: $definitionTags, ')
+          ..write('rules: $rules, ')
+          ..write('score: $score, ')
+          ..write('glossaryJson: $glossaryJson, ')
+          ..write('sequence: $sequence, ')
+          ..write('termTags: $termTags, ')
+          ..write('frequencyJson: $frequencyJson, ')
+          ..write('pitchJson: $pitchJson')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $DictKanjiTable extends DictKanji
+    with TableInfo<$DictKanjiTable, DictKanjiRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $DictKanjiTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _sourceIdMeta = const VerificationMeta(
+    'sourceId',
+  );
+  @override
+  late final GeneratedColumn<String> sourceId = GeneratedColumn<String>(
+    'source_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES dictionary_sources (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _characterMeta = const VerificationMeta(
+    'character',
+  );
+  @override
+  late final GeneratedColumn<String> character = GeneratedColumn<String>(
+    'character',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _onyomiJsonMeta = const VerificationMeta(
+    'onyomiJson',
+  );
+  @override
+  late final GeneratedColumn<String> onyomiJson = GeneratedColumn<String>(
+    'onyomi_json',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _kunyomiJsonMeta = const VerificationMeta(
+    'kunyomiJson',
+  );
+  @override
+  late final GeneratedColumn<String> kunyomiJson = GeneratedColumn<String>(
+    'kunyomi_json',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _tagsMeta = const VerificationMeta('tags');
+  @override
+  late final GeneratedColumn<String> tags = GeneratedColumn<String>(
+    'tags',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _meaningsJsonMeta = const VerificationMeta(
+    'meaningsJson',
+  );
+  @override
+  late final GeneratedColumn<String> meaningsJson = GeneratedColumn<String>(
+    'meanings_json',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _statsJsonMeta = const VerificationMeta(
+    'statsJson',
+  );
+  @override
+  late final GeneratedColumn<String> statsJson = GeneratedColumn<String>(
+    'stats_json',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    sourceId,
+    character,
+    onyomiJson,
+    kunyomiJson,
+    tags,
+    meaningsJson,
+    statsJson,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'dict_kanji';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<DictKanjiRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('source_id')) {
+      context.handle(
+        _sourceIdMeta,
+        sourceId.isAcceptableOrUnknown(data['source_id']!, _sourceIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sourceIdMeta);
+    }
+    if (data.containsKey('character')) {
+      context.handle(
+        _characterMeta,
+        character.isAcceptableOrUnknown(data['character']!, _characterMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_characterMeta);
+    }
+    if (data.containsKey('onyomi_json')) {
+      context.handle(
+        _onyomiJsonMeta,
+        onyomiJson.isAcceptableOrUnknown(data['onyomi_json']!, _onyomiJsonMeta),
+      );
+    }
+    if (data.containsKey('kunyomi_json')) {
+      context.handle(
+        _kunyomiJsonMeta,
+        kunyomiJson.isAcceptableOrUnknown(
+          data['kunyomi_json']!,
+          _kunyomiJsonMeta,
+        ),
+      );
+    }
+    if (data.containsKey('tags')) {
+      context.handle(
+        _tagsMeta,
+        tags.isAcceptableOrUnknown(data['tags']!, _tagsMeta),
+      );
+    }
+    if (data.containsKey('meanings_json')) {
+      context.handle(
+        _meaningsJsonMeta,
+        meaningsJson.isAcceptableOrUnknown(
+          data['meanings_json']!,
+          _meaningsJsonMeta,
+        ),
+      );
+    }
+    if (data.containsKey('stats_json')) {
+      context.handle(
+        _statsJsonMeta,
+        statsJson.isAcceptableOrUnknown(data['stats_json']!, _statsJsonMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  DictKanjiRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return DictKanjiRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      sourceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source_id'],
+      )!,
+      character: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}character'],
+      )!,
+      onyomiJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}onyomi_json'],
+      ),
+      kunyomiJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kunyomi_json'],
+      ),
+      tags: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}tags'],
+      ),
+      meaningsJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}meanings_json'],
+      ),
+      statsJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}stats_json'],
+      ),
+    );
+  }
+
+  @override
+  $DictKanjiTable createAlias(String alias) {
+    return $DictKanjiTable(attachedDatabase, alias);
+  }
+}
+
+class DictKanjiRow extends DataClass implements Insertable<DictKanjiRow> {
+  final int id;
+  final String sourceId;
+  final String character;
+  final String? onyomiJson;
+  final String? kunyomiJson;
+  final String? tags;
+  final String? meaningsJson;
+  final String? statsJson;
+  const DictKanjiRow({
+    required this.id,
+    required this.sourceId,
+    required this.character,
+    this.onyomiJson,
+    this.kunyomiJson,
+    this.tags,
+    this.meaningsJson,
+    this.statsJson,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['source_id'] = Variable<String>(sourceId);
+    map['character'] = Variable<String>(character);
+    if (!nullToAbsent || onyomiJson != null) {
+      map['onyomi_json'] = Variable<String>(onyomiJson);
+    }
+    if (!nullToAbsent || kunyomiJson != null) {
+      map['kunyomi_json'] = Variable<String>(kunyomiJson);
+    }
+    if (!nullToAbsent || tags != null) {
+      map['tags'] = Variable<String>(tags);
+    }
+    if (!nullToAbsent || meaningsJson != null) {
+      map['meanings_json'] = Variable<String>(meaningsJson);
+    }
+    if (!nullToAbsent || statsJson != null) {
+      map['stats_json'] = Variable<String>(statsJson);
+    }
+    return map;
+  }
+
+  DictKanjiCompanion toCompanion(bool nullToAbsent) {
+    return DictKanjiCompanion(
+      id: Value(id),
+      sourceId: Value(sourceId),
+      character: Value(character),
+      onyomiJson: onyomiJson == null && nullToAbsent
+          ? const Value.absent()
+          : Value(onyomiJson),
+      kunyomiJson: kunyomiJson == null && nullToAbsent
+          ? const Value.absent()
+          : Value(kunyomiJson),
+      tags: tags == null && nullToAbsent ? const Value.absent() : Value(tags),
+      meaningsJson: meaningsJson == null && nullToAbsent
+          ? const Value.absent()
+          : Value(meaningsJson),
+      statsJson: statsJson == null && nullToAbsent
+          ? const Value.absent()
+          : Value(statsJson),
+    );
+  }
+
+  factory DictKanjiRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return DictKanjiRow(
+      id: serializer.fromJson<int>(json['id']),
+      sourceId: serializer.fromJson<String>(json['sourceId']),
+      character: serializer.fromJson<String>(json['character']),
+      onyomiJson: serializer.fromJson<String?>(json['onyomiJson']),
+      kunyomiJson: serializer.fromJson<String?>(json['kunyomiJson']),
+      tags: serializer.fromJson<String?>(json['tags']),
+      meaningsJson: serializer.fromJson<String?>(json['meaningsJson']),
+      statsJson: serializer.fromJson<String?>(json['statsJson']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'sourceId': serializer.toJson<String>(sourceId),
+      'character': serializer.toJson<String>(character),
+      'onyomiJson': serializer.toJson<String?>(onyomiJson),
+      'kunyomiJson': serializer.toJson<String?>(kunyomiJson),
+      'tags': serializer.toJson<String?>(tags),
+      'meaningsJson': serializer.toJson<String?>(meaningsJson),
+      'statsJson': serializer.toJson<String?>(statsJson),
+    };
+  }
+
+  DictKanjiRow copyWith({
+    int? id,
+    String? sourceId,
+    String? character,
+    Value<String?> onyomiJson = const Value.absent(),
+    Value<String?> kunyomiJson = const Value.absent(),
+    Value<String?> tags = const Value.absent(),
+    Value<String?> meaningsJson = const Value.absent(),
+    Value<String?> statsJson = const Value.absent(),
+  }) => DictKanjiRow(
+    id: id ?? this.id,
+    sourceId: sourceId ?? this.sourceId,
+    character: character ?? this.character,
+    onyomiJson: onyomiJson.present ? onyomiJson.value : this.onyomiJson,
+    kunyomiJson: kunyomiJson.present ? kunyomiJson.value : this.kunyomiJson,
+    tags: tags.present ? tags.value : this.tags,
+    meaningsJson: meaningsJson.present ? meaningsJson.value : this.meaningsJson,
+    statsJson: statsJson.present ? statsJson.value : this.statsJson,
+  );
+  DictKanjiRow copyWithCompanion(DictKanjiCompanion data) {
+    return DictKanjiRow(
+      id: data.id.present ? data.id.value : this.id,
+      sourceId: data.sourceId.present ? data.sourceId.value : this.sourceId,
+      character: data.character.present ? data.character.value : this.character,
+      onyomiJson: data.onyomiJson.present
+          ? data.onyomiJson.value
+          : this.onyomiJson,
+      kunyomiJson: data.kunyomiJson.present
+          ? data.kunyomiJson.value
+          : this.kunyomiJson,
+      tags: data.tags.present ? data.tags.value : this.tags,
+      meaningsJson: data.meaningsJson.present
+          ? data.meaningsJson.value
+          : this.meaningsJson,
+      statsJson: data.statsJson.present ? data.statsJson.value : this.statsJson,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DictKanjiRow(')
+          ..write('id: $id, ')
+          ..write('sourceId: $sourceId, ')
+          ..write('character: $character, ')
+          ..write('onyomiJson: $onyomiJson, ')
+          ..write('kunyomiJson: $kunyomiJson, ')
+          ..write('tags: $tags, ')
+          ..write('meaningsJson: $meaningsJson, ')
+          ..write('statsJson: $statsJson')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    sourceId,
+    character,
+    onyomiJson,
+    kunyomiJson,
+    tags,
+    meaningsJson,
+    statsJson,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is DictKanjiRow &&
+          other.id == this.id &&
+          other.sourceId == this.sourceId &&
+          other.character == this.character &&
+          other.onyomiJson == this.onyomiJson &&
+          other.kunyomiJson == this.kunyomiJson &&
+          other.tags == this.tags &&
+          other.meaningsJson == this.meaningsJson &&
+          other.statsJson == this.statsJson);
+}
+
+class DictKanjiCompanion extends UpdateCompanion<DictKanjiRow> {
+  final Value<int> id;
+  final Value<String> sourceId;
+  final Value<String> character;
+  final Value<String?> onyomiJson;
+  final Value<String?> kunyomiJson;
+  final Value<String?> tags;
+  final Value<String?> meaningsJson;
+  final Value<String?> statsJson;
+  const DictKanjiCompanion({
+    this.id = const Value.absent(),
+    this.sourceId = const Value.absent(),
+    this.character = const Value.absent(),
+    this.onyomiJson = const Value.absent(),
+    this.kunyomiJson = const Value.absent(),
+    this.tags = const Value.absent(),
+    this.meaningsJson = const Value.absent(),
+    this.statsJson = const Value.absent(),
+  });
+  DictKanjiCompanion.insert({
+    this.id = const Value.absent(),
+    required String sourceId,
+    required String character,
+    this.onyomiJson = const Value.absent(),
+    this.kunyomiJson = const Value.absent(),
+    this.tags = const Value.absent(),
+    this.meaningsJson = const Value.absent(),
+    this.statsJson = const Value.absent(),
+  }) : sourceId = Value(sourceId),
+       character = Value(character);
+  static Insertable<DictKanjiRow> custom({
+    Expression<int>? id,
+    Expression<String>? sourceId,
+    Expression<String>? character,
+    Expression<String>? onyomiJson,
+    Expression<String>? kunyomiJson,
+    Expression<String>? tags,
+    Expression<String>? meaningsJson,
+    Expression<String>? statsJson,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (sourceId != null) 'source_id': sourceId,
+      if (character != null) 'character': character,
+      if (onyomiJson != null) 'onyomi_json': onyomiJson,
+      if (kunyomiJson != null) 'kunyomi_json': kunyomiJson,
+      if (tags != null) 'tags': tags,
+      if (meaningsJson != null) 'meanings_json': meaningsJson,
+      if (statsJson != null) 'stats_json': statsJson,
+    });
+  }
+
+  DictKanjiCompanion copyWith({
+    Value<int>? id,
+    Value<String>? sourceId,
+    Value<String>? character,
+    Value<String?>? onyomiJson,
+    Value<String?>? kunyomiJson,
+    Value<String?>? tags,
+    Value<String?>? meaningsJson,
+    Value<String?>? statsJson,
+  }) {
+    return DictKanjiCompanion(
+      id: id ?? this.id,
+      sourceId: sourceId ?? this.sourceId,
+      character: character ?? this.character,
+      onyomiJson: onyomiJson ?? this.onyomiJson,
+      kunyomiJson: kunyomiJson ?? this.kunyomiJson,
+      tags: tags ?? this.tags,
+      meaningsJson: meaningsJson ?? this.meaningsJson,
+      statsJson: statsJson ?? this.statsJson,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (sourceId.present) {
+      map['source_id'] = Variable<String>(sourceId.value);
+    }
+    if (character.present) {
+      map['character'] = Variable<String>(character.value);
+    }
+    if (onyomiJson.present) {
+      map['onyomi_json'] = Variable<String>(onyomiJson.value);
+    }
+    if (kunyomiJson.present) {
+      map['kunyomi_json'] = Variable<String>(kunyomiJson.value);
+    }
+    if (tags.present) {
+      map['tags'] = Variable<String>(tags.value);
+    }
+    if (meaningsJson.present) {
+      map['meanings_json'] = Variable<String>(meaningsJson.value);
+    }
+    if (statsJson.present) {
+      map['stats_json'] = Variable<String>(statsJson.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DictKanjiCompanion(')
+          ..write('id: $id, ')
+          ..write('sourceId: $sourceId, ')
+          ..write('character: $character, ')
+          ..write('onyomiJson: $onyomiJson, ')
+          ..write('kunyomiJson: $kunyomiJson, ')
+          ..write('tags: $tags, ')
+          ..write('meaningsJson: $meaningsJson, ')
+          ..write('statsJson: $statsJson')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $KnownWordsTable extends KnownWords
+    with TableInfo<$KnownWordsTable, KnownWordRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $KnownWordsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _expressionMeta = const VerificationMeta(
+    'expression',
+  );
+  @override
+  late final GeneratedColumn<String> expression = GeneratedColumn<String>(
+    'expression',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _readingMeta = const VerificationMeta(
+    'reading',
+  );
+  @override
+  late final GeneratedColumn<String> reading = GeneratedColumn<String>(
+    'reading',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _sourceMeta = const VerificationMeta('source');
+  @override
+  late final GeneratedColumn<String> source = GeneratedColumn<String>(
+    'source',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('manual'),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    expression,
+    reading,
+    source,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'known_words';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<KnownWordRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('expression')) {
+      context.handle(
+        _expressionMeta,
+        expression.isAcceptableOrUnknown(data['expression']!, _expressionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_expressionMeta);
+    }
+    if (data.containsKey('reading')) {
+      context.handle(
+        _readingMeta,
+        reading.isAcceptableOrUnknown(data['reading']!, _readingMeta),
+      );
+    }
+    if (data.containsKey('source')) {
+      context.handle(
+        _sourceMeta,
+        source.isAcceptableOrUnknown(data['source']!, _sourceMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  KnownWordRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return KnownWordRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      expression: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}expression'],
+      )!,
+      reading: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reading'],
+      ),
+      source: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $KnownWordsTable createAlias(String alias) {
+    return $KnownWordsTable(attachedDatabase, alias);
+  }
+}
+
+class KnownWordRow extends DataClass implements Insertable<KnownWordRow> {
+  final String id;
+  final String expression;
+  final String? reading;
+  final String source;
+  final int createdAt;
+  const KnownWordRow({
+    required this.id,
+    required this.expression,
+    this.reading,
+    required this.source,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['expression'] = Variable<String>(expression);
+    if (!nullToAbsent || reading != null) {
+      map['reading'] = Variable<String>(reading);
+    }
+    map['source'] = Variable<String>(source);
+    map['created_at'] = Variable<int>(createdAt);
+    return map;
+  }
+
+  KnownWordsCompanion toCompanion(bool nullToAbsent) {
+    return KnownWordsCompanion(
+      id: Value(id),
+      expression: Value(expression),
+      reading: reading == null && nullToAbsent
+          ? const Value.absent()
+          : Value(reading),
+      source: Value(source),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory KnownWordRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return KnownWordRow(
+      id: serializer.fromJson<String>(json['id']),
+      expression: serializer.fromJson<String>(json['expression']),
+      reading: serializer.fromJson<String?>(json['reading']),
+      source: serializer.fromJson<String>(json['source']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'expression': serializer.toJson<String>(expression),
+      'reading': serializer.toJson<String?>(reading),
+      'source': serializer.toJson<String>(source),
+      'createdAt': serializer.toJson<int>(createdAt),
+    };
+  }
+
+  KnownWordRow copyWith({
+    String? id,
+    String? expression,
+    Value<String?> reading = const Value.absent(),
+    String? source,
+    int? createdAt,
+  }) => KnownWordRow(
+    id: id ?? this.id,
+    expression: expression ?? this.expression,
+    reading: reading.present ? reading.value : this.reading,
+    source: source ?? this.source,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  KnownWordRow copyWithCompanion(KnownWordsCompanion data) {
+    return KnownWordRow(
+      id: data.id.present ? data.id.value : this.id,
+      expression: data.expression.present
+          ? data.expression.value
+          : this.expression,
+      reading: data.reading.present ? data.reading.value : this.reading,
+      source: data.source.present ? data.source.value : this.source,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('KnownWordRow(')
+          ..write('id: $id, ')
+          ..write('expression: $expression, ')
+          ..write('reading: $reading, ')
+          ..write('source: $source, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, expression, reading, source, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is KnownWordRow &&
+          other.id == this.id &&
+          other.expression == this.expression &&
+          other.reading == this.reading &&
+          other.source == this.source &&
+          other.createdAt == this.createdAt);
+}
+
+class KnownWordsCompanion extends UpdateCompanion<KnownWordRow> {
+  final Value<String> id;
+  final Value<String> expression;
+  final Value<String?> reading;
+  final Value<String> source;
+  final Value<int> createdAt;
+  final Value<int> rowid;
+  const KnownWordsCompanion({
+    this.id = const Value.absent(),
+    this.expression = const Value.absent(),
+    this.reading = const Value.absent(),
+    this.source = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  KnownWordsCompanion.insert({
+    required String id,
+    required String expression,
+    this.reading = const Value.absent(),
+    this.source = const Value.absent(),
+    required int createdAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       expression = Value(expression),
+       createdAt = Value(createdAt);
+  static Insertable<KnownWordRow> custom({
+    Expression<String>? id,
+    Expression<String>? expression,
+    Expression<String>? reading,
+    Expression<String>? source,
+    Expression<int>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (expression != null) 'expression': expression,
+      if (reading != null) 'reading': reading,
+      if (source != null) 'source': source,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  KnownWordsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? expression,
+    Value<String?>? reading,
+    Value<String>? source,
+    Value<int>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return KnownWordsCompanion(
+      id: id ?? this.id,
+      expression: expression ?? this.expression,
+      reading: reading ?? this.reading,
+      source: source ?? this.source,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (expression.present) {
+      map['expression'] = Variable<String>(expression.value);
+    }
+    if (reading.present) {
+      map['reading'] = Variable<String>(reading.value);
+    }
+    if (source.present) {
+      map['source'] = Variable<String>(source.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('KnownWordsCompanion(')
+          ..write('id: $id, ')
+          ..write('expression: $expression, ')
+          ..write('reading: $reading, ')
+          ..write('source: $source, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -3124,6 +5335,11 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   );
   late final $SubtitleTracksTable subtitleTracks = $SubtitleTracksTable(this);
   late final $SubtitleLinesTable subtitleLines = $SubtitleLinesTable(this);
+  late final $DictionarySourcesTable dictionarySources =
+      $DictionarySourcesTable(this);
+  late final $DictTermsTable dictTerms = $DictTermsTable(this);
+  late final $DictKanjiTable dictKanji = $DictKanjiTable(this);
+  late final $KnownWordsTable knownWords = $KnownWordsTable(this);
   late final Index idxLibraryShowsAnilist = Index(
     'idx_library_shows_anilist',
     'CREATE UNIQUE INDEX idx_library_shows_anilist ON library_shows (anilist_id)',
@@ -3148,6 +5364,34 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     'idx_subtitle_lines_track_line',
     'CREATE UNIQUE INDEX idx_subtitle_lines_track_line ON subtitle_lines (track_id, line_index)',
   );
+  late final Index idxDictionarySourcesEnabledPriority = Index(
+    'idx_dictionary_sources_enabled_priority',
+    'CREATE INDEX idx_dictionary_sources_enabled_priority ON dictionary_sources (enabled, priority)',
+  );
+  late final Index idxDictTermsExpression = Index(
+    'idx_dict_terms_expression',
+    'CREATE INDEX idx_dict_terms_expression ON dict_terms (expression)',
+  );
+  late final Index idxDictTermsReading = Index(
+    'idx_dict_terms_reading',
+    'CREATE INDEX idx_dict_terms_reading ON dict_terms (reading)',
+  );
+  late final Index idxDictTermsExprSource = Index(
+    'idx_dict_terms_expr_source',
+    'CREATE INDEX idx_dict_terms_expr_source ON dict_terms (expression, source_id)',
+  );
+  late final Index idxDictKanjiCharacter = Index(
+    'idx_dict_kanji_character',
+    'CREATE INDEX idx_dict_kanji_character ON dict_kanji (character)',
+  );
+  late final Index idxDictKanjiSourceCharacter = Index(
+    'idx_dict_kanji_source_character',
+    'CREATE UNIQUE INDEX idx_dict_kanji_source_character ON dict_kanji (source_id, character)',
+  );
+  late final Index idxKnownWordsExpressionReading = Index(
+    'idx_known_words_expression_reading',
+    'CREATE UNIQUE INDEX idx_known_words_expression_reading ON known_words (expression, reading)',
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -3158,12 +5402,23 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     libraryEpisodes,
     subtitleTracks,
     subtitleLines,
+    dictionarySources,
+    dictTerms,
+    dictKanji,
+    knownWords,
     idxLibraryShowsAnilist,
     idxLibraryEpisodesShow,
     idxLibraryEpisodesShowNumber,
     idxSubtitleTracksEpisode,
     idxSubtitleLinesTrackStart,
     idxSubtitleLinesTrackLine,
+    idxDictionarySourcesEnabledPriority,
+    idxDictTermsExpression,
+    idxDictTermsReading,
+    idxDictTermsExprSource,
+    idxDictKanjiCharacter,
+    idxDictKanjiSourceCharacter,
+    idxKnownWordsExpressionReading,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -3187,6 +5442,20 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('subtitle_lines', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'dictionary_sources',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('dict_terms', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'dictionary_sources',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('dict_kanji', kind: UpdateKind.delete)],
     ),
   ]);
 }
@@ -5370,6 +7639,1548 @@ typedef $$SubtitleLinesTableProcessedTableManager =
       SubtitleLineRow,
       PrefetchHooks Function({bool trackId})
     >;
+typedef $$DictionarySourcesTableCreateCompanionBuilder =
+    DictionarySourcesCompanion Function({
+      required String id,
+      required String name,
+      required int formatVersion,
+      Value<String?> revision,
+      Value<int> priority,
+      Value<bool> enabled,
+      Value<int> termCount,
+      Value<int> kanjiCount,
+      required int importedAt,
+      Value<String?> metaJson,
+      Value<int> rowid,
+    });
+typedef $$DictionarySourcesTableUpdateCompanionBuilder =
+    DictionarySourcesCompanion Function({
+      Value<String> id,
+      Value<String> name,
+      Value<int> formatVersion,
+      Value<String?> revision,
+      Value<int> priority,
+      Value<bool> enabled,
+      Value<int> termCount,
+      Value<int> kanjiCount,
+      Value<int> importedAt,
+      Value<String?> metaJson,
+      Value<int> rowid,
+    });
+
+final class $$DictionarySourcesTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $DictionarySourcesTable,
+          DictionarySourceRow
+        > {
+  $$DictionarySourcesTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static MultiTypedResultKey<$DictTermsTable, List<DictTermRow>>
+  _dictTermsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.dictTerms,
+    aliasName: 'dictionary_sources__id__dict_terms__source_id',
+  );
+
+  $$DictTermsTableProcessedTableManager get dictTermsRefs {
+    final manager = $$DictTermsTableTableManager(
+      $_db,
+      $_db.dictTerms,
+    ).filter((f) => f.sourceId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_dictTermsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$DictKanjiTable, List<DictKanjiRow>>
+  _dictKanjiRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.dictKanji,
+    aliasName: 'dictionary_sources__id__dict_kanji__source_id',
+  );
+
+  $$DictKanjiTableProcessedTableManager get dictKanjiRefs {
+    final manager = $$DictKanjiTableTableManager(
+      $_db,
+      $_db.dictKanji,
+    ).filter((f) => f.sourceId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_dictKanjiRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$DictionarySourcesTableFilterComposer
+    extends Composer<_$AppDatabase, $DictionarySourcesTable> {
+  $$DictionarySourcesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get formatVersion => $composableBuilder(
+    column: $table.formatVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get revision => $composableBuilder(
+    column: $table.revision,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get priority => $composableBuilder(
+    column: $table.priority,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get enabled => $composableBuilder(
+    column: $table.enabled,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get termCount => $composableBuilder(
+    column: $table.termCount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get kanjiCount => $composableBuilder(
+    column: $table.kanjiCount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get importedAt => $composableBuilder(
+    column: $table.importedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get metaJson => $composableBuilder(
+    column: $table.metaJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  Expression<bool> dictTermsRefs(
+    Expression<bool> Function($$DictTermsTableFilterComposer f) f,
+  ) {
+    final $$DictTermsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.dictTerms,
+      getReferencedColumn: (t) => t.sourceId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$DictTermsTableFilterComposer(
+            $db: $db,
+            $table: $db.dictTerms,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> dictKanjiRefs(
+    Expression<bool> Function($$DictKanjiTableFilterComposer f) f,
+  ) {
+    final $$DictKanjiTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.dictKanji,
+      getReferencedColumn: (t) => t.sourceId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$DictKanjiTableFilterComposer(
+            $db: $db,
+            $table: $db.dictKanji,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$DictionarySourcesTableOrderingComposer
+    extends Composer<_$AppDatabase, $DictionarySourcesTable> {
+  $$DictionarySourcesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get formatVersion => $composableBuilder(
+    column: $table.formatVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get revision => $composableBuilder(
+    column: $table.revision,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get priority => $composableBuilder(
+    column: $table.priority,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get enabled => $composableBuilder(
+    column: $table.enabled,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get termCount => $composableBuilder(
+    column: $table.termCount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get kanjiCount => $composableBuilder(
+    column: $table.kanjiCount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get importedAt => $composableBuilder(
+    column: $table.importedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get metaJson => $composableBuilder(
+    column: $table.metaJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$DictionarySourcesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $DictionarySourcesTable> {
+  $$DictionarySourcesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<int> get formatVersion => $composableBuilder(
+    column: $table.formatVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get revision =>
+      $composableBuilder(column: $table.revision, builder: (column) => column);
+
+  GeneratedColumn<int> get priority =>
+      $composableBuilder(column: $table.priority, builder: (column) => column);
+
+  GeneratedColumn<bool> get enabled =>
+      $composableBuilder(column: $table.enabled, builder: (column) => column);
+
+  GeneratedColumn<int> get termCount =>
+      $composableBuilder(column: $table.termCount, builder: (column) => column);
+
+  GeneratedColumn<int> get kanjiCount => $composableBuilder(
+    column: $table.kanjiCount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get importedAt => $composableBuilder(
+    column: $table.importedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get metaJson =>
+      $composableBuilder(column: $table.metaJson, builder: (column) => column);
+
+  Expression<T> dictTermsRefs<T extends Object>(
+    Expression<T> Function($$DictTermsTableAnnotationComposer a) f,
+  ) {
+    final $$DictTermsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.dictTerms,
+      getReferencedColumn: (t) => t.sourceId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$DictTermsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.dictTerms,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> dictKanjiRefs<T extends Object>(
+    Expression<T> Function($$DictKanjiTableAnnotationComposer a) f,
+  ) {
+    final $$DictKanjiTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.dictKanji,
+      getReferencedColumn: (t) => t.sourceId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$DictKanjiTableAnnotationComposer(
+            $db: $db,
+            $table: $db.dictKanji,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$DictionarySourcesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $DictionarySourcesTable,
+          DictionarySourceRow,
+          $$DictionarySourcesTableFilterComposer,
+          $$DictionarySourcesTableOrderingComposer,
+          $$DictionarySourcesTableAnnotationComposer,
+          $$DictionarySourcesTableCreateCompanionBuilder,
+          $$DictionarySourcesTableUpdateCompanionBuilder,
+          (DictionarySourceRow, $$DictionarySourcesTableReferences),
+          DictionarySourceRow,
+          PrefetchHooks Function({bool dictTermsRefs, bool dictKanjiRefs})
+        > {
+  $$DictionarySourcesTableTableManager(
+    _$AppDatabase db,
+    $DictionarySourcesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$DictionarySourcesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$DictionarySourcesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$DictionarySourcesTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<int> formatVersion = const Value.absent(),
+                Value<String?> revision = const Value.absent(),
+                Value<int> priority = const Value.absent(),
+                Value<bool> enabled = const Value.absent(),
+                Value<int> termCount = const Value.absent(),
+                Value<int> kanjiCount = const Value.absent(),
+                Value<int> importedAt = const Value.absent(),
+                Value<String?> metaJson = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => DictionarySourcesCompanion(
+                id: id,
+                name: name,
+                formatVersion: formatVersion,
+                revision: revision,
+                priority: priority,
+                enabled: enabled,
+                termCount: termCount,
+                kanjiCount: kanjiCount,
+                importedAt: importedAt,
+                metaJson: metaJson,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String name,
+                required int formatVersion,
+                Value<String?> revision = const Value.absent(),
+                Value<int> priority = const Value.absent(),
+                Value<bool> enabled = const Value.absent(),
+                Value<int> termCount = const Value.absent(),
+                Value<int> kanjiCount = const Value.absent(),
+                required int importedAt,
+                Value<String?> metaJson = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => DictionarySourcesCompanion.insert(
+                id: id,
+                name: name,
+                formatVersion: formatVersion,
+                revision: revision,
+                priority: priority,
+                enabled: enabled,
+                termCount: termCount,
+                kanjiCount: kanjiCount,
+                importedAt: importedAt,
+                metaJson: metaJson,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$DictionarySourcesTable, DictionarySourceRow>(
+                    table,
+                  ),
+                  $$DictionarySourcesTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({dictTermsRefs = false, dictKanjiRefs = false}) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (dictTermsRefs) db.dictTerms,
+                    if (dictKanjiRefs) db.dictKanji,
+                  ],
+                  addJoins: null,
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (dictTermsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          DictionarySourceRow,
+                          $DictionarySourcesTable,
+                          DictTermRow,
+                          $DictTermsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$DictionarySourcesTableReferences
+                              ._dictTermsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$DictionarySourcesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).dictTermsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'source_id',
+                          typedResults: items,
+                        ),
+                      if (dictKanjiRefs)
+                        await $_getPrefetchedDataByColumns<
+                          DictionarySourceRow,
+                          $DictionarySourcesTable,
+                          DictKanjiRow,
+                          $DictKanjiTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$DictionarySourcesTableReferences
+                              ._dictKanjiRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$DictionarySourcesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).dictKanjiRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'source_id',
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$DictionarySourcesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $DictionarySourcesTable,
+      DictionarySourceRow,
+      $$DictionarySourcesTableFilterComposer,
+      $$DictionarySourcesTableOrderingComposer,
+      $$DictionarySourcesTableAnnotationComposer,
+      $$DictionarySourcesTableCreateCompanionBuilder,
+      $$DictionarySourcesTableUpdateCompanionBuilder,
+      (DictionarySourceRow, $$DictionarySourcesTableReferences),
+      DictionarySourceRow,
+      PrefetchHooks Function({bool dictTermsRefs, bool dictKanjiRefs})
+    >;
+typedef $$DictTermsTableCreateCompanionBuilder = DictTermsCompanion Function({
+  Value<int> id,
+  required String sourceId,
+  required String expression,
+  Value<String?> reading,
+  Value<String?> definitionTags,
+  Value<String?> rules,
+  Value<int> score,
+  required String glossaryJson,
+  Value<int?> sequence,
+  Value<String?> termTags,
+  Value<String?> frequencyJson,
+  Value<String?> pitchJson,
+});
+typedef $$DictTermsTableUpdateCompanionBuilder = DictTermsCompanion Function({
+  Value<int> id,
+  Value<String> sourceId,
+  Value<String> expression,
+  Value<String?> reading,
+  Value<String?> definitionTags,
+  Value<String?> rules,
+  Value<int> score,
+  Value<String> glossaryJson,
+  Value<int?> sequence,
+  Value<String?> termTags,
+  Value<String?> frequencyJson,
+  Value<String?> pitchJson,
+});
+
+final class $$DictTermsTableReferences
+    extends BaseReferences<_$AppDatabase, $DictTermsTable, DictTermRow> {
+  $$DictTermsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $DictionarySourcesTable _sourceIdTable(_$AppDatabase db) => db
+      .dictionarySources
+      .createAlias('dict_terms__source_id__dictionary_sources__id');
+
+  $$DictionarySourcesTableProcessedTableManager get sourceId {
+    final $_column = $_itemColumn<String>('source_id')!;
+
+    final manager = $$DictionarySourcesTableTableManager(
+      $_db,
+      $_db.dictionarySources,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_sourceIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$DictTermsTableFilterComposer
+    extends Composer<_$AppDatabase, $DictTermsTable> {
+  $$DictTermsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get expression => $composableBuilder(
+    column: $table.expression,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get reading => $composableBuilder(
+    column: $table.reading,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get definitionTags => $composableBuilder(
+    column: $table.definitionTags,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get rules => $composableBuilder(
+    column: $table.rules,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get score => $composableBuilder(
+    column: $table.score,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get glossaryJson => $composableBuilder(
+    column: $table.glossaryJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get sequence => $composableBuilder(
+    column: $table.sequence,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get termTags => $composableBuilder(
+    column: $table.termTags,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get frequencyJson => $composableBuilder(
+    column: $table.frequencyJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get pitchJson => $composableBuilder(
+    column: $table.pitchJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$DictionarySourcesTableFilterComposer get sourceId {
+    final $$DictionarySourcesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.sourceId,
+      referencedTable: $db.dictionarySources,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$DictionarySourcesTableFilterComposer(
+            $db: $db,
+            $table: $db.dictionarySources,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$DictTermsTableOrderingComposer
+    extends Composer<_$AppDatabase, $DictTermsTable> {
+  $$DictTermsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get expression => $composableBuilder(
+    column: $table.expression,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get reading => $composableBuilder(
+    column: $table.reading,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get definitionTags => $composableBuilder(
+    column: $table.definitionTags,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get rules => $composableBuilder(
+    column: $table.rules,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get score => $composableBuilder(
+    column: $table.score,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get glossaryJson => $composableBuilder(
+    column: $table.glossaryJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get sequence => $composableBuilder(
+    column: $table.sequence,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get termTags => $composableBuilder(
+    column: $table.termTags,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get frequencyJson => $composableBuilder(
+    column: $table.frequencyJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get pitchJson => $composableBuilder(
+    column: $table.pitchJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$DictionarySourcesTableOrderingComposer get sourceId {
+    final $$DictionarySourcesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.sourceId,
+      referencedTable: $db.dictionarySources,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$DictionarySourcesTableOrderingComposer(
+            $db: $db,
+            $table: $db.dictionarySources,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$DictTermsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $DictTermsTable> {
+  $$DictTermsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get expression => $composableBuilder(
+    column: $table.expression,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get reading =>
+      $composableBuilder(column: $table.reading, builder: (column) => column);
+
+  GeneratedColumn<String> get definitionTags => $composableBuilder(
+    column: $table.definitionTags,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get rules =>
+      $composableBuilder(column: $table.rules, builder: (column) => column);
+
+  GeneratedColumn<int> get score =>
+      $composableBuilder(column: $table.score, builder: (column) => column);
+
+  GeneratedColumn<String> get glossaryJson => $composableBuilder(
+    column: $table.glossaryJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get sequence =>
+      $composableBuilder(column: $table.sequence, builder: (column) => column);
+
+  GeneratedColumn<String> get termTags =>
+      $composableBuilder(column: $table.termTags, builder: (column) => column);
+
+  GeneratedColumn<String> get frequencyJson => $composableBuilder(
+    column: $table.frequencyJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get pitchJson =>
+      $composableBuilder(column: $table.pitchJson, builder: (column) => column);
+
+  $$DictionarySourcesTableAnnotationComposer get sourceId {
+    final $$DictionarySourcesTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.sourceId,
+          referencedTable: $db.dictionarySources,
+          getReferencedColumn: (t) => t.id,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$DictionarySourcesTableAnnotationComposer(
+                $db: $db,
+                $table: $db.dictionarySources,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+}
+
+class $$DictTermsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $DictTermsTable,
+          DictTermRow,
+          $$DictTermsTableFilterComposer,
+          $$DictTermsTableOrderingComposer,
+          $$DictTermsTableAnnotationComposer,
+          $$DictTermsTableCreateCompanionBuilder,
+          $$DictTermsTableUpdateCompanionBuilder,
+          (DictTermRow, $$DictTermsTableReferences),
+          DictTermRow,
+          PrefetchHooks Function({bool sourceId})
+        > {
+  $$DictTermsTableTableManager(_$AppDatabase db, $DictTermsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$DictTermsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$DictTermsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$DictTermsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> sourceId = const Value.absent(),
+                Value<String> expression = const Value.absent(),
+                Value<String?> reading = const Value.absent(),
+                Value<String?> definitionTags = const Value.absent(),
+                Value<String?> rules = const Value.absent(),
+                Value<int> score = const Value.absent(),
+                Value<String> glossaryJson = const Value.absent(),
+                Value<int?> sequence = const Value.absent(),
+                Value<String?> termTags = const Value.absent(),
+                Value<String?> frequencyJson = const Value.absent(),
+                Value<String?> pitchJson = const Value.absent(),
+              }) => DictTermsCompanion(
+                id: id,
+                sourceId: sourceId,
+                expression: expression,
+                reading: reading,
+                definitionTags: definitionTags,
+                rules: rules,
+                score: score,
+                glossaryJson: glossaryJson,
+                sequence: sequence,
+                termTags: termTags,
+                frequencyJson: frequencyJson,
+                pitchJson: pitchJson,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String sourceId,
+                required String expression,
+                Value<String?> reading = const Value.absent(),
+                Value<String?> definitionTags = const Value.absent(),
+                Value<String?> rules = const Value.absent(),
+                Value<int> score = const Value.absent(),
+                required String glossaryJson,
+                Value<int?> sequence = const Value.absent(),
+                Value<String?> termTags = const Value.absent(),
+                Value<String?> frequencyJson = const Value.absent(),
+                Value<String?> pitchJson = const Value.absent(),
+              }) => DictTermsCompanion.insert(
+                id: id,
+                sourceId: sourceId,
+                expression: expression,
+                reading: reading,
+                definitionTags: definitionTags,
+                rules: rules,
+                score: score,
+                glossaryJson: glossaryJson,
+                sequence: sequence,
+                termTags: termTags,
+                frequencyJson: frequencyJson,
+                pitchJson: pitchJson,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$DictTermsTable, DictTermRow>(table),
+                  $$DictTermsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({sourceId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (sourceId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.sourceId,
+                        referencedTable: $$DictTermsTableReferences
+                            ._sourceIdTable(db),
+                        referencedColumn: $$DictTermsTableReferences
+                            ._sourceIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$DictTermsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $DictTermsTable,
+      DictTermRow,
+      $$DictTermsTableFilterComposer,
+      $$DictTermsTableOrderingComposer,
+      $$DictTermsTableAnnotationComposer,
+      $$DictTermsTableCreateCompanionBuilder,
+      $$DictTermsTableUpdateCompanionBuilder,
+      (DictTermRow, $$DictTermsTableReferences),
+      DictTermRow,
+      PrefetchHooks Function({bool sourceId})
+    >;
+typedef $$DictKanjiTableCreateCompanionBuilder = DictKanjiCompanion Function({
+  Value<int> id,
+  required String sourceId,
+  required String character,
+  Value<String?> onyomiJson,
+  Value<String?> kunyomiJson,
+  Value<String?> tags,
+  Value<String?> meaningsJson,
+  Value<String?> statsJson,
+});
+typedef $$DictKanjiTableUpdateCompanionBuilder = DictKanjiCompanion Function({
+  Value<int> id,
+  Value<String> sourceId,
+  Value<String> character,
+  Value<String?> onyomiJson,
+  Value<String?> kunyomiJson,
+  Value<String?> tags,
+  Value<String?> meaningsJson,
+  Value<String?> statsJson,
+});
+
+final class $$DictKanjiTableReferences
+    extends BaseReferences<_$AppDatabase, $DictKanjiTable, DictKanjiRow> {
+  $$DictKanjiTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $DictionarySourcesTable _sourceIdTable(_$AppDatabase db) => db
+      .dictionarySources
+      .createAlias('dict_kanji__source_id__dictionary_sources__id');
+
+  $$DictionarySourcesTableProcessedTableManager get sourceId {
+    final $_column = $_itemColumn<String>('source_id')!;
+
+    final manager = $$DictionarySourcesTableTableManager(
+      $_db,
+      $_db.dictionarySources,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_sourceIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$DictKanjiTableFilterComposer
+    extends Composer<_$AppDatabase, $DictKanjiTable> {
+  $$DictKanjiTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get character => $composableBuilder(
+    column: $table.character,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get onyomiJson => $composableBuilder(
+    column: $table.onyomiJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kunyomiJson => $composableBuilder(
+    column: $table.kunyomiJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get tags => $composableBuilder(
+    column: $table.tags,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get meaningsJson => $composableBuilder(
+    column: $table.meaningsJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get statsJson => $composableBuilder(
+    column: $table.statsJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$DictionarySourcesTableFilterComposer get sourceId {
+    final $$DictionarySourcesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.sourceId,
+      referencedTable: $db.dictionarySources,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$DictionarySourcesTableFilterComposer(
+            $db: $db,
+            $table: $db.dictionarySources,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$DictKanjiTableOrderingComposer
+    extends Composer<_$AppDatabase, $DictKanjiTable> {
+  $$DictKanjiTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get character => $composableBuilder(
+    column: $table.character,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get onyomiJson => $composableBuilder(
+    column: $table.onyomiJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kunyomiJson => $composableBuilder(
+    column: $table.kunyomiJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get tags => $composableBuilder(
+    column: $table.tags,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get meaningsJson => $composableBuilder(
+    column: $table.meaningsJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get statsJson => $composableBuilder(
+    column: $table.statsJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$DictionarySourcesTableOrderingComposer get sourceId {
+    final $$DictionarySourcesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.sourceId,
+      referencedTable: $db.dictionarySources,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$DictionarySourcesTableOrderingComposer(
+            $db: $db,
+            $table: $db.dictionarySources,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$DictKanjiTableAnnotationComposer
+    extends Composer<_$AppDatabase, $DictKanjiTable> {
+  $$DictKanjiTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get character =>
+      $composableBuilder(column: $table.character, builder: (column) => column);
+
+  GeneratedColumn<String> get onyomiJson => $composableBuilder(
+    column: $table.onyomiJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get kunyomiJson => $composableBuilder(
+    column: $table.kunyomiJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get tags =>
+      $composableBuilder(column: $table.tags, builder: (column) => column);
+
+  GeneratedColumn<String> get meaningsJson => $composableBuilder(
+    column: $table.meaningsJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get statsJson =>
+      $composableBuilder(column: $table.statsJson, builder: (column) => column);
+
+  $$DictionarySourcesTableAnnotationComposer get sourceId {
+    final $$DictionarySourcesTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.sourceId,
+          referencedTable: $db.dictionarySources,
+          getReferencedColumn: (t) => t.id,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$DictionarySourcesTableAnnotationComposer(
+                $db: $db,
+                $table: $db.dictionarySources,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+}
+
+class $$DictKanjiTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $DictKanjiTable,
+          DictKanjiRow,
+          $$DictKanjiTableFilterComposer,
+          $$DictKanjiTableOrderingComposer,
+          $$DictKanjiTableAnnotationComposer,
+          $$DictKanjiTableCreateCompanionBuilder,
+          $$DictKanjiTableUpdateCompanionBuilder,
+          (DictKanjiRow, $$DictKanjiTableReferences),
+          DictKanjiRow,
+          PrefetchHooks Function({bool sourceId})
+        > {
+  $$DictKanjiTableTableManager(_$AppDatabase db, $DictKanjiTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$DictKanjiTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$DictKanjiTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$DictKanjiTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> sourceId = const Value.absent(),
+                Value<String> character = const Value.absent(),
+                Value<String?> onyomiJson = const Value.absent(),
+                Value<String?> kunyomiJson = const Value.absent(),
+                Value<String?> tags = const Value.absent(),
+                Value<String?> meaningsJson = const Value.absent(),
+                Value<String?> statsJson = const Value.absent(),
+              }) => DictKanjiCompanion(
+                id: id,
+                sourceId: sourceId,
+                character: character,
+                onyomiJson: onyomiJson,
+                kunyomiJson: kunyomiJson,
+                tags: tags,
+                meaningsJson: meaningsJson,
+                statsJson: statsJson,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String sourceId,
+                required String character,
+                Value<String?> onyomiJson = const Value.absent(),
+                Value<String?> kunyomiJson = const Value.absent(),
+                Value<String?> tags = const Value.absent(),
+                Value<String?> meaningsJson = const Value.absent(),
+                Value<String?> statsJson = const Value.absent(),
+              }) => DictKanjiCompanion.insert(
+                id: id,
+                sourceId: sourceId,
+                character: character,
+                onyomiJson: onyomiJson,
+                kunyomiJson: kunyomiJson,
+                tags: tags,
+                meaningsJson: meaningsJson,
+                statsJson: statsJson,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$DictKanjiTable, DictKanjiRow>(table),
+                  $$DictKanjiTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({sourceId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (sourceId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.sourceId,
+                        referencedTable: $$DictKanjiTableReferences
+                            ._sourceIdTable(db),
+                        referencedColumn: $$DictKanjiTableReferences
+                            ._sourceIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$DictKanjiTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $DictKanjiTable,
+      DictKanjiRow,
+      $$DictKanjiTableFilterComposer,
+      $$DictKanjiTableOrderingComposer,
+      $$DictKanjiTableAnnotationComposer,
+      $$DictKanjiTableCreateCompanionBuilder,
+      $$DictKanjiTableUpdateCompanionBuilder,
+      (DictKanjiRow, $$DictKanjiTableReferences),
+      DictKanjiRow,
+      PrefetchHooks Function({bool sourceId})
+    >;
+typedef $$KnownWordsTableCreateCompanionBuilder = KnownWordsCompanion Function({
+  required String id,
+  required String expression,
+  Value<String?> reading,
+  Value<String> source,
+  required int createdAt,
+  Value<int> rowid,
+});
+typedef $$KnownWordsTableUpdateCompanionBuilder = KnownWordsCompanion Function({
+  Value<String> id,
+  Value<String> expression,
+  Value<String?> reading,
+  Value<String> source,
+  Value<int> createdAt,
+  Value<int> rowid,
+});
+
+class $$KnownWordsTableFilterComposer
+    extends Composer<_$AppDatabase, $KnownWordsTable> {
+  $$KnownWordsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get expression => $composableBuilder(
+    column: $table.expression,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get reading => $composableBuilder(
+    column: $table.reading,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get source => $composableBuilder(
+    column: $table.source,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$KnownWordsTableOrderingComposer
+    extends Composer<_$AppDatabase, $KnownWordsTable> {
+  $$KnownWordsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get expression => $composableBuilder(
+    column: $table.expression,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get reading => $composableBuilder(
+    column: $table.reading,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get source => $composableBuilder(
+    column: $table.source,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$KnownWordsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $KnownWordsTable> {
+  $$KnownWordsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get expression => $composableBuilder(
+    column: $table.expression,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get reading =>
+      $composableBuilder(column: $table.reading, builder: (column) => column);
+
+  GeneratedColumn<String> get source =>
+      $composableBuilder(column: $table.source, builder: (column) => column);
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+}
+
+class $$KnownWordsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $KnownWordsTable,
+          KnownWordRow,
+          $$KnownWordsTableFilterComposer,
+          $$KnownWordsTableOrderingComposer,
+          $$KnownWordsTableAnnotationComposer,
+          $$KnownWordsTableCreateCompanionBuilder,
+          $$KnownWordsTableUpdateCompanionBuilder,
+          (
+            KnownWordRow,
+            BaseReferences<_$AppDatabase, $KnownWordsTable, KnownWordRow>,
+          ),
+          KnownWordRow,
+          PrefetchHooks Function()
+        > {
+  $$KnownWordsTableTableManager(_$AppDatabase db, $KnownWordsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$KnownWordsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$KnownWordsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$KnownWordsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> expression = const Value.absent(),
+                Value<String?> reading = const Value.absent(),
+                Value<String> source = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => KnownWordsCompanion(
+                id: id,
+                expression: expression,
+                reading: reading,
+                source: source,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String expression,
+                Value<String?> reading = const Value.absent(),
+                Value<String> source = const Value.absent(),
+                required int createdAt,
+                Value<int> rowid = const Value.absent(),
+              }) => KnownWordsCompanion.insert(
+                id: id,
+                expression: expression,
+                reading: reading,
+                source: source,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$KnownWordsTable, KnownWordRow>(table),
+                  BaseReferences<_$AppDatabase, $KnownWordsTable, KnownWordRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$KnownWordsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $KnownWordsTable,
+      KnownWordRow,
+      $$KnownWordsTableFilterComposer,
+      $$KnownWordsTableOrderingComposer,
+      $$KnownWordsTableAnnotationComposer,
+      $$KnownWordsTableCreateCompanionBuilder,
+      $$KnownWordsTableUpdateCompanionBuilder,
+      (
+        KnownWordRow,
+        BaseReferences<_$AppDatabase, $KnownWordsTable, KnownWordRow>,
+      ),
+      KnownWordRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -5384,4 +9195,12 @@ class $AppDatabaseManager {
       $$SubtitleTracksTableTableManager(_db, _db.subtitleTracks);
   $$SubtitleLinesTableTableManager get subtitleLines =>
       $$SubtitleLinesTableTableManager(_db, _db.subtitleLines);
+  $$DictionarySourcesTableTableManager get dictionarySources =>
+      $$DictionarySourcesTableTableManager(_db, _db.dictionarySources);
+  $$DictTermsTableTableManager get dictTerms =>
+      $$DictTermsTableTableManager(_db, _db.dictTerms);
+  $$DictKanjiTableTableManager get dictKanji =>
+      $$DictKanjiTableTableManager(_db, _db.dictKanji);
+  $$KnownWordsTableTableManager get knownWords =>
+      $$KnownWordsTableTableManager(_db, _db.knownWords);
 }

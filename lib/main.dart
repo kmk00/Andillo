@@ -15,6 +15,7 @@ Future<void> main() async {
       ProviderScope(
         overrides: [
           appDatabaseProvider.overrideWithValue(bootstrap.database),
+          databaseFilePathProvider.overrideWithValue(bootstrap.databasePath),
           initialLocaleProvider.overrideWithValue(bootstrap.initialLocale),
         ],
         child: const AndilloApp(),

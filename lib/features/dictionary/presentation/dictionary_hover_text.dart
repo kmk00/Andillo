@@ -1,0 +1,404 @@
+import 'dart:async';
+import 'dart:io';
+import 'dart:math' as math;
+
+import 'package:andillo/core/dictionary/dictionary_service.dart';
+import 'package:andillo/core/dictionary/models.dart';
+import 'package:andillo/features/dictionary/presentation/dictionary_popup.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// Japanese text annotated with dictionary lookups.
+///
+/// Every matched surface is a [WidgetSpan]; hovering or clicking it opens a
+/// dictionary popup in the root overlay. Known words are dimmed and can be
+/// toggled from the popup.
+class DictionaryHoverText extends ConsumerStatefulWidget {
+  const DictionaryHoverText({
+    required this.text,
+    this.style,
+    this.textAlign = TextAlign.start,
+    this.showFurigana = true,
+    this.demo = false,
+    super.key,
+  });
+
+  final String text;
+  final TextStyle? style;
+  final TextAlign textAlign;
+  final bool showFurigana;
+  final bool demo;
+
+  @override
+  ConsumerState<DictionaryHoverText> createState() =>
+      _DictionaryHoverTextState();
+}
+
+class _DictionaryHoverTextState extends ConsumerState<DictionaryHoverText> {
+  Future<AnnotatedLine>? _annotation;
+  DictionaryService? _service;
+  final _tokenKeys = <int, GlobalKey>{};
+  final _hideTimers = <Timer>[];
+  OverlayEntry? _entry;
+  DictionaryMatch? _activeMatch;
+  bool _pinned = false;
+  bool _refreshAfterClose = false;
+  var _demoShown = false;
+  AnnotatedLine? _lastLine;
+  var _lastMatchedIndex = -1;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.demo || Platform.environment['ANDILLO_DICT_DEMO'] == '1') {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _maybeShowDemo());
+    }
+  }
+
+  @override
+  void didUpdateWidget(covariant DictionaryHoverText oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.text != widget.text) {
+      _annotation = null;
+      _closePopup(refresh: false);
+    }
+  }
+
+  @override
+  void dispose() {
+    for (final timer in _hideTimers) {
+      timer.cancel();
+    }
+    _removeEntry();
+    super.dispose();
+  }
+
+  Future<AnnotatedLine> _annotate(DictionaryService service) {
+    final existing = _annotation;
+    if (existing != null) {
+      return existing;
+    }
+    final future = service.annotate(widget.text);
+    _annotation = future;
+    return future;
+  }
+
+  void _maybeShowDemo() {
+    if (!mounted || _demoShown) {
+      return;
+    }
+    _demoShown = true;
+    Future<void>.delayed(const Duration(milliseconds: 900), () {
+      if (!mounted) {
+        return;
+      }
+      final service = _service;
+      if (service == null) {
+        _maybeShowDemoLater();
+        return;
+      }
+      final token = _lastMatchedIndex >= 0
+          ? _lastLine?.tokens[_lastMatchedIndex]
+          : null;
+      final key = _tokenKeys[_lastMatchedIndex]?.currentContext;
+      if (token == null || token.match == null || key == null) {
+        _maybeShowDemoLater();
+        return;
+      }
+      if (!mounted || !key.mounted) {
+        return;
+      }
+      _openPopup(token.match!, key);
+    });
+  }
+
+  void _maybeShowDemoLater() {
+    _demoShown = false;
+    Future<void>.delayed(const Duration(milliseconds: 600), _maybeShowDemo);
+  }
+
+  void _onTokenEnter(AnnotatedToken token, BuildContext tokenContext) {
+    if (token.match == null) {
+      return;
+    }
+    _cancelHide();
+    if (_pinned) {
+      return;
+    }
+    _openPopup(token.match!, tokenContext);
+  }
+
+  void _onTokenExit(AnnotatedToken token) {
+    if (_pinned || _activeMatch != token.match) {
+      return;
+    }
+    _scheduleHide();
+  }
+
+  void _onTokenTap(AnnotatedToken token, BuildContext tokenContext) {
+    final match = token.match;
+    if (match == null) {
+      return;
+    }
+    if (_activeMatch == match && _pinned) {
+      _closePopup();
+      return;
+    }
+    _openPopup(match, tokenContext, pinned: true);
+  }
+
+  void _openPopup(
+    DictionaryMatch match,
+    BuildContext tokenContext, {
+    bool pinned = false,
+  }) {
+    _cancelHide();
+    final box = tokenContext.findRenderObject();
+    if (box is! RenderBox || !box.hasSize) {
+      return;
+    }
+    final overlay = Overlay.of(context, rootOverlay: true);
+    final screen = MediaQuery.sizeOf(overlay.context);
+    final position = box.localToGlobal(Offset.zero);
+    final maxHeight = math.min<double>(560, screen.height - 24);
+    const width = 390.0;
+    final left = (position.dx + box.size.width / 2 - width / 2)
+        .clamp(8.0, math.max(8.0, screen.width - width - 8))
+        .toDouble();
+    final spaceAbove = position.dy - 20;
+    final spaceBelow = screen.height - (position.dy + box.size.height) - 20;
+    final showAbove = spaceAbove >= spaceBelow || spaceBelow < 220;
+    final available = math.max<double>(
+      220,
+      showAbove ? spaceAbove : spaceBelow,
+    );
+    final popupHeight = math.min(maxHeight, available);
+    final top = showAbove
+        ? position.dy - popupHeight - 10
+        : position.dy + box.size.height + 10;
+    final clampedTop = top
+        .clamp(8.0, math.max(8.0, screen.height - popupHeight - 8))
+        .toDouble();
+
+    _removeEntry();
+    _activeMatch = match;
+    _pinned = pinned;
+    _entry = OverlayEntry(
+      builder: (overlayContext) {
+        final service = _service;
+        if (service == null) {
+          return const SizedBox.shrink();
+        }
+        return Stack(
+          children: [
+            Positioned(
+              left: left,
+              top: clampedTop,
+              width: width,
+              child: Focus(
+                autofocus: true,
+                onKeyEvent: (node, event) {
+                  if (event is KeyDownEvent &&
+                      event.logicalKey == LogicalKeyboardKey.escape) {
+                    _closePopup();
+                    return KeyEventResult.handled;
+                  }
+                  return KeyEventResult.ignored;
+                },
+                child: MouseRegion(
+                  onEnter: (_) => _cancelHide(),
+                  onExit: (_) => _scheduleHide(),
+                  child: DictionaryPopup(
+                    match: match,
+                    service: service,
+                    maxHeight: popupHeight,
+                    onClose: _closePopup,
+                    onKnownChanged: () {
+                      _refreshAfterClose = true;
+                    },
+                  ),
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+    overlay.insert(_entry!);
+    setState(() {});
+  }
+
+  void _scheduleHide() {
+    if (_pinned) {
+      return;
+    }
+    _cancelHide();
+    _hideTimers.add(
+      Timer(const Duration(milliseconds: 180), () {
+        if (mounted && !_pinned) {
+          _closePopup();
+        }
+      }),
+    );
+  }
+
+  void _cancelHide() {
+    for (final timer in _hideTimers) {
+      timer.cancel();
+    }
+    _hideTimers.clear();
+  }
+
+  void _closePopup({bool refresh = true}) {
+    _cancelHide();
+    _removeEntry();
+    _activeMatch = null;
+    _pinned = false;
+    if (refresh && _refreshAfterClose) {
+      _refreshAfterClose = false;
+      _annotation = null;
+    }
+    if (mounted) {
+      setState(() {});
+    }
+  }
+
+  void _removeEntry() {
+    _entry?.remove();
+    _entry = null;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final asyncService = ref.watch(dictionaryServiceProvider);
+    final service = asyncService.value;
+    if (service == null) {
+      return Text(
+        widget.text,
+        style: widget.style,
+        textAlign: widget.textAlign,
+      );
+    }
+    if (_service != service) {
+      _service = service;
+      _annotation = null;
+      _demoShown = false;
+    }
+
+    return FutureBuilder<AnnotatedLine>(
+      future: _annotate(service),
+      builder: (context, snapshot) {
+        final line = snapshot.data;
+        if (line == null) {
+          _lastLine = null;
+          return Text(
+            widget.text,
+            style: widget.style,
+            textAlign: widget.textAlign,
+          );
+        }
+        _lastLine = line;
+        if (widget.demo) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (mounted) {
+              _maybeShowDemo();
+            }
+          });
+        }
+        return _buildLine(context, line);
+      },
+    );
+  }
+
+  Widget _buildLine(BuildContext context, AnnotatedLine line) {
+    final spans = <InlineSpan>[];
+    _lastMatchedIndex = -1;
+    for (var index = 0; index < line.tokens.length; index++) {
+      final token = line.tokens[index];
+      final match = token.match;
+      if (match == null) {
+        spans.add(TextSpan(text: token.text));
+        continue;
+      }
+      if (_lastMatchedIndex == -1) {
+        _lastMatchedIndex = index;
+      }
+      final key = _tokenKeys.putIfAbsent(index, GlobalKey.new);
+      final baseStyle = widget.style ?? DefaultTextStyle.of(context).style;
+      final tokenStyle = baseStyle.copyWith(
+        color: token.isKnown
+            ? (baseStyle.color ?? Colors.white).withValues(alpha: 0.55)
+            : baseStyle.color,
+        decoration: token.isKnown
+            ? TextDecoration.none
+            : TextDecoration.underline,
+        decorationStyle: TextDecorationStyle.dotted,
+        decorationColor: baseStyle.color?.withValues(alpha: 0.45),
+      );
+
+      final hasFurigana = _shouldShowFurigana(token);
+      final child = Builder(
+        key: key,
+        builder: (tokenContext) {
+          final text = Text(token.text, style: tokenStyle);
+          return MouseRegion(
+            cursor: SystemMouseCursors.click,
+            onEnter: (_) => _onTokenEnter(token, tokenContext),
+            onExit: (_) => _onTokenExit(token),
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => _onTokenTap(token, tokenContext),
+              child: hasFurigana
+                  ? _withFurigana(token, text, tokenStyle)
+                  : text,
+            ),
+          );
+        },
+      );
+
+      spans.add(
+        WidgetSpan(
+          alignment: hasFurigana
+              ? PlaceholderAlignment.bottom
+              : PlaceholderAlignment.baseline,
+          baseline: TextBaseline.alphabetic,
+          child: child,
+        ),
+      );
+    }
+
+    return Text.rich(
+      TextSpan(style: widget.style, children: spans),
+      textAlign: widget.textAlign,
+      softWrap: true,
+    );
+  }
+
+  bool _shouldShowFurigana(AnnotatedToken token) {
+    final reading = token.reading;
+    return widget.showFurigana &&
+        reading != null &&
+        reading.isNotEmpty &&
+        reading != token.text &&
+        token.text == token.match?.matchedForm;
+  }
+
+  Widget _withFurigana(AnnotatedToken token, Widget child, TextStyle style) {
+    final reading = token.reading!;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          reading,
+          style: style.copyWith(
+            fontSize: (style.fontSize ?? 14) * 0.5,
+            height: 1,
+            color: style.color?.withValues(alpha: 0.65),
+          ),
+        ),
+        child,
+      ],
+    );
+  }
+}

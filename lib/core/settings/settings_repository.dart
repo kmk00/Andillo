@@ -9,6 +9,10 @@ final Provider<AppDatabase> appDatabaseProvider = Provider<AppDatabase>(
   ),
 );
 
+final Provider<String?> databaseFilePathProvider = Provider<String?>(
+  (ref) => null,
+);
+
 final Provider<SettingsRepository> settingsRepositoryProvider =
     Provider<SettingsRepository>(
       (ref) => SettingsRepository(ref.watch(appDatabaseProvider)),

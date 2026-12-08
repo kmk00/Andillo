@@ -187,4 +187,158 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hoverSpikeVariantRich => 'RichText + hit-test';
+
+  @override
+  String get dictionaryTitle => 'Dictionary';
+
+  @override
+  String get dictionaryImport => 'Import Yomitan ZIP';
+
+  @override
+  String get dictionaryImporting => 'Importing…';
+
+  @override
+  String get dictionarySources => 'Sources';
+
+  @override
+  String get dictionaryNoSources => 'No dictionaries installed';
+
+  @override
+  String get dictionaryNoSourcesBody =>
+      'Import a Yomitan ZIP such as Jitendex, JMdict or KANJIDIC.';
+
+  @override
+  String dictionaryTerms(int count) {
+    return '$count terms';
+  }
+
+  @override
+  String dictionaryKanjiCount(int count) {
+    return '$count kanji';
+  }
+
+  @override
+  String get dictionaryEnabled => 'Enabled';
+
+  @override
+  String get dictionaryPriorityUp => 'Increase priority';
+
+  @override
+  String get dictionaryPriorityDown => 'Decrease priority';
+
+  @override
+  String get dictionaryDelete => 'Delete dictionary';
+
+  @override
+  String get dictionaryPreview => 'Preview';
+
+  @override
+  String get dictionaryPreviewHint => 'Hover a word to open the dictionary.';
+
+  @override
+  String get dictionaryMarkKnown => 'Mark known';
+
+  @override
+  String get dictionaryKnown => 'Known';
+
+  @override
+  String get dictionaryCopy => 'Copy';
+
+  @override
+  String get dictionaryClose => 'Close';
+
+  @override
+  String get dictionaryDeinflection => 'Deinflection';
+
+  @override
+  String get dictionaryFrequency => 'Frequency';
+
+  @override
+  String get dictionaryPitch => 'Pitch';
+
+  @override
+  String get dictionaryKanji => 'Kanji';
+
+  @override
+  String get dictionaryAddToDeck => 'Add to deck (P3)';
+
+  @override
+  String get dictionaryMarkUnknown => 'Mark unknown';
+
+  @override
+  String get dictionaryCopied => 'Copied to clipboard';
+
+  @override
+  String get dictionaryNoDefinition => 'No definition available';
+
+  @override
+  String dictionaryStrokes(int count) {
+    return 'Strokes $count';
+  }
+
+  @override
+  String dictionaryGrade(String grade) {
+    return 'Grade $grade';
+  }
+
+  @override
+  String dictionaryImportSuccess(String name) {
+    return 'Imported $name';
+  }
+
+  @override
+  String get dictionaryImportFailed => 'Import failed';
+
+  @override
+  String get dictionaryImportHint =>
+      'Select a Yomitan v3 ZIP (Jitendex, JMdict or KANJIDIC).';
+
+  @override
+  String get dictionaryDeleteConfirmTitle => 'Delete dictionary?';
+
+  @override
+  String dictionaryDeleteConfirmBody(String name) {
+    return 'This removes $name and all of its entries.';
+  }
+
+  @override
+  String get dictionaryCancel => 'Cancel';
+
+  @override
+  String get dictionaryDeleteAction => 'Delete';
+
+  @override
+  String get dictionaryImportProgress => 'Importing dictionary…';
+
+  @override
+  String get dictionaryPriority => 'Priority';
+
+  @override
+  String dictionaryPriorityValue(int value) {
+    return 'Priority $value';
+  }
+
+  @override
+  String dictionaryImportedAt(String date) {
+    return 'Imported $date';
+  }
+
+  @override
+  String get dictionaryEmptyPreview =>
+      'Import a dictionary to test hover lookups.';
+
+  @override
+  String get dictionarySearch => 'Lookup';
+
+  @override
+  String get dictionarySearchHint => 'Type Japanese to test the dictionary';
+
+  @override
+  String dictionaryResultsEmpty(String query) {
+    return 'No matches for \"$query\"';
+  }
+
+  @override
+  String get dictionaryKnownHint =>
+      'Known words are dimmed in subtitles and popups.';
 }

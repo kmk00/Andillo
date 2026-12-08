@@ -1,0 +1,165 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:ui';
+
+import 'package:andillo/app/l10n/generated/app_localizations.dart';
+import 'package:andillo/app/theme/app_theme.dart';
+import 'package:andillo/core/database/app_database.dart';
+import 'package:andillo/core/dictionary/deinflector.dart';
+import 'package:andillo/core/dictionary/dictionary_repository.dart';
+import 'package:andillo/core/dictionary/dictionary_service.dart';
+import 'package:andillo/core/dictionary/yomitan_importer.dart';
+import 'package:andillo/core/settings/settings_repository.dart';
+import 'package:andillo/features/dictionary/presentation/dictionary_hover_text.dart';
+import 'package:andillo/features/dictionary/presentation/dictionary_popup.dart';
+import 'package:andillo/features/dictionary/presentation/dictionary_screen.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../helpers/fixtures.dart';
+
+void main() {
+  late AppDatabase database;
+  late DictionaryRepository repository;
+
+  setUp(() async {
+    database = AppDatabase.memory();
+    repository = DictionaryRepository(database);
+  });
+
+  tearDown(() async {
+    await database.close();
+  });
+
+  Future<DictionaryService> importAndLoad() async {
+    await YomitanImporter(database).importZip(File(miniDictionaryFixture));
+    final deinflector = Deinflector.fromJson(
+      jsonDecode(File('assets/dictionary/deinflect.json').readAsStringSync())
+          as Map<String, dynamic>,
+    );
+    final service = DictionaryService(repository, deinflector);
+    await service.refresh();
+    return service;
+  }
+
+  Widget wrap(Widget child, {DictionaryService? service}) {
+    return ProviderScope(
+      overrides: [
+        appDatabaseProvider.overrideWithValue(database),
+        if (service != null)
+          dictionaryServiceProvider.overrideWith((ref) async => service),
+      ],
+      child: MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        theme: AndilloTheme.dark(),
+        home: child,
+      ),
+    );
+  }
+
+  void useDesktopSurface(WidgetTester tester) {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+  }
+
+  testWidgets('dictionary screen shows an empty state', (tester) async {
+    useDesktopSurface(tester);
+    await tester.pumpWidget(wrap(const DictionaryScreen()));
+    await tester.pumpAndSettle();
+
+    expect(find.text('No dictionaries installed'), findsOneWidget);
+    expect(find.text('Import Yomitan ZIP'), findsOneWidget);
+  });
+
+  testWidgets('dictionary screen lists imported sources', (tester) async {
+    useDesktopSurface(tester);
+    await tester.runAsync(importAndLoad);
+
+    await tester.pumpWidget(wrap(const DictionaryScreen()));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Mini Test Dictionary'), findsOneWidget);
+    expect(find.text('10 terms'), findsOneWidget);
+    expect(find.text('10 kanji'), findsOneWidget);
+    expect(find.text('Enabled'), findsOneWidget);
+  });
+
+  testWidgets('popup renders definitions, frequency, pitch and kanji', (
+    tester,
+  ) async {
+    useDesktopSurface(tester);
+    final service = (await tester.runAsync(importAndLoad))!;
+    final line = (await tester.runAsync(() => service.annotate('映画')))!;
+    final match = line.tokens.first.match!;
+
+    await tester.pumpWidget(
+      wrap(
+        Scaffold(
+          body: Center(
+            child: DictionaryPopup(
+              match: match,
+              service: service,
+              onClose: () {},
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('映画'), findsOneWidget);
+    expect(find.text('えいが'), findsNWidgets(2));
+    expect(find.text('Mini Test Dictionary'), findsOneWidget);
+    expect(find.text('LHH'), findsOneWidget);
+    expect(find.text('Kanji'), findsOneWidget);
+    expect(find.text('映'), findsOneWidget);
+  });
+
+  testWidgets('hovering a token opens the dictionary popup', (tester) async {
+    useDesktopSurface(tester);
+    final service = (await tester.runAsync(importAndLoad))!;
+
+    await tester.pumpWidget(
+      wrap(
+        const Scaffold(
+          body: Center(
+            child: DictionaryHoverText(
+              text: '映画',
+              style: TextStyle(fontSize: 28),
+            ),
+          ),
+        ),
+        service: service,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final gesture = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    await gesture.addPointer(location: Offset.zero);
+    addTearDown(gesture.removePointer);
+
+    await gesture.moveTo(tester.getCenter(find.text('映画')));
+    await tester.pump(const Duration(milliseconds: 250));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Mini Test Dictionary'), findsWidgets);
+    expect(find.text('Kanji'), findsOneWidget);
+  });
+
+  testWidgets('known words are reflected after marking from annotator', (
+    tester,
+  ) async {
+    useDesktopSurface(tester);
+    final service = (await tester.runAsync(importAndLoad))!;
+    final before = (await tester.runAsync(() => service.annotate('映画')))!;
+    await tester.runAsync(() => service.markKnown(before.tokens.first.match!));
+    final after = (await tester.runAsync(() => service.annotate('映画')))!;
+
+    expect(after.tokens.first.isKnown, isTrue);
+  });
+}

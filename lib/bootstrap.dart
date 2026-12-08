@@ -17,10 +17,12 @@ import 'package:window_manager/legacy.dart';
 class AppBootstrapResult {
   const AppBootstrapResult({
     required this.database,
+    required this.databasePath,
     required this.initialLocale,
   });
 
   final AppDatabase database;
+  final String databasePath;
   final Locale? initialLocale;
 }
 
@@ -39,7 +41,11 @@ Future<AppBootstrapResult> bootstrapApp() async {
   MediaKit.ensureInitialized();
   await _configureWindow();
 
-  return AppBootstrapResult(database: database, initialLocale: initialLocale);
+  return AppBootstrapResult(
+    database: database,
+    databasePath: paths.databaseFile,
+    initialLocale: initialLocale,
+  );
 }
 
 Locale? _parseLocale(String? code) {

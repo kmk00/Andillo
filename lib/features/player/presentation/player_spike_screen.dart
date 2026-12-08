@@ -7,7 +7,9 @@ import 'package:andillo/core/playback/playback_clock.dart';
 import 'package:andillo/core/subtitles/models.dart';
 import 'package:andillo/core/subtitles/subtitle_loader.dart';
 import 'package:andillo/core/subtitles/subtitle_timeline.dart';
+import 'package:andillo/features/dictionary/presentation/dictionary_hover_text.dart';
 import 'package:file_selector/file_selector.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:media_kit_video/media_kit_video.dart';
@@ -363,6 +365,11 @@ class _PlayerSpikeScreenState extends State<PlayerSpikeScreen> {
         title: Text(l10n.playerSpikeTitle),
         actions: [
           IconButton(
+            tooltip: l10n.dictionaryTitle,
+            onPressed: () => context.push('/dictionary'),
+            icon: const Icon(Icons.translate_outlined),
+          ),
+          IconButton(
             tooltip: l10n.playerOpenSubtitles,
             onPressed: _pickSubtitle,
             icon: const Icon(Icons.subtitles_outlined),
@@ -626,8 +633,8 @@ class _SubtitleOverlay extends StatelessWidget {
         color: Colors.black.withValues(alpha: 0.62),
         borderRadius: BorderRadius.circular(AndilloRadii.md),
       ),
-      child: Text(
-        line.text,
+      child: DictionaryHoverText(
+        text: line.text,
         textAlign: TextAlign.center,
         style: const TextStyle(
           fontFamily: 'NotoSansJP',

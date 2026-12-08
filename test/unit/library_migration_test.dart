@@ -6,7 +6,7 @@ import 'package:path/path.dart' as p;
 import 'package:sqlite3/sqlite3.dart';
 
 void main() {
-  test('migrates a v1 database to v2', () async {
+  test('migrates a v1 database to the current schema', () async {
     final directory = await Directory.systemTemp.createTemp('andillo-mig-');
     final file = File(p.join(directory.path, 'v1.sqlite'));
 
@@ -32,11 +32,24 @@ void main() {
     final rows = await database.customSelect('''
 SELECT name FROM sqlite_master
 WHERE type = 'table'
-  AND name IN ('library_shows', 'library_episodes', 'subtitle_tracks', 'subtitle_lines')
+  AND name IN (
+    'library_shows',
+    'library_episodes',
+    'subtitle_tracks',
+    'subtitle_lines',
+    'dictionary_sources',
+    'dict_terms',
+    'dict_kanji',
+    'known_words'
+  )
 ORDER BY name
 ''').get();
 
     expect(rows.map((row) => row.read<String>('name')), [
+      'dict_kanji',
+      'dict_terms',
+      'dictionary_sources',
+      'known_words',
       'library_episodes',
       'library_shows',
       'subtitle_lines',

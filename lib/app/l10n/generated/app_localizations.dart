@@ -406,6 +406,270 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'RichText + hit-test'**
   String get hoverSpikeVariantRich;
+
+  /// Dictionary settings screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Dictionary'**
+  String get dictionaryTitle;
+
+  /// Import dictionary button
+  ///
+  /// In en, this message translates to:
+  /// **'Import Yomitan ZIP'**
+  String get dictionaryImport;
+
+  /// Import in progress
+  ///
+  /// In en, this message translates to:
+  /// **'Importing…'**
+  String get dictionaryImporting;
+
+  /// Dictionary sources section
+  ///
+  /// In en, this message translates to:
+  /// **'Sources'**
+  String get dictionarySources;
+
+  /// Empty dictionary state title
+  ///
+  /// In en, this message translates to:
+  /// **'No dictionaries installed'**
+  String get dictionaryNoSources;
+
+  /// Empty dictionary state body
+  ///
+  /// In en, this message translates to:
+  /// **'Import a Yomitan ZIP such as Jitendex, JMdict or KANJIDIC.'**
+  String get dictionaryNoSourcesBody;
+
+  /// Term count
+  ///
+  /// In en, this message translates to:
+  /// **'{count} terms'**
+  String dictionaryTerms(int count);
+
+  /// Kanji count
+  ///
+  /// In en, this message translates to:
+  /// **'{count} kanji'**
+  String dictionaryKanjiCount(int count);
+
+  /// Enable dictionary label
+  ///
+  /// In en, this message translates to:
+  /// **'Enabled'**
+  String get dictionaryEnabled;
+
+  /// Increase dictionary priority
+  ///
+  /// In en, this message translates to:
+  /// **'Increase priority'**
+  String get dictionaryPriorityUp;
+
+  /// Decrease dictionary priority
+  ///
+  /// In en, this message translates to:
+  /// **'Decrease priority'**
+  String get dictionaryPriorityDown;
+
+  /// Delete dictionary action
+  ///
+  /// In en, this message translates to:
+  /// **'Delete dictionary'**
+  String get dictionaryDelete;
+
+  /// Dictionary preview section
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get dictionaryPreview;
+
+  /// Dictionary preview hint
+  ///
+  /// In en, this message translates to:
+  /// **'Hover a word to open the dictionary.'**
+  String get dictionaryPreviewHint;
+
+  /// Mark word as known
+  ///
+  /// In en, this message translates to:
+  /// **'Mark known'**
+  String get dictionaryMarkKnown;
+
+  /// Known word label
+  ///
+  /// In en, this message translates to:
+  /// **'Known'**
+  String get dictionaryKnown;
+
+  /// Copy dictionary entry
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get dictionaryCopy;
+
+  /// Close dictionary popup
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get dictionaryClose;
+
+  /// Deinflection section
+  ///
+  /// In en, this message translates to:
+  /// **'Deinflection'**
+  String get dictionaryDeinflection;
+
+  /// Frequency label
+  ///
+  /// In en, this message translates to:
+  /// **'Frequency'**
+  String get dictionaryFrequency;
+
+  /// Pitch accent label
+  ///
+  /// In en, this message translates to:
+  /// **'Pitch'**
+  String get dictionaryPitch;
+
+  /// Kanji section
+  ///
+  /// In en, this message translates to:
+  /// **'Kanji'**
+  String get dictionaryKanji;
+
+  /// Placeholder card action
+  ///
+  /// In en, this message translates to:
+  /// **'Add to deck (P3)'**
+  String get dictionaryAddToDeck;
+
+  /// Unmark a known word
+  ///
+  /// In en, this message translates to:
+  /// **'Mark unknown'**
+  String get dictionaryMarkUnknown;
+
+  /// Copy confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'Copied to clipboard'**
+  String get dictionaryCopied;
+
+  /// Empty definition fallback
+  ///
+  /// In en, this message translates to:
+  /// **'No definition available'**
+  String get dictionaryNoDefinition;
+
+  /// Kanji stroke count
+  ///
+  /// In en, this message translates to:
+  /// **'Strokes {count}'**
+  String dictionaryStrokes(int count);
+
+  /// Kanji school grade
+  ///
+  /// In en, this message translates to:
+  /// **'Grade {grade}'**
+  String dictionaryGrade(String grade);
+
+  /// Dictionary import success
+  ///
+  /// In en, this message translates to:
+  /// **'Imported {name}'**
+  String dictionaryImportSuccess(String name);
+
+  /// Dictionary import failure
+  ///
+  /// In en, this message translates to:
+  /// **'Import failed'**
+  String get dictionaryImportFailed;
+
+  /// Import picker hint
+  ///
+  /// In en, this message translates to:
+  /// **'Select a Yomitan v3 ZIP (Jitendex, JMdict or KANJIDIC).'**
+  String get dictionaryImportHint;
+
+  /// Delete dictionary confirmation title
+  ///
+  /// In en, this message translates to:
+  /// **'Delete dictionary?'**
+  String get dictionaryDeleteConfirmTitle;
+
+  /// Delete dictionary confirmation body
+  ///
+  /// In en, this message translates to:
+  /// **'This removes {name} and all of its entries.'**
+  String dictionaryDeleteConfirmBody(String name);
+
+  /// Cancel action
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get dictionaryCancel;
+
+  /// Delete action
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get dictionaryDeleteAction;
+
+  /// Dictionary import progress
+  ///
+  /// In en, this message translates to:
+  /// **'Importing dictionary…'**
+  String get dictionaryImportProgress;
+
+  /// Priority label
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get dictionaryPriority;
+
+  /// Priority value
+  ///
+  /// In en, this message translates to:
+  /// **'Priority {value}'**
+  String dictionaryPriorityValue(int value);
+
+  /// Import timestamp
+  ///
+  /// In en, this message translates to:
+  /// **'Imported {date}'**
+  String dictionaryImportedAt(String date);
+
+  /// Empty dictionary preview
+  ///
+  /// In en, this message translates to:
+  /// **'Import a dictionary to test hover lookups.'**
+  String get dictionaryEmptyPreview;
+
+  /// Dictionary lookup title
+  ///
+  /// In en, this message translates to:
+  /// **'Lookup'**
+  String get dictionarySearch;
+
+  /// Dictionary lookup field hint
+  ///
+  /// In en, this message translates to:
+  /// **'Type Japanese to test the dictionary'**
+  String get dictionarySearchHint;
+
+  /// Empty lookup result
+  ///
+  /// In en, this message translates to:
+  /// **'No matches for \"{query}\"'**
+  String dictionaryResultsEmpty(String query);
+
+  /// Known words hint
+  ///
+  /// In en, this message translates to:
+  /// **'Known words are dimmed in subtitles and popups.'**
+  String get dictionaryKnownHint;
 }
 
 class _AppLocalizationsDelegate

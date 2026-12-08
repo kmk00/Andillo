@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:andillo/app/l10n/generated/app_localizations.dart';
 import 'package:andillo/features/debug/presentation/hover_spike_screen.dart';
+import 'package:andillo/features/dictionary/presentation/dictionary_screen.dart';
 import 'package:andillo/features/home/presentation/home_screen.dart';
 import 'package:andillo/features/player/presentation/player_spike_screen.dart';
 import 'package:andillo/shared/widgets/placeholder_screen.dart';
@@ -37,6 +38,10 @@ GoRouter createAppRouter() {
             body: l10n.placeholderBody,
           );
         },
+      ),
+      GoRoute(
+        path: '/dictionary',
+        builder: (context, state) => const DictionaryScreen(),
       ),
       GoRoute(
         path: '/hover-spike',

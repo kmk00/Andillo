@@ -1,6 +1,10 @@
 import 'dart:io';
 
 import 'package:andillo/core/database/tables/app_settings.dart';
+import 'package:andillo/core/database/tables/dict_kanji.dart';
+import 'package:andillo/core/database/tables/dict_terms.dart';
+import 'package:andillo/core/database/tables/dictionary_sources.dart';
+import 'package:andillo/core/database/tables/known_words.dart';
 import 'package:andillo/core/database/tables/library_episodes.dart';
 import 'package:andillo/core/database/tables/library_shows.dart';
 import 'package:andillo/core/database/tables/subtitle_lines.dart';
@@ -17,6 +21,10 @@ part 'app_database.g.dart';
     LibraryEpisodes,
     SubtitleTracks,
     SubtitleLines,
+    DictionarySources,
+    DictTerms,
+    DictKanji,
+    KnownWords,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -31,7 +39,7 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration {
@@ -44,6 +52,15 @@ class AppDatabase extends _$AppDatabase {
           await migrator.createTable(subtitleTracks);
           await migrator.createTable(subtitleLines);
           for (final statement in _v2Indexes) {
+            await customStatement(statement);
+          }
+        }
+        if (from < 3) {
+          await migrator.createTable(dictionarySources);
+          await migrator.createTable(dictTerms);
+          await migrator.createTable(dictKanji);
+          await migrator.createTable(knownWords);
+          for (final statement in _v3Indexes) {
             await customStatement(statement);
           }
         }
@@ -62,5 +79,15 @@ class AppDatabase extends _$AppDatabase {
     'CREATE INDEX IF NOT EXISTS idx_subtitle_tracks_episode ON subtitle_tracks (episode_id)',
     'CREATE INDEX IF NOT EXISTS idx_subtitle_lines_track_start ON subtitle_lines (track_id, start_ms)',
     'CREATE UNIQUE INDEX IF NOT EXISTS idx_subtitle_lines_track_line ON subtitle_lines (track_id, line_index)',
+  ];
+
+  static const _v3Indexes = <String>[
+    'CREATE INDEX IF NOT EXISTS idx_dictionary_sources_enabled_priority ON dictionary_sources (enabled, priority)',
+    'CREATE INDEX IF NOT EXISTS idx_dict_terms_expression ON dict_terms (expression)',
+    'CREATE INDEX IF NOT EXISTS idx_dict_terms_reading ON dict_terms (reading)',
+    'CREATE INDEX IF NOT EXISTS idx_dict_terms_expr_source ON dict_terms (expression, source_id)',
+    'CREATE INDEX IF NOT EXISTS idx_dict_kanji_character ON dict_kanji (character)',
+    'CREATE UNIQUE INDEX IF NOT EXISTS idx_dict_kanji_source_character ON dict_kanji (source_id, character)',
+    'CREATE UNIQUE INDEX IF NOT EXISTS idx_known_words_expression_reading ON known_words (expression, reading)',
   ];
 }
