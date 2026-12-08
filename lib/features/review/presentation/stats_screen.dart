@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:andillo/app/l10n/generated/app_localizations.dart';
 import 'package:andillo/app/theme/theme_extensions.dart';
 import 'package:andillo/features/review/data/review_repository.dart';
+import 'package:andillo/shared/widgets/home_button.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -42,7 +43,10 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
     final stats = _stats;
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.statsTitle)),
+      appBar: AppBar(
+        title: Text(l10n.statsTitle),
+        actions: const [HomeButton()],
+      ),
       body: DecoratedBox(
         decoration: BoxDecoration(
           gradient: LinearGradient(

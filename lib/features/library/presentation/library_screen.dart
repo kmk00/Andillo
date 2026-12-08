@@ -8,6 +8,7 @@ import 'package:andillo/features/library/domain/library_models.dart';
 import 'package:andillo/features/library/presentation/add_show_dialog.dart';
 import 'package:andillo/features/library/presentation/import_folder_dialog.dart';
 import 'package:andillo/features/library/presentation/show_cover.dart';
+import 'package:andillo/shared/widgets/home_button.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -133,6 +134,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
       appBar: AppBar(
         title: Text(l10n.navLibrary),
         actions: [
+          const HomeButton(),
           TextButton.icon(
             onPressed: _importFolder,
             icon: const Icon(Icons.folder_open_outlined, size: 18),

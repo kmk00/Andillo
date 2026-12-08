@@ -2446,6 +2446,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose file…'**
   String get libraryChooseFile;
+
+  /// Home navigation
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get navHome;
 }
 
 class _AppLocalizationsDelegate

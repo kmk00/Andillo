@@ -426,5 +426,6 @@
   "settingsAboutFfmpeg": "ffmpeg",
   "settingsAboutMedia": "Pliki mediów",
   "settingsPrivacy": "Ustawienia są przechowywane lokalnie.",
-  "libraryChooseFile": "Wybierz plik…"
+  "libraryChooseFile": "Wybierz plik…",
+  "navHome": "Start"
 }

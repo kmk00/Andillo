@@ -1266,4 +1266,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get libraryChooseFile => 'Wybierz plik…';
+
+  @override
+  String get navHome => 'Start';
 }

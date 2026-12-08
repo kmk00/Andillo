@@ -1,6 +1,5 @@
-import 'dart:ui';
-
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../helpers/pump_app.dart';
 
@@ -27,6 +26,20 @@ void main() {
 
     expect(find.text('Oglądaj'), findsOneWidget);
     expect(find.text('Nauka'), findsOneWidget);
+  });
+
+  testWidgets('study opens decks and home returns to the menu', (tester) async {
+    await pumpAndilloApp(tester);
+
+    await tester.tap(find.text('Study'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Decks'), findsOneWidget);
+    expect(find.text('Show answer'), findsNothing);
+
+    await tester.tap(find.byIcon(Icons.home_outlined));
+    await tester.pumpAndSettle();
+    expect(find.text('Immerse'), findsOneWidget);
   });
 
   testWidgets('immerse opens the library route', (tester) async {

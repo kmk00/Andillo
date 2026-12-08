@@ -1260,4 +1260,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get libraryChooseFile => 'Choose file…';
+
+  @override
+  String get navHome => 'Home';
 }

@@ -8,6 +8,7 @@ import 'package:andillo/features/mining/domain/mining_models.dart';
 import 'package:andillo/features/mining/presentation/mining_labels.dart';
 import 'package:andillo/features/mining/presentation/note_media_dialog.dart';
 import 'package:andillo/features/review/presentation/deck_options_dialog.dart';
+import 'package:andillo/shared/widgets/home_button.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -344,6 +345,7 @@ class _DecksScreenState extends ConsumerState<DecksScreen> {
       appBar: AppBar(
         title: Text(l10n.navDecks),
         actions: [
+          const HomeButton(),
           TextButton.icon(
             onPressed: _selectedDeckId == null
                 ? () => context.push('/review/all')

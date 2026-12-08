@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 — 2026-12-08
+
+- Home „Study” otwiera menu talii zamiast od razu sesji powtórek.
+- Dodano spójny przycisk Home w taliach, powtórkach, bibliotece, statystykach, ustawieniach, słowniku i AI.
+- Po zakończeniu sesji można wrócić do menu głównego z ekranu talii.
+
 ## 1.0.0 — 2026-12-08
 
 Pierwsze wydanie Andillo — lokalnej aplikacji do immersyjnej nauki japońskiego.

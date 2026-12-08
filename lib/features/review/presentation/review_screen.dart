@@ -12,6 +12,7 @@ import 'package:andillo/features/review/presentation/deck_options_dialog.dart';
 import 'package:andillo/features/review/presentation/review_card_view.dart';
 import 'package:andillo/features/settings/data/preferences_repository.dart';
 import 'package:andillo/features/settings/domain/shortcuts.dart';
+import 'package:andillo/shared/widgets/home_button.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -174,6 +175,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
       appBar: AppBar(
         title: Text(_deckName ?? l10n.reviewTitle),
         actions: [
+          const HomeButton(),
           IconButton(
             onPressed: _session?.canUndo ?? false ? _undo : null,
             tooltip: l10n.reviewUndo,

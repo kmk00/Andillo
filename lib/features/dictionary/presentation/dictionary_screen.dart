@@ -10,6 +10,7 @@ import 'package:andillo/core/dictionary/yomitan_importer.dart';
 import 'package:andillo/core/settings/settings_repository.dart';
 import 'package:andillo/features/dictionary/presentation/dictionary_hover_text.dart';
 import 'package:andillo/features/mining/domain/mining_models.dart';
+import 'package:andillo/shared/widgets/home_button.dart';
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -180,6 +181,7 @@ class _DictionaryScreenState extends ConsumerState<DictionaryScreen> {
       appBar: AppBar(
         title: Text(l10n.dictionaryTitle),
         actions: [
+          const HomeButton(),
           Padding(
             padding: const EdgeInsets.only(right: 12),
             child: FilledButton.icon(

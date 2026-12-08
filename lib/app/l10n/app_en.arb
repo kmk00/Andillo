@@ -1693,5 +1693,9 @@
   "libraryChooseFile": "Choose file…",
   "@libraryChooseFile": {
     "description": "Choose file"
+  },
+  "navHome": "Home",
+  "@navHome": {
+    "description": "Home navigation"
   }
 }

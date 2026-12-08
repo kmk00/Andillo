@@ -4,6 +4,7 @@ import 'package:andillo/features/ai/data/ai_client.dart';
 import 'package:andillo/features/ai/data/ai_conversation_repository.dart';
 import 'package:andillo/features/ai/data/ai_profile_repository.dart';
 import 'package:andillo/features/ai/domain/ai_models.dart';
+import 'package:andillo/shared/widgets/home_button.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -151,6 +152,7 @@ class _AiSettingsScreenState extends ConsumerState<AiSettingsScreen> {
       appBar: AppBar(
         title: Text(l10n.aiSettings),
         actions: [
+          const HomeButton(),
           TextButton(
             onPressed: () async {
               await ref.read(aiConversationRepositoryProvider).clearCache();

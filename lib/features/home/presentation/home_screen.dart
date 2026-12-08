@@ -149,7 +149,7 @@ class _HomePanelContent extends StatelessWidget {
       icon: Icons.menu_book_outlined,
       accent: colors.secondary,
       footer: '${l10n.homeDueLabel(0)} · ${l10n.homeNewLabel(0)}',
-      onTap: () => context.push('/review/all'),
+      onTap: () => context.push('/decks'),
     );
 
     final cards = compact
