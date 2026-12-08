@@ -467,6 +467,36 @@ abstract class AppLocalizations {
   /// **'Furigana off'**
   String get playerFuriganaOff;
 
+  /// Tooltip for enabling line loop / shadowing mode
+  ///
+  /// In en, this message translates to:
+  /// **'Loop current line'**
+  String get playerLoopLine;
+
+  /// Visible indicator while line loop mode is active
+  ///
+  /// In en, this message translates to:
+  /// **'Looping line'**
+  String get playerLoopActive;
+
+  /// Confirmation shown after enabling line loop
+  ///
+  /// In en, this message translates to:
+  /// **'Looping current line'**
+  String get playerLoopOn;
+
+  /// Confirmation and tooltip for disabling line loop
+  ///
+  /// In en, this message translates to:
+  /// **'Line loop off'**
+  String get playerLoopOff;
+
+  /// Keyboard shortcut action
+  ///
+  /// In en, this message translates to:
+  /// **'Loop current line'**
+  String get playerShortcutLoopLine;
+
   /// Keyboard shortcut action
   ///
   /// In en, this message translates to:
@@ -2488,6 +2518,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Autoplay audio'**
   String get settingsAutoplayAudio;
+
+  /// Toggle for pausing playback when a dictionary popup opens
+  ///
+  /// In en, this message translates to:
+  /// **'Pause on dictionary lookup'**
+  String get settingsAutoPauseOnLookup;
+
+  /// Description of the auto-pause-on-lookup toggle
+  ///
+  /// In en, this message translates to:
+  /// **'Pause when a lookup opens while the video is playing. Playback does not resume automatically.'**
+  String get settingsAutoPauseOnLookupDesc;
 
   /// settingsSubtitleSize
   ///

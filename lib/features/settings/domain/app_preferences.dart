@@ -8,6 +8,7 @@ class AppPreferences {
     this.videoHeight = 540,
     this.miningPaddingMs = 150,
     this.aiIncludePreviousLines = true,
+    this.autoPauseOnLookup = true,
     this.dayCutoverHour = 4,
     this.mascotEnabled = true,
     this.reducedMotion = false,
@@ -25,6 +26,7 @@ class AppPreferences {
   final int videoHeight;
   final int miningPaddingMs;
   final bool aiIncludePreviousLines;
+  final bool autoPauseOnLookup;
   final int dayCutoverHour;
   final bool mascotEnabled;
   final bool reducedMotion;

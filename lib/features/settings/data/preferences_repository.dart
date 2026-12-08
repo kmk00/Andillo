@@ -33,6 +33,7 @@ class PreferencesRepository {
   static const _videoHeightKey = 'mining.videoHeight';
   static const _paddingKey = 'mining.paddingMs';
   static const _aiPreviousKey = 'ai.includePreviousLines';
+  static const _autoPauseLookupKey = 'player.autoPauseOnLookup';
   static const _cutoverKey = 'srs.dayCutoverHour';
   static const _mascotKey = 'ui.mascotEnabled';
   static const _reducedMotionKey = 'ui.reducedMotion';
@@ -57,6 +58,10 @@ class PreferencesRepository {
       miningPaddingMs: await _settings.getInt(_paddingKey) ?? 150,
       aiIncludePreviousLines: await _settings.getBool(
         _aiPreviousKey,
+        defaultValue: true,
+      ),
+      autoPauseOnLookup: await _settings.getBool(
+        _autoPauseLookupKey,
         defaultValue: true,
       ),
       dayCutoverHour: await _settings.getInt(_cutoverKey) ?? 4,
@@ -92,6 +97,9 @@ class PreferencesRepository {
 
   Future<void> setAiIncludePrevious(bool value) =>
       _settings.setBool(_aiPreviousKey, value: value);
+
+  Future<void> setAutoPauseOnLookup(bool value) =>
+      _settings.setBool(_autoPauseLookupKey, value: value);
 
   Future<void> setDayCutover(int value) =>
       _settings.setInt(_cutoverKey, value: value);

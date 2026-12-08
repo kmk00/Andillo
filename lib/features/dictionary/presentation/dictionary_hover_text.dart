@@ -24,6 +24,7 @@ class DictionaryHoverText extends ConsumerStatefulWidget {
     this.demo = false,
     this.onAddToDeck,
     this.onAskAi,
+    this.onPopupOpened,
     this.highlightExpression,
     this.hoverEnabled = true,
     this.requireShift = false,
@@ -37,6 +38,11 @@ class DictionaryHoverText extends ConsumerStatefulWidget {
   final bool demo;
   final ValueChanged<DictionaryMatch>? onAddToDeck;
   final ValueChanged<DictionaryMatch>? onAskAi;
+
+  /// Called after the lookup popup is inserted into the overlay. Useful for
+  /// optional playback auto-pause; it is never called when the popup fails to
+  /// open.
+  final VoidCallback? onPopupOpened;
   final String? highlightExpression;
 
   /// When false, hovering, tapping, or Shift-hovering a token does not open
@@ -317,6 +323,7 @@ class _DictionaryHoverTextState extends ConsumerState<DictionaryHoverText> {
       },
     );
     overlay.insert(_entry!);
+    widget.onPopupOpened?.call();
     setState(() {});
   }
 

@@ -437,6 +437,19 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             ),
           ),
         ),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          value: prefs.autoPauseOnLookup,
+          title: Text(l10n.settingsAutoPauseOnLookup),
+          subtitle: Text(l10n.settingsAutoPauseOnLookupDesc),
+          onChanged: (value) => unawaited(
+            _savePreference(
+              ref
+                  .read(preferencesRepositoryProvider)
+                  .setAutoPauseOnLookup(value),
+            ),
+          ),
+        ),
       ],
     );
   }

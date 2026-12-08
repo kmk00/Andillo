@@ -218,6 +218,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get playerFuriganaOff => 'Furigana off';
 
   @override
+  String get playerLoopLine => 'Loop current line';
+
+  @override
+  String get playerLoopActive => 'Looping line';
+
+  @override
+  String get playerLoopOn => 'Looping current line';
+
+  @override
+  String get playerLoopOff => 'Line loop off';
+
+  @override
+  String get playerShortcutLoopLine => 'Loop current line';
+
+  @override
   String get playerShortcutSpeedDownUp => 'Speed down / up';
 
   @override
@@ -1279,6 +1294,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsAutoplayAudio => 'Autoplay audio';
+
+  @override
+  String get settingsAutoPauseOnLookup => 'Pause on dictionary lookup';
+
+  @override
+  String get settingsAutoPauseOnLookupDesc =>
+      'Pause when a lookup opens while the video is playing. Playback does not resume automatically.';
 
   @override
   String get settingsSubtitleSize => 'Subtitle size';
