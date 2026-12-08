@@ -886,4 +886,378 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aiHistory => 'History';
+
+  @override
+  String get libraryAddShow => 'Add show';
+
+  @override
+  String get libraryImportFolder => 'Import folder';
+
+  @override
+  String get librarySearch => 'Search library';
+
+  @override
+  String get librarySort => 'Sort';
+
+  @override
+  String get libraryFilter => 'Filter';
+
+  @override
+  String get libraryAll => 'All';
+
+  @override
+  String get libraryWatching => 'Watching';
+
+  @override
+  String get libraryFinished => 'Finished';
+
+  @override
+  String get libraryNotStarted => 'Not started';
+
+  @override
+  String get libraryContinue => 'Continue watching';
+
+  @override
+  String get libraryEpisodes => 'Episodes';
+
+  @override
+  String libraryWatched(int count) {
+    return '$count watched';
+  }
+
+  @override
+  String get libraryNoShows => 'Your library is empty';
+
+  @override
+  String get libraryNoShowsBody =>
+      'Add a show from AniList or import a folder of episodes.';
+
+  @override
+  String get libraryNoEpisodes => 'No episodes yet';
+
+  @override
+  String get libraryAddEpisode => 'Add episode';
+
+  @override
+  String get libraryEditShow => 'Edit show';
+
+  @override
+  String get libraryDeleteShow => 'Delete show';
+
+  @override
+  String libraryDeleteShowConfirm(String name) {
+    return 'Delete $name and all of its episodes?';
+  }
+
+  @override
+  String get libraryPlay => 'Play';
+
+  @override
+  String get libraryMissing => 'Missing video';
+
+  @override
+  String get libraryRelink => 'Locate…';
+
+  @override
+  String get libraryRemoveEpisode => 'Remove episode';
+
+  @override
+  String get libraryResetProgress => 'Reset progress';
+
+  @override
+  String get libraryEpisodeNumber => 'Episode number';
+
+  @override
+  String get libraryEpisodeTitle => 'Episode title';
+
+  @override
+  String get libraryAdd => 'Add';
+
+  @override
+  String get libraryManual => 'Manual';
+
+  @override
+  String get librarySearchAniList => 'AniList search';
+
+  @override
+  String get librarySearchHint => 'Search AniList…';
+
+  @override
+  String get libraryNoResults => 'No results';
+
+  @override
+  String get libraryImportFolderTitle => 'Import folder';
+
+  @override
+  String get libraryImportPreview => 'Import preview';
+
+  @override
+  String get libraryImportShows => 'Shows';
+
+  @override
+  String get libraryImportEpisodes => 'Episodes';
+
+  @override
+  String get libraryImportSubtitles => 'Subtitles';
+
+  @override
+  String get libraryImportSkipped => 'Skipped';
+
+  @override
+  String get libraryImportDone => 'Import finished';
+
+  @override
+  String get libraryImport => 'Import';
+
+  @override
+  String get libraryScanning => 'Scanning…';
+
+  @override
+  String get librarySelectFolder => 'Select folder';
+
+  @override
+  String get libraryDescription => 'Description';
+
+  @override
+  String get libraryGenres => 'Genres';
+
+  @override
+  String get libraryYear => 'Year';
+
+  @override
+  String get librarySource => 'Source';
+
+  @override
+  String get libraryOpenPlayer => 'Open in player';
+
+  @override
+  String get libraryEditTitle => 'Title';
+
+  @override
+  String get libraryEditNative => 'Native title';
+
+  @override
+  String get libraryEditRomaji => 'Romaji title';
+
+  @override
+  String get libraryEditYear => 'Year';
+
+  @override
+  String get libraryEditEpisodes => 'Total episodes';
+
+  @override
+  String get libraryContinueEmpty =>
+      'Start watching to see continue watching here.';
+
+  @override
+  String get librarySubtitles => 'Subs';
+
+  @override
+  String get libraryNoSubs => 'No subs';
+
+  @override
+  String get libraryDuration => 'Duration';
+
+  @override
+  String get homeContinue => 'Continue watching';
+
+  @override
+  String get homeLibrary => 'Library';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get settingsAppearance => 'Appearance';
+
+  @override
+  String get settingsPlayer => 'Player';
+
+  @override
+  String get settingsSubtitles => 'Subtitles';
+
+  @override
+  String get settingsPlayback => 'Playback';
+
+  @override
+  String get settingsSrs => 'SRS';
+
+  @override
+  String get settingsDictionary => 'Dictionary';
+
+  @override
+  String get settingsAi => 'AI';
+
+  @override
+  String get settingsLibrary => 'Library';
+
+  @override
+  String get settingsData => 'Data';
+
+  @override
+  String get settingsShortcuts => 'Shortcuts';
+
+  @override
+  String get settingsAbout => 'About';
+
+  @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get settingsTheme => 'Theme';
+
+  @override
+  String get settingsThemeDark => 'Crocodile dark';
+
+  @override
+  String get settingsShowFurigana => 'Show furigana';
+
+  @override
+  String get settingsAutoplayAudio => 'Autoplay audio';
+
+  @override
+  String get settingsSubtitleSize => 'Subtitle size';
+
+  @override
+  String get settingsSubtitleFont => 'Subtitle font';
+
+  @override
+  String get settingsFontBundled => 'Bundled Noto Sans JP';
+
+  @override
+  String get settingsImportFont => 'Import font…';
+
+  @override
+  String get settingsFontImported => 'Font imported';
+
+  @override
+  String get settingsDayCutover => 'Day cutover hour';
+
+  @override
+  String get settingsOpenDictionary => 'Manage dictionaries';
+
+  @override
+  String get settingsOpenAi => 'Manage AI profiles';
+
+  @override
+  String get settingsIncludePrevious => 'Include previous lines in AI context';
+
+  @override
+  String get settingsClearAiCache => 'Clear AI cache';
+
+  @override
+  String get settingsClearAiHistory => 'Clear AI history';
+
+  @override
+  String get settingsOpenLibrary => 'Open library';
+
+  @override
+  String get settingsMediaUsage => 'Media usage';
+
+  @override
+  String get settingsCollectGarbage => 'Collect media garbage';
+
+  @override
+  String get settingsVerifyMedia => 'Verify media';
+
+  @override
+  String get settingsVacuum => 'Vacuum database';
+
+  @override
+  String get settingsBackup => 'Create backup';
+
+  @override
+  String get settingsRestore => 'Restore backup…';
+
+  @override
+  String get settingsResetData => 'Reset user data';
+
+  @override
+  String get settingsBackupDone => 'Backup created';
+
+  @override
+  String get settingsRestoreStaged =>
+      'Backup staged — restart Andillo to apply';
+
+  @override
+  String get settingsRestoreFailed => 'Restore failed';
+
+  @override
+  String get settingsResetConfirm =>
+      'Delete library, notes, cards, media, reviews and AI data? This cannot be undone.';
+
+  @override
+  String get settingsResetDone => 'User data deleted';
+
+  @override
+  String settingsGarbageDone(int count) {
+    return 'Removed $count orphan media files';
+  }
+
+  @override
+  String get settingsVerifyDone => 'All media files are present';
+
+  @override
+  String settingsVerifyMissing(int count) {
+    return '$count media files are missing';
+  }
+
+  @override
+  String get settingsShortcutReveal => 'Show answer';
+
+  @override
+  String get settingsShortcutAgain => 'Again';
+
+  @override
+  String get settingsShortcutHard => 'Hard';
+
+  @override
+  String get settingsShortcutGood => 'Good';
+
+  @override
+  String get settingsShortcutEasy => 'Easy';
+
+  @override
+  String get settingsShortcutUndo => 'Undo';
+
+  @override
+  String get settingsShortcutChange => 'Change';
+
+  @override
+  String settingsShortcutConflict(String name) {
+    return 'Shortcut already used by $name';
+  }
+
+  @override
+  String get settingsShortcutReset => 'Reset shortcuts';
+
+  @override
+  String get settingsDiagnostics => 'Diagnostics';
+
+  @override
+  String get settingsCopyDiagnostics => 'Copy diagnostics';
+
+  @override
+  String get settingsOpenDataFolder => 'Open data folder';
+
+  @override
+  String get settingsAboutVersion => 'Version';
+
+  @override
+  String get settingsAboutSchema => 'Database schema';
+
+  @override
+  String get settingsAboutDatabase => 'Database size';
+
+  @override
+  String get settingsAboutFfmpeg => 'ffmpeg';
+
+  @override
+  String get settingsAboutMedia => 'Media files';
+
+  @override
+  String get settingsPrivacy => 'Settings are stored locally.';
+
+  @override
+  String get libraryChooseFile => 'Choose file…';
 }

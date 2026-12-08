@@ -1188,5 +1188,510 @@
   "aiHistory": "History",
   "@aiHistory": {
     "description": "aiHistory"
+  },
+  "libraryAddShow": "Add show",
+  "@libraryAddShow": {
+    "description": "libraryAddShow"
+  },
+  "libraryImportFolder": "Import folder",
+  "@libraryImportFolder": {
+    "description": "libraryImportFolder"
+  },
+  "librarySearch": "Search library",
+  "@librarySearch": {
+    "description": "librarySearch"
+  },
+  "librarySort": "Sort",
+  "@librarySort": {
+    "description": "librarySort"
+  },
+  "libraryFilter": "Filter",
+  "@libraryFilter": {
+    "description": "libraryFilter"
+  },
+  "libraryAll": "All",
+  "@libraryAll": {
+    "description": "libraryAll"
+  },
+  "libraryWatching": "Watching",
+  "@libraryWatching": {
+    "description": "libraryWatching"
+  },
+  "libraryFinished": "Finished",
+  "@libraryFinished": {
+    "description": "libraryFinished"
+  },
+  "libraryNotStarted": "Not started",
+  "@libraryNotStarted": {
+    "description": "libraryNotStarted"
+  },
+  "libraryContinue": "Continue watching",
+  "@libraryContinue": {
+    "description": "libraryContinue"
+  },
+  "libraryEpisodes": "Episodes",
+  "@libraryEpisodes": {
+    "description": "libraryEpisodes"
+  },
+  "libraryWatched": "{count} watched",
+  "@libraryWatched": {
+    "description": "libraryWatched",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "libraryNoShows": "Your library is empty",
+  "@libraryNoShows": {
+    "description": "libraryNoShows"
+  },
+  "libraryNoShowsBody": "Add a show from AniList or import a folder of episodes.",
+  "@libraryNoShowsBody": {
+    "description": "libraryNoShowsBody"
+  },
+  "libraryNoEpisodes": "No episodes yet",
+  "@libraryNoEpisodes": {
+    "description": "libraryNoEpisodes"
+  },
+  "libraryAddEpisode": "Add episode",
+  "@libraryAddEpisode": {
+    "description": "libraryAddEpisode"
+  },
+  "libraryEditShow": "Edit show",
+  "@libraryEditShow": {
+    "description": "libraryEditShow"
+  },
+  "libraryDeleteShow": "Delete show",
+  "@libraryDeleteShow": {
+    "description": "libraryDeleteShow"
+  },
+  "libraryDeleteShowConfirm": "Delete {name} and all of its episodes?",
+  "@libraryDeleteShowConfirm": {
+    "description": "libraryDeleteShowConfirm",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryPlay": "Play",
+  "@libraryPlay": {
+    "description": "libraryPlay"
+  },
+  "libraryMissing": "Missing video",
+  "@libraryMissing": {
+    "description": "libraryMissing"
+  },
+  "libraryRelink": "Locate…",
+  "@libraryRelink": {
+    "description": "libraryRelink"
+  },
+  "libraryRemoveEpisode": "Remove episode",
+  "@libraryRemoveEpisode": {
+    "description": "libraryRemoveEpisode"
+  },
+  "libraryResetProgress": "Reset progress",
+  "@libraryResetProgress": {
+    "description": "libraryResetProgress"
+  },
+  "libraryEpisodeNumber": "Episode number",
+  "@libraryEpisodeNumber": {
+    "description": "libraryEpisodeNumber"
+  },
+  "libraryEpisodeTitle": "Episode title",
+  "@libraryEpisodeTitle": {
+    "description": "libraryEpisodeTitle"
+  },
+  "libraryAdd": "Add",
+  "@libraryAdd": {
+    "description": "libraryAdd"
+  },
+  "libraryManual": "Manual",
+  "@libraryManual": {
+    "description": "libraryManual"
+  },
+  "librarySearchAniList": "AniList search",
+  "@librarySearchAniList": {
+    "description": "librarySearchAniList"
+  },
+  "librarySearchHint": "Search AniList…",
+  "@librarySearchHint": {
+    "description": "librarySearchHint"
+  },
+  "libraryNoResults": "No results",
+  "@libraryNoResults": {
+    "description": "libraryNoResults"
+  },
+  "libraryImportFolderTitle": "Import folder",
+  "@libraryImportFolderTitle": {
+    "description": "libraryImportFolderTitle"
+  },
+  "libraryImportPreview": "Import preview",
+  "@libraryImportPreview": {
+    "description": "libraryImportPreview"
+  },
+  "libraryImportShows": "Shows",
+  "@libraryImportShows": {
+    "description": "libraryImportShows"
+  },
+  "libraryImportEpisodes": "Episodes",
+  "@libraryImportEpisodes": {
+    "description": "libraryImportEpisodes"
+  },
+  "libraryImportSubtitles": "Subtitles",
+  "@libraryImportSubtitles": {
+    "description": "libraryImportSubtitles"
+  },
+  "libraryImportSkipped": "Skipped",
+  "@libraryImportSkipped": {
+    "description": "libraryImportSkipped"
+  },
+  "libraryImportDone": "Import finished",
+  "@libraryImportDone": {
+    "description": "libraryImportDone"
+  },
+  "libraryImport": "Import",
+  "@libraryImport": {
+    "description": "libraryImport"
+  },
+  "libraryScanning": "Scanning…",
+  "@libraryScanning": {
+    "description": "libraryScanning"
+  },
+  "librarySelectFolder": "Select folder",
+  "@librarySelectFolder": {
+    "description": "librarySelectFolder"
+  },
+  "libraryDescription": "Description",
+  "@libraryDescription": {
+    "description": "libraryDescription"
+  },
+  "libraryGenres": "Genres",
+  "@libraryGenres": {
+    "description": "libraryGenres"
+  },
+  "libraryYear": "Year",
+  "@libraryYear": {
+    "description": "libraryYear"
+  },
+  "librarySource": "Source",
+  "@librarySource": {
+    "description": "librarySource"
+  },
+  "libraryOpenPlayer": "Open in player",
+  "@libraryOpenPlayer": {
+    "description": "libraryOpenPlayer"
+  },
+  "libraryEditTitle": "Title",
+  "@libraryEditTitle": {
+    "description": "libraryEditTitle"
+  },
+  "libraryEditNative": "Native title",
+  "@libraryEditNative": {
+    "description": "libraryEditNative"
+  },
+  "libraryEditRomaji": "Romaji title",
+  "@libraryEditRomaji": {
+    "description": "libraryEditRomaji"
+  },
+  "libraryEditYear": "Year",
+  "@libraryEditYear": {
+    "description": "libraryEditYear"
+  },
+  "libraryEditEpisodes": "Total episodes",
+  "@libraryEditEpisodes": {
+    "description": "libraryEditEpisodes"
+  },
+  "libraryContinueEmpty": "Start watching to see continue watching here.",
+  "@libraryContinueEmpty": {
+    "description": "libraryContinueEmpty"
+  },
+  "librarySubtitles": "Subs",
+  "@librarySubtitles": {
+    "description": "librarySubtitles"
+  },
+  "libraryNoSubs": "No subs",
+  "@libraryNoSubs": {
+    "description": "libraryNoSubs"
+  },
+  "libraryDuration": "Duration",
+  "@libraryDuration": {
+    "description": "libraryDuration"
+  },
+  "homeContinue": "Continue watching",
+  "@homeContinue": {
+    "description": "homeContinue"
+  },
+  "homeLibrary": "Library",
+  "@homeLibrary": {
+    "description": "homeLibrary"
+  },
+  "settingsTitle": "Settings",
+  "@settingsTitle": {
+    "description": "settingsTitle"
+  },
+  "settingsAppearance": "Appearance",
+  "@settingsAppearance": {
+    "description": "settingsAppearance"
+  },
+  "settingsPlayer": "Player",
+  "@settingsPlayer": {
+    "description": "settingsPlayer"
+  },
+  "settingsSubtitles": "Subtitles",
+  "@settingsSubtitles": {
+    "description": "settingsSubtitles"
+  },
+  "settingsPlayback": "Playback",
+  "@settingsPlayback": {
+    "description": "settingsPlayback"
+  },
+  "settingsSrs": "SRS",
+  "@settingsSrs": {
+    "description": "settingsSrs"
+  },
+  "settingsDictionary": "Dictionary",
+  "@settingsDictionary": {
+    "description": "settingsDictionary"
+  },
+  "settingsAi": "AI",
+  "@settingsAi": {
+    "description": "settingsAi"
+  },
+  "settingsLibrary": "Library",
+  "@settingsLibrary": {
+    "description": "settingsLibrary"
+  },
+  "settingsData": "Data",
+  "@settingsData": {
+    "description": "settingsData"
+  },
+  "settingsShortcuts": "Shortcuts",
+  "@settingsShortcuts": {
+    "description": "settingsShortcuts"
+  },
+  "settingsAbout": "About",
+  "@settingsAbout": {
+    "description": "settingsAbout"
+  },
+  "settingsLanguage": "Language",
+  "@settingsLanguage": {
+    "description": "settingsLanguage"
+  },
+  "settingsTheme": "Theme",
+  "@settingsTheme": {
+    "description": "settingsTheme"
+  },
+  "settingsThemeDark": "Crocodile dark",
+  "@settingsThemeDark": {
+    "description": "settingsThemeDark"
+  },
+  "settingsShowFurigana": "Show furigana",
+  "@settingsShowFurigana": {
+    "description": "settingsShowFurigana"
+  },
+  "settingsAutoplayAudio": "Autoplay audio",
+  "@settingsAutoplayAudio": {
+    "description": "settingsAutoplayAudio"
+  },
+  "settingsSubtitleSize": "Subtitle size",
+  "@settingsSubtitleSize": {
+    "description": "settingsSubtitleSize"
+  },
+  "settingsSubtitleFont": "Subtitle font",
+  "@settingsSubtitleFont": {
+    "description": "settingsSubtitleFont"
+  },
+  "settingsFontBundled": "Bundled Noto Sans JP",
+  "@settingsFontBundled": {
+    "description": "settingsFontBundled"
+  },
+  "settingsImportFont": "Import font…",
+  "@settingsImportFont": {
+    "description": "settingsImportFont"
+  },
+  "settingsFontImported": "Font imported",
+  "@settingsFontImported": {
+    "description": "settingsFontImported"
+  },
+  "settingsDayCutover": "Day cutover hour",
+  "@settingsDayCutover": {
+    "description": "settingsDayCutover"
+  },
+  "settingsOpenDictionary": "Manage dictionaries",
+  "@settingsOpenDictionary": {
+    "description": "settingsOpenDictionary"
+  },
+  "settingsOpenAi": "Manage AI profiles",
+  "@settingsOpenAi": {
+    "description": "settingsOpenAi"
+  },
+  "settingsIncludePrevious": "Include previous lines in AI context",
+  "@settingsIncludePrevious": {
+    "description": "settingsIncludePrevious"
+  },
+  "settingsClearAiCache": "Clear AI cache",
+  "@settingsClearAiCache": {
+    "description": "settingsClearAiCache"
+  },
+  "settingsClearAiHistory": "Clear AI history",
+  "@settingsClearAiHistory": {
+    "description": "settingsClearAiHistory"
+  },
+  "settingsOpenLibrary": "Open library",
+  "@settingsOpenLibrary": {
+    "description": "settingsOpenLibrary"
+  },
+  "settingsMediaUsage": "Media usage",
+  "@settingsMediaUsage": {
+    "description": "settingsMediaUsage"
+  },
+  "settingsCollectGarbage": "Collect media garbage",
+  "@settingsCollectGarbage": {
+    "description": "settingsCollectGarbage"
+  },
+  "settingsVerifyMedia": "Verify media",
+  "@settingsVerifyMedia": {
+    "description": "settingsVerifyMedia"
+  },
+  "settingsVacuum": "Vacuum database",
+  "@settingsVacuum": {
+    "description": "settingsVacuum"
+  },
+  "settingsBackup": "Create backup",
+  "@settingsBackup": {
+    "description": "settingsBackup"
+  },
+  "settingsRestore": "Restore backup…",
+  "@settingsRestore": {
+    "description": "settingsRestore"
+  },
+  "settingsResetData": "Reset user data",
+  "@settingsResetData": {
+    "description": "settingsResetData"
+  },
+  "settingsBackupDone": "Backup created",
+  "@settingsBackupDone": {
+    "description": "settingsBackupDone"
+  },
+  "settingsRestoreStaged": "Backup staged — restart Andillo to apply",
+  "@settingsRestoreStaged": {
+    "description": "settingsRestoreStaged"
+  },
+  "settingsRestoreFailed": "Restore failed",
+  "@settingsRestoreFailed": {
+    "description": "settingsRestoreFailed"
+  },
+  "settingsResetConfirm": "Delete library, notes, cards, media, reviews and AI data? This cannot be undone.",
+  "@settingsResetConfirm": {
+    "description": "settingsResetConfirm"
+  },
+  "settingsResetDone": "User data deleted",
+  "@settingsResetDone": {
+    "description": "settingsResetDone"
+  },
+  "settingsGarbageDone": "Removed {count} orphan media files",
+  "@settingsGarbageDone": {
+    "description": "settingsGarbageDone",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsVerifyDone": "All media files are present",
+  "@settingsVerifyDone": {
+    "description": "settingsVerifyDone"
+  },
+  "settingsVerifyMissing": "{count} media files are missing",
+  "@settingsVerifyMissing": {
+    "description": "settingsVerifyMissing",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsShortcutReveal": "Show answer",
+  "@settingsShortcutReveal": {
+    "description": "settingsShortcutReveal"
+  },
+  "settingsShortcutAgain": "Again",
+  "@settingsShortcutAgain": {
+    "description": "settingsShortcutAgain"
+  },
+  "settingsShortcutHard": "Hard",
+  "@settingsShortcutHard": {
+    "description": "settingsShortcutHard"
+  },
+  "settingsShortcutGood": "Good",
+  "@settingsShortcutGood": {
+    "description": "settingsShortcutGood"
+  },
+  "settingsShortcutEasy": "Easy",
+  "@settingsShortcutEasy": {
+    "description": "settingsShortcutEasy"
+  },
+  "settingsShortcutUndo": "Undo",
+  "@settingsShortcutUndo": {
+    "description": "settingsShortcutUndo"
+  },
+  "settingsShortcutChange": "Change",
+  "@settingsShortcutChange": {
+    "description": "settingsShortcutChange"
+  },
+  "settingsShortcutConflict": "Shortcut already used by {name}",
+  "@settingsShortcutConflict": {
+    "description": "settingsShortcutConflict",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsShortcutReset": "Reset shortcuts",
+  "@settingsShortcutReset": {
+    "description": "settingsShortcutReset"
+  },
+  "settingsDiagnostics": "Diagnostics",
+  "@settingsDiagnostics": {
+    "description": "settingsDiagnostics"
+  },
+  "settingsCopyDiagnostics": "Copy diagnostics",
+  "@settingsCopyDiagnostics": {
+    "description": "settingsCopyDiagnostics"
+  },
+  "settingsOpenDataFolder": "Open data folder",
+  "@settingsOpenDataFolder": {
+    "description": "settingsOpenDataFolder"
+  },
+  "settingsAboutVersion": "Version",
+  "@settingsAboutVersion": {
+    "description": "settingsAboutVersion"
+  },
+  "settingsAboutSchema": "Database schema",
+  "@settingsAboutSchema": {
+    "description": "settingsAboutSchema"
+  },
+  "settingsAboutDatabase": "Database size",
+  "@settingsAboutDatabase": {
+    "description": "settingsAboutDatabase"
+  },
+  "settingsAboutFfmpeg": "ffmpeg",
+  "@settingsAboutFfmpeg": {
+    "description": "settingsAboutFfmpeg"
+  },
+  "settingsAboutMedia": "Media files",
+  "@settingsAboutMedia": {
+    "description": "settingsAboutMedia"
+  },
+  "settingsPrivacy": "Settings are stored locally.",
+  "@settingsPrivacy": {
+    "description": "settingsPrivacy"
+  },
+  "libraryChooseFile": "Choose file…",
+  "@libraryChooseFile": {
+    "description": "Choose file"
   }
 }

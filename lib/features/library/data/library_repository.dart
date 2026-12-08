@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:andillo/core/database/app_database.dart';
 import 'package:andillo/core/settings/settings_repository.dart';
@@ -22,6 +23,109 @@ class LibraryRepository {
       _db.libraryShows,
     )..orderBy([(table) => OrderingTerm.desc(table.updatedAt)])).get();
     return rows.map(_showFromRow).toList(growable: false);
+  }
+
+  Future<List<LibraryShowSummary>> getSummaries() async {
+    final shows = await getShows();
+    final summaries = <LibraryShowSummary>[];
+    for (final show in shows) {
+      final episodes = await getEpisodes(show.id);
+      final watched = episodes.where((episode) => episode.finished).length;
+      Episode? next;
+      for (final episode in episodes) {
+        if (!episode.finished) {
+          next = episode;
+          break;
+        }
+      }
+      final progress = episodes.isEmpty ? 0.0 : watched / episodes.length;
+      summaries.add(
+        LibraryShowSummary(
+          show: show,
+          episodeCount: episodes.length,
+          watchedCount: watched,
+          progress: progress,
+          nextEpisode: next,
+        ),
+      );
+    }
+    return summaries;
+  }
+
+  Future<List<ContinueWatchingEntry>> continueWatching({int limit = 5}) async {
+    final rows = await _db
+        .customSelect(
+          '''
+SELECT e.id AS episode_id, s.id AS show_id
+FROM library_episodes e
+JOIN library_shows s ON s.id = e.show_id
+WHERE e.finished = 0
+  AND e.last_position_ms > 0
+ORDER BY e.updated_at DESC
+LIMIT ?
+''',
+          variables: [Variable.withInt(limit)],
+        )
+        .get();
+    final entries = <ContinueWatchingEntry>[];
+    for (final row in rows) {
+      final episode = await getEpisode(row.read<String>('episode_id'));
+      final show = await getShow(row.read<String>('show_id'));
+      if (episode != null && show != null) {
+        entries.add(ContinueWatchingEntry(show: show, episode: episode));
+      }
+    }
+    return entries;
+  }
+
+  Future<Show?> findShowByTitle(String title) async {
+    final clean = title.trim().toLowerCase();
+    if (clean.isEmpty) {
+      return null;
+    }
+    final rows = await _db.select(_db.libraryShows).get();
+    for (final row in rows) {
+      final show = _showFromRow(row);
+      if (show.title.toLowerCase() == clean ||
+          (show.titleRomaji?.toLowerCase() == clean) ||
+          (show.titleNative?.toLowerCase() == clean)) {
+        return show;
+      }
+    }
+    return null;
+  }
+
+  Future<Show?> findShowByAniListId(int id) async {
+    final row = await (_db.select(
+      _db.libraryShows,
+    )..where((table) => table.anilistId.equals(id))).getSingleOrNull();
+    return row == null ? null : _showFromRow(row);
+  }
+
+  Future<Episode?> findEpisodeByPath(String path) async {
+    final row = await (_db.select(
+      _db.libraryEpisodes,
+    )..where((table) => table.videoPath.equals(path))).getSingleOrNull();
+    return row == null ? null : _episodeFromRow(row);
+  }
+
+  Future<void> updateEpisodePath(String id, String path) async {
+    await (_db.update(
+      _db.libraryEpisodes,
+    )..where((table) => table.id.equals(id))).write(
+      LibraryEpisodesCompanion(
+        videoPath: Value(path),
+        updatedAt: Value(_ms(DateTime.now())),
+      ),
+    );
+  }
+
+  Future<List<Episode>> getMissingEpisodes() async {
+    final episodes = await _db.select(_db.libraryEpisodes).get();
+    return episodes
+        .map(_episodeFromRow)
+        .where((episode) => !File(episode.videoPath).existsSync())
+        .toList(growable: false);
   }
 
   Future<Show?> getShow(String id) async {

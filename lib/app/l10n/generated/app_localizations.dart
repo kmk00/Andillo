@@ -1726,6 +1726,726 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'History'**
   String get aiHistory;
+
+  /// libraryAddShow
+  ///
+  /// In en, this message translates to:
+  /// **'Add show'**
+  String get libraryAddShow;
+
+  /// libraryImportFolder
+  ///
+  /// In en, this message translates to:
+  /// **'Import folder'**
+  String get libraryImportFolder;
+
+  /// librarySearch
+  ///
+  /// In en, this message translates to:
+  /// **'Search library'**
+  String get librarySearch;
+
+  /// librarySort
+  ///
+  /// In en, this message translates to:
+  /// **'Sort'**
+  String get librarySort;
+
+  /// libraryFilter
+  ///
+  /// In en, this message translates to:
+  /// **'Filter'**
+  String get libraryFilter;
+
+  /// libraryAll
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get libraryAll;
+
+  /// libraryWatching
+  ///
+  /// In en, this message translates to:
+  /// **'Watching'**
+  String get libraryWatching;
+
+  /// libraryFinished
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get libraryFinished;
+
+  /// libraryNotStarted
+  ///
+  /// In en, this message translates to:
+  /// **'Not started'**
+  String get libraryNotStarted;
+
+  /// libraryContinue
+  ///
+  /// In en, this message translates to:
+  /// **'Continue watching'**
+  String get libraryContinue;
+
+  /// libraryEpisodes
+  ///
+  /// In en, this message translates to:
+  /// **'Episodes'**
+  String get libraryEpisodes;
+
+  /// libraryWatched
+  ///
+  /// In en, this message translates to:
+  /// **'{count} watched'**
+  String libraryWatched(int count);
+
+  /// libraryNoShows
+  ///
+  /// In en, this message translates to:
+  /// **'Your library is empty'**
+  String get libraryNoShows;
+
+  /// libraryNoShowsBody
+  ///
+  /// In en, this message translates to:
+  /// **'Add a show from AniList or import a folder of episodes.'**
+  String get libraryNoShowsBody;
+
+  /// libraryNoEpisodes
+  ///
+  /// In en, this message translates to:
+  /// **'No episodes yet'**
+  String get libraryNoEpisodes;
+
+  /// libraryAddEpisode
+  ///
+  /// In en, this message translates to:
+  /// **'Add episode'**
+  String get libraryAddEpisode;
+
+  /// libraryEditShow
+  ///
+  /// In en, this message translates to:
+  /// **'Edit show'**
+  String get libraryEditShow;
+
+  /// libraryDeleteShow
+  ///
+  /// In en, this message translates to:
+  /// **'Delete show'**
+  String get libraryDeleteShow;
+
+  /// libraryDeleteShowConfirm
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name} and all of its episodes?'**
+  String libraryDeleteShowConfirm(String name);
+
+  /// libraryPlay
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get libraryPlay;
+
+  /// libraryMissing
+  ///
+  /// In en, this message translates to:
+  /// **'Missing video'**
+  String get libraryMissing;
+
+  /// libraryRelink
+  ///
+  /// In en, this message translates to:
+  /// **'Locate…'**
+  String get libraryRelink;
+
+  /// libraryRemoveEpisode
+  ///
+  /// In en, this message translates to:
+  /// **'Remove episode'**
+  String get libraryRemoveEpisode;
+
+  /// libraryResetProgress
+  ///
+  /// In en, this message translates to:
+  /// **'Reset progress'**
+  String get libraryResetProgress;
+
+  /// libraryEpisodeNumber
+  ///
+  /// In en, this message translates to:
+  /// **'Episode number'**
+  String get libraryEpisodeNumber;
+
+  /// libraryEpisodeTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Episode title'**
+  String get libraryEpisodeTitle;
+
+  /// libraryAdd
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get libraryAdd;
+
+  /// libraryManual
+  ///
+  /// In en, this message translates to:
+  /// **'Manual'**
+  String get libraryManual;
+
+  /// librarySearchAniList
+  ///
+  /// In en, this message translates to:
+  /// **'AniList search'**
+  String get librarySearchAniList;
+
+  /// librarySearchHint
+  ///
+  /// In en, this message translates to:
+  /// **'Search AniList…'**
+  String get librarySearchHint;
+
+  /// libraryNoResults
+  ///
+  /// In en, this message translates to:
+  /// **'No results'**
+  String get libraryNoResults;
+
+  /// libraryImportFolderTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Import folder'**
+  String get libraryImportFolderTitle;
+
+  /// libraryImportPreview
+  ///
+  /// In en, this message translates to:
+  /// **'Import preview'**
+  String get libraryImportPreview;
+
+  /// libraryImportShows
+  ///
+  /// In en, this message translates to:
+  /// **'Shows'**
+  String get libraryImportShows;
+
+  /// libraryImportEpisodes
+  ///
+  /// In en, this message translates to:
+  /// **'Episodes'**
+  String get libraryImportEpisodes;
+
+  /// libraryImportSubtitles
+  ///
+  /// In en, this message translates to:
+  /// **'Subtitles'**
+  String get libraryImportSubtitles;
+
+  /// libraryImportSkipped
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped'**
+  String get libraryImportSkipped;
+
+  /// libraryImportDone
+  ///
+  /// In en, this message translates to:
+  /// **'Import finished'**
+  String get libraryImportDone;
+
+  /// libraryImport
+  ///
+  /// In en, this message translates to:
+  /// **'Import'**
+  String get libraryImport;
+
+  /// libraryScanning
+  ///
+  /// In en, this message translates to:
+  /// **'Scanning…'**
+  String get libraryScanning;
+
+  /// librarySelectFolder
+  ///
+  /// In en, this message translates to:
+  /// **'Select folder'**
+  String get librarySelectFolder;
+
+  /// libraryDescription
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get libraryDescription;
+
+  /// libraryGenres
+  ///
+  /// In en, this message translates to:
+  /// **'Genres'**
+  String get libraryGenres;
+
+  /// libraryYear
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get libraryYear;
+
+  /// librarySource
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get librarySource;
+
+  /// libraryOpenPlayer
+  ///
+  /// In en, this message translates to:
+  /// **'Open in player'**
+  String get libraryOpenPlayer;
+
+  /// libraryEditTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get libraryEditTitle;
+
+  /// libraryEditNative
+  ///
+  /// In en, this message translates to:
+  /// **'Native title'**
+  String get libraryEditNative;
+
+  /// libraryEditRomaji
+  ///
+  /// In en, this message translates to:
+  /// **'Romaji title'**
+  String get libraryEditRomaji;
+
+  /// libraryEditYear
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get libraryEditYear;
+
+  /// libraryEditEpisodes
+  ///
+  /// In en, this message translates to:
+  /// **'Total episodes'**
+  String get libraryEditEpisodes;
+
+  /// libraryContinueEmpty
+  ///
+  /// In en, this message translates to:
+  /// **'Start watching to see continue watching here.'**
+  String get libraryContinueEmpty;
+
+  /// librarySubtitles
+  ///
+  /// In en, this message translates to:
+  /// **'Subs'**
+  String get librarySubtitles;
+
+  /// libraryNoSubs
+  ///
+  /// In en, this message translates to:
+  /// **'No subs'**
+  String get libraryNoSubs;
+
+  /// libraryDuration
+  ///
+  /// In en, this message translates to:
+  /// **'Duration'**
+  String get libraryDuration;
+
+  /// homeContinue
+  ///
+  /// In en, this message translates to:
+  /// **'Continue watching'**
+  String get homeContinue;
+
+  /// homeLibrary
+  ///
+  /// In en, this message translates to:
+  /// **'Library'**
+  String get homeLibrary;
+
+  /// settingsTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// settingsAppearance
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settingsAppearance;
+
+  /// settingsPlayer
+  ///
+  /// In en, this message translates to:
+  /// **'Player'**
+  String get settingsPlayer;
+
+  /// settingsSubtitles
+  ///
+  /// In en, this message translates to:
+  /// **'Subtitles'**
+  String get settingsSubtitles;
+
+  /// settingsPlayback
+  ///
+  /// In en, this message translates to:
+  /// **'Playback'**
+  String get settingsPlayback;
+
+  /// settingsSrs
+  ///
+  /// In en, this message translates to:
+  /// **'SRS'**
+  String get settingsSrs;
+
+  /// settingsDictionary
+  ///
+  /// In en, this message translates to:
+  /// **'Dictionary'**
+  String get settingsDictionary;
+
+  /// settingsAi
+  ///
+  /// In en, this message translates to:
+  /// **'AI'**
+  String get settingsAi;
+
+  /// settingsLibrary
+  ///
+  /// In en, this message translates to:
+  /// **'Library'**
+  String get settingsLibrary;
+
+  /// settingsData
+  ///
+  /// In en, this message translates to:
+  /// **'Data'**
+  String get settingsData;
+
+  /// settingsShortcuts
+  ///
+  /// In en, this message translates to:
+  /// **'Shortcuts'**
+  String get settingsShortcuts;
+
+  /// settingsAbout
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get settingsAbout;
+
+  /// settingsLanguage
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguage;
+
+  /// settingsTheme
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get settingsTheme;
+
+  /// settingsThemeDark
+  ///
+  /// In en, this message translates to:
+  /// **'Crocodile dark'**
+  String get settingsThemeDark;
+
+  /// settingsShowFurigana
+  ///
+  /// In en, this message translates to:
+  /// **'Show furigana'**
+  String get settingsShowFurigana;
+
+  /// settingsAutoplayAudio
+  ///
+  /// In en, this message translates to:
+  /// **'Autoplay audio'**
+  String get settingsAutoplayAudio;
+
+  /// settingsSubtitleSize
+  ///
+  /// In en, this message translates to:
+  /// **'Subtitle size'**
+  String get settingsSubtitleSize;
+
+  /// settingsSubtitleFont
+  ///
+  /// In en, this message translates to:
+  /// **'Subtitle font'**
+  String get settingsSubtitleFont;
+
+  /// settingsFontBundled
+  ///
+  /// In en, this message translates to:
+  /// **'Bundled Noto Sans JP'**
+  String get settingsFontBundled;
+
+  /// settingsImportFont
+  ///
+  /// In en, this message translates to:
+  /// **'Import font…'**
+  String get settingsImportFont;
+
+  /// settingsFontImported
+  ///
+  /// In en, this message translates to:
+  /// **'Font imported'**
+  String get settingsFontImported;
+
+  /// settingsDayCutover
+  ///
+  /// In en, this message translates to:
+  /// **'Day cutover hour'**
+  String get settingsDayCutover;
+
+  /// settingsOpenDictionary
+  ///
+  /// In en, this message translates to:
+  /// **'Manage dictionaries'**
+  String get settingsOpenDictionary;
+
+  /// settingsOpenAi
+  ///
+  /// In en, this message translates to:
+  /// **'Manage AI profiles'**
+  String get settingsOpenAi;
+
+  /// settingsIncludePrevious
+  ///
+  /// In en, this message translates to:
+  /// **'Include previous lines in AI context'**
+  String get settingsIncludePrevious;
+
+  /// settingsClearAiCache
+  ///
+  /// In en, this message translates to:
+  /// **'Clear AI cache'**
+  String get settingsClearAiCache;
+
+  /// settingsClearAiHistory
+  ///
+  /// In en, this message translates to:
+  /// **'Clear AI history'**
+  String get settingsClearAiHistory;
+
+  /// settingsOpenLibrary
+  ///
+  /// In en, this message translates to:
+  /// **'Open library'**
+  String get settingsOpenLibrary;
+
+  /// settingsMediaUsage
+  ///
+  /// In en, this message translates to:
+  /// **'Media usage'**
+  String get settingsMediaUsage;
+
+  /// settingsCollectGarbage
+  ///
+  /// In en, this message translates to:
+  /// **'Collect media garbage'**
+  String get settingsCollectGarbage;
+
+  /// settingsVerifyMedia
+  ///
+  /// In en, this message translates to:
+  /// **'Verify media'**
+  String get settingsVerifyMedia;
+
+  /// settingsVacuum
+  ///
+  /// In en, this message translates to:
+  /// **'Vacuum database'**
+  String get settingsVacuum;
+
+  /// settingsBackup
+  ///
+  /// In en, this message translates to:
+  /// **'Create backup'**
+  String get settingsBackup;
+
+  /// settingsRestore
+  ///
+  /// In en, this message translates to:
+  /// **'Restore backup…'**
+  String get settingsRestore;
+
+  /// settingsResetData
+  ///
+  /// In en, this message translates to:
+  /// **'Reset user data'**
+  String get settingsResetData;
+
+  /// settingsBackupDone
+  ///
+  /// In en, this message translates to:
+  /// **'Backup created'**
+  String get settingsBackupDone;
+
+  /// settingsRestoreStaged
+  ///
+  /// In en, this message translates to:
+  /// **'Backup staged — restart Andillo to apply'**
+  String get settingsRestoreStaged;
+
+  /// settingsRestoreFailed
+  ///
+  /// In en, this message translates to:
+  /// **'Restore failed'**
+  String get settingsRestoreFailed;
+
+  /// settingsResetConfirm
+  ///
+  /// In en, this message translates to:
+  /// **'Delete library, notes, cards, media, reviews and AI data? This cannot be undone.'**
+  String get settingsResetConfirm;
+
+  /// settingsResetDone
+  ///
+  /// In en, this message translates to:
+  /// **'User data deleted'**
+  String get settingsResetDone;
+
+  /// settingsGarbageDone
+  ///
+  /// In en, this message translates to:
+  /// **'Removed {count} orphan media files'**
+  String settingsGarbageDone(int count);
+
+  /// settingsVerifyDone
+  ///
+  /// In en, this message translates to:
+  /// **'All media files are present'**
+  String get settingsVerifyDone;
+
+  /// settingsVerifyMissing
+  ///
+  /// In en, this message translates to:
+  /// **'{count} media files are missing'**
+  String settingsVerifyMissing(int count);
+
+  /// settingsShortcutReveal
+  ///
+  /// In en, this message translates to:
+  /// **'Show answer'**
+  String get settingsShortcutReveal;
+
+  /// settingsShortcutAgain
+  ///
+  /// In en, this message translates to:
+  /// **'Again'**
+  String get settingsShortcutAgain;
+
+  /// settingsShortcutHard
+  ///
+  /// In en, this message translates to:
+  /// **'Hard'**
+  String get settingsShortcutHard;
+
+  /// settingsShortcutGood
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get settingsShortcutGood;
+
+  /// settingsShortcutEasy
+  ///
+  /// In en, this message translates to:
+  /// **'Easy'**
+  String get settingsShortcutEasy;
+
+  /// settingsShortcutUndo
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get settingsShortcutUndo;
+
+  /// settingsShortcutChange
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get settingsShortcutChange;
+
+  /// settingsShortcutConflict
+  ///
+  /// In en, this message translates to:
+  /// **'Shortcut already used by {name}'**
+  String settingsShortcutConflict(String name);
+
+  /// settingsShortcutReset
+  ///
+  /// In en, this message translates to:
+  /// **'Reset shortcuts'**
+  String get settingsShortcutReset;
+
+  /// settingsDiagnostics
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnostics'**
+  String get settingsDiagnostics;
+
+  /// settingsCopyDiagnostics
+  ///
+  /// In en, this message translates to:
+  /// **'Copy diagnostics'**
+  String get settingsCopyDiagnostics;
+
+  /// settingsOpenDataFolder
+  ///
+  /// In en, this message translates to:
+  /// **'Open data folder'**
+  String get settingsOpenDataFolder;
+
+  /// settingsAboutVersion
+  ///
+  /// In en, this message translates to:
+  /// **'Version'**
+  String get settingsAboutVersion;
+
+  /// settingsAboutSchema
+  ///
+  /// In en, this message translates to:
+  /// **'Database schema'**
+  String get settingsAboutSchema;
+
+  /// settingsAboutDatabase
+  ///
+  /// In en, this message translates to:
+  /// **'Database size'**
+  String get settingsAboutDatabase;
+
+  /// settingsAboutFfmpeg
+  ///
+  /// In en, this message translates to:
+  /// **'ffmpeg'**
+  String get settingsAboutFfmpeg;
+
+  /// settingsAboutMedia
+  ///
+  /// In en, this message translates to:
+  /// **'Media files'**
+  String get settingsAboutMedia;
+
+  /// settingsPrivacy
+  ///
+  /// In en, this message translates to:
+  /// **'Settings are stored locally.'**
+  String get settingsPrivacy;
+
+  /// Choose file
+  ///
+  /// In en, this message translates to:
+  /// **'Choose file…'**
+  String get libraryChooseFile;
 }
 
 class _AppLocalizationsDelegate

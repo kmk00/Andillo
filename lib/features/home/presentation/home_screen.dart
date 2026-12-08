@@ -1,6 +1,12 @@
+import 'dart:async';
+import 'dart:io';
+
 import 'package:andillo/app/l10n/generated/app_localizations.dart';
 import 'package:andillo/app/locale_provider.dart';
 import 'package:andillo/app/theme/theme_extensions.dart';
+import 'package:andillo/features/library/data/library_repository.dart';
+import 'package:andillo/features/library/domain/library_models.dart';
+import 'package:andillo/features/library/presentation/show_cover.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -182,6 +188,8 @@ class _HomePanelContent extends StatelessWidget {
         if (compact) ...[
           cards,
           const SizedBox(height: AndilloSpacing.md),
+          const _ContinueWatching(),
+          const SizedBox(height: AndilloSpacing.md),
           _HomeFooter(l10n: l10n),
         ] else
           Row(
@@ -192,6 +200,8 @@ class _HomePanelContent extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     cards,
+                    const SizedBox(height: AndilloSpacing.md),
+                    const _ContinueWatching(),
                     const SizedBox(height: AndilloSpacing.md),
                     _HomeFooter(l10n: l10n),
                   ],
@@ -239,6 +249,16 @@ class _HomeFooter extends StatelessWidget {
           onPressed: () => context.push('/dictionary'),
           icon: const Icon(Icons.translate_outlined, size: 16),
           label: Text(l10n.dictionaryTitle),
+          style: TextButton.styleFrom(
+            foregroundColor: colors.primary,
+            textStyle: theme.textTheme.bodySmall,
+            visualDensity: VisualDensity.compact,
+          ),
+        ),
+        TextButton.icon(
+          onPressed: () => context.push('/settings'),
+          icon: const Icon(Icons.settings_outlined, size: 16),
+          label: Text(l10n.navSettings),
           style: TextButton.styleFrom(
             foregroundColor: colors.primary,
             textStyle: theme.textTheme.bodySmall,
@@ -618,6 +638,146 @@ class _LanguageButton extends StatelessWidget {
               color: selected ? colors.primary : colors.textMuted,
               fontWeight: FontWeight.w600,
             ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ContinueWatching extends ConsumerWidget {
+  const _ContinueWatching();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final colors = context.andillo;
+    return FutureBuilder<List<ContinueWatchingEntry>>(
+      future: ref.read(libraryRepositoryProvider).continueWatching(),
+      builder: (context, snapshot) {
+        final entries = snapshot.data;
+        if (entries == null || entries.isEmpty) {
+          return const SizedBox.shrink();
+        }
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Icon(
+                  Icons.play_circle_outline,
+                  size: 16,
+                  color: colors.primary,
+                ),
+                const SizedBox(width: 6),
+                Text(
+                  l10n.homeContinue,
+                  style: Theme.of(context).textTheme.titleSmall
+                      ?.copyWith(color: colors.primary),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            SizedBox(
+              height: 112,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                itemCount: entries.length,
+                separatorBuilder: (context, index) => const SizedBox(width: 8),
+                itemBuilder: (context, index) {
+                  final entry = entries[index];
+                  return _ContinueCard(entry: entry);
+                },
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _ContinueCard extends ConsumerWidget {
+  const _ContinueCard({required this.entry});
+
+  final ContinueWatchingEntry entry;
+
+  Future<void> _play(BuildContext context, WidgetRef ref) async {
+    if (!File(entry.episode.videoPath).existsSync()) {
+      return;
+    }
+    final track = await ref
+        .read(libraryRepositoryProvider)
+        .getPrimaryTrack(entry.episode.id);
+    if (!context.mounted) {
+      return;
+    }
+    unawaited(
+      context.push(
+        '/player/spike',
+        extra: LibraryPlayback(
+          episodeId: entry.episode.id,
+          videoPath: entry.episode.videoPath,
+          subtitlePath: track?.path,
+          title: entry.episode.title,
+          showTitle: entry.show.title,
+          number: entry.episode.number,
+          startPosition: entry.episode.lastPosition,
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final colors = context.andillo;
+    final theme = Theme.of(context);
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      child: GestureDetector(
+        onTap: () => _play(context, ref),
+        child: Container(
+          width: 270,
+          padding: const EdgeInsets.all(8),
+          decoration: BoxDecoration(
+            color: colors.surface,
+            borderRadius: BorderRadius.circular(AndilloRadii.md),
+            border: Border.all(color: colors.border),
+          ),
+          child: Row(
+            children: [
+              ShowCover(show: entry.show, width: 62, height: 88),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      entry.show.title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.titleSmall,
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      '${entry.episode.number == null ? '' : 'E${entry.episode.number} '}'
+                      '${entry.episode.title ?? ''}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: colors.textMuted,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    LinearProgressIndicator(
+                      value: entry.episode.progress,
+                      minHeight: 3,
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
         ),
       ),

@@ -1,0 +1,226 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:andillo/core/settings/settings_repository.dart';
+import 'package:andillo/features/library/domain/anilist_models.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:http/http.dart' as http;
+import 'package:path/path.dart' as p;
+
+final Provider<http.Client> anilistHttpClientProvider = Provider<http.Client>((
+  ref,
+) {
+  final client = http.Client();
+  ref.onDispose(client.close);
+  return client;
+});
+
+final Provider<AniListClient> anilistClientProvider = Provider<AniListClient>(
+  (ref) => AniListClient(ref.watch(anilistHttpClientProvider)),
+);
+
+final Provider<CoverCache> coverCacheProvider = Provider<CoverCache>((ref) {
+  final dbPath = ref.watch(databaseFilePathProvider);
+  if (dbPath == null) {
+    throw StateError('CoverCache requires a file-backed database');
+  }
+  return CoverCache(Directory(p.join(p.dirname(dbPath), 'covers')));
+});
+
+const _searchQuery = r'''
+query Search(\$search: String) {
+  Page(page: 1, perPage: 10) {
+    media(search: \$search, type: ANIME, sort: SEARCH_MATCH) {
+      id
+      title { romaji native english }
+      coverImage { large extraLarge }
+      bannerImage
+      description(asHtml: false)
+      genres
+      episodes
+      seasonYear
+      format
+      status
+    }
+  }
+}
+''';
+
+class AniListClient {
+  AniListClient(
+    this._http, {
+    Uri? endpoint,
+    this.rateLimit = const Duration(seconds: 1),
+  }) : _endpoint =
+           endpoint ??
+           Uri.parse(
+             Platform.environment['ANDILLO_ANILIST_URL'] ??
+                 'https://graphql.anilist.co',
+           );
+
+  final http.Client _http;
+  final Uri _endpoint;
+  final Duration rateLimit;
+  final _cache = <String, List<AniListMedia>>{};
+  DateTime? _lastRequest;
+
+  Future<List<AniListMedia>> search(String query) async {
+    final clean = query.trim();
+    if (clean.isEmpty) {
+      return const [];
+    }
+    final cached = _cache[clean.toLowerCase()];
+    if (cached != null) {
+      return cached;
+    }
+    final last = _lastRequest;
+    if (last != null && rateLimit > Duration.zero) {
+      final elapsed = DateTime.now().difference(last);
+      if (elapsed < rateLimit) {
+        await Future<void>.delayed(rateLimit - elapsed);
+      }
+    }
+    _lastRequest = DateTime.now();
+    final response = await _http
+        .post(
+          _endpoint,
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+          },
+          body: jsonEncode({
+            'query': _searchQuery,
+            'variables': {'search': clean},
+          }),
+        )
+        .timeout(const Duration(seconds: 15));
+    if (response.statusCode != 200) {
+      throw AniListFailure(
+        _message(response.body),
+        statusCode: response.statusCode,
+      );
+    }
+    final decoded = jsonDecode(response.body);
+    if (decoded is! Map) {
+      throw const AniListFailure('Unexpected AniList response');
+    }
+    final data = decoded['data'];
+    final page = data is Map ? data['Page'] : null;
+    final media = page is Map ? page['media'] : null;
+    if (media is! List) {
+      throw const AniListFailure('AniList returned no media list');
+    }
+    final result = <AniListMedia>[];
+    for (final item in media) {
+      if (item is! Map) {
+        continue;
+      }
+      final title = item['title'];
+      final titleMap = title is Map ? title : const <String, dynamic>{};
+      final english = titleMap['english'];
+      final romaji = titleMap['romaji'];
+      final native = titleMap['native'];
+      final display = (english is String && english.isNotEmpty)
+          ? english
+          : (romaji is String && romaji.isNotEmpty)
+          ? romaji
+          : native is String
+          ? native
+          : 'Unknown';
+      final cover = item['coverImage'];
+      final coverMap = cover is Map ? cover : const <String, dynamic>{};
+      result.add(
+        AniListMedia(
+          id: item['id'] is int ? item['id'] as int : 0,
+          title: display,
+          romaji: romaji is String ? romaji : null,
+          native: native is String ? native : null,
+          coverUrl: coverMap['extraLarge'] is String
+              ? coverMap['extraLarge'] as String
+              : coverMap['large'] is String
+              ? coverMap['large'] as String
+              : null,
+          bannerUrl: item['bannerImage'] is String
+              ? item['bannerImage'] as String
+              : null,
+          description: stripHtml(item['description'] as String?),
+          genres:
+              (item['genres'] as List?)?.whereType<String>().toList() ??
+              const [],
+          episodes: item['episodes'] is int ? item['episodes'] as int : null,
+          seasonYear: item['seasonYear'] is int
+              ? item['seasonYear'] as int
+              : null,
+          format: item['format'] as String?,
+          status: item['status'] as String?,
+        ),
+      );
+    }
+    _cache[clean.toLowerCase()] = result;
+    return result;
+  }
+
+  static String _message(String body) {
+    try {
+      final decoded = jsonDecode(body);
+      if (decoded is Map) {
+        final errors = decoded['errors'];
+        if (errors is List && errors.isNotEmpty) {
+          final first = errors.first;
+          if (first is Map && first['message'] is String) {
+            return first['message'] as String;
+          }
+        }
+      }
+    } on FormatException {
+      // Fall through.
+    }
+    return body.length > 300 ? body.substring(0, 300) : body;
+  }
+}
+
+class CoverCache {
+  CoverCache(this.directory, {this.client});
+
+  final Directory directory;
+  final http.Client? client;
+
+  Future<String?> cache(int id, String url) async {
+    if (id <= 0 || url.isEmpty) {
+      return null;
+    }
+    await directory.create(recursive: true);
+    for (final extension in const ['jpg', 'png', 'webp']) {
+      final existing = File(p.join(directory.path, '$id.$extension'));
+      if (existing.existsSync()) {
+        return existing.path;
+      }
+    }
+    final client = this.client ?? http.Client();
+    try {
+      final response = await client
+          .get(Uri.parse(url))
+          .timeout(const Duration(seconds: 20));
+      if (response.statusCode != 200) {
+        return null;
+      }
+      final extension = switch (response.headers['content-type']) {
+        final type? when type.contains('png') => 'png',
+        final type? when type.contains('webp') => 'webp',
+        _ => 'jpg',
+      };
+      final file = File(p.join(directory.path, '$id.$extension'));
+      final tmp = File('${file.path}.tmp');
+      await tmp.writeAsBytes(response.bodyBytes);
+      await tmp.rename(file.path);
+      return file.path;
+    } on Object {
+      return null;
+    } finally {
+      if (this.client == null) {
+        client.close();
+      }
+    }
+  }
+}

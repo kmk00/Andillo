@@ -10,7 +10,8 @@ import 'package:andillo/features/review/application/review_session.dart';
 import 'package:andillo/features/review/data/review_repository.dart';
 import 'package:andillo/features/review/presentation/deck_options_dialog.dart';
 import 'package:andillo/features/review/presentation/review_card_view.dart';
-import 'package:flutter/services.dart';
+import 'package:andillo/features/settings/data/preferences_repository.dart';
+import 'package:andillo/features/settings/domain/shortcuts.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -256,24 +257,25 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
     final store = _store!;
     final total = session.queue.items.length;
     final current = session.index + 1;
+    final shortcuts =
+        ref.watch(shortcutMapProvider).value ?? ShortcutMap.defaults;
 
     return CallbackShortcuts(
       bindings: {
-        const SingleActivator(LogicalKeyboardKey.space): () {
+        shortcuts.activator(ShortcutAction.reveal): () {
           if (!session.revealed) {
             unawaited(_reveal());
           }
         },
-        const SingleActivator(LogicalKeyboardKey.digit1): () =>
+        shortcuts.activator(ShortcutAction.again): () =>
             unawaited(_answer(SrsRating.again)),
-        const SingleActivator(LogicalKeyboardKey.digit2): () =>
+        shortcuts.activator(ShortcutAction.hard): () =>
             unawaited(_answer(SrsRating.hard)),
-        const SingleActivator(LogicalKeyboardKey.digit3): () =>
+        shortcuts.activator(ShortcutAction.good): () =>
             unawaited(_answer(SrsRating.good)),
-        const SingleActivator(LogicalKeyboardKey.digit4): () =>
+        shortcuts.activator(ShortcutAction.easy): () =>
             unawaited(_answer(SrsRating.easy)),
-        const SingleActivator(LogicalKeyboardKey.keyZ, control: true): () =>
-            unawaited(_undo()),
+        shortcuts.activator(ShortcutAction.undo): () => unawaited(_undo()),
       },
       child: Focus(
         autofocus: true,

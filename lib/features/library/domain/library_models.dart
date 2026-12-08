@@ -239,3 +239,61 @@ class SubtitleTrack {
     );
   }
 }
+
+class LibraryShowSummary {
+  const LibraryShowSummary({
+    required this.show,
+    required this.episodeCount,
+    required this.watchedCount,
+    required this.progress,
+    this.nextEpisode,
+  });
+
+  final Show show;
+  final int episodeCount;
+  final int watchedCount;
+  final double progress;
+  final Episode? nextEpisode;
+}
+
+class ContinueWatchingEntry {
+  const ContinueWatchingEntry({required this.show, required this.episode});
+
+  final Show show;
+  final Episode episode;
+}
+
+class LibraryPlayback {
+  const LibraryPlayback({
+    required this.episodeId,
+    required this.videoPath,
+    this.subtitlePath,
+    this.title,
+    this.showTitle,
+    this.number,
+    this.startPosition = Duration.zero,
+  });
+
+  final String episodeId;
+  final String videoPath;
+  final String? subtitlePath;
+  final String? title;
+  final String? showTitle;
+  final double? number;
+  final Duration startPosition;
+
+  String get label {
+    final parts = <String>[
+      if (showTitle != null && showTitle!.isNotEmpty) showTitle!,
+      if (number != null) 'E${_numberLabel(number!)}',
+      if (title != null && title!.isNotEmpty) title!,
+    ];
+    return parts.isEmpty ? videoPath : parts.join(' · ');
+  }
+
+  static String _numberLabel(double number) {
+    return number == number.roundToDouble()
+        ? '${number.toInt()}'.padLeft(2, '0')
+        : number.toStringAsFixed(1);
+  }
+}

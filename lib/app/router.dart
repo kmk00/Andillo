@@ -5,12 +5,16 @@ import 'package:andillo/features/ai/presentation/ai_settings_screen.dart';
 import 'package:andillo/features/debug/presentation/hover_spike_screen.dart';
 import 'package:andillo/features/dictionary/presentation/dictionary_screen.dart';
 import 'package:andillo/features/home/presentation/home_screen.dart';
+import 'package:andillo/features/library/domain/library_models.dart';
+import 'package:andillo/features/library/presentation/library_screen.dart';
+import 'package:andillo/features/library/presentation/show_detail_screen.dart';
 import 'package:andillo/features/mining/domain/mining_models.dart';
 import 'package:andillo/features/mining/presentation/composer_screen.dart';
 import 'package:andillo/features/mining/presentation/decks_screen.dart';
 import 'package:andillo/features/player/presentation/player_spike_screen.dart';
 import 'package:andillo/features/review/presentation/review_screen.dart';
 import 'package:andillo/features/review/presentation/stats_screen.dart';
+import 'package:andillo/features/settings/presentation/settings_screen.dart';
 import 'package:andillo/shared/widgets/placeholder_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -27,13 +31,12 @@ GoRouter createAppRouter() {
       GoRoute(path: '/', builder: (context, state) => const HomeScreen()),
       GoRoute(
         path: '/library',
-        builder: (context, state) {
-          final l10n = AppLocalizations.of(context);
-          return PlaceholderScreen(
-            title: l10n.navLibrary,
-            body: l10n.placeholderBody,
-          );
-        },
+        builder: (context, state) => const LibraryScreen(),
+      ),
+      GoRoute(
+        path: '/library/:showId',
+        builder: (context, state) =>
+            ShowDetailScreen(showId: state.pathParameters['showId'] ?? ''),
       ),
       GoRoute(path: '/decks', builder: (context, state) => const DecksScreen()),
       GoRoute(
@@ -70,7 +73,11 @@ GoRouter createAppRouter() {
       ),
       GoRoute(
         path: '/player/spike',
-        builder: (context, state) => const PlayerSpikeScreen(),
+        builder: (context, state) => PlayerSpikeScreen(
+          playback: state.extra is LibraryPlayback
+              ? state.extra! as LibraryPlayback
+              : null,
+        ),
       ),
       GoRoute(
         path: '/player/:episodeId',
@@ -95,13 +102,7 @@ GoRouter createAppRouter() {
       ),
       GoRoute(
         path: '/settings',
-        builder: (context, state) {
-          final l10n = AppLocalizations.of(context);
-          return PlaceholderScreen(
-            title: l10n.navSettings,
-            body: l10n.placeholderBody,
-          );
-        },
+        builder: (context, state) => const SettingsScreen(),
       ),
       GoRoute(
         path: '/onboarding',

@@ -11,27 +11,37 @@ import 'package:andillo/core/subtitles/subtitle_timeline.dart';
 import 'package:andillo/features/ai/domain/ai_models.dart';
 import 'package:andillo/features/ai/presentation/ai_panel.dart';
 import 'package:andillo/features/dictionary/presentation/dictionary_hover_text.dart';
+import 'package:andillo/features/library/data/library_repository.dart';
+import 'package:andillo/features/library/domain/library_models.dart'
+    show LibraryPlayback;
 import 'package:andillo/features/mining/domain/mining_models.dart';
+import 'package:andillo/features/settings/data/preferences_repository.dart';
 import 'package:file_selector/file_selector.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:media_kit_video/media_kit_video.dart';
 import 'package:path/path.dart' as p;
 
-class PlayerSpikeScreen extends StatefulWidget {
-  const PlayerSpikeScreen({super.key});
+class PlayerSpikeScreen extends ConsumerStatefulWidget {
+  const PlayerSpikeScreen({this.playback, super.key});
+
+  final LibraryPlayback? playback;
 
   @override
-  State<PlayerSpikeScreen> createState() => _PlayerSpikeScreenState();
+  ConsumerState<PlayerSpikeScreen> createState() => _PlayerSpikeScreenState();
 }
 
-class _PlayerSpikeScreenState extends State<PlayerSpikeScreen> {
+class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen> {
   late final Player _player;
   late final VideoController _videoController;
   late final PlaybackClock _clock;
   final _subscriptions = <StreamSubscription<dynamic>>[];
+  late final LibraryRepository _library;
   Timer? _subtitleTimer;
+  Timer? _progressTimer;
+  bool _progressSaving = false;
 
   Tracks _tracks = const Tracks();
   String? _selectedAudioId;
@@ -58,6 +68,7 @@ class _PlayerSpikeScreenState extends State<PlayerSpikeScreen> {
   AiWordContext? _aiSelectedWord;
   bool _aiAutoRun = false;
   bool _aiDemoStarted = false;
+  String? _episodeLabel;
 
   List<AudioTrack> get _audioTracks => _tracks.audio
       .where((track) => track.id != 'auto' && track.id != 'no')
@@ -67,6 +78,7 @@ class _PlayerSpikeScreenState extends State<PlayerSpikeScreen> {
   void initState() {
     super.initState();
     MediaKit.ensureInitialized();
+    _library = ref.read(libraryRepositoryProvider);
     _player = Player();
     _videoController = VideoController(_player);
     _clock = PlaybackClock();
@@ -75,13 +87,22 @@ class _PlayerSpikeScreenState extends State<PlayerSpikeScreen> {
       const Duration(milliseconds: 50),
       (_) => _updateSubtitle(),
     );
+    _progressTimer = Timer.periodic(
+      const Duration(seconds: 5),
+      (_) => unawaited(_saveProgress()),
+    );
+    _episodeLabel = widget.playback?.label;
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      final autoOpen = Platform.environment['ANDILLO_SPIKE_VIDEO'];
+      final autoOpen =
+          widget.playback?.videoPath ??
+          Platform.environment['ANDILLO_SPIKE_VIDEO'];
       if (autoOpen != null && autoOpen.isNotEmpty) {
         unawaited(_openPath(autoOpen));
       }
-      final autoSubtitle = Platform.environment['ANDILLO_SPIKE_SUBTITLE'];
+      final autoSubtitle =
+          widget.playback?.subtitlePath ??
+          Platform.environment['ANDILLO_SPIKE_SUBTITLE'];
       if (autoSubtitle != null && autoSubtitle.isNotEmpty) {
         unawaited(_loadSubtitles(autoSubtitle));
       }
@@ -284,6 +305,17 @@ class _PlayerSpikeScreenState extends State<PlayerSpikeScreen> {
       }
       await _player.open(Media(Uri.file(path).toString()));
       _clock.onSeek(Duration.zero);
+      final resume =
+          widget.playback != null && widget.playback!.videoPath == path
+          ? widget.playback!.startPosition
+          : Duration.zero;
+      if (resume > Duration.zero) {
+        await _player.seek(resume);
+        _clock.onSeek(resume);
+        if (mounted) {
+          setState(() => _position = resume);
+        }
+      }
       await _player.setSubtitleTrack(SubtitleTrack.no());
       if (platform is NativePlayer) {
         await platform.setProperty('sub-auto', 'no');
@@ -452,9 +484,34 @@ class _PlayerSpikeScreenState extends State<PlayerSpikeScreen> {
     return hours > 0 ? '$hours:$minutes:$seconds' : '$minutes:$seconds';
   }
 
+  Future<void> _saveProgress() async {
+    final playback = widget.playback;
+    if (playback == null || _progressSaving) {
+      return;
+    }
+    _progressSaving = true;
+    try {
+      final durationMs = _duration.inMilliseconds;
+      final finished =
+          durationMs > 0 && _position.inMilliseconds >= durationMs * 0.95;
+      await _library.updateProgress(
+        episodeId: playback.episodeId,
+        position: _position,
+        watched: _position,
+        finished: finished,
+      );
+    } on Object {
+      // Progress saving is best effort during playback.
+    } finally {
+      _progressSaving = false;
+    }
+  }
+
   @override
   void dispose() {
     _subtitleTimer?.cancel();
+    _progressTimer?.cancel();
+    unawaited(_saveProgress());
     for (final subscription in _subscriptions) {
       unawaited(subscription.cancel());
     }
@@ -466,10 +523,11 @@ class _PlayerSpikeScreenState extends State<PlayerSpikeScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final colors = context.andillo;
+    final prefs = ref.watch(appPreferencesProvider).value;
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.playerSpikeTitle),
+        title: Text(_episodeLabel ?? l10n.playerSpikeTitle),
         actions: [
           IconButton(
             tooltip: l10n.aiPanelTitle,
@@ -548,6 +606,10 @@ class _PlayerSpikeScreenState extends State<PlayerSpikeScreen> {
                                 bottom: 16,
                                 child: _SubtitleOverlay(
                                   line: _activeSubtitle!,
+                                  fontSize: prefs?.subtitleFontSize ?? 30,
+                                  fontFamily:
+                                      prefs?.subtitleFontFamily ?? 'NotoSansJP',
+                                  showFurigana: prefs?.showFurigana ?? true,
                                   onAddToDeck: _openComposer,
                                   onAskAi: (match) => _openAiPanel(word: match),
                                 ),
@@ -764,9 +826,19 @@ class _UpcomingSubtitles extends StatelessWidget {
 }
 
 class _SubtitleOverlay extends StatelessWidget {
-  const _SubtitleOverlay({required this.line, this.onAddToDeck, this.onAskAi});
+  const _SubtitleOverlay({
+    required this.line,
+    required this.fontSize,
+    required this.fontFamily,
+    required this.showFurigana,
+    this.onAddToDeck,
+    this.onAskAi,
+  });
 
   final SubtitleLine line;
+  final double fontSize;
+  final String fontFamily;
+  final bool showFurigana;
   final ValueChanged<DictionaryMatch>? onAddToDeck;
   final ValueChanged<DictionaryMatch>? onAskAi;
 
@@ -783,12 +855,13 @@ class _SubtitleOverlay extends StatelessWidget {
         textAlign: TextAlign.center,
         onAddToDeck: onAddToDeck,
         onAskAi: onAskAi,
-        style: const TextStyle(
-          fontFamily: 'NotoSansJP',
-          fontSize: 30,
+        showFurigana: showFurigana,
+        style: TextStyle(
+          fontFamily: fontFamily,
+          fontSize: fontSize,
           height: 1.25,
           color: Colors.white,
-          shadows: [Shadow(blurRadius: 6)],
+          shadows: const [Shadow(blurRadius: 6)],
         ),
       ),
     );

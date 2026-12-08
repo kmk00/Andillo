@@ -1,0 +1,688 @@
+import 'dart:async';
+import 'dart:io';
+
+import 'package:andillo/app/l10n/generated/app_localizations.dart';
+import 'package:andillo/app/theme/theme_extensions.dart';
+import 'package:andillo/core/subtitles/models.dart';
+import 'package:andillo/features/library/data/library_repository.dart';
+import 'package:andillo/features/library/domain/library_models.dart';
+import 'package:andillo/features/library/presentation/add_episode_dialog.dart';
+import 'package:andillo/features/library/presentation/show_cover.dart';
+import 'package:file_selector/file_selector.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:uuid/uuid.dart';
+
+class ShowDetailScreen extends ConsumerStatefulWidget {
+  const ShowDetailScreen({required this.showId, super.key});
+
+  final String showId;
+
+  @override
+  ConsumerState<ShowDetailScreen> createState() => _ShowDetailScreenState();
+}
+
+class _ShowDetailScreenState extends ConsumerState<ShowDetailScreen> {
+  Show? _show;
+  List<Episode> _episodes = const [];
+  Map<String, List<SubtitleTrack>> _tracks = const {};
+  var _loading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _load());
+  }
+
+  Future<void> _load() async {
+    final repository = ref.read(libraryRepositoryProvider);
+    final show = await repository.getShow(widget.showId);
+    final episodes = show == null
+        ? const <Episode>[]
+        : await repository.getEpisodes(show.id);
+    final tracks = <String, List<SubtitleTrack>>{};
+    for (final episode in episodes) {
+      tracks[episode.id] = await repository.getTracks(episode.id);
+    }
+    if (!mounted) {
+      return;
+    }
+    setState(() {
+      _show = show;
+      _episodes = episodes;
+      _tracks = tracks;
+      _loading = false;
+    });
+  }
+
+  Future<void> _addEpisode() async {
+    final show = _show;
+    if (show == null) {
+      return;
+    }
+    final draft = await showDialog<EpisodeDraft>(
+      context: context,
+      builder: (context) => const AddEpisodeDialog(),
+    );
+    if (draft == null) {
+      return;
+    }
+    final repository = ref.read(libraryRepositoryProvider);
+    final existing = await repository.findEpisodeByPath(draft.videoPath);
+    if (existing != null) {
+      if (mounted) {
+        ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+          SnackBar(
+            content: Text(AppLocalizations.of(context).libraryImportSkipped),
+          ),
+        );
+      }
+      return;
+    }
+    final now = DateTime.now();
+    final id = const Uuid().v4();
+    final number =
+        draft.number ??
+        (_episodes.isEmpty
+            ? 1.0
+            : (_episodes.last.number ?? _episodes.length) + 1);
+    await repository.upsertEpisode(
+      Episode(
+        id: id,
+        showId: show.id,
+        number: number,
+        title: draft.title,
+        videoPath: draft.videoPath,
+        duration: draft.duration,
+        addedAt: now,
+        updatedAt: now,
+      ),
+    );
+    if (draft.subtitlePath != null) {
+      await repository.upsertTrack(
+        SubtitleTrack(
+          id: const Uuid().v4(),
+          episodeId: id,
+          format: _format(draft.subtitlePath!),
+          path: draft.subtitlePath!,
+          isPrimary: true,
+          createdAt: now,
+        ),
+      );
+    }
+    await _load();
+  }
+
+  Future<void> _play(Episode episode) async {
+    final tracks = _tracks[episode.id] ?? const [];
+    final primary =
+        tracks.where((track) => track.isPrimary).firstOrNull ??
+        tracks.firstOrNull;
+    final show = _show;
+    if (show == null) {
+      return;
+    }
+    unawaited(
+      context.push(
+        '/player/spike',
+        extra: LibraryPlayback(
+          episodeId: episode.id,
+          videoPath: episode.videoPath,
+          subtitlePath: primary?.path,
+          title: episode.title,
+          showTitle: show.title,
+          number: episode.number,
+        ),
+      ),
+    );
+  }
+
+  Future<void> _relink(Episode episode) async {
+    const typeGroup = XTypeGroup(
+      label: 'Video',
+      extensions: ['mkv', 'mp4', 'webm', 'avi', 'm4v', 'mov'],
+    );
+    final file = await openFile(acceptedTypeGroups: [typeGroup]);
+    if (file == null) {
+      return;
+    }
+    await ref
+        .read(libraryRepositoryProvider)
+        .updateEpisodePath(episode.id, file.path);
+    await _load();
+  }
+
+  Future<void> _removeEpisode(Episode episode) async {
+    final l10n = AppLocalizations.of(context);
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.libraryRemoveEpisode),
+        content: Text('${l10n.libraryEpisodes} ${episode.number ?? ''}'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(l10n.commonCancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(l10n.commonDelete),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true) {
+      await ref.read(libraryRepositoryProvider).deleteEpisode(episode.id);
+      await _load();
+    }
+  }
+
+  Future<void> _resetProgress(Episode episode) async {
+    await ref
+        .read(libraryRepositoryProvider)
+        .updateProgress(
+          episodeId: episode.id,
+          position: Duration.zero,
+          watched: Duration.zero,
+          finished: false,
+        );
+    await _load();
+  }
+
+  Future<void> _deleteShow() async {
+    final show = _show;
+    if (show == null) {
+      return;
+    }
+    final l10n = AppLocalizations.of(context);
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.libraryDeleteShow),
+        content: Text(l10n.libraryDeleteShowConfirm(show.title)),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(l10n.commonCancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(l10n.commonDelete),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true) {
+      await ref.read(libraryRepositoryProvider).deleteShow(show.id);
+      if (mounted) {
+        context.pop();
+      }
+    }
+  }
+
+  Future<void> _editShow() async {
+    final show = _show;
+    if (show == null) {
+      return;
+    }
+    final title = TextEditingController(text: show.title);
+    final native = TextEditingController(text: show.titleNative ?? '');
+    final romaji = TextEditingController(text: show.titleRomaji ?? '');
+    final year = TextEditingController(text: show.seasonYear?.toString() ?? '');
+    final episodes = TextEditingController(
+      text: show.totalEpisodes?.toString() ?? '',
+    );
+    final l10n = AppLocalizations.of(context);
+    final saved = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.libraryEditShow),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(
+                controller: title,
+                decoration: InputDecoration(
+                  labelText: l10n.libraryEditTitle,
+                  border: const OutlineInputBorder(),
+                ),
+              ),
+              const SizedBox(height: 8),
+              TextField(
+                controller: native,
+                decoration: InputDecoration(
+                  labelText: l10n.libraryEditNative,
+                  border: const OutlineInputBorder(),
+                ),
+              ),
+              const SizedBox(height: 8),
+              TextField(
+                controller: romaji,
+                decoration: InputDecoration(
+                  labelText: l10n.libraryEditRomaji,
+                  border: const OutlineInputBorder(),
+                ),
+              ),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  Expanded(
+                    child: TextField(
+                      controller: year,
+                      keyboardType: TextInputType.number,
+                      decoration: InputDecoration(
+                        labelText: l10n.libraryEditYear,
+                        border: const OutlineInputBorder(),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: TextField(
+                      controller: episodes,
+                      keyboardType: TextInputType.number,
+                      decoration: InputDecoration(
+                        labelText: l10n.libraryEditEpisodes,
+                        border: const OutlineInputBorder(),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(l10n.commonCancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(l10n.commonSave),
+          ),
+        ],
+      ),
+    );
+    final newTitle = title.text.trim();
+    title.dispose();
+    native.dispose();
+    romaji.dispose();
+    year.dispose();
+    episodes.dispose();
+    if (saved != true || newTitle.isEmpty) {
+      return;
+    }
+    await ref
+        .read(libraryRepositoryProvider)
+        .upsertShow(
+          show.copyWith(
+            title: newTitle,
+            titleNative: native.text.trim().isEmpty ? null : native.text.trim(),
+            titleRomaji: romaji.text.trim().isEmpty ? null : romaji.text.trim(),
+            seasonYear: int.tryParse(year.text.trim()),
+            totalEpisodes: int.tryParse(episodes.text.trim()),
+          ),
+        );
+    await _load();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final colors = context.andillo;
+    final theme = Theme.of(context);
+    final show = _show;
+    if (_loading) {
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
+    if (show == null) {
+      return Scaffold(
+        appBar: AppBar(title: Text(l10n.navLibrary)),
+        body: Center(child: Text(l10n.libraryNoShows)),
+      );
+    }
+    final missing = _episodes
+        .where((episode) => !File(episode.videoPath).existsSync())
+        .length;
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(show.title),
+        actions: [
+          IconButton(
+            onPressed: _editShow,
+            tooltip: l10n.libraryEditShow,
+            icon: const Icon(Icons.edit_outlined),
+          ),
+          IconButton(
+            onPressed: _deleteShow,
+            tooltip: l10n.libraryDeleteShow,
+            icon: const Icon(Icons.delete_outline),
+            color: colors.coral,
+          ),
+          Padding(
+            padding: const EdgeInsets.only(right: 12),
+            child: FilledButton.icon(
+              onPressed: _addEpisode,
+              icon: const Icon(Icons.add, size: 18),
+              label: Text(l10n.libraryAddEpisode),
+            ),
+          ),
+        ],
+      ),
+      body: DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [colors.bgDeep, colors.bg, colors.surfaceAlt],
+          ),
+        ),
+        child: ListView(
+          padding: const EdgeInsets.all(22),
+          children: [
+            Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 1040),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        ShowCover(show: show, width: 150, height: 210),
+                        const SizedBox(width: 18),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                show.title,
+                                style: theme.textTheme.headlineMedium,
+                              ),
+                              if (show.titleNative != null) ...[
+                                const SizedBox(height: 2),
+                                Text(
+                                  show.titleNative!,
+                                  style: theme.textTheme.titleMedium?.copyWith(
+                                    fontFamily: 'NotoSansJP',
+                                    color: colors.textMuted,
+                                  ),
+                                ),
+                              ],
+                              const SizedBox(height: 8),
+                              Wrap(
+                                spacing: 6,
+                                runSpacing: 6,
+                                children: [
+                                  if (show.seasonYear != null)
+                                    _Chip(label: '${show.seasonYear}'),
+                                  if (show.format != null)
+                                    _Chip(label: show.format!),
+                                  if (show.status != null)
+                                    _Chip(label: show.status!),
+                                  for (final genre in show.genres)
+                                    _Chip(label: genre),
+                                ],
+                              ),
+                              if (show.description != null &&
+                                  show.description!.isNotEmpty) ...[
+                                const SizedBox(height: 10),
+                                Text(
+                                  show.description!,
+                                  maxLines: 5,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: theme.textTheme.bodyMedium?.copyWith(
+                                    color: colors.textMuted,
+                                    height: 1.45,
+                                  ),
+                                ),
+                              ],
+                              if (missing > 0) ...[
+                                const SizedBox(height: 10),
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 10,
+                                    vertical: 6,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: colors.coral.withValues(alpha: 0.14),
+                                    borderRadius: BorderRadius.circular(
+                                      AndilloRadii.md,
+                                    ),
+                                  ),
+                                  child: Text(
+                                    '${l10n.libraryMissing}: $missing',
+                                    style: TextStyle(color: colors.coral),
+                                  ),
+                                ),
+                              ],
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 20),
+                    Text(
+                      l10n.libraryEpisodes,
+                      style: theme.textTheme.titleMedium,
+                    ),
+                    const SizedBox(height: 8),
+                    if (_episodes.isEmpty)
+                      Container(
+                        padding: const EdgeInsets.all(24),
+                        decoration: BoxDecoration(
+                          color: colors.surface,
+                          borderRadius: BorderRadius.circular(AndilloRadii.lg),
+                          border: Border.all(color: colors.border),
+                        ),
+                        child: Center(
+                          child: Text(
+                            l10n.libraryNoEpisodes,
+                            style: TextStyle(color: colors.textMuted),
+                          ),
+                        ),
+                      )
+                    else
+                      for (final episode in _episodes)
+                        _EpisodeRow(
+                          episode: episode,
+                          tracks: _tracks[episode.id] ?? const [],
+                          l10n: l10n,
+                          onPlay: () => _play(episode),
+                          onRelink: () => _relink(episode),
+                          onRemove: () => _removeEpisode(episode),
+                          onReset: () => _resetProgress(episode),
+                        ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  static SubtitleFormat _format(String path) {
+    final lower = path.toLowerCase();
+    if (lower.endsWith('.srt')) {
+      return SubtitleFormat.srt;
+    }
+    if (lower.endsWith('.vtt')) {
+      return SubtitleFormat.vtt;
+    }
+    return SubtitleFormat.ass;
+  }
+}
+
+class _EpisodeRow extends StatelessWidget {
+  const _EpisodeRow({
+    required this.episode,
+    required this.tracks,
+    required this.l10n,
+    required this.onPlay,
+    required this.onRelink,
+    required this.onRemove,
+    required this.onReset,
+  });
+
+  final Episode episode;
+  final List<SubtitleTrack> tracks;
+  final AppLocalizations l10n;
+  final VoidCallback onPlay;
+  final VoidCallback onRelink;
+  final VoidCallback onRemove;
+  final VoidCallback onReset;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.andillo;
+    final theme = Theme.of(context);
+    final missing = !File(episode.videoPath).existsSync();
+    return Container(
+      margin: const EdgeInsets.only(bottom: 6),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(
+        color: colors.surface,
+        borderRadius: BorderRadius.circular(AndilloRadii.md),
+        border: Border.all(
+          color: missing ? colors.coral.withValues(alpha: 0.4) : colors.border,
+        ),
+      ),
+      child: Row(
+        children: [
+          SizedBox(
+            width: 42,
+            child: Text(
+              episode.number == null
+                  ? '—'
+                  : episode.number == episode.number!.roundToDouble()
+                  ? '${episode.number!.toInt()}'.padLeft(2, '0')
+                  : episode.number!.toStringAsFixed(1),
+              style: theme.textTheme.titleMedium?.copyWith(
+                color: colors.primary,
+              ),
+            ),
+          ),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  episode.title ?? 'Episode ${episode.number ?? ''}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                Row(
+                  children: [
+                    if (missing)
+                      Text(
+                        l10n.libraryMissing,
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          color: colors.coral,
+                        ),
+                      )
+                    else if (episode.duration != null)
+                      Text(
+                        _duration(episode.duration!),
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          color: colors.textFaint,
+                        ),
+                      ),
+                    const SizedBox(width: 10),
+                    Icon(
+                      tracks.isEmpty ? Icons.subtitles_off : Icons.subtitles,
+                      size: 14,
+                      color: tracks.isEmpty ? colors.textFaint : colors.primary,
+                    ),
+                    const SizedBox(width: 4),
+                    Text(
+                      tracks.isEmpty
+                          ? l10n.libraryNoSubs
+                          : l10n.librarySubtitles,
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: colors.textFaint,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          if (episode.progress > 0)
+            SizedBox(
+              width: 80,
+              child: LinearProgressIndicator(
+                value: episode.progress,
+                minHeight: 4,
+              ),
+            ),
+          const SizedBox(width: 8),
+          IconButton(
+            onPressed: missing ? onRelink : onPlay,
+            tooltip: missing ? l10n.libraryRelink : l10n.libraryPlay,
+            icon: Icon(missing ? Icons.folder_open : Icons.play_arrow),
+            color: missing ? colors.coral : colors.primary,
+          ),
+          PopupMenuButton<String>(
+            onSelected: (value) {
+              switch (value) {
+                case 'relink':
+                  onRelink();
+                case 'reset':
+                  onReset();
+                case 'remove':
+                  onRemove();
+              }
+            },
+            itemBuilder: (context) => [
+              PopupMenuItem(value: 'relink', child: Text(l10n.libraryRelink)),
+              PopupMenuItem(
+                value: 'reset',
+                child: Text(l10n.libraryResetProgress),
+              ),
+              PopupMenuItem(
+                value: 'remove',
+                child: Text(l10n.libraryRemoveEpisode),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  static String _duration(Duration duration) {
+    final minutes = duration.inMinutes;
+    final seconds = duration.inSeconds.remainder(60);
+    return '$minutes:${seconds.toString().padLeft(2, '0')}';
+  }
+}
+
+class _Chip extends StatelessWidget {
+  const _Chip({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.andillo;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+      decoration: BoxDecoration(
+        color: colors.surfaceHi,
+        borderRadius: BorderRadius.circular(AndilloRadii.pill),
+        border: Border.all(color: colors.border),
+      ),
+      child: Text(
+        label,
+        style: Theme.of(context).textTheme.labelSmall
+            ?.copyWith(color: colors.textMuted),
+      ),
+    );
+  }
+}

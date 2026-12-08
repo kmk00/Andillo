@@ -35,6 +35,11 @@ class MediaRepository {
     return row == null ? null : _fromRow(row);
   }
 
+  Future<List<MediaAsset>> allAssets() async {
+    final rows = await _db.select(_db.mediaAssets).get();
+    return rows.map(_fromRow).toList(growable: false);
+  }
+
   Future<MediaAsset?> getAsset(String id) async {
     final row = await (_db.select(
       _db.mediaAssets,

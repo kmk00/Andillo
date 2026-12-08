@@ -7,6 +7,7 @@ import 'package:andillo/features/ai/data/ai_conversation_repository.dart';
 import 'package:andillo/features/ai/data/ai_profile_repository.dart';
 import 'package:andillo/features/ai/domain/ai_models.dart';
 import 'package:andillo/features/ai/domain/prompt_builder.dart';
+import 'package:andillo/features/settings/data/preferences_repository.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:markdown_widget/markdown_widget.dart';
@@ -112,7 +113,11 @@ class _AiPanelState extends ConsumerState<AiPanel> {
       locale: widget.locale,
       showTitle: widget.showTitle,
       episodeLabel: widget.episodeLabel,
-      previousLines: widget.previousLines,
+      previousLines:
+          (ref.read(appPreferencesProvider).value?.aiIncludePreviousLines ??
+              true)
+          ? widget.previousLines
+          : const [],
       currentLine: widget.currentLine,
       selectedWord: widget.selectedWord,
       userQuestion: question,

@@ -5,6 +5,7 @@ import 'package:path/path.dart' as p;
 
 class AppLogger {
   static const int _maxLogBytes = 5 * 1024 * 1024;
+  static const int _maxBackups = 4;
 
   static Future<void> initialize(Directory logDirectory) async {
     await logDirectory.create(recursive: true);
@@ -51,10 +52,36 @@ class AppLogger {
     if (file.lengthSync() < _maxLogBytes) {
       return;
     }
-    final rotated = File('${file.path}.1');
-    if (rotated.existsSync()) {
-      rotated.deleteSync();
+    final oldest = File('${file.path}.$_maxBackups');
+    if (oldest.existsSync()) {
+      oldest.deleteSync();
     }
-    file.renameSync(rotated.path);
+    for (var index = _maxBackups - 1; index >= 1; index--) {
+      final source = File('${file.path}.$index');
+      if (source.existsSync()) {
+        source.renameSync('${file.path}.${index + 1}');
+      }
+    }
+    file.renameSync('${file.path}.1');
+  }
+
+  /// Exposed for rotation tests without writing 5 MB of log output.
+  static Future<void> rotateForTesting(
+    File file, {
+    int maxBytes = _maxLogBytes,
+  }) async {
+    if (file.existsSync() && file.lengthSync() >= maxBytes) {
+      final oldest = File('${file.path}.$_maxBackups');
+      if (oldest.existsSync()) {
+        oldest.deleteSync();
+      }
+      for (var index = _maxBackups - 1; index >= 1; index--) {
+        final source = File('${file.path}.$index');
+        if (source.existsSync()) {
+          source.renameSync('${file.path}.${index + 1}');
+        }
+      }
+      file.renameSync('${file.path}.1');
+    }
   }
 }

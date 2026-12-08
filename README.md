@@ -187,3 +187,36 @@ streamuje `POST /chat/completions` (SSE), obsługuje stop/regenerate/copy, cache
 examples, quiz oraz własne pytanie. Panel otwiera się z playera lub przez
 „Ask AI” w popupie słownika. Do lokalnego demo można użyć
 `ANDILLO_AI_DEMO=1` (wymaga aktywnego profilu AI).
+
+
+## Biblioteka (P6)
+
+```bash
+ANDILLO_START_ROUTE=/library flutter run -d linux
+```
+
+Biblioteka obsługuje siatkę okładek, wyszukiwanie, filtry/sortowanie, AniList
+GraphQL (z cache okładek w `<appSupport>/covers/`), ręczne dodawanie seriali,
+import folderu z parserem nazw (30+ przypadków), parowanie napisów (preferencja
+`.ass` i `ja`), dodawanie/relink odcinków oraz zapis postępu oglądania.
+„Continue watching” pojawia się na Home i otwiera odcinek w playerze.
+
+## Ustawienia (P7)
+
+```bash
+ANDILLO_START_ROUTE=/settings flutter run -d linux
+```
+
+Sekcje: Appearance, Player, Subtitles, Playback, SRS, Dictionary, AI, Library,
+Data, Shortcuts, About. Działają m.in.:
+- język EN/PL, rozmiar/font napisów, import własnego fontu (ładowany przez
+  `FontLoader` i zachowywany po restarcie), furigana, autoplay, opcje wideo,
+- edytor skrótów powtórek z wykrywaniem konfliktów (Space, 1–4, Ctrl+Z),
+- dzień SRS, linki do talii/statystyk/słownika/AI,
+- narzędzia danych: usage, GC, verify, VACUUM, reset danych użytkownika,
+- backup ZIP (DB + media + covers + manifest) i restore przez staging przy
+  następnym starcie,
+- diagnostyka (wersja, schema, rozmiar DB, ffmpeg, media) i kopiowanie do schowka.
+
+Backup nie zawiera logów, kluczy API ani użytkowych fontów; klucze AI są zawsze
+poza DB. Przywrócenie backupu wymaga restartu aplikacji.
