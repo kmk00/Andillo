@@ -167,6 +167,27 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('Media usage'), findsOneWidget);
     expect(find.text('Collect media garbage'), findsOneWidget);
+    expect(find.text('Check database integrity'), findsOneWidget);
+    expect(find.text('Export diagnostic bundle'), findsOneWidget);
     expect(find.text('Create backup'), findsOneWidget);
+
+    await tester.tap(find.text('Check database integrity'));
+    await tester.pumpAndSettle();
+    expect(find.text('Database integrity check passed'), findsOneWidget);
+  });
+
+  testWidgets('settings exposes the optional ASR configuration', (
+    tester,
+  ) async {
+    useDesktop(tester);
+    await tester.pumpWidget(wrap(const SettingsScreen()));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Subtitles').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Local speech recognition'), findsOneWidget);
+    expect(find.text('Whisper executable'), findsOneWidget);
+    expect(find.text('Whisper model file'), findsOneWidget);
+    expect(find.text('Check installation'), findsOneWidget);
   });
 }

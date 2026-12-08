@@ -6,10 +6,12 @@ import 'package:andillo/app/locale_provider.dart';
 import 'package:andillo/app/theme/theme_extensions.dart';
 import 'package:andillo/core/media/media_models.dart';
 import 'package:andillo/core/settings/settings_repository.dart';
+import 'package:andillo/features/library/data/asr_subtitle_service.dart';
 import 'package:andillo/features/settings/data/backup_service.dart';
 import 'package:andillo/features/settings/data/data_tools.dart';
 import 'package:andillo/features/settings/data/diagnostics_service.dart';
 import 'package:andillo/features/settings/data/preferences_repository.dart';
+import 'package:andillo/features/settings/data/update_service.dart';
 import 'package:andillo/features/settings/domain/app_preferences.dart';
 import 'package:andillo/features/settings/domain/shortcuts.dart';
 import 'package:andillo/shared/widgets/home_button.dart';
@@ -19,6 +21,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
+import 'package:url_launcher/url_launcher.dart';
 
 enum SettingsSection {
   appearance,
@@ -44,6 +47,8 @@ class SettingsScreen extends ConsumerStatefulWidget {
 class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   SettingsSection _section = SettingsSection.appearance;
   MediaUsage? _usage;
+  UpdateCheckResult? _update;
+  var _checkingUpdate = false;
   var _busy = false;
 
   @override
@@ -142,6 +147,51 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     ref.invalidate(shortcutMapProvider);
   }
 
+  Future<void> _pickWhisperExecutable() async {
+    const typeGroup = XTypeGroup(label: 'Whisper executable');
+    final file = await openFile(acceptedTypeGroups: [typeGroup]);
+    if (file == null) {
+      return;
+    }
+    await ref
+        .read(preferencesRepositoryProvider)
+        .setAsrWhisperExecutable(file.path);
+    ref.invalidate(appPreferencesProvider);
+  }
+
+  Future<void> _pickWhisperModel() async {
+    const typeGroup = XTypeGroup(
+      label: 'Whisper model',
+      extensions: ['bin', 'gguf', 'ggml'],
+    );
+    final file = await openFile(acceptedTypeGroups: [typeGroup]);
+    if (file == null) {
+      return;
+    }
+    await ref
+        .read(preferencesRepositoryProvider)
+        .setAsrWhisperModelPath(file.path);
+    ref.invalidate(appPreferencesProvider);
+  }
+
+  Future<void> _detectWhisper(AppPreferences prefs) async {
+    final l10n = AppLocalizations.of(context);
+    final availability = await ref
+        .read(asrServiceProvider)
+        .check(
+          executable: prefs.asrWhisperExecutable,
+          modelPath: prefs.asrWhisperModelPath,
+        );
+    if (!mounted) {
+      return;
+    }
+    _snack(
+      availability.available
+          ? l10n.asrReady(availability.label)
+          : l10n.asrMissing(availability.label),
+    );
+  }
+
   Future<void> _backup() async {
     setState(() => _busy = true);
     try {
@@ -198,6 +248,90 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         setState(() => _busy = false);
       }
     }
+  }
+
+  Future<void> _checkIntegrity() async {
+    final l10n = AppLocalizations.of(context);
+    setState(() => _busy = true);
+    try {
+      final report = await ref
+          .read(diagnosticsServiceProvider)
+          .checkIntegrity();
+      if (mounted) {
+        _snack(
+          report.ok
+              ? l10n.settingsIntegrityPassed
+              : l10n.settingsIntegrityFailed(
+                  report.error ?? report.integrity.join('; '),
+                ),
+        );
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _busy = false);
+      }
+    }
+  }
+
+  Future<void> _exportDiagnostics() async {
+    final l10n = AppLocalizations.of(context);
+    const typeGroup = XTypeGroup(label: 'ZIP', extensions: ['zip']);
+    final location = await getSaveLocation(
+      suggestedName:
+          'andillo-diagnostics-${DateTime.now().millisecondsSinceEpoch}.zip',
+      acceptedTypeGroups: [typeGroup],
+    );
+    if (location == null) {
+      return;
+    }
+    setState(() => _busy = true);
+    try {
+      final file = await ref
+          .read(diagnosticsServiceProvider)
+          .exportBundle(File(location.path));
+      if (mounted) {
+        _snack(l10n.settingsDiagnosticsExported(file.path));
+      }
+    } on Object catch (error) {
+      if (mounted) {
+        _snack(l10n.settingsDiagnosticsFailed('$error'));
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _busy = false);
+      }
+    }
+  }
+
+  Future<void> _checkForUpdates() async {
+    final l10n = AppLocalizations.of(context);
+    setState(() => _checkingUpdate = true);
+    try {
+      final result = await ref.read(updateServiceProvider).check();
+      if (!mounted) {
+        return;
+      }
+      setState(() => _update = result);
+      if (result.hasError) {
+        _snack(l10n.settingsUpdateFailed(result.error!));
+      } else if (result.updateAvailable) {
+        _snack(l10n.settingsUpdateAvailable(result.latestVersion!));
+      } else {
+        _snack(l10n.settingsUpToDate(result.currentVersion));
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _checkingUpdate = false);
+      }
+    }
+  }
+
+  Future<void> _openRelease() async {
+    final uri = Uri.tryParse(_update?.releaseUrl ?? '');
+    if (uri == null) {
+      return;
+    }
+    await launchUrl(uri, mode: LaunchMode.externalApplication);
   }
 
   Future<void> _confirmAndRun({
@@ -474,6 +608,42 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             ),
           ),
         ),
+        const SizedBox(height: 18),
+        const Divider(),
+        const SizedBox(height: 8),
+        Text(
+          l10n.asrSettingsTitle,
+          style: Theme.of(context).textTheme.titleSmall,
+        ),
+        const SizedBox(height: 4),
+        Text(
+          l10n.asrSettingsHint,
+          style: Theme.of(context).textTheme.bodySmall
+              ?.copyWith(color: context.andillo.textMuted),
+        ),
+        const SizedBox(height: 10),
+        _AsrPathRow(
+          label: l10n.asrWhisperExecutable,
+          value: prefs.asrWhisperExecutable,
+          button: l10n.asrChooseExecutable,
+          onPick: _pickWhisperExecutable,
+        ),
+        const SizedBox(height: 6),
+        _AsrPathRow(
+          label: l10n.asrWhisperModel,
+          value: prefs.asrWhisperModelPath,
+          button: l10n.asrChooseModel,
+          onPick: _pickWhisperModel,
+        ),
+        const SizedBox(height: 8),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: OutlinedButton.icon(
+            onPressed: () => _detectWhisper(prefs),
+            icon: const Icon(Icons.mic_none, size: 18),
+            label: Text(l10n.asrDetect),
+          ),
+        ),
       ],
     );
   }
@@ -660,6 +830,15 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               child: Text(l10n.settingsVerifyMedia),
             ),
             OutlinedButton(
+              onPressed: _busy ? null : _checkIntegrity,
+              child: Text(l10n.settingsCheckIntegrity),
+            ),
+            OutlinedButton.icon(
+              onPressed: _busy ? null : _exportDiagnostics,
+              icon: const Icon(Icons.bug_report_outlined, size: 18),
+              label: Text(l10n.settingsExportDiagnostics),
+            ),
+            OutlinedButton(
               onPressed: _busy
                   ? null
                   : () async {
@@ -786,6 +965,39 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   ),
                 ),
             const SizedBox(height: 12),
+            Row(
+              children: [
+                OutlinedButton.icon(
+                  onPressed: _checkingUpdate ? null : _checkForUpdates,
+                  icon: _checkingUpdate
+                      ? const SizedBox(
+                          width: 16,
+                          height: 16,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const Icon(Icons.system_update_alt, size: 18),
+                  label: Text(l10n.settingsCheckUpdates),
+                ),
+                if (_update?.latestVersion != null) ...[
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      _update!.updateAvailable
+                          ? l10n.settingsUpdateAvailable(
+                              _update!.latestVersion!,
+                            )
+                          : l10n.settingsUpToDate(_update!.latestVersion!),
+                    ),
+                  ),
+                  if (_update!.updateAvailable && _update!.releaseUrl != null)
+                    TextButton(
+                      onPressed: _openRelease,
+                      child: Text(l10n.settingsOpenRelease),
+                    ),
+                ],
+              ],
+            ),
+            const SizedBox(height: 12),
             Wrap(
               spacing: 8,
               children: [
@@ -856,6 +1068,45 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       ShortcutAction.easy => l10n.settingsShortcutEasy,
       ShortcutAction.undo => l10n.settingsShortcutUndo,
     };
+  }
+}
+
+class _AsrPathRow extends StatelessWidget {
+  const _AsrPathRow({
+    required this.label,
+    required this.value,
+    required this.button,
+    required this.onPick,
+  });
+
+  final String label;
+  final String? value;
+  final String button;
+  final VoidCallback onPick;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        SizedBox(
+          width: 170,
+          child: Text(
+            label,
+            style: Theme.of(context).textTheme.bodySmall
+                ?.copyWith(color: context.andillo.textMuted),
+          ),
+        ),
+        Expanded(
+          child: Text(
+            value == null || value!.isEmpty ? '—' : value!,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+        const SizedBox(width: 8),
+        OutlinedButton(onPressed: onPick, child: Text(button)),
+      ],
+    );
   }
 }
 

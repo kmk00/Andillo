@@ -2,8 +2,8 @@ import 'package:andillo/core/subtitles/models.dart';
 
 abstract final class SrtParser {
   static final _timestamp = RegExp(
-    r'(\d{1,2}:\d{2}:\d{2}[,.]\d{1,3})\s*-->\s*'
-    r'(\d{1,2}:\d{2}:\d{2}[,.]\d{1,3})',
+    r'(\d+:\d{2}:\d{2}[,.]\d{1,3})\s*-->\s*'
+    r'(\d+:\d{2}:\d{2}[,.]\d{1,3})',
   );
   static final _htmlTags = RegExp('<[^>]+>');
   static final _overrideTags = RegExp(r'\{[^}]*\}');
@@ -79,7 +79,7 @@ abstract final class SrtParser {
 
   static int? _parseTimestamp(String value) {
     final normalized = value.replaceAll(',', '.');
-    final match = RegExp(r'^(\d{1,2}):(\d{2}):(\d{2})\.(\d{1,3})$')
+    final match = RegExp(r'^(\d+):(\d{2}):(\d{2})\.(\d{1,3})$')
         .firstMatch(normalized);
     if (match == null) {
       return null;
