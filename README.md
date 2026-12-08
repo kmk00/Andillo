@@ -220,3 +220,46 @@ Data, Shortcuts, About. Działają m.in.:
 
 Backup nie zawiera logów, kluczy API ani użytkowych fontów; klucze AI są zawsze
 poza DB. Przywrócenie backupu wymaga restartu aplikacji.
+
+
+## Wydanie 1.0 (P8)
+
+Linux — release, portable tar.gz i AppImage:
+
+```bash
+tool/package_linux.sh
+# dist/andillo-linux-x86_64.tar.gz
+# dist/Andillo-x86_64.AppImage
+```
+
+Skrypt pobiera statyczny `ffmpeg`/`ffprobe` (albo używa `ANDILLO_FFMPEG` /
+`ANDILLO_FFPROBE`), bundluje `libmpv` z forka media_kit, ikonę i `.desktop`,
+a następnie buduje AppImage przez `linuxdeploy`/`appimagetool`. Artefakty są
+ignorowane przez git (`dist/`, `tool/cache/`).
+
+Windows (na maszynie z Flutterem i Visual Studio):
+
+```powershell
+./tool/package_windows.ps1
+# dist/andillo-windows-x64.zip
+```
+
+Skrypt kopiuje `ffmpeg.exe`/`ffprobe.exe` do `Release/bin`; `libmpv` jest
+dostarczany przez build hooki forka media_kit. Sprawdź ikonę, keychain
+(Windows Credential Manager) i ścieżki z polskimi znakami na czystej VM.
+
+Pełna bramka v1:
+
+```bash
+tool/verify_v1.sh
+```
+
+### Ograniczenia v1
+
+- Mobile review (P8.3), Anki `.apkg` (P8.4) i sync (P8.5) są poza v1.
+- Windows nie był budowany w tym środowisku; skrypt i kod są przygotowane, ale
+  wymagają smoke testu na Windows.
+- AppImage buduje się i uruchamia na tej maszynie; test na czystym systemie bez
+  GTK/keyringu pozostaje do wykonania.
+- Pełny manualny smoke 100 seriali / 30-minutowego odcinka nie został wykonany;
+  testy automatyczne, fixture'y i screenshoty pokrywają ścieżki krytyczne.

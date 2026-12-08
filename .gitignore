@@ -64,3 +64,4 @@ app.*.map.json
 # Lokalne buildy paczek
 /dist/
 /release/
+/tool/cache/

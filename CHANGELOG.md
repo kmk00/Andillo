@@ -1,0 +1,48 @@
+# Changelog
+
+## 1.0.0 — 2026-12-08
+
+Pierwsze wydanie Andillo — lokalnej aplikacji do immersyjnej nauki japońskiego.
+
+### Biblioteka i odtwarzacz
+- Biblioteka seriali z okładkami, wyszukiwaniem, filtrami i sortowaniem.
+- AniList GraphQL, cache okładek offline, ręczne dodawanie seriali.
+- Import folderów z parserem nazw i parowaniem napisów (`.ass`/`.srt`/`.vtt`).
+- Odcinki, postęp oglądania, „Continue watching”, missing video i relink.
+- Player media_kit z HEVC 10-bit, wyborem audio, napisami ASS/SRT/VTT i offsetem.
+
+### Słownik
+- Import Yomitan ZIP (Jitendex/JMdict/KANJIDIC), kanji, frequency i pitch.
+- Deinflekcja, skaner, furigana, hover popup, znane słowa.
+- Structured-content, wiele źródeł, priorytety, zarządzanie słownikami.
+
+### Mining i media
+- Kompozytor kart z podglądu słownika, typy kart i tagi.
+- Audio AAC, WebP i wideo H.264 540p przez ffmpeg.
+- Magazyn SHA-256 z dedupe, `ref_count`, GC i kolejką jobów.
+- Podgląd/regeneracja/usuwanie mediów, backup ZIP.
+
+### SRS
+- FSRS z kolejką dzienną, limitami, day cutover, sibling bury i undo.
+- Ekran powtórki z mediami, furiganą, skrótami i podsumowaniem.
+- Opcje talii, statystyki, prognoza 30 dni i heatmapa.
+
+### AI
+- Profile OpenAI-compatible: OpenCode Go, Ollama, LM Studio, custom.
+- Klucze w systemowym keychain, streaming SSE, stop/regenerate/copy.
+- Akcje line/word/kanji/translate/examples/quiz, cache 30 dni i historia.
+- Panel AI w playerze i „Ask AI” w popupie słownika.
+
+### Ustawienia i dane
+- Język EN/PL, motyw krokodyla, fonty napisów z importem.
+- Edytor skrótów, opcje playera/wideo/SRS/AI.
+- Data tools: usage, GC, verify, VACUUM, reset.
+- Backup/restore ze stagingiem przy starcie, diagnostyka i rotacja logów.
+- Linux: portable `tar.gz` i AppImage. Windows: skrypt pakujący w `tool/`.
+
+### Znane ograniczenia
+- Mobile review, Anki `.apkg` i sync są poza v1.
+- Windows nie był zweryfikowany na tej maszynie.
+- AppImage wymaga testu na czystym systemie.
+- P1.4–P1.14 (pełny docelowy player/UI biblioteki) są częściowo oparte na
+  spike'u playera; P1.3 Library UI dostarczono w P6.

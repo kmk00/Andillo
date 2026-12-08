@@ -28,10 +28,12 @@ class FfmpegVersion {
 }
 
 class FfmpegLocator {
-  FfmpegLocator({Map<String, String>? environment})
-    : _environment = environment ?? Platform.environment;
+  FfmpegLocator({Map<String, String>? environment, String? resolvedExecutable})
+    : _environment = environment ?? Platform.environment,
+      _resolvedExecutable = resolvedExecutable ?? Platform.resolvedExecutable;
 
   final Map<String, String> _environment;
+  final String _resolvedExecutable;
 
   String? _cachedFfmpeg;
   String? _cachedFfprobe;
@@ -46,6 +48,11 @@ class FfmpegLocator {
         return _cachedFfmpeg = explicit;
       }
       throw FfmpegNotFound(explicit);
+    }
+    for (final candidate in _bundledCandidates('ffmpeg')) {
+      if (File(candidate).existsSync()) {
+        return _cachedFfmpeg = candidate;
+      }
     }
     final fromPath = await _which('ffmpeg');
     if (fromPath != null) {
@@ -72,6 +79,11 @@ class FfmpegLocator {
         return _cachedFfprobe = explicit;
       }
       throw FfmpegNotFound(explicit);
+    }
+    for (final candidate in _bundledCandidates('ffprobe')) {
+      if (File(candidate).existsSync()) {
+        return _cachedFfprobe = candidate;
+      }
     }
     final fromPath = await _which('ffprobe');
     if (fromPath != null) {
@@ -104,6 +116,19 @@ class FfmpegLocator {
       executable: ffmpeg,
       version: match?.group(1) ?? firstLine,
     );
+  }
+
+  List<String> _bundledCandidates(String name) {
+    final executable = File(_resolvedExecutable).parent;
+    final extension = Platform.isWindows ? '.exe' : '';
+    return [
+      p.join(executable.path, 'bin', '$name$extension'),
+      p.join(
+        executable.path,
+        name == 'ffmpeg' ? 'ffmpeg$extension' : 'ffprobe$extension',
+      ),
+      p.join(executable.path, '..', 'Resources', '$name$extension'),
+    ];
   }
 
   Future<String?> _which(String name) async {
