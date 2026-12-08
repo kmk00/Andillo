@@ -5,6 +5,9 @@ analyzer:
     - build/**
     - linux/**
     - windows/**
+    - lib/app/l10n/generated/**
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
   language:
     strict-casts: true
     strict-inference: true

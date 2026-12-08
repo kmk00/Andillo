@@ -1,0 +1,46 @@
+{
+  "@@locale": "pl",
+  "appTitle": "Andillo",
+  "appTagline": "Immersja. Karty. Powtórki.",
+  "homeImmerseTitle": "Oglądaj",
+  "homeImmerseSubtitle": "Anime z japońskimi napisami",
+  "homeStudyTitle": "Nauka",
+  "homeStudySubtitle": "Powtarzaj karty z immersji",
+  "homeDueLabel": "{count, plural, =0{Brak kart na dziś} =1{1 karta na dziś} few{{count} karty na dziś} many{{count} kart na dziś} other{{count} karty na dziś}}",
+  "@homeDueLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeNewLabel": "{count, plural, =0{Brak nowych kart} =1{1 nowa karta} few{{count} nowe karty} many{{count} nowych kart} other{{count} nowe karty}}",
+  "@homeNewLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeFooter": "Lokalnie. Domyślnie offline.",
+  "homeLanguageLabel": "Język",
+  "navLibrary": "Biblioteka",
+  "navDecks": "Talie",
+  "navPlayer": "Odtwarzacz",
+  "navSettings": "Ustawienia",
+  "navStats": "Statystyki",
+  "navReview": "Powtórki",
+  "navOnboarding": "Wprowadzenie",
+  "commonBack": "Wstecz",
+  "languageEnglish": "English",
+  "languagePolish": "Polski",
+  "placeholderBody": "Ten ekran pojawi się w kolejnym kroku.",
+  "playerEpisodeLabel": "Odcinek {id}",
+  "@playerEpisodeLabel": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  }
+}

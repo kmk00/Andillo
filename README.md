@@ -27,6 +27,7 @@ sudo pacman -S --needed base-devel clang cmake ninja pkgconf gtk3 \
 
 ```bash
 flutter pub get
+flutter gen-l10n
 flutter run -d linux
 ```
 

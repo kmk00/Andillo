@@ -50,4 +50,23 @@ dev_dependencies:
   very_good_analysis: ^11.1.0
 
 flutter:
+  generate: true
   uses-material-design: true
+  fonts:
+    - family: KomikaDisplay
+      fonts:
+        - asset: assets/fonts/komika/KomikaDisplay-Regular.ttf
+        - asset: assets/fonts/komika/KomikaDisplay-Bold.ttf
+          weight: 700
+    - family: TikTokSans
+      fonts:
+        - asset: assets/fonts/tiktok/TikTokSans-Regular.ttf
+        - asset: assets/fonts/tiktok/TikTokSans-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/tiktok/TikTokSans-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/tiktok/TikTokSans-Bold.ttf
+          weight: 700
+    - family: NotoSansJP
+      fonts:
+        - asset: assets/fonts/noto/NotoSansJP-VariableFont_wght.ttf

@@ -1,7 +1,8 @@
 import 'package:andillo/app/app.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const AndilloApp());
+  runApp(const ProviderScope(child: AndilloApp()));
 }
