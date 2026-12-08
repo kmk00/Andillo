@@ -29,6 +29,11 @@ void main() {
   });
 
   testWidgets('study opens decks and home returns to the menu', (tester) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
     await pumpAndilloApp(tester);
 
     await tester.tap(find.text('Study'));

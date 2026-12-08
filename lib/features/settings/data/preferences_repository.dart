@@ -39,6 +39,7 @@ class PreferencesRepository {
   static const _reducedMotionKey = 'ui.reducedMotion';
   static const _highContrastKey = 'ui.highContrast';
   static const _uiTextScaleKey = 'ui.textScale';
+  static const _dailyGoalKey = 'study.dailyGoal';
   static const _userFontPathKey = 'fonts.userPath';
   static const _userFontFamilyKey = 'fonts.userFamily';
   static const _shortcutsKey = 'shortcuts.review';
@@ -69,6 +70,7 @@ class PreferencesRepository {
       reducedMotion: await _settings.getBool(_reducedMotionKey),
       highContrast: await _settings.getBool(_highContrastKey),
       uiTextScale: await _settings.getDouble(_uiTextScaleKey) ?? 1,
+      dailyGoal: await _settings.getInt(_dailyGoalKey) ?? 50,
       userFontPath: await _settings.getString(_userFontPathKey),
       userFontFamily: await _settings.getString(_userFontFamilyKey),
     );
@@ -115,6 +117,9 @@ class PreferencesRepository {
 
   Future<void> setUiTextScale(double value) =>
       _settings.setDouble(_uiTextScaleKey, value: value);
+
+  Future<void> setDailyGoal(int value) =>
+      _settings.setInt(_dailyGoalKey, value: value);
 
   Future<void> setUserFont(String path, String family) async {
     await _settings.setString(_userFontPathKey, path);

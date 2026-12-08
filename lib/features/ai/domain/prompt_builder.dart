@@ -11,13 +11,17 @@ class PromptBuilder {
     required AiContext context,
     required AiAction action,
     List<AiMessage> history = const [],
+    AiCostPreset preset = AiCostPreset.balanced,
   }) {
+    final previousLimit = preset.previousLineLimit;
     final trimmed = AiContext(
       locale: context.locale,
       showTitle: context.showTitle,
       episodeLabel: context.episodeLabel,
-      previousLines: context.previousLines.length > 3
-          ? context.previousLines.sublist(context.previousLines.length - 3)
+      previousLines: context.previousLines.length > previousLimit
+          ? context.previousLines.sublist(
+              context.previousLines.length - previousLimit,
+            )
           : context.previousLines,
       currentLine: context.currentLine,
       selectedWord:
@@ -25,6 +29,10 @@ class PromptBuilder {
           ? null
           : _trimWord(context.selectedWord),
       userQuestion: context.userQuestion,
+      relatedNotes: context.relatedNotes
+          .take(preset.relatedNoteLimit)
+          .toList(growable: false),
+      customInstruction: context.customInstruction,
     );
     final payload = const JsonEncoder.withIndent('  ').convert({
       'context': trimmed.toJson(),
@@ -33,7 +41,13 @@ class PromptBuilder {
       'instruction': _instruction(action, context.locale),
     });
     return [
-      AiMessage(role: 'system', content: systemPrompt(context.locale)),
+      AiMessage(
+        role: 'system',
+        content: systemPrompt(
+          context.locale,
+          customInstruction: context.customInstruction,
+        ),
+      ),
       ...history,
       AiMessage(role: 'user', content: payload),
     ];
@@ -43,9 +57,10 @@ class PromptBuilder {
     return locale == 'pl' ? 'Polish' : 'English';
   }
 
-  String systemPrompt(String locale) {
+  String systemPrompt(String locale, {String? customInstruction}) {
     final language = _language(locale);
-    return '''
+    final base =
+        '''
 You are a Japanese language tutor inside Andillo, an immersion learning app.
 The user is watching anime with Japanese subtitles and asks about the current line.
 
@@ -64,9 +79,15 @@ Rules:
 - Japanese examples must include reading (kana) and a translation in $language.
 - Explain grammar with the actual forms from the line, not generic textbook examples.
 - If the line is ambiguous, list the most likely interpretation first, then alternatives.
+- Use the relatedNotes list from the user's own collection when it helps; say when a connection is uncertain.
 - Format with short headings and bullets; avoid walls of text.
 '''
-        .trim();
+            .trim();
+    final instruction = customInstruction?.trim();
+    if (instruction == null || instruction.isEmpty) {
+      return base;
+    }
+    return '$base\n\nAdditional user instruction for this profile:\n$instruction';
   }
 
   String _instruction(AiAction action, String locale) {
@@ -105,6 +126,16 @@ Rules:
             '{"question":"...","options":["...","...","...","..."],'
             '"answer":0,"explanation":"..."}. '
             'The answer field is the zero-based index of the correct option.',
+      AiAction.draftCard =>
+        'Create one flashcard draft from the current line and selected word. '
+            'Choose a useful target expression, its reading, the source sentence, '
+            'a natural $language translation, and 1-3 dictionary-style definitions '
+            'in $language. Return ONLY a single valid JSON object with no markdown '
+            'fences and no text before or after it, in this shape: '
+            '{"expression":"...","reading":"...","sentence":"...",'
+            '"translation":"...","definitions":["..."],"notes":"..."}. '
+            'Keep the sentence exactly as it appears in Japanese when possible. '
+            'The user will review and edit the draft before saving.',
       AiAction.custom =>
         'Answer the user question using the provided context. If the question is '
             'unrelated to Japanese learning, answer briefly and return to the '

@@ -26,6 +26,7 @@ class SrsOptions {
     this.relearningSteps = const [Duration(minutes: 10)],
     this.desiredRetention = 0.9,
     this.maximumIntervalDays = 36500,
+    this.leechThreshold = 8,
     this.burySiblings = false,
     this.newOrder = 'source',
     this.fsrsParameters,
@@ -39,6 +40,7 @@ class SrsOptions {
       relearningSteps: parseSteps(row.relearningSteps),
       desiredRetention: row.desiredRetention,
       maximumIntervalDays: row.maximumIntervalDays,
+      leechThreshold: row.leechThreshold,
       burySiblings: row.burySiblings,
       newOrder: row.newOrder,
       fsrsParameters: _parameters(row.fsrsParamsJson),
@@ -51,6 +53,7 @@ class SrsOptions {
   final List<Duration> relearningSteps;
   final double desiredRetention;
   final int maximumIntervalDays;
+  final int leechThreshold;
   final bool burySiblings;
   final String newOrder;
   final List<double>? fsrsParameters;

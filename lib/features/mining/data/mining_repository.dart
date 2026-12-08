@@ -352,6 +352,9 @@ ORDER BY d.path
     String? deckId,
     String? search,
     String? tag,
+    Set<String> states = const {},
+    bool? hasMedia,
+    DateTime? dueBefore,
     int limit = 200,
   }) async {
     final where = <String>[];
@@ -383,6 +386,30 @@ ORDER BY d.path
         'WHERE nt.note_id = n.id AND t.name = ?)',
       );
       variables.add(Variable.withString(tag.trim()));
+    }
+    if (states.isNotEmpty) {
+      final placeholders = List.filled(states.length, '?').join(', ');
+      where.add(
+        'EXISTS (SELECT 1 FROM cards sc WHERE sc.note_id = n.id '
+        'AND sc.state IN ($placeholders))',
+      );
+      for (final state in states) {
+        variables.add(Variable.withString(state));
+      }
+    }
+    if (hasMedia != null) {
+      where.add(
+        hasMedia
+            ? 'EXISTS (SELECT 1 FROM note_media nm WHERE nm.note_id = n.id)'
+            : 'NOT EXISTS (SELECT 1 FROM note_media nm WHERE nm.note_id = n.id)',
+      );
+    }
+    if (dueBefore != null) {
+      where.add(
+        'EXISTS (SELECT 1 FROM cards dc WHERE dc.note_id = n.id '
+        'AND dc.due_at IS NOT NULL AND dc.due_at <= ?)',
+      );
+      variables.add(Variable.withInt(dueBefore.millisecondsSinceEpoch));
     }
     variables.add(Variable.withInt(limit));
     final rows = await _db.customSelect('''
@@ -437,6 +464,110 @@ LIMIT ?
       await (_db.delete(_db.notes)..where((table) => table.id.equals(id))).go();
       await _reconcileMediaRefCounts();
     });
+  }
+
+  Future<void> setNotesSuspended(
+    Iterable<String> noteIds, {
+    required bool suspended,
+  }) async {
+    final ids = noteIds.toSet();
+    if (ids.isEmpty) {
+      return;
+    }
+    await (_db.update(
+      _db.cards,
+    )..where((table) => table.noteId.isIn(ids))).write(
+      CardsCompanion(
+        suspended: Value(suspended),
+        updatedAt: Value(DateTime.now().millisecondsSinceEpoch),
+      ),
+    );
+  }
+
+  Future<void> resetNotes(Iterable<String> noteIds) async {
+    final ids = noteIds.toSet();
+    if (ids.isEmpty) {
+      return;
+    }
+    await (_db.update(
+      _db.cards,
+    )..where((table) => table.noteId.isIn(ids))).write(
+      CardsCompanion(
+        state: const Value('new'),
+        dueAt: const Value(null),
+        stability: const Value(null),
+        difficulty: const Value(null),
+        elapsedDays: const Value(0),
+        scheduledDays: const Value(0),
+        stepIndex: const Value(0),
+        reps: const Value(0),
+        lapses: const Value(0),
+        lastReviewAt: const Value(null),
+        buriedUntil: const Value(null),
+        suspended: const Value(false),
+        updatedAt: Value(DateTime.now().millisecondsSinceEpoch),
+      ),
+    );
+  }
+
+  Future<void> deleteNotes(Iterable<String> noteIds) async {
+    final ids = noteIds.toSet();
+    if (ids.isEmpty) {
+      return;
+    }
+    await _db.transaction(() async {
+      await (_db.delete(_db.notes)..where((table) => table.id.isIn(ids))).go();
+      await _reconcileMediaRefCounts();
+    });
+  }
+
+  Future<void> addTagsToNotes(
+    Iterable<String> noteIds,
+    Iterable<String> tags,
+  ) async {
+    final ids = noteIds.toSet();
+    final cleanTags = tags
+        .map((tag) => tag.trim())
+        .where((tag) => tag.isNotEmpty)
+        .toSet();
+    if (ids.isEmpty || cleanTags.isEmpty) {
+      return;
+    }
+    for (final tag in cleanTags) {
+      final tagId = await _ensureTag(tag);
+      for (final noteId in ids) {
+        await _db
+            .into(_db.noteTags)
+            .insert(
+              NoteTagsCompanion.insert(noteId: noteId, tagId: tagId),
+              mode: InsertMode.insertOrIgnore,
+            );
+      }
+    }
+  }
+
+  Future<void> removeTagsFromNotes(
+    Iterable<String> noteIds,
+    Iterable<String> tags,
+  ) async {
+    final ids = noteIds.toSet();
+    final cleanTags = tags
+        .map((tag) => tag.trim())
+        .where((tag) => tag.isNotEmpty)
+        .toSet();
+    if (ids.isEmpty || cleanTags.isEmpty) {
+      return;
+    }
+    final tagRows = await (_db.select(
+      _db.tags,
+    )..where((table) => table.name.isIn(cleanTags))).get();
+    final tagIds = tagRows.map((row) => row.id).toSet();
+    if (tagIds.isEmpty) {
+      return;
+    }
+    await (_db.delete(_db.noteTags)
+          ..where((table) => table.noteId.isIn(ids) & table.tagId.isIn(tagIds)))
+        .go();
   }
 
   Future<String> _ensureTag(String name) async {

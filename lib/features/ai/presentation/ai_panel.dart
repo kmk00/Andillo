@@ -3,10 +3,13 @@ import 'dart:async';
 import 'package:andillo/app/l10n/generated/app_localizations.dart';
 import 'package:andillo/app/theme/theme_extensions.dart';
 import 'package:andillo/features/ai/data/ai_client.dart';
+import 'package:andillo/features/ai/data/ai_context_repository.dart';
 import 'package:andillo/features/ai/data/ai_conversation_repository.dart';
 import 'package:andillo/features/ai/data/ai_profile_repository.dart';
+import 'package:andillo/features/ai/data/ai_prompt_preset_repository.dart';
 import 'package:andillo/features/ai/domain/ai_models.dart';
 import 'package:andillo/features/ai/domain/prompt_builder.dart';
+import 'package:andillo/features/ai/presentation/ai_card_draft_dialog.dart';
 import 'package:andillo/features/ai/presentation/ai_mascot.dart';
 import 'package:andillo/features/settings/data/preferences_repository.dart';
 import 'package:flutter/services.dart';
@@ -59,6 +62,10 @@ class _AiPanelState extends ConsumerState<AiPanel> {
   AiQuiz? _quiz;
   int? _selectedQuizOption;
   Map<String, dynamic>? _usage;
+  AiCardDraft? _draft;
+  List<AiPromptPreset> _presets = const [];
+  AiPromptPreset? _activePreset;
+  int _relatedCount = 0;
   AiCancelToken? _token;
   StreamSubscription<AiChunk>? _subscription;
 
@@ -106,6 +113,7 @@ class _AiPanelState extends ConsumerState<AiPanel> {
     if (profile != null) {
       hasKey = await repository.hasKey(profile);
     }
+    final presets = await ref.read(aiPromptPresetRepositoryProvider).list();
     if (!mounted) {
       return;
     }
@@ -113,6 +121,11 @@ class _AiPanelState extends ConsumerState<AiPanel> {
       _profile = profile;
       _hasKey = hasKey;
       _loadingProfile = false;
+      _presets = presets;
+      if (_activePreset != null &&
+          !presets.any((preset) => preset.id == _activePreset!.id)) {
+        _activePreset = null;
+      }
     });
     if (autoRun && profile != null) {
       await _run(_action);
@@ -181,7 +194,26 @@ class _AiPanelState extends ConsumerState<AiPanel> {
     await _subscription?.cancel();
     final token = AiCancelToken();
     _token = token;
-    final aiContext = _context(action: action, question: question);
+    final baseContext = _context(action: action, question: question);
+    var relatedNotes = const <AiRelatedNote>[];
+    try {
+      relatedNotes = await ref
+          .read(aiContextRepositoryProvider)
+          .findRelatedNotes(
+            context: baseContext,
+            limit: profile.costPreset.relatedNoteLimit,
+          );
+    } on Object {
+      relatedNotes = const [];
+    }
+    final instruction = [
+      if (profile.customInstruction != null) profile.customInstruction!,
+      if (_activePreset != null) _activePreset!.instruction,
+    ].join('\n');
+    final aiContext = baseContext.copyWith(
+      relatedNotes: relatedNotes,
+      customInstruction: instruction.trim().isEmpty ? null : instruction,
+    );
     final conversations = ref.read(aiConversationRepositoryProvider);
     final cacheKey = conversations.cacheKey(
       profile: profile,
@@ -193,10 +225,12 @@ class _AiPanelState extends ConsumerState<AiPanel> {
       _error = '';
       _answer = '';
       _quiz = null;
+      _draft = null;
       _selectedQuizOption = null;
       _usage = null;
       _cacheHit = false;
       _streaming = true;
+      _relatedCount = relatedNotes.length;
     });
 
     if (!regenerate) {
@@ -205,6 +239,9 @@ class _AiPanelState extends ConsumerState<AiPanel> {
         setState(() {
           _answer = cached;
           _quiz = action == AiAction.quiz ? AiQuiz.tryParse(cached) : null;
+          _draft = action == AiAction.draftCard
+              ? AiCardDraft.tryParse(cached)
+              : null;
           _selectedQuizOption = null;
           _cacheHit = true;
           _streaming = false;
@@ -227,6 +264,7 @@ class _AiPanelState extends ConsumerState<AiPanel> {
       final messages = const PromptBuilder().build(
         context: aiContext,
         action: action,
+        preset: profile.costPreset,
       );
       final userLine = question == null || question.isEmpty
           ? '[${action.value}] ${widget.currentLine.text}'
@@ -239,7 +277,12 @@ class _AiPanelState extends ConsumerState<AiPanel> {
       final buffer = StringBuffer();
       _subscription = ref
           .read(aiClientProvider)
-          .streamChat(profile: profile, messages: messages, cancelToken: token)
+          .streamChat(
+            profile: profile,
+            messages: messages,
+            cancelToken: token,
+            maxTokens: profile.effectiveMaxTokens,
+          )
           .listen(
             (chunk) {
               if (!mounted || token.isCancelled) {
@@ -272,6 +315,9 @@ class _AiPanelState extends ConsumerState<AiPanel> {
                   _streaming = false;
                   if (action == AiAction.quiz) {
                     _quiz = AiQuiz.tryParse(text);
+                  }
+                  if (action == AiAction.draftCard) {
+                    _draft = AiCardDraft.tryParse(text);
                   }
                 });
               }
@@ -337,6 +383,26 @@ class _AiPanelState extends ConsumerState<AiPanel> {
           duration: const Duration(seconds: 1),
         ),
       );
+    }
+  }
+
+  Future<void> _openDraft() async {
+    final draft = _draft;
+    if (draft == null) {
+      return;
+    }
+    final l10n = AppLocalizations.of(context);
+    final noteId = await showDialog<String>(
+      context: context,
+      builder: (context) => AiCardDraftDialog(
+        draft: draft,
+        sourceTitle: widget.showTitle,
+        sourceEpisodeLabel: widget.episodeLabel,
+      ),
+    );
+    if (noteId != null && mounted) {
+      ScaffoldMessenger.maybeOf(context)
+          ?.showSnackBar(SnackBar(content: Text(l10n.aiDraftSaved)));
     }
   }
 
@@ -473,6 +539,7 @@ class _AiPanelState extends ConsumerState<AiPanel> {
                     AiAction.translate,
                     AiAction.examples,
                     AiAction.quiz,
+                    AiAction.draftCard,
                   ])
                     FilterChip(
                       label: Text(_actionLabel(l10n, action)),
@@ -484,6 +551,50 @@ class _AiPanelState extends ConsumerState<AiPanel> {
                 ],
               ),
             ),
+            if (_presets.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(12, 6, 12, 0),
+                child: Row(
+                  children: [
+                    Text(
+                      l10n.aiPromptPreset,
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: colors.textFaint,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: DropdownButton<AiPromptPreset?>(
+                        value: _activePreset,
+                        isExpanded: true,
+                        hint: Text(l10n.aiPromptPresetNone),
+                        items: [
+                          DropdownMenuItem<AiPromptPreset?>(
+                            child: Text(l10n.aiPromptPresetNone),
+                          ),
+                          for (final preset in _presets)
+                            DropdownMenuItem<AiPromptPreset?>(
+                              value: preset,
+                              child: Text(preset.name),
+                            ),
+                        ],
+                        onChanged: _streaming
+                            ? null
+                            : (value) => setState(() => _activePreset = value),
+                      ),
+                    ),
+                    if (_relatedCount > 0)
+                      Tooltip(
+                        message: l10n.aiRelatedNotes(_relatedCount),
+                        child: Icon(
+                          Icons.link,
+                          size: 16,
+                          color: colors.primary,
+                        ),
+                      ),
+                  ],
+                ),
+              ),
             if (_usesSelectedWord(_action) && widget.selectedWord != null)
               Padding(
                 padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
@@ -575,8 +686,10 @@ class _AiPanelState extends ConsumerState<AiPanel> {
                             _answer = '';
                             _error = '';
                             _quiz = null;
+                            _draft = null;
                             _selectedQuizOption = null;
                             _cacheHit = false;
+                            _relatedCount = 0;
                           }),
                           tooltip: l10n.aiClear,
                           icon: const Icon(
@@ -713,6 +826,11 @@ class _AiPanelState extends ConsumerState<AiPanel> {
         ),
       );
     }
+    if (_action == AiAction.draftCard && _draft != null) {
+      return SingleChildScrollView(
+        child: _buildDraft(_draft!, l10n, colors, theme),
+      );
+    }
     return SingleChildScrollView(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -743,22 +861,119 @@ class _AiPanelState extends ConsumerState<AiPanel> {
           if (_usage != null)
             Padding(
               padding: const EdgeInsets.only(top: 8),
-              child: Text(
-                l10n.aiUsage(
-                  _usage!['prompt_tokens'] is int
-                      ? _usage!['prompt_tokens'] as int
-                      : 0,
-                  _usage!['completion_tokens'] is int
-                      ? _usage!['completion_tokens'] as int
-                      : 0,
-                ),
-                style: theme.textTheme.labelSmall?.copyWith(
-                  color: colors.textFaint,
-                ),
-              ),
+              child: _usageLine(_usage!, l10n, colors, theme),
             ),
         ],
       ),
+    );
+  }
+
+  Widget _usageLine(
+    Map<String, dynamic> raw,
+    AppLocalizations l10n,
+    AndilloColors colors,
+    ThemeData theme,
+  ) {
+    final usage = AiUsage.tryParse(raw);
+    if (usage == null) {
+      return const SizedBox.shrink();
+    }
+    final profile = _profile;
+    final cost = profile == null ? 0.0 : usage.estimatedCost(profile);
+    final costLabel = cost > 0
+        ? ' · ~\$${cost.toStringAsFixed(cost < 0.01 ? 4 : 2)}'
+        : '';
+    return Text(
+      '${l10n.aiUsage(usage.promptTokens, usage.completionTokens)}$costLabel',
+      style: theme.textTheme.labelSmall?.copyWith(color: colors.textFaint),
+    );
+  }
+
+  Widget _buildDraft(
+    AiCardDraft draft,
+    AppLocalizations l10n,
+    AndilloColors colors,
+    ThemeData theme,
+  ) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            Icon(Icons.playlist_add, size: 18, color: colors.primary),
+            const SizedBox(width: 8),
+            Text(
+              l10n.aiDraftTitle,
+              style: theme.textTheme.titleSmall?.copyWith(
+                color: colors.primary,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 10),
+        Text(
+          draft.expression,
+          style: theme.textTheme.headlineSmall?.copyWith(
+            fontFamily: 'NotoSansJP',
+            color: colors.primarySoft,
+          ),
+        ),
+        if (draft.reading != null)
+          Text(
+            draft.reading!,
+            style: theme.textTheme.bodySmall?.copyWith(color: colors.textMuted),
+          ),
+        const SizedBox(height: 8),
+        Container(
+          padding: const EdgeInsets.all(10),
+          decoration: BoxDecoration(
+            color: colors.surface,
+            borderRadius: BorderRadius.circular(AndilloRadii.md),
+            border: Border.all(color: colors.border),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                draft.sentence,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  fontFamily: 'NotoSansJP',
+                  height: 1.4,
+                ),
+              ),
+              if (draft.translation != null) ...[
+                const SizedBox(height: 6),
+                Text(
+                  draft.translation!,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: colors.textMuted,
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+        if (draft.definitions.isNotEmpty) ...[
+          const SizedBox(height: 8),
+          for (final definition in draft.definitions)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 3),
+              child: Text('• $definition', style: theme.textTheme.bodySmall),
+            ),
+        ],
+        const SizedBox(height: 12),
+        FilledButton.icon(
+          onPressed: () => unawaited(_openDraft()),
+          icon: const Icon(Icons.edit_note, size: 18),
+          label: Text(l10n.aiDraftOpen),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          l10n.aiDraftConfirmHint,
+          textAlign: TextAlign.center,
+          style: theme.textTheme.labelSmall?.copyWith(color: colors.textFaint),
+        ),
+      ],
     );
   }
 
@@ -918,6 +1133,7 @@ class _AiPanelState extends ConsumerState<AiPanel> {
       AiAction.translate => l10n.aiTranslate,
       AiAction.examples => l10n.aiExamples,
       AiAction.quiz => l10n.aiQuiz,
+      AiAction.draftCard => l10n.aiDraftAction,
       AiAction.custom => l10n.aiAsk,
     };
   }

@@ -127,4 +127,49 @@ void main() {
     await repository.deleteFilter(id);
     expect(await repository.getSavedFilters(), isEmpty);
   });
+
+  test('bulk note actions update cards, tags and delete safely', () async {
+    final deck = await repository.ensureDefaultDeck();
+    final first = await repository.createNote(noteInput(deck));
+    final second = await repository.createNote(noteInput(deck));
+    final ids = [first, second];
+
+    await repository.addTagsToNotes(ids, const ['bulk::tag']);
+    var notes = await repository.getNotes();
+    expect(notes.every((note) => note.tags.contains('bulk::tag')), isTrue);
+
+    await repository.setNotesSuspended(ids, suspended: true);
+    var rows = await database.select(database.cards).get();
+    expect(rows.every((card) => card.suspended), isTrue);
+
+    await repository.resetNotes(ids);
+    rows = await database.select(database.cards).get();
+    expect(
+      rows.every((card) => card.state == 'new' && !card.suspended),
+      isTrue,
+    );
+
+    await repository.removeTagsFromNotes(ids, const ['bulk::tag']);
+    notes = await repository.getNotes();
+    expect(notes.every((note) => !note.tags.contains('bulk::tag')), isTrue);
+
+    await repository.deleteNotes(ids);
+    expect(await repository.getNotes(), isEmpty);
+    expect(await database.select(database.cards).get(), isEmpty);
+  });
+
+  test('card filters match state, media and due range', () async {
+    final deck = await repository.ensureDefaultDeck();
+    await repository.createNote(noteInput(deck));
+    expect(await repository.getNotes(states: const {'new'}), hasLength(1));
+    expect(await repository.getNotes(states: const {'review'}), isEmpty);
+    expect(await repository.getNotes(hasMedia: false), hasLength(1));
+    expect(await repository.getNotes(hasMedia: true), isEmpty);
+    expect(
+      await repository.getNotes(
+        dueBefore: DateTime.now().add(const Duration(days: 1)),
+      ),
+      isEmpty,
+    );
+  });
 }

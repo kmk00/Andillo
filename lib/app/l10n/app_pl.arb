@@ -531,5 +531,242 @@
   "mobileExportChooseDeck": "Talia",
   "mobileExportButton": "Eksportuj HTML",
   "mobileExportDone": "Mobilna przeglądarka kart wyeksportowana",
-  "mobileExportWarning": "Eksport jest tylko do odczytu i działa offline. To jeszcze nie jest natywna aplikacja mobilna."
+  "mobileExportWarning": "Eksport jest tylko do odczytu i działa offline. To jeszcze nie jest natywna aplikacja mobilna.",
+  "onboardingTitle": "Skonfiguruj Andillo",
+  "onboardingSkipSetup": "Pomiń konfigurację",
+  "onboardingBack": "Wstecz",
+  "onboardingNext": "Dalej",
+  "onboardingSkipStep": "Pomiń ten krok",
+  "onboardingFinish": "Zacznij naukę",
+  "onboardingStepOf": "Krok {current} z {total}",
+  "@onboardingStepOf": {
+    "description": "onboardingStepOf",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingOptional": "Opcjonalne",
+  "onboardingLoading": "Ładowanie…",
+  "onboardingWelcomeTitle": "Witaj w Andillo",
+  "onboardingWelcomeBody": "Andillo zamienia anime, które już oglądasz, w regularną naukę japońskiego. Ten krótki przewodnik przygotuje najważniejsze elementy. Każdy krok możesz pominąć i wrócić do niego później w Ustawieniach.",
+  "onboardingLoopTitle": "Podstawowy cykl",
+  "onboardingLoopWatch": "Oglądaj",
+  "onboardingLoopHover": "Najedź na słowo",
+  "onboardingLoopMine": "Twórz kartę",
+  "onboardingLoopReview": "Powtarzaj",
+  "onboardingLanguageTitle": "Wybierz język",
+  "onboardingLanguageBody": "Interfejs i wyjaśnienia AI będą w tym języku. Japoński tekst, czytania i hasła słownikowe pozostaną po japońsku.",
+  "onboardingDictionaryTitle": "Dodaj słownik",
+  "onboardingDictionaryBody": "Zaimportuj słownik Yomitan w formacie ZIP, aby definicje pojawiały się po najechaniu na napisy. Kolejne słowniki możesz dodać później.",
+  "onboardingDictionaryImport": "Importuj ZIP Yomitan",
+  "onboardingOpenDictionary": "Otwórz słowniki",
+  "onboardingDictionarySources": "{count, plural, =0{Nie zaimportowano jeszcze słowników} =1{1 słownik gotowy} few{{count} słowniki gotowe} many{{count} słowników gotowych} other{{count} słownika gotowe}}",
+  "@onboardingDictionarySources": {
+    "description": "onboardingDictionarySources",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingLibraryTitle": "Dodaj swoje media",
+  "onboardingLibraryBody": "Zaimportuj folder z odcinkami i japońskimi napisami albo dodaj serial z AniList. Możesz też zrobić to później w Bibliotece.",
+  "onboardingLibraryImportFolder": "Importuj folder",
+  "onboardingLibraryAddShow": "Dodaj serial",
+  "onboardingLibraryShows": "{count, plural, =0{Brak seriali w bibliotece} =1{1 serial w bibliotece} few{{count} seriale w bibliotece} many{{count} seriali w bibliotece} other{{count} serialu w bibliotece}}",
+  "@onboardingLibraryShows": {
+    "description": "onboardingLibraryShows",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingAiTitle": "Opcjonalny tutor AI",
+  "onboardingAiBody": "Podłącz dostawcę zgodnego z OpenAI, aby otrzymywać wyjaśnienia, quizy i pomoc opartą na Twoich notatkach. AI jest opcjonalne, wysyła tylko tekst i można je skonfigurować później.",
+  "onboardingAiNotConfigured": "Nie masz jeszcze profilu AI. Możesz pominąć ten krok.",
+  "onboardingAiConfigured": "Aktywny profil: {name}",
+  "@onboardingAiConfigured": {
+    "description": "onboardingAiConfigured",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingAiConfigure": "Skonfiguruj AI",
+  "onboardingReadyTitle": "Wszystko gotowe",
+  "onboardingReadyBody": "Codzienny cykl wygląda tak: obejrzyj odcinek, najedź na nieznane słowa, dodaj zdanie jako kartę, a potem powtarzaj ją z FSRS.",
+  "onboardingReadyData": "Gdzie są Twoje dane",
+  "onboardingDataFolder": "Folder danych",
+  "onboardingBackupsFolder": "Kopie zapasowe",
+  "onboardingSettingsHint": "Język, odtwarzacz, SRS, AI i kopie zapasowe",
+  "onboardingReadyDataHint": "Wszystko zostaje na tym urządzeniu. Kopię zapasową możesz utworzyć w Ustawienia → Dane.",
+  "settingsSetupGuide": "Przewodnik konfiguracji",
+  "homeSetupHint": "Pierwszy raz tutaj? Uruchom przewodnik, aby dodać słownik i pierwszy serial.",
+  "homeSetupAction": "Rozpocznij konfigurację",
+  "librarySetupAction": "Otwórz przewodnik",
+  "studyPlanTitle": "Plan nauki na dziś",
+  "studyPlanProgress": "{reviewed} / {goal} dziś",
+  "@studyPlanProgress": {
+    "description": "studyPlanProgress",
+    "placeholders": {
+      "reviewed": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "int"
+      }
+    }
+  },
+  "studyPlanRemaining": "{newCount} nowych · {dueCount} do powtórki",
+  "@studyPlanRemaining": {
+    "description": "studyPlanRemaining",
+    "placeholders": {
+      "newCount": {
+        "type": "int"
+      },
+      "dueCount": {
+        "type": "int"
+      }
+    }
+  },
+  "studyPlanDone": "Cel dzienny osiągnięty",
+  "studyPlanStart": "Rozpocznij powtórki",
+  "settingsDailyGoal": "Cel dzienny",
+  "decksStateAll": "Stan: wszystkie",
+  "decksStateNew": "Nowe",
+  "decksStateLearning": "W nauce",
+  "decksStateReview": "Powtórki",
+  "decksMediaAll": "Media: wszystkie",
+  "decksMediaWith": "Z mediami",
+  "decksMediaWithout": "Bez mediów",
+  "decksDueAll": "Termin: dowolny",
+  "decksDueToday": "Na dziś",
+  "decksLeechWarning": "{count, plural, =1{1 trudna karta wymaga uwagi} few{{count} trudne karty wymagają uwagi} many{{count} trudnych kart wymaga uwagi} other{{count} trudnej karty wymaga uwagi}}",
+  "@decksLeechWarning": {
+    "description": "decksLeechWarning",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "decksLeechBadge": "Trudna",
+  "decksLeechSelect": "Wybierz",
+  "decksBulkSelected": "Wybrano: {count}",
+  "@decksBulkSelected": {
+    "description": "decksBulkSelected",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "decksBulkTags": "Tagi",
+  "decksBulkSuspend": "Wstrzymaj",
+  "decksBulkReset": "Resetuj",
+  "decksBulkDelete": "Usuń",
+  "decksBulkDeleteConfirm": "Usunąć {count} notatek i ich karty?",
+  "@decksBulkDeleteConfirm": {
+    "description": "decksBulkDeleteConfirm",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "decksBulkDone": "Zaktualizowano notatki: {count}",
+  "@decksBulkDone": {
+    "description": "decksBulkDone",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "decksTagsLabel": "Tagi",
+  "decksTagsHint": "Tagi oddzielone przecinkami, np. source::frieren, jlpt::n4",
+  "decksDuplicates": "Duplikaty",
+  "decksDuplicatesTitle": "Możliwe duplikaty",
+  "decksDuplicatesNone": "Nie znaleziono dokładnych duplikatów.",
+  "decksDuplicateCopies": "Kopie: {count}",
+  "@decksDuplicateCopies": {
+    "description": "decksDuplicateCopies",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "decksMerge": "Połącz",
+  "decksMergeConfirm": "Połączyć {count} duplikatów w notatkę „{expression}”?",
+  "@decksMergeConfirm": {
+    "description": "decksMergeConfirm",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "expression": {
+        "type": "String"
+      }
+    }
+  },
+  "decksMergeDone": "Połączono duplikat.",
+  "decksNoNotesBody": "Dodaj kartę z odtwarzacza albo otwórz przewodnik konfiguracji.",
+  "srsLeechThreshold": "Próg trudnych kart (potknięcia)",
+  "cardLeechWarning": "Ta karta została oblana {count} razy. Wstrzymaj ją, zresetuj albo popraw notatkę.",
+  "@cardLeechWarning": {
+    "description": "cardLeechWarning",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cardUnsuspend": "Wznów",
+  "@cardUnsuspend": {
+    "description": "cardUnsuspend"
+  },
+  "aiCostPreset": "Preset kosztów",
+  "aiCustomInstruction": "Własna instrukcja",
+  "aiCustomInstructionHint": "Stosowana do każdego zapytania w tym profilu.",
+  "aiPromptCost": "Koszt promptu / 1k",
+  "aiCompletionCost": "Koszt odpowiedzi / 1k",
+  "aiPricingHint": "Opcjonalne. Podaj ceny dostawcy, aby szacować koszt zapytania.",
+  "aiPromptPreset": "Preset",
+  "aiPromptPresetNone": "Bez presetu",
+  "aiPromptPresets": "Presety promptów",
+  "aiPromptPresetAdd": "Dodaj preset",
+  "aiPromptPresetName": "Nazwa",
+  "aiPromptPresetInstruction": "Instrukcja",
+  "aiRelatedNotes": "{count, plural, =0{Nie użyto lokalnych notatek} =1{Użyto 1 powiązanej notatki} few{{count} powiązane notatki} many{{count} powiązanych notatek} other{{count} powiązanej notatki}}",
+  "@aiRelatedNotes": {
+    "description": "aiRelatedNotes",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "aiDraftAction": "Szkic karty",
+  "aiDraftTitle": "Szkic karty",
+  "aiDraftReview": "Sprawdź szkic karty",
+  "aiDraftHint": "Edytuj dowolne pole przed zapisem. Karta stanie się zwykłą notatką.",
+  "aiDraftDeck": "Talia",
+  "aiDraftExpression": "Wyrażenie",
+  "aiDraftReading": "Czytanie",
+  "aiDraftSentence": "Zdanie",
+  "aiDraftTranslation": "Tłumaczenie",
+  "aiDraftDefinitions": "Definicje (jedna na linię)",
+  "aiDraftNotes": "Notatki",
+  "aiDraftSave": "Zapisz kartę",
+  "aiDraftSaved": "Karta zapisana.",
+  "aiDraftOpen": "Sprawdź i edytuj",
+  "aiDraftConfirmHint": "Nic nie zostanie zapisane przed potwierdzeniem."
 }

@@ -1606,4 +1606,413 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get mobileExportWarning =>
       'Eksport jest tylko do odczytu i działa offline. To jeszcze nie jest natywna aplikacja mobilna.';
+
+  @override
+  String get onboardingTitle => 'Skonfiguruj Andillo';
+
+  @override
+  String get onboardingSkipSetup => 'Pomiń konfigurację';
+
+  @override
+  String get onboardingBack => 'Wstecz';
+
+  @override
+  String get onboardingNext => 'Dalej';
+
+  @override
+  String get onboardingSkipStep => 'Pomiń ten krok';
+
+  @override
+  String get onboardingFinish => 'Zacznij naukę';
+
+  @override
+  String onboardingStepOf(int current, int total) {
+    return 'Krok $current z $total';
+  }
+
+  @override
+  String get onboardingOptional => 'Opcjonalne';
+
+  @override
+  String get onboardingLoading => 'Ładowanie…';
+
+  @override
+  String get onboardingWelcomeTitle => 'Witaj w Andillo';
+
+  @override
+  String get onboardingWelcomeBody =>
+      'Andillo zamienia anime, które już oglądasz, w regularną naukę japońskiego. Ten krótki przewodnik przygotuje najważniejsze elementy. Każdy krok możesz pominąć i wrócić do niego później w Ustawieniach.';
+
+  @override
+  String get onboardingLoopTitle => 'Podstawowy cykl';
+
+  @override
+  String get onboardingLoopWatch => 'Oglądaj';
+
+  @override
+  String get onboardingLoopHover => 'Najedź na słowo';
+
+  @override
+  String get onboardingLoopMine => 'Twórz kartę';
+
+  @override
+  String get onboardingLoopReview => 'Powtarzaj';
+
+  @override
+  String get onboardingLanguageTitle => 'Wybierz język';
+
+  @override
+  String get onboardingLanguageBody =>
+      'Interfejs i wyjaśnienia AI będą w tym języku. Japoński tekst, czytania i hasła słownikowe pozostaną po japońsku.';
+
+  @override
+  String get onboardingDictionaryTitle => 'Dodaj słownik';
+
+  @override
+  String get onboardingDictionaryBody =>
+      'Zaimportuj słownik Yomitan w formacie ZIP, aby definicje pojawiały się po najechaniu na napisy. Kolejne słowniki możesz dodać później.';
+
+  @override
+  String get onboardingDictionaryImport => 'Importuj ZIP Yomitan';
+
+  @override
+  String get onboardingOpenDictionary => 'Otwórz słowniki';
+
+  @override
+  String onboardingDictionarySources(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count słownika gotowe',
+      many: '$count słowników gotowych',
+      few: '$count słowniki gotowe',
+      one: '1 słownik gotowy',
+      zero: 'Nie zaimportowano jeszcze słowników',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get onboardingLibraryTitle => 'Dodaj swoje media';
+
+  @override
+  String get onboardingLibraryBody =>
+      'Zaimportuj folder z odcinkami i japońskimi napisami albo dodaj serial z AniList. Możesz też zrobić to później w Bibliotece.';
+
+  @override
+  String get onboardingLibraryImportFolder => 'Importuj folder';
+
+  @override
+  String get onboardingLibraryAddShow => 'Dodaj serial';
+
+  @override
+  String onboardingLibraryShows(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count serialu w bibliotece',
+      many: '$count seriali w bibliotece',
+      few: '$count seriale w bibliotece',
+      one: '1 serial w bibliotece',
+      zero: 'Brak seriali w bibliotece',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get onboardingAiTitle => 'Opcjonalny tutor AI';
+
+  @override
+  String get onboardingAiBody =>
+      'Podłącz dostawcę zgodnego z OpenAI, aby otrzymywać wyjaśnienia, quizy i pomoc opartą na Twoich notatkach. AI jest opcjonalne, wysyła tylko tekst i można je skonfigurować później.';
+
+  @override
+  String get onboardingAiNotConfigured =>
+      'Nie masz jeszcze profilu AI. Możesz pominąć ten krok.';
+
+  @override
+  String onboardingAiConfigured(String name) {
+    return 'Aktywny profil: $name';
+  }
+
+  @override
+  String get onboardingAiConfigure => 'Skonfiguruj AI';
+
+  @override
+  String get onboardingReadyTitle => 'Wszystko gotowe';
+
+  @override
+  String get onboardingReadyBody =>
+      'Codzienny cykl wygląda tak: obejrzyj odcinek, najedź na nieznane słowa, dodaj zdanie jako kartę, a potem powtarzaj ją z FSRS.';
+
+  @override
+  String get onboardingReadyData => 'Gdzie są Twoje dane';
+
+  @override
+  String get onboardingDataFolder => 'Folder danych';
+
+  @override
+  String get onboardingBackupsFolder => 'Kopie zapasowe';
+
+  @override
+  String get onboardingSettingsHint =>
+      'Język, odtwarzacz, SRS, AI i kopie zapasowe';
+
+  @override
+  String get onboardingReadyDataHint =>
+      'Wszystko zostaje na tym urządzeniu. Kopię zapasową możesz utworzyć w Ustawienia → Dane.';
+
+  @override
+  String get settingsSetupGuide => 'Przewodnik konfiguracji';
+
+  @override
+  String get homeSetupHint =>
+      'Pierwszy raz tutaj? Uruchom przewodnik, aby dodać słownik i pierwszy serial.';
+
+  @override
+  String get homeSetupAction => 'Rozpocznij konfigurację';
+
+  @override
+  String get librarySetupAction => 'Otwórz przewodnik';
+
+  @override
+  String get studyPlanTitle => 'Plan nauki na dziś';
+
+  @override
+  String studyPlanProgress(int reviewed, int goal) {
+    return '$reviewed / $goal dziś';
+  }
+
+  @override
+  String studyPlanRemaining(int newCount, int dueCount) {
+    return '$newCount nowych · $dueCount do powtórki';
+  }
+
+  @override
+  String get studyPlanDone => 'Cel dzienny osiągnięty';
+
+  @override
+  String get studyPlanStart => 'Rozpocznij powtórki';
+
+  @override
+  String get settingsDailyGoal => 'Cel dzienny';
+
+  @override
+  String get decksStateAll => 'Stan: wszystkie';
+
+  @override
+  String get decksStateNew => 'Nowe';
+
+  @override
+  String get decksStateLearning => 'W nauce';
+
+  @override
+  String get decksStateReview => 'Powtórki';
+
+  @override
+  String get decksMediaAll => 'Media: wszystkie';
+
+  @override
+  String get decksMediaWith => 'Z mediami';
+
+  @override
+  String get decksMediaWithout => 'Bez mediów';
+
+  @override
+  String get decksDueAll => 'Termin: dowolny';
+
+  @override
+  String get decksDueToday => 'Na dziś';
+
+  @override
+  String decksLeechWarning(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count trudnej karty wymaga uwagi',
+      many: '$count trudnych kart wymaga uwagi',
+      few: '$count trudne karty wymagają uwagi',
+      one: '1 trudna karta wymaga uwagi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get decksLeechBadge => 'Trudna';
+
+  @override
+  String get decksLeechSelect => 'Wybierz';
+
+  @override
+  String decksBulkSelected(int count) {
+    return 'Wybrano: $count';
+  }
+
+  @override
+  String get decksBulkTags => 'Tagi';
+
+  @override
+  String get decksBulkSuspend => 'Wstrzymaj';
+
+  @override
+  String get decksBulkReset => 'Resetuj';
+
+  @override
+  String get decksBulkDelete => 'Usuń';
+
+  @override
+  String decksBulkDeleteConfirm(int count) {
+    return 'Usunąć $count notatek i ich karty?';
+  }
+
+  @override
+  String decksBulkDone(int count) {
+    return 'Zaktualizowano notatki: $count';
+  }
+
+  @override
+  String get decksTagsLabel => 'Tagi';
+
+  @override
+  String get decksTagsHint =>
+      'Tagi oddzielone przecinkami, np. source::frieren, jlpt::n4';
+
+  @override
+  String get decksDuplicates => 'Duplikaty';
+
+  @override
+  String get decksDuplicatesTitle => 'Możliwe duplikaty';
+
+  @override
+  String get decksDuplicatesNone => 'Nie znaleziono dokładnych duplikatów.';
+
+  @override
+  String decksDuplicateCopies(int count) {
+    return 'Kopie: $count';
+  }
+
+  @override
+  String get decksMerge => 'Połącz';
+
+  @override
+  String decksMergeConfirm(int count, String expression) {
+    return 'Połączyć $count duplikatów w notatkę „$expression”?';
+  }
+
+  @override
+  String get decksMergeDone => 'Połączono duplikat.';
+
+  @override
+  String get decksNoNotesBody =>
+      'Dodaj kartę z odtwarzacza albo otwórz przewodnik konfiguracji.';
+
+  @override
+  String get srsLeechThreshold => 'Próg trudnych kart (potknięcia)';
+
+  @override
+  String cardLeechWarning(int count) {
+    return 'Ta karta została oblana $count razy. Wstrzymaj ją, zresetuj albo popraw notatkę.';
+  }
+
+  @override
+  String get cardUnsuspend => 'Wznów';
+
+  @override
+  String get aiCostPreset => 'Preset kosztów';
+
+  @override
+  String get aiCustomInstruction => 'Własna instrukcja';
+
+  @override
+  String get aiCustomInstructionHint =>
+      'Stosowana do każdego zapytania w tym profilu.';
+
+  @override
+  String get aiPromptCost => 'Koszt promptu / 1k';
+
+  @override
+  String get aiCompletionCost => 'Koszt odpowiedzi / 1k';
+
+  @override
+  String get aiPricingHint =>
+      'Opcjonalne. Podaj ceny dostawcy, aby szacować koszt zapytania.';
+
+  @override
+  String get aiPromptPreset => 'Preset';
+
+  @override
+  String get aiPromptPresetNone => 'Bez presetu';
+
+  @override
+  String get aiPromptPresets => 'Presety promptów';
+
+  @override
+  String get aiPromptPresetAdd => 'Dodaj preset';
+
+  @override
+  String get aiPromptPresetName => 'Nazwa';
+
+  @override
+  String get aiPromptPresetInstruction => 'Instrukcja';
+
+  @override
+  String aiRelatedNotes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count powiązanej notatki',
+      many: '$count powiązanych notatek',
+      few: '$count powiązane notatki',
+      one: 'Użyto 1 powiązanej notatki',
+      zero: 'Nie użyto lokalnych notatek',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get aiDraftAction => 'Szkic karty';
+
+  @override
+  String get aiDraftTitle => 'Szkic karty';
+
+  @override
+  String get aiDraftReview => 'Sprawdź szkic karty';
+
+  @override
+  String get aiDraftHint =>
+      'Edytuj dowolne pole przed zapisem. Karta stanie się zwykłą notatką.';
+
+  @override
+  String get aiDraftDeck => 'Talia';
+
+  @override
+  String get aiDraftExpression => 'Wyrażenie';
+
+  @override
+  String get aiDraftReading => 'Czytanie';
+
+  @override
+  String get aiDraftSentence => 'Zdanie';
+
+  @override
+  String get aiDraftTranslation => 'Tłumaczenie';
+
+  @override
+  String get aiDraftDefinitions => 'Definicje (jedna na linię)';
+
+  @override
+  String get aiDraftNotes => 'Notatki';
+
+  @override
+  String get aiDraftSave => 'Zapisz kartę';
+
+  @override
+  String get aiDraftSaved => 'Karta zapisana.';
+
+  @override
+  String get aiDraftOpen => 'Sprawdź i edytuj';
+
+  @override
+  String get aiDraftConfirmHint =>
+      'Nic nie zostanie zapisane przed potwierdzeniem.';
 }

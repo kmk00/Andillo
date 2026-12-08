@@ -33,6 +33,7 @@ class _CardPreviewScreenState extends ConsumerState<CardPreviewScreen> {
   String? _deckName;
   var _index = 0;
   var _loading = true;
+  var _leechThreshold = 8;
   String? _error;
 
   @override
@@ -50,9 +51,9 @@ class _CardPreviewScreenState extends ConsumerState<CardPreviewScreen> {
 
   Future<void> _load() async {
     try {
-      final items = await ref
-          .read(reviewRepositoryProvider)
-          .browseCards(deckId: widget.deckId);
+      final repository = ref.read(reviewRepositoryProvider);
+      final items = await repository.browseCards(deckId: widget.deckId);
+      final threshold = await repository.leechThresholdFor(widget.deckId);
       final store = ref.read(mediaStoreProvider);
       String? deckName;
       final deckId = widget.deckId;
@@ -68,6 +69,7 @@ class _CardPreviewScreenState extends ConsumerState<CardPreviewScreen> {
         _store = store;
         _deckName = deckName;
         _index = 0;
+        _leechThreshold = threshold;
         _loading = false;
         _error = null;
       });
@@ -79,6 +81,18 @@ class _CardPreviewScreenState extends ConsumerState<CardPreviewScreen> {
         });
       }
     }
+  }
+
+  Future<void> _setSuspended(ReviewItem item, bool suspended) async {
+    await ref
+        .read(reviewRepositoryProvider)
+        .suspend(item.card.id, suspended: suspended);
+    await _load();
+  }
+
+  Future<void> _reset(ReviewItem item) async {
+    await ref.read(reviewRepositoryProvider).reset(item.card.id);
+    await _load();
   }
 
   void _select(int index) {
@@ -223,6 +237,52 @@ class _CardPreviewScreenState extends ConsumerState<CardPreviewScreen> {
                       ],
                     ),
                   ),
+                  if (item.card.lapses >= _leechThreshold)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 8,
+                        ),
+                        decoration: BoxDecoration(
+                          color: colors.amber.withValues(alpha: 0.12),
+                          borderRadius: BorderRadius.circular(AndilloRadii.md),
+                          border: Border.all(
+                            color: colors.amber.withValues(alpha: 0.4),
+                          ),
+                        ),
+                        child: Row(
+                          children: [
+                            Icon(
+                              Icons.warning_amber_rounded,
+                              color: colors.amber,
+                            ),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Text(
+                                l10n.cardLeechWarning(item.card.lapses),
+                                style: theme.textTheme.bodySmall,
+                              ),
+                            ),
+                            TextButton(
+                              onPressed: item.card.suspended
+                                  ? () => unawaited(_setSuspended(item, false))
+                                  : () => unawaited(_setSuspended(item, true)),
+                              child: Text(
+                                item.card.suspended
+                                    ? l10n.cardUnsuspend
+                                    : l10n.decksBulkSuspend,
+                              ),
+                            ),
+                            TextButton(
+                              onPressed: () => unawaited(_reset(item)),
+                              child: Text(l10n.decksBulkReset),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
                   Expanded(
                     child: Center(
                       child: SingleChildScrollView(

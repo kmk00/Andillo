@@ -14,6 +14,7 @@ class AppPreferences {
     this.reducedMotion = false,
     this.highContrast = false,
     this.uiTextScale = 1,
+    this.dailyGoal = 50,
     this.userFontPath,
     this.userFontFamily,
   });
@@ -32,6 +33,7 @@ class AppPreferences {
   final bool reducedMotion;
   final bool highContrast;
   final double uiTextScale;
+  final int dailyGoal;
   final String? userFontPath;
   final String? userFontFamily;
 }

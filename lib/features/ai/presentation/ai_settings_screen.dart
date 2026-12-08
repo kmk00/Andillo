@@ -3,6 +3,7 @@ import 'package:andillo/app/theme/theme_extensions.dart';
 import 'package:andillo/features/ai/data/ai_client.dart';
 import 'package:andillo/features/ai/data/ai_conversation_repository.dart';
 import 'package:andillo/features/ai/data/ai_profile_repository.dart';
+import 'package:andillo/features/ai/data/ai_prompt_preset_repository.dart';
 import 'package:andillo/features/ai/domain/ai_models.dart';
 import 'package:andillo/shared/background/banner_backdrop.dart';
 import 'package:andillo/shared/widgets/home_button.dart';
@@ -222,6 +223,8 @@ class _AiSettingsScreenState extends ConsumerState<AiSettingsScreen> {
                               onDelete: () => _deleteProfile(profile),
                             ),
                         const SizedBox(height: 20),
+                        _PromptPresetPanel(l10n: l10n),
+                        const SizedBox(height: 20),
                         Container(
                           padding: const EdgeInsets.all(14),
                           decoration: BoxDecoration(
@@ -275,9 +278,13 @@ class _AiProfileDialogState extends ConsumerState<AiProfileDialog> {
   late final TextEditingController _model;
   final _key = TextEditingController();
   late final TextEditingController _maxTokensController;
+  late final TextEditingController _customInstruction;
+  late final TextEditingController _promptCost;
+  late final TextEditingController _completionCost;
   late AiProvider _provider;
   var _temperature = 0.3;
   var _reasoningEffort = '';
+  AiCostPreset _preset = AiCostPreset.balanced;
   int _maxTokens = defaultAiMaxTokens;
   var _saving = false;
   var _obscure = true;
@@ -295,8 +302,18 @@ class _AiProfileDialogState extends ConsumerState<AiProfileDialog> {
     _model = TextEditingController(text: profile?.model ?? '');
     _temperature = profile?.temperature ?? 0.3;
     _reasoningEffort = profile?.reasoningEffort ?? '';
-    _maxTokens = profile?.maxTokens ?? defaultAiMaxTokens;
+    _preset = profile?.costPreset ?? AiCostPreset.balanced;
+    _maxTokens = profile?.maxTokens ?? _preset.maxTokens;
     _maxTokensController = TextEditingController(text: '$_maxTokens');
+    _customInstruction = TextEditingController(
+      text: profile?.customInstruction ?? '',
+    );
+    _promptCost = TextEditingController(
+      text: profile?.promptCostPer1k?.toString() ?? '',
+    );
+    _completionCost = TextEditingController(
+      text: profile?.completionCostPer1k?.toString() ?? '',
+    );
   }
 
   @override
@@ -306,7 +323,25 @@ class _AiProfileDialogState extends ConsumerState<AiProfileDialog> {
     _model.dispose();
     _key.dispose();
     _maxTokensController.dispose();
+    _customInstruction.dispose();
+    _promptCost.dispose();
+    _completionCost.dispose();
     super.dispose();
+  }
+
+  Map<String, dynamic> _params() {
+    return {
+      'temperature': _temperature,
+      'max_tokens': _maxTokens,
+      'preset': _preset.value,
+      if (_reasoningEffort.isNotEmpty) 'reasoning_effort': _reasoningEffort,
+      if (_customInstruction.text.trim().isNotEmpty)
+        'custom_instruction': _customInstruction.text.trim(),
+      if (double.tryParse(_promptCost.text.trim()) != null)
+        'prompt_cost_per_1k': double.parse(_promptCost.text.trim()),
+      if (double.tryParse(_completionCost.text.trim()) != null)
+        'completion_cost_per_1k': double.parse(_completionCost.text.trim()),
+    };
   }
 
   Future<void> _fetchModels() async {
@@ -327,11 +362,7 @@ class _AiProfileDialogState extends ConsumerState<AiProfileDialog> {
         provider: _provider,
         baseUrl: base,
         model: model.isEmpty ? 'placeholder' : model,
-        params: {
-          'temperature': _temperature,
-          'max_tokens': _maxTokens,
-          if (_reasoningEffort.isNotEmpty) 'reasoning_effort': _reasoningEffort,
-        },
+        params: _params(),
       );
       final key = _key.text.trim();
       if (key.isNotEmpty) {
@@ -368,12 +399,7 @@ class _AiProfileDialogState extends ConsumerState<AiProfileDialog> {
           provider: _provider,
           baseUrl: base,
           model: selected,
-          params: {
-            'temperature': _temperature,
-            'max_tokens': _maxTokens,
-            if (_reasoningEffort.isNotEmpty)
-              'reasoning_effort': _reasoningEffort,
-          },
+          params: _params(),
         );
       }
     } on AiFailure catch (error) {
@@ -398,12 +424,7 @@ class _AiProfileDialogState extends ConsumerState<AiProfileDialog> {
             provider: _provider,
             baseUrl: _baseUrl.text,
             model: _model.text,
-            params: {
-              'temperature': _temperature,
-              'max_tokens': _maxTokens,
-              if (_reasoningEffort.isNotEmpty)
-                'reasoning_effort': _reasoningEffort,
-            },
+            params: _params(),
           );
       final key = _key.text.trim();
       if (key.isNotEmpty) {
@@ -530,6 +551,31 @@ class _AiProfileDialogState extends ConsumerState<AiProfileDialog> {
                 ),
               ),
               const SizedBox(height: 12),
+              DropdownButtonFormField<AiCostPreset>(
+                initialValue: _preset,
+                decoration: InputDecoration(
+                  labelText: l10n.aiCostPreset,
+                  helperText: _preset.description,
+                  helperMaxLines: 2,
+                  border: const OutlineInputBorder(),
+                ),
+                items: [
+                  for (final preset in AiCostPreset.values)
+                    DropdownMenuItem(value: preset, child: Text(preset.label)),
+                ],
+                onChanged: (value) {
+                  if (value == null) {
+                    return;
+                  }
+                  setState(() {
+                    _preset = value;
+                    _temperature = value.temperature;
+                    _maxTokens = value.maxTokens;
+                    _maxTokensController.text = '$_maxTokens';
+                  });
+                },
+              ),
+              const SizedBox(height: 12),
               Text(
                 '${l10n.aiTemperature}: ${_temperature.toStringAsFixed(1)}',
                 style: Theme.of(context).textTheme.bodySmall,
@@ -589,6 +635,53 @@ class _AiProfileDialogState extends ConsumerState<AiProfileDialog> {
                 ),
                 onChanged: (value) =>
                     _maxTokens = int.tryParse(value) ?? _maxTokens,
+              ),
+              const SizedBox(height: 10),
+              TextField(
+                controller: _customInstruction,
+                maxLines: 3,
+                decoration: InputDecoration(
+                  labelText: l10n.aiCustomInstruction,
+                  helperText: l10n.aiCustomInstructionHint,
+                  helperMaxLines: 2,
+                  border: const OutlineInputBorder(),
+                ),
+              ),
+              const SizedBox(height: 10),
+              Row(
+                children: [
+                  Expanded(
+                    child: TextField(
+                      controller: _promptCost,
+                      keyboardType: const TextInputType.numberWithOptions(
+                        decimal: true,
+                      ),
+                      decoration: InputDecoration(
+                        labelText: l10n.aiPromptCost,
+                        border: const OutlineInputBorder(),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: TextField(
+                      controller: _completionCost,
+                      keyboardType: const TextInputType.numberWithOptions(
+                        decimal: true,
+                      ),
+                      decoration: InputDecoration(
+                        labelText: l10n.aiCompletionCost,
+                        border: const OutlineInputBorder(),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 4),
+              Text(
+                l10n.aiPricingHint,
+                style: Theme.of(context).textTheme.labelSmall
+                    ?.copyWith(color: colors.textFaint),
               ),
               if (_error != null) ...[
                 const SizedBox(height: 8),
@@ -738,6 +831,148 @@ class _ProfileCard extends StatelessWidget {
             tooltip: l10n.aiDeleteProfile,
             icon: const Icon(Icons.delete_outline),
             color: colors.coral,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _PromptPresetPanel extends ConsumerStatefulWidget {
+  const _PromptPresetPanel({required this.l10n});
+
+  final AppLocalizations l10n;
+
+  @override
+  ConsumerState<_PromptPresetPanel> createState() => _PromptPresetPanelState();
+}
+
+class _PromptPresetPanelState extends ConsumerState<_PromptPresetPanel> {
+  List<AiPromptPreset> _presets = const [];
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _load());
+  }
+
+  Future<void> _load() async {
+    final presets = await ref.read(aiPromptPresetRepositoryProvider).list();
+    if (mounted) {
+      setState(() => _presets = presets);
+    }
+  }
+
+  Future<void> _add() async {
+    final l10n = widget.l10n;
+    final name = TextEditingController();
+    final instruction = TextEditingController();
+    final saved = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.aiPromptPresetAdd),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(
+              controller: name,
+              autofocus: true,
+              decoration: InputDecoration(
+                labelText: l10n.aiPromptPresetName,
+                border: const OutlineInputBorder(),
+              ),
+            ),
+            const SizedBox(height: 10),
+            TextField(
+              controller: instruction,
+              maxLines: 3,
+              decoration: InputDecoration(
+                labelText: l10n.aiPromptPresetInstruction,
+                border: const OutlineInputBorder(),
+              ),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(l10n.commonCancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(l10n.commonSave),
+          ),
+        ],
+      ),
+    );
+    if (saved == true) {
+      await ref
+          .read(aiPromptPresetRepositoryProvider)
+          .save(name: name.text, instruction: instruction.text);
+      await _load();
+    }
+    name.dispose();
+    instruction.dispose();
+  }
+
+  Future<void> _delete(AiPromptPreset preset) async {
+    await ref.read(aiPromptPresetRepositoryProvider).delete(preset.id);
+    await _load();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = widget.l10n;
+    final colors = context.andillo;
+    final theme = Theme.of(context);
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: colors.surface,
+        borderRadius: BorderRadius.circular(AndilloRadii.lg),
+        border: Border.all(color: colors.border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.tune, size: 18, color: colors.primary),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  l10n.aiPromptPresets,
+                  style: theme.textTheme.titleSmall,
+                ),
+              ),
+              TextButton.icon(
+                onPressed: _add,
+                icon: const Icon(Icons.add, size: 16),
+                label: Text(l10n.aiPromptPresetAdd),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            children: [
+              for (final preset in _presets)
+                InputChip(
+                  label: Text(preset.name),
+                  avatar: preset.id.startsWith('builtin-')
+                      ? Icon(
+                          Icons.lock_outline,
+                          size: 14,
+                          color: colors.textFaint,
+                        )
+                      : null,
+                  onDeleted: preset.id.startsWith('builtin-')
+                      ? null
+                      : () => _delete(preset),
+                  tooltip: preset.instruction,
+                ),
+            ],
           ),
         ],
       ),

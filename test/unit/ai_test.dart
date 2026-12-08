@@ -433,6 +433,84 @@ void main() {
       expect(await conversations.getCached(key), isNull);
     });
   });
+  group('note-aware context and cost controls', () {
+    test('includes related notes and caps them by cost preset', () {
+      const context = AiContext(
+        locale: 'en',
+        currentLine: AiLine(text: '昨日は映画を見ました。'),
+        previousLines: [
+          AiLine(text: 'a'),
+          AiLine(text: 'b'),
+          AiLine(text: 'c'),
+        ],
+        relatedNotes: [
+          AiRelatedNote(
+            expression: '映画',
+            sentence: '映画を見ました。',
+            translation: 'I watched a movie.',
+            tags: ['source::k-on'],
+            state: 'review',
+          ),
+          AiRelatedNote(expression: '友達', sentence: '友達と話しました。'),
+          AiRelatedNote(expression: '昨日', sentence: '昨日は雨でした。'),
+        ],
+        customInstruction: 'Always give a one-line summary first.',
+      );
+      final messages = const PromptBuilder().build(
+        context: context,
+        action: AiAction.explainLine,
+        preset: AiCostPreset.cheap,
+      );
+      final payload = jsonDecode(messages.last.content) as Map<String, dynamic>;
+      final sent = payload['context'] as Map<String, dynamic>;
+      expect(sent['previousLines'], hasLength(1));
+      expect(sent['relatedNotes'], hasLength(2));
+      expect(sent['customInstruction'], contains('one-line summary'));
+      expect(messages.first.content, contains('one-line summary'));
+    });
+
+    test('parses an AI card draft and rejects incomplete drafts', () {
+      final draft = AiCardDraft.tryParse('''
+```json
+{"expression":"映画","reading":"えいが","sentence":"映画を見ました。","translation":"I watched a movie.","definitions":["movie","film"],"notes":"common noun"}
+```
+''');
+      expect(draft, isNotNull);
+      expect(draft!.expression, '映画');
+      expect(draft.reading, 'えいが');
+      expect(draft.definitions, ['movie', 'film']);
+      expect(draft.notes, 'common noun');
+
+      expect(AiCardDraft.tryParse('{"expression":"only"}'), isNull);
+      expect(AiCardDraft.tryParse('not json'), isNull);
+    });
+
+    test('estimates usage cost from profile prices', () {
+      final priced = AiProfile(
+        id: 'priced',
+        name: 'Priced',
+        provider: AiProvider.custom,
+        baseUrl: 'http://localhost/v1',
+        model: 'model',
+        enabled: true,
+        createdAt: DateTime.utc(2026),
+        updatedAt: DateTime.utc(2026),
+        params: {
+          'preset': AiCostPreset.thorough.value,
+          'prompt_cost_per_1k': 0.5,
+          'completion_cost_per_1k': 1.5,
+        },
+      );
+      final usage = AiUsage.tryParse({
+        'prompt_tokens': 1000,
+        'completion_tokens': 500,
+      });
+      expect(usage, isNotNull);
+      expect(usage!.totalTokens, 1500);
+      expect(usage.estimatedCost(priced), closeTo(1.25, 0.0001));
+      expect(priced.costPreset, AiCostPreset.thorough);
+    });
+  });
 }
 
 extension on AiProfile {
