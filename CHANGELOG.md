@@ -2,6 +2,40 @@
 
 ## Unreleased
 
+### Anki interoperability
+- Import `.apkg` packages with decks, notes, cards, tags, media and best-effort
+  scheduling; dry-run preview with duplicate skip/update and warnings.
+- Export a deck/subtree to a valid `.apkg` with media, scheduling and review
+  history. Mapping and limitations are documented in `docs/ANKI.md`.
+- Uses the existing `sqlite3` and `archive` dependencies; modern zstd
+  `collection.anki21b` is supported when `zstd` is available.
+
+### Local ASR subtitles
+- Optional “Generate subtitles (ASR)” action for episodes without subtitles.
+- whisper.cpp / OpenAI Whisper CLI detection, user-selected model, ffmpeg audio
+  extraction, progress and cancellation.
+- Generated tracks are registered as normal subtitle tracks with `meta_json`
+  origin/provider/model/language metadata; regeneration replaces the old track.
+- Missing CLI/model produces an explicit “not installed” dialog; nothing is
+  faked. See `docs/ASR.md`.
+
+### Reliability and diagnostics
+- Database integrity + foreign-key check in Settings → Data.
+- Opt-in diagnostic ZIP export with logs, counts, platform/ffmpeg and integrity
+  output; no database, media, AI keys or conversations.
+- Added stress budgets for 100-show libraries, 4000-card decks and 5000-line
+  subtitles; fixed SRT parsing for 3+ digit hours.
+- Added a home-screen golden, settings widget coverage and a real `media_kit`
+  integration smoke test (manual display gate).
+
+### Distribution and updates
+- GitHub Actions: CI (Linux analyze/test/build, Windows build) and a tagged
+  release workflow producing Linux/Windows artifacts with SHA-256 checksums.
+- In-app update check against the latest GitHub release (no auto-download).
+- Flatpak/AUR scaffolding, release and manual-gate documentation.
+- Schema v7 adds `subtitle_tracks.meta_json`.
+- Version bumped to 1.3.0+8.
+
 ### Player and library
 - Home menu now uses a rotating collage of AniList banners from the library, mirrored across the background with a dark overlay and a subtle blur.
 - Embedded text subtitles: detect tracks with `ffprobe`, extract them with

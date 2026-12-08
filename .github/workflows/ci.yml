@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  analyze-and-test:
+    name: Analyze and test
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Install Linux desktop dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev \
+            libsecret-1-dev libepoxy-dev libmpv-dev ffmpeg
+      - name: Resolve packages
+        run: flutter pub get
+      - name: Verify formatting
+        run: dart format --output=none --set-exit-if-changed lib test integration_test tool
+      - name: Analyze
+        run: flutter analyze
+      - name: Test
+        run: flutter test --reporter expanded
+      - name: Build Linux debug bundle
+        run: flutter build linux --debug
+
+  windows-build:
+    name: Windows build and tests
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Resolve packages
+        run: flutter pub get
+      - name: Analyze
+        run: flutter analyze
+      - name: Portable Windows test subset
+        run: >
+          flutter test --reporter expanded
+          test/unit/app_database_test.dart
+          test/unit/anki_import_export_test.dart
+          test/unit/diagnostics_service_test.dart
+          test/unit/update_service_test.dart
+          test/unit/review_repository_test.dart
+          test/unit/mining_repository_test.dart
+          test/unit/library_models_test.dart
+      - name: Build Windows release
+        run: flutter build windows --release
+      - name: Package Windows ZIP
+        shell: pwsh
+        run: ./tool/package_windows.ps1
+      - name: Checksums
+        shell: pwsh
+        run: |
+          Get-FileHash dist/andillo-windows-x64.zip -Algorithm SHA256 |
+            ForEach-Object { "$($_.Hash.ToLower())  dist/andillo-windows-x64.zip" } |
+            Out-File -Encoding ascii dist/SHA256SUMS-windows.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: andillo-windows-x64
+          path: |
+            dist/andillo-windows-x64.zip
+            dist/SHA256SUMS-windows.txt
+          if-no-files-found: error
