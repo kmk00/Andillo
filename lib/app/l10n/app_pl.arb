@@ -63,5 +63,14 @@
   "playerSubtitlesLater": "Napisy później",
   "playerDiagnostics": "Diagnostyka",
   "playerNoAudioTracks": "Brak ścieżek audio",
-  "playerError": "Błąd odtwarzania"
+  "playerError": "Błąd odtwarzania",
+  "hoverSpikeTitle": "Test hovera",
+  "hoverSpikeLabel": "Test hovera",
+  "hoverSpikeHint": "Najedź na token, aby zmierzyć opóźnienie popupu i czasy klatek.",
+  "hoverSpikeDummyNote": "Testowe wpisy słownika — prawdziwy lookup w P2.",
+  "hoverSpikeHoverLatency": "Opóźnienie hovera",
+  "hoverSpikeFrameStats": "Statystyki klatek",
+  "hoverSpikeReset": "Reset statystyk",
+  "hoverSpikeVariantWidget": "WidgetSpan",
+  "hoverSpikeVariantRich": "RichText + hit-test"
 }

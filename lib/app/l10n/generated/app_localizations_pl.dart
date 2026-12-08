@@ -162,4 +162,33 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get playerError => 'Błąd odtwarzania';
+
+  @override
+  String get hoverSpikeTitle => 'Test hovera';
+
+  @override
+  String get hoverSpikeLabel => 'Test hovera';
+
+  @override
+  String get hoverSpikeHint =>
+      'Najedź na token, aby zmierzyć opóźnienie popupu i czasy klatek.';
+
+  @override
+  String get hoverSpikeDummyNote =>
+      'Testowe wpisy słownika — prawdziwy lookup w P2.';
+
+  @override
+  String get hoverSpikeHoverLatency => 'Opóźnienie hovera';
+
+  @override
+  String get hoverSpikeFrameStats => 'Statystyki klatek';
+
+  @override
+  String get hoverSpikeReset => 'Reset statystyk';
+
+  @override
+  String get hoverSpikeVariantWidget => 'WidgetSpan';
+
+  @override
+  String get hoverSpikeVariantRich => 'RichText + hit-test';
 }

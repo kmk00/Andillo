@@ -158,4 +158,33 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get playerError => 'Playback error';
+
+  @override
+  String get hoverSpikeTitle => 'Hover spike';
+
+  @override
+  String get hoverSpikeLabel => 'Hover spike';
+
+  @override
+  String get hoverSpikeHint =>
+      'Hover a token to measure popup latency and frame timings.';
+
+  @override
+  String get hoverSpikeDummyNote =>
+      'Dummy dictionary entries — real lookup comes in P2.';
+
+  @override
+  String get hoverSpikeHoverLatency => 'Hover latency';
+
+  @override
+  String get hoverSpikeFrameStats => 'Frame stats';
+
+  @override
+  String get hoverSpikeReset => 'Reset stats';
+
+  @override
+  String get hoverSpikeVariantWidget => 'WidgetSpan';
+
+  @override
+  String get hoverSpikeVariantRich => 'RichText + hit-test';
 }

@@ -186,5 +186,41 @@
   "playerError": "Playback error",
   "@playerError": {
     "description": "Playback error title"
+  },
+  "hoverSpikeTitle": "Hover spike",
+  "@hoverSpikeTitle": {
+    "description": "Debug hover performance screen title"
+  },
+  "hoverSpikeLabel": "Hover spike",
+  "@hoverSpikeLabel": {
+    "description": "Home shortcut to the hover spike"
+  },
+  "hoverSpikeHint": "Hover a token to measure popup latency and frame timings.",
+  "@hoverSpikeHint": {
+    "description": "Hover spike instructions"
+  },
+  "hoverSpikeDummyNote": "Dummy dictionary entries — real lookup comes in P2.",
+  "@hoverSpikeDummyNote": {
+    "description": "Hover spike dummy dictionary note"
+  },
+  "hoverSpikeHoverLatency": "Hover latency",
+  "@hoverSpikeHoverLatency": {
+    "description": "Hover latency label"
+  },
+  "hoverSpikeFrameStats": "Frame stats",
+  "@hoverSpikeFrameStats": {
+    "description": "Frame timing label"
+  },
+  "hoverSpikeReset": "Reset stats",
+  "@hoverSpikeReset": {
+    "description": "Reset performance stats"
+  },
+  "hoverSpikeVariantWidget": "WidgetSpan",
+  "@hoverSpikeVariantWidget": {
+    "description": "WidgetSpan variant label"
+  },
+  "hoverSpikeVariantRich": "RichText + hit-test",
+  "@hoverSpikeVariantRich": {
+    "description": "RichText hit-test variant label"
   }
 }

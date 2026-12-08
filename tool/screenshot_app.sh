@@ -48,7 +48,13 @@ for _ in $(seq 1 40); do
   if ! kill -0 "$pid" 2>/dev/null; then
     break
   fi
-  wid="$(xdotool search --pid "$pid" 2>/dev/null | tail -1 || true)"
+  for candidate in $(xdotool search --pid "$pid" 2>/dev/null); do
+    name="$(xdotool getwindowname "$candidate" 2>/dev/null || true)"
+    if [[ "$name" == "Andillo" ]]; then
+      wid="$candidate"
+      break
+    fi
+  done
   if [[ -n "$wid" ]]; then
     break
   fi

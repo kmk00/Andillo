@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:andillo/app/l10n/generated/app_localizations.dart';
+import 'package:andillo/features/debug/presentation/hover_spike_screen.dart';
 import 'package:andillo/features/home/presentation/home_screen.dart';
 import 'package:andillo/features/player/presentation/player_spike_screen.dart';
 import 'package:andillo/shared/widgets/placeholder_screen.dart';
@@ -36,6 +37,10 @@ GoRouter createAppRouter() {
             body: l10n.placeholderBody,
           );
         },
+      ),
+      GoRoute(
+        path: '/hover-spike',
+        builder: (context, state) => const HoverSpikeScreen(),
       ),
       GoRoute(
         path: '/player/spike',

@@ -352,6 +352,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Playback error'**
   String get playerError;
+
+  /// Debug hover performance screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Hover spike'**
+  String get hoverSpikeTitle;
+
+  /// Home shortcut to the hover spike
+  ///
+  /// In en, this message translates to:
+  /// **'Hover spike'**
+  String get hoverSpikeLabel;
+
+  /// Hover spike instructions
+  ///
+  /// In en, this message translates to:
+  /// **'Hover a token to measure popup latency and frame timings.'**
+  String get hoverSpikeHint;
+
+  /// Hover spike dummy dictionary note
+  ///
+  /// In en, this message translates to:
+  /// **'Dummy dictionary entries — real lookup comes in P2.'**
+  String get hoverSpikeDummyNote;
+
+  /// Hover latency label
+  ///
+  /// In en, this message translates to:
+  /// **'Hover latency'**
+  String get hoverSpikeHoverLatency;
+
+  /// Frame timing label
+  ///
+  /// In en, this message translates to:
+  /// **'Frame stats'**
+  String get hoverSpikeFrameStats;
+
+  /// Reset performance stats
+  ///
+  /// In en, this message translates to:
+  /// **'Reset stats'**
+  String get hoverSpikeReset;
+
+  /// WidgetSpan variant label
+  ///
+  /// In en, this message translates to:
+  /// **'WidgetSpan'**
+  String get hoverSpikeVariantWidget;
+
+  /// RichText hit-test variant label
+  ///
+  /// In en, this message translates to:
+  /// **'RichText + hit-test'**
+  String get hoverSpikeVariantRich;
 }
 
 class _AppLocalizationsDelegate

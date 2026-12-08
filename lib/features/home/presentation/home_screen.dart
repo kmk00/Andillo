@@ -238,6 +238,16 @@ class _HomeFooter extends StatelessWidget {
             visualDensity: VisualDensity.compact,
           ),
         ),
+        TextButton.icon(
+          onPressed: () => context.push('/hover-spike'),
+          icon: const Icon(Icons.ads_click_outlined, size: 16),
+          label: Text(l10n.hoverSpikeLabel),
+          style: TextButton.styleFrom(
+            foregroundColor: colors.primary,
+            textStyle: theme.textTheme.bodySmall,
+            visualDensity: VisualDensity.compact,
+          ),
+        ),
       ],
     );
   }
