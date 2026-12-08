@@ -1,0 +1,7 @@
+{
+  "object": "list",
+  "data": [
+    {"id": "test-model", "object": "model", "owned_by": "andillo-tests"},
+    {"id": "test-reasoner", "object": "model", "owned_by": "andillo-tests"}
+  ]
+}

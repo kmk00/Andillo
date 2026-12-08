@@ -1,0 +1,32 @@
+{
+  "食べる": [
+    {
+      "mode": "freq",
+      "data": {"frequency": 1234, "displayValue": "1234"}
+    }
+  ],
+  "映画": [
+    {
+      "mode": "pitch",
+      "data": {
+        "reading": "えいが",
+        "pitches": [{"position": 0, "tags": ["LHH"]}]
+      }
+    }
+  ],
+  "友達": [
+    {
+      "mode": "freq",
+      "data": {"frequency": 2345, "displayValue": "2345"}
+    }
+  ],
+  "猫": [
+    {
+      "mode": "pitch",
+      "data": {
+        "reading": "ねこ",
+        "pitches": [{"position": 1, "tags": ["HL"]}]
+      }
+    }
+  ]
+}

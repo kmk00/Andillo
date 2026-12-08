@@ -1,0 +1,27 @@
+{
+  "title": "Mini Test Dictionary",
+  "format": 3,
+  "revision": "2026-12-08",
+  "sequenced": true,
+  "author": "Andillo tests",
+  "url": "https://example.invalid",
+  "description": "Small fixture dictionary for parser/import tests.",
+  "attribution": "Test data",
+  "frequencyMode": "rank",
+  "tagMeta": [
+    {
+      "name": "v1",
+      "category": "partOfSpeech",
+      "order": 0,
+      "notes": "ichidan verb",
+      "score": 0
+    },
+    {
+      "name": "n",
+      "category": "partOfSpeech",
+      "order": 1,
+      "notes": "noun",
+      "score": 0
+    }
+  ]
+}

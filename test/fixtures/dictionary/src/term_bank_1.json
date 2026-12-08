@@ -1,0 +1,111 @@
+[
+  [
+    "食べる",
+    "たべる",
+    "v1",
+    "v1",
+    10,
+    ["to eat", "to have a meal"],
+    1,
+    "common"
+  ],
+  [
+    "映画",
+    "えいが",
+    "n",
+    "n",
+    20,
+    [
+      {
+        "type": "structured-content",
+        "content": [
+          {"tag": "span", "content": "movie"},
+          {"tag": "br"},
+          {"tag": "span", "content": "film"}
+        ]
+      }
+    ],
+    2,
+    "common"
+  ],
+  [
+    "友達",
+    "ともだち",
+    "n",
+    "n",
+    30,
+    ["friend", "companion"],
+    3,
+    "common"
+  ],
+  [
+    "新しい",
+    "あたらしい",
+    "adj-i",
+    "adj-i",
+    40,
+    ["new", "fresh"],
+    4,
+    "common"
+  ],
+  [
+    "見る",
+    "みる",
+    "v1",
+    "v1",
+    50,
+    ["to see", "to watch"],
+    5,
+    "common"
+  ],
+  [
+    "日本語",
+    "にほんご",
+    "n",
+    "n",
+    60,
+    ["Japanese language"],
+    6,
+    "common"
+  ],
+  [
+    "勉強",
+    "べんきょう",
+    "n,vs",
+    "n,vs",
+    70,
+    ["study"],
+    7,
+    "common"
+  ],
+  [
+    "猫",
+    "ねこ",
+    "n",
+    "n",
+    80,
+    ["cat"],
+    8,
+    "common"
+  ],
+  [
+    "走る",
+    "はしる",
+    "v5r",
+    "v5r",
+    90,
+    ["to run"],
+    9,
+    "common"
+  ],
+  [
+    "美しい",
+    "うつくしい",
+    "adj-i",
+    "adj-i",
+    100,
+    ["beautiful"],
+    10,
+    "common"
+  ]
+]

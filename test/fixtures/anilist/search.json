@@ -1,0 +1,28 @@
+{
+  "data": {
+    "Page": {
+      "pageInfo": {"total": 1, "currentPage": 1, "lastPage": 1, "hasNextPage": false},
+      "media": [
+        {
+          "id": 52991,
+          "title": {
+            "romaji": "Sousou no Frieren",
+            "native": "葬送のフリーレン",
+            "english": "Frieren: Beyond Journey's End"
+          },
+          "coverImage": {
+            "large": "https://example.invalid/frieren-cover.jpg",
+            "extraLarge": "https://example.invalid/frieren-cover-xl.jpg"
+          },
+          "bannerImage": "https://example.invalid/frieren-banner.jpg",
+          "description": "After the party of heroes defeated the Demon King, they returned home...",
+          "genres": ["Adventure", "Drama", "Fantasy"],
+          "episodes": 28,
+          "seasonYear": 2023,
+          "format": "TV",
+          "status": "FINISHED"
+        }
+      ]
+    }
+  }
+}

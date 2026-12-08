@@ -3,10 +3,10 @@
 Lokalna aplikacja do immersyjnej nauki japońskiego: odtwarzacz anime z napisami,
 słownik na hover, mining kart i powtórki SRS.
 
-> **Status:** P0.7 — scaffold, motyw krokodyla, EN/PL, routing, SQLite/settings,
-> spike playera (HEVC 10-bit), napisów (ASS/SRT/VTT + sync) i hovera. Pełny plan
-> techniczny i implementacyjny znajduje się w lokalnym katalogu `.docs/`
-> (celowo poza GitHubem).
+> **Status:** P0.8 — scaffold, motyw krokodyla, EN/PL, routing, SQLite/settings,
+> spike playera (HEVC 10-bit), napisów (ASS/SRT/VTT + sync), hovera i harness
+> testowy z fixture’ami. Pełny plan techniczny i implementacyjny znajduje się
+> w lokalnym katalogu `.docs/` (celowo poza GitHubem).
 
 ## Wymagania
 
@@ -41,6 +41,7 @@ flutter run -d linux
 Testy i analiza:
 
 ```bash
+tool/make_fixtures.sh
 dart format .
 flutter analyze
 flutter test

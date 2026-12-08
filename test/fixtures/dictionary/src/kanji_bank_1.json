@@ -1,0 +1,82 @@
+[
+  [
+    "食",
+    "ショク,ジキ",
+    "く.う,く.らう,た.べる",
+    "eat,food",
+    ["eat", "food"],
+    {"strokes": 9, "grade": 2}
+  ],
+  [
+    "映",
+    "エイ",
+    "うつ.る,うつ.す,は.える",
+    "reflect,projection",
+    ["reflect", "project"],
+    {"strokes": 9, "grade": 6}
+  ],
+  [
+    "友",
+    "ユウ",
+    "とも",
+    "friend",
+    ["friend"],
+    {"strokes": 4, "grade": 2}
+  ],
+  [
+    "新",
+    "シン",
+    "あたら.しい,あら.た,あら-",
+    "new",
+    ["new"],
+    {"strokes": 13, "grade": 2}
+  ],
+  [
+    "見",
+    "ケン",
+    "み.る,み.える,み.せる",
+    "see",
+    ["see"],
+    {"strokes": 7, "grade": 1}
+  ],
+  [
+    "日",
+    "ニチ,ジツ",
+    "ひ,か",
+    "day,sun",
+    ["day", "sun"],
+    {"strokes": 4, "grade": 1}
+  ],
+  [
+    "本",
+    "ホン",
+    "もと",
+    "book,origin",
+    ["book", "origin"],
+    {"strokes": 5, "grade": 1}
+  ],
+  [
+    "語",
+    "ゴ",
+    "かた.る,かた.らう",
+    "language",
+    ["language"],
+    {"strokes": 14, "grade": 2}
+  ],
+  [
+    "猫",
+    "ビョウ",
+    "ねこ",
+    "cat",
+    ["cat"],
+    {"strokes": 11, "grade": 8}
+  ],
+  [
+    "走",
+    "ソウ",
+    "はし.る",
+    "run",
+    ["run"],
+    {"strokes": 7, "grade": 2}
+  ]
+]
