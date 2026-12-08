@@ -20,6 +20,7 @@ void main() {
     expect(prefs.highContrast, isFalse);
     expect(prefs.uiTextScale, 1);
     expect(prefs.autoPauseOnLookup, isTrue);
+    expect(prefs.mobileServerPort, 8642);
 
     await repository.setSubtitleFontSize(34);
     await repository.setShowFurigana(false);
@@ -29,6 +30,7 @@ void main() {
     await repository.setHighContrast(true);
     await repository.setUiTextScale(1.2);
     await repository.setAutoPauseOnLookup(false);
+    await repository.setMobileServerPort(9001);
     prefs = await repository.load();
     expect(prefs.subtitleFontSize, 34);
     expect(prefs.showFurigana, isFalse);
@@ -38,6 +40,7 @@ void main() {
     expect(prefs.highContrast, isTrue);
     expect(prefs.uiTextScale, 1.2);
     expect(prefs.autoPauseOnLookup, isFalse);
+    expect(prefs.mobileServerPort, 9001);
 
     var map = await repository.loadShortcuts();
     expect(map.binding(ShortcutAction.reveal), 'space');

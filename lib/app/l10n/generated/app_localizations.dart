@@ -3281,6 +3281,144 @@ abstract class AppLocalizations {
   /// **'This export is read-only and works offline. It is not the native mobile app yet.'**
   String get mobileExportWarning;
 
+  /// Open the phone access screen from the mobile export screen
+  ///
+  /// In en, this message translates to:
+  /// **'Browse on phone'**
+  String get mobileBrowseOnPhone;
+
+  /// Settings section for the LAN phone card browser
+  ///
+  /// In en, this message translates to:
+  /// **'Phone access'**
+  String get settingsPhone;
+
+  /// Phone access screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Phone access'**
+  String get mobileServerTitle;
+
+  /// Phone access screen explanation
+  ///
+  /// In en, this message translates to:
+  /// **'Browse this deck from your phone\'s browser over the local network. The phone can only read cards.'**
+  String get mobileServerDescription;
+
+  /// Deck selection label for phone access
+  ///
+  /// In en, this message translates to:
+  /// **'Deck'**
+  String get mobileServerChooseDeck;
+
+  /// HTTP port field label
+  ///
+  /// In en, this message translates to:
+  /// **'Port'**
+  String get mobileServerPort;
+
+  /// Invalid phone server port warning
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a port between 1 and 65535.'**
+  String get mobileServerInvalidPort;
+
+  /// Start the LAN card server
+  ///
+  /// In en, this message translates to:
+  /// **'Start phone server'**
+  String get mobileServerStart;
+
+  /// Stop the LAN card server
+  ///
+  /// In en, this message translates to:
+  /// **'Stop server'**
+  String get mobileServerStop;
+
+  /// Server startup progress label
+  ///
+  /// In en, this message translates to:
+  /// **'Starting server…'**
+  String get mobileServerStarting;
+
+  /// Server running status with the actual port
+  ///
+  /// In en, this message translates to:
+  /// **'Server running on port {port}'**
+  String mobileServerRunning(int port);
+
+  /// Server stopped status
+  ///
+  /// In en, this message translates to:
+  /// **'Server stopped'**
+  String get mobileServerStopped;
+
+  /// Label for a local network URL
+  ///
+  /// In en, this message translates to:
+  /// **'LAN address'**
+  String get mobileServerLanUrl;
+
+  /// Label for the tokenized phone URL
+  ///
+  /// In en, this message translates to:
+  /// **'Phone link (includes access token)'**
+  String get mobileServerTokenUrl;
+
+  /// Label for the loopback URL
+  ///
+  /// In en, this message translates to:
+  /// **'This computer'**
+  String get mobileServerLocalUrl;
+
+  /// Copy the tokenized phone link
+  ///
+  /// In en, this message translates to:
+  /// **'Copy link'**
+  String get mobileServerCopy;
+
+  /// Phone link copied confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'Phone link copied'**
+  String get mobileServerCopied;
+
+  /// Phone access empty deck state
+  ///
+  /// In en, this message translates to:
+  /// **'Create or import a deck before starting phone access.'**
+  String get mobileServerNoDeck;
+
+  /// Open the decks screen from phone access
+  ///
+  /// In en, this message translates to:
+  /// **'Open decks'**
+  String get mobileServerOpenDecks;
+
+  /// No LAN interface warning
+  ///
+  /// In en, this message translates to:
+  /// **'No LAN address was detected. Connect to Wi-Fi or Ethernet, or use this computer\'s local address.'**
+  String get mobileServerNoNetwork;
+
+  /// Phone server read-only reminder
+  ///
+  /// In en, this message translates to:
+  /// **'Read-only: grading, editing, mining and settings stay on the desktop.'**
+  String get mobileServerReadOnly;
+
+  /// PWA and home-screen shortcut guidance
+  ///
+  /// In en, this message translates to:
+  /// **'On the phone, open the link and choose “Add to Home Screen”. Full offline caching needs HTTPS; over plain LAN HTTP the browser may add a simple shortcut instead.'**
+  String get mobileServerPwaHint;
+
+  /// Phone server startup error
+  ///
+  /// In en, this message translates to:
+  /// **'Could not start the phone server: {error}'**
+  String mobileServerError(String error);
+
   /// onboardingTitle
   ///
   /// In en, this message translates to:

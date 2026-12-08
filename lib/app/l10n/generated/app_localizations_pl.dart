@@ -1725,6 +1725,84 @@ class AppLocalizationsPl extends AppLocalizations {
       'Eksport jest tylko do odczytu i działa offline. To jeszcze nie jest natywna aplikacja mobilna.';
 
   @override
+  String get mobileBrowseOnPhone => 'Przeglądaj na telefonie';
+
+  @override
+  String get settingsPhone => 'Dostęp z telefonu';
+
+  @override
+  String get mobileServerTitle => 'Dostęp z telefonu';
+
+  @override
+  String get mobileServerDescription =>
+      'Przeglądaj tę talię w przeglądarce telefonu w sieci lokalnej. Telefon może tylko czytać karty.';
+
+  @override
+  String get mobileServerChooseDeck => 'Talia';
+
+  @override
+  String get mobileServerPort => 'Port';
+
+  @override
+  String get mobileServerInvalidPort => 'Podaj port od 1 do 65535.';
+
+  @override
+  String get mobileServerStart => 'Uruchom serwer telefonu';
+
+  @override
+  String get mobileServerStop => 'Zatrzymaj serwer';
+
+  @override
+  String get mobileServerStarting => 'Uruchamianie serwera…';
+
+  @override
+  String mobileServerRunning(int port) {
+    return 'Serwer działa na porcie $port';
+  }
+
+  @override
+  String get mobileServerStopped => 'Serwer zatrzymany';
+
+  @override
+  String get mobileServerLanUrl => 'Adres LAN';
+
+  @override
+  String get mobileServerTokenUrl => 'Link telefonu (zawiera token dostępu)';
+
+  @override
+  String get mobileServerLocalUrl => 'Ten komputer';
+
+  @override
+  String get mobileServerCopy => 'Kopiuj link';
+
+  @override
+  String get mobileServerCopied => 'Skopiowano link telefonu';
+
+  @override
+  String get mobileServerNoDeck =>
+      'Utwórz lub zaimportuj talię przed uruchomieniem dostępu z telefonu.';
+
+  @override
+  String get mobileServerOpenDecks => 'Otwórz talie';
+
+  @override
+  String get mobileServerNoNetwork =>
+      'Nie wykryto adresu LAN. Połącz się z Wi-Fi lub siecią Ethernet albo użyj lokalnego adresu tego komputera.';
+
+  @override
+  String get mobileServerReadOnly =>
+      'Tylko do odczytu: ocenianie, edycja, tworzenie kart i ustawienia pozostają na komputerze.';
+
+  @override
+  String get mobileServerPwaHint =>
+      'Na telefonie otwórz link i wybierz „Dodaj do ekranu głównego”. Pełne działanie offline wymaga HTTPS; przez zwykłe HTTP w sieci LAN przeglądarka może dodać tylko zwykły skrót.';
+
+  @override
+  String mobileServerError(String error) {
+    return 'Nie udało się uruchomić serwera telefonu: $error';
+  }
+
+  @override
   String get onboardingTitle => 'Skonfiguruj Andillo';
 
   @override

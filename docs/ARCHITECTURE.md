@@ -15,6 +15,7 @@ Flutter UI (Riverpod + go_router)
         │                        ASR audio extraction
         ├── Anki SQLite/ZIP ── .apkg import/export and media
         ├── whisper CLI ────── optional local ASR subtitle generation
+        ├── LAN HTTP server ── read-only token-gated phone card browser
         └── HTTP (optional) ── AI providers and GitHub update check
 ```
 
@@ -85,6 +86,19 @@ UI code depends on repositories/services through Riverpod providers.
 4. Responses are cached by prompt version and context hash, and threads are
    stored per line/action.
 5. `reasoning_effort` is sent when the profile sets a thinking level.
+
+### Read-only phone browser
+
+1. `Settings → Phone access` starts `MobileCardServer` on a configurable port,
+   bound to the LAN interface.
+2. `MobileCardExportService.buildHtml()` produces the same self-contained HTML
+   used by the file export, with card text and images embedded.
+3. Every route is gated by a random token path segment; the server only answers
+   `GET`/`HEAD` and has no mutation endpoints.
+4. The same route serves a PWA manifest, an app icon and a service worker. The
+   screen shows LAN and loopback URLs, and the server stops from the UI or on
+   app exit.
+5. This is a browser companion, not a synced native app. See `docs/MOBILE.md`.
 
 ## Storage layout
 
