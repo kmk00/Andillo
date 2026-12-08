@@ -1,0 +1,31 @@
+app-id: io.andillo.Andillo
+runtime: org.freedesktop.Platform
+runtime-version: '24.08'
+sdk: org.freedesktop.Sdk
+command: andillo
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=fallback-x11
+  - --socket=wayland
+  - --device=dri
+  - --socket=pulseaudio
+  - --talk-name=org.freedesktop.secrets
+  - --filesystem=home
+modules:
+  # Scaffolding only. Build the portable bundle first with
+  # `tool/package_linux.sh` and point `path` at the extracted tarball, or
+  # replace `url` with the tagged release tarball and verify the sha256.
+  - name: andillo
+    buildsystem: simple
+    build-commands:
+      - mkdir -p /app/andillo
+      - cp -a . /app/andillo/
+      - install -Dm755 /app/andillo/andillo /app/bin/andillo
+      - install -Dm644 /app/andillo/andillo.png
+        /app/share/icons/hicolor/512x512/apps/io.andillo.Andillo.png
+      - install -Dm644 /app/andillo/io.andillo.Andillo.desktop
+        /app/share/applications/io.andillo.Andillo.desktop
+    sources:
+      - type: dir
+        path: ../../dist/andillo-linux-x86_64

@@ -2061,6 +2061,17 @@ class $SubtitleTracksTable extends SubtitleTracks
     requiredDuringInsert: false,
     defaultValue: const Constant('utf8'),
   );
+  static const VerificationMeta _metaJsonMeta = const VerificationMeta(
+    'metaJson',
+  );
+  @override
+  late final GeneratedColumn<String> metaJson = GeneratedColumn<String>(
+    'meta_json',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _createdAtMeta = const VerificationMeta(
     'createdAt',
   );
@@ -2082,6 +2093,7 @@ class $SubtitleTracksTable extends SubtitleTracks
     offsetMs,
     isPrimary,
     encoding,
+    metaJson,
     createdAt,
   ];
   @override
@@ -2149,6 +2161,12 @@ class $SubtitleTracksTable extends SubtitleTracks
         encoding.isAcceptableOrUnknown(data['encoding']!, _encodingMeta),
       );
     }
+    if (data.containsKey('meta_json')) {
+      context.handle(
+        _metaJsonMeta,
+        metaJson.isAcceptableOrUnknown(data['meta_json']!, _metaJsonMeta),
+      );
+    }
     if (data.containsKey('created_at')) {
       context.handle(
         _createdAtMeta,
@@ -2198,6 +2216,10 @@ class $SubtitleTracksTable extends SubtitleTracks
         DriftSqlType.string,
         data['${effectivePrefix}encoding'],
       )!,
+      metaJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}meta_json'],
+      ),
       createdAt: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}created_at'],
@@ -2221,6 +2243,9 @@ class SubtitleTrackRow extends DataClass
   final int offsetMs;
   final bool isPrimary;
   final String encoding;
+
+  /// JSON metadata for generated tracks (origin, provider, model, language).
+  final String? metaJson;
   final int createdAt;
   const SubtitleTrackRow({
     required this.id,
@@ -2231,6 +2256,7 @@ class SubtitleTrackRow extends DataClass
     required this.offsetMs,
     required this.isPrimary,
     required this.encoding,
+    this.metaJson,
     required this.createdAt,
   });
   @override
@@ -2244,6 +2270,9 @@ class SubtitleTrackRow extends DataClass
     map['offset_ms'] = Variable<int>(offsetMs);
     map['is_primary'] = Variable<bool>(isPrimary);
     map['encoding'] = Variable<String>(encoding);
+    if (!nullToAbsent || metaJson != null) {
+      map['meta_json'] = Variable<String>(metaJson);
+    }
     map['created_at'] = Variable<int>(createdAt);
     return map;
   }
@@ -2258,6 +2287,9 @@ class SubtitleTrackRow extends DataClass
       offsetMs: Value(offsetMs),
       isPrimary: Value(isPrimary),
       encoding: Value(encoding),
+      metaJson: metaJson == null && nullToAbsent
+          ? const Value.absent()
+          : Value(metaJson),
       createdAt: Value(createdAt),
     );
   }
@@ -2276,6 +2308,7 @@ class SubtitleTrackRow extends DataClass
       offsetMs: serializer.fromJson<int>(json['offsetMs']),
       isPrimary: serializer.fromJson<bool>(json['isPrimary']),
       encoding: serializer.fromJson<String>(json['encoding']),
+      metaJson: serializer.fromJson<String?>(json['metaJson']),
       createdAt: serializer.fromJson<int>(json['createdAt']),
     );
   }
@@ -2291,6 +2324,7 @@ class SubtitleTrackRow extends DataClass
       'offsetMs': serializer.toJson<int>(offsetMs),
       'isPrimary': serializer.toJson<bool>(isPrimary),
       'encoding': serializer.toJson<String>(encoding),
+      'metaJson': serializer.toJson<String?>(metaJson),
       'createdAt': serializer.toJson<int>(createdAt),
     };
   }
@@ -2304,6 +2338,7 @@ class SubtitleTrackRow extends DataClass
     int? offsetMs,
     bool? isPrimary,
     String? encoding,
+    Value<String?> metaJson = const Value.absent(),
     int? createdAt,
   }) => SubtitleTrackRow(
     id: id ?? this.id,
@@ -2314,6 +2349,7 @@ class SubtitleTrackRow extends DataClass
     offsetMs: offsetMs ?? this.offsetMs,
     isPrimary: isPrimary ?? this.isPrimary,
     encoding: encoding ?? this.encoding,
+    metaJson: metaJson.present ? metaJson.value : this.metaJson,
     createdAt: createdAt ?? this.createdAt,
   );
   SubtitleTrackRow copyWithCompanion(SubtitleTracksCompanion data) {
@@ -2326,6 +2362,7 @@ class SubtitleTrackRow extends DataClass
       offsetMs: data.offsetMs.present ? data.offsetMs.value : this.offsetMs,
       isPrimary: data.isPrimary.present ? data.isPrimary.value : this.isPrimary,
       encoding: data.encoding.present ? data.encoding.value : this.encoding,
+      metaJson: data.metaJson.present ? data.metaJson.value : this.metaJson,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
     );
   }
@@ -2341,6 +2378,7 @@ class SubtitleTrackRow extends DataClass
           ..write('offsetMs: $offsetMs, ')
           ..write('isPrimary: $isPrimary, ')
           ..write('encoding: $encoding, ')
+          ..write('metaJson: $metaJson, ')
           ..write('createdAt: $createdAt')
           ..write(')'))
         .toString();
@@ -2356,6 +2394,7 @@ class SubtitleTrackRow extends DataClass
     offsetMs,
     isPrimary,
     encoding,
+    metaJson,
     createdAt,
   );
   @override
@@ -2370,6 +2409,7 @@ class SubtitleTrackRow extends DataClass
           other.offsetMs == this.offsetMs &&
           other.isPrimary == this.isPrimary &&
           other.encoding == this.encoding &&
+          other.metaJson == this.metaJson &&
           other.createdAt == this.createdAt);
 }
 
@@ -2382,6 +2422,7 @@ class SubtitleTracksCompanion extends UpdateCompanion<SubtitleTrackRow> {
   final Value<int> offsetMs;
   final Value<bool> isPrimary;
   final Value<String> encoding;
+  final Value<String?> metaJson;
   final Value<int> createdAt;
   final Value<int> rowid;
   const SubtitleTracksCompanion({
@@ -2393,6 +2434,7 @@ class SubtitleTracksCompanion extends UpdateCompanion<SubtitleTrackRow> {
     this.offsetMs = const Value.absent(),
     this.isPrimary = const Value.absent(),
     this.encoding = const Value.absent(),
+    this.metaJson = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.rowid = const Value.absent(),
   });
@@ -2405,6 +2447,7 @@ class SubtitleTracksCompanion extends UpdateCompanion<SubtitleTrackRow> {
     this.offsetMs = const Value.absent(),
     this.isPrimary = const Value.absent(),
     this.encoding = const Value.absent(),
+    this.metaJson = const Value.absent(),
     required int createdAt,
     this.rowid = const Value.absent(),
   }) : id = Value(id),
@@ -2421,6 +2464,7 @@ class SubtitleTracksCompanion extends UpdateCompanion<SubtitleTrackRow> {
     Expression<int>? offsetMs,
     Expression<bool>? isPrimary,
     Expression<String>? encoding,
+    Expression<String>? metaJson,
     Expression<int>? createdAt,
     Expression<int>? rowid,
   }) {
@@ -2433,6 +2477,7 @@ class SubtitleTracksCompanion extends UpdateCompanion<SubtitleTrackRow> {
       if (offsetMs != null) 'offset_ms': offsetMs,
       if (isPrimary != null) 'is_primary': isPrimary,
       if (encoding != null) 'encoding': encoding,
+      if (metaJson != null) 'meta_json': metaJson,
       if (createdAt != null) 'created_at': createdAt,
       if (rowid != null) 'rowid': rowid,
     });
@@ -2447,6 +2492,7 @@ class SubtitleTracksCompanion extends UpdateCompanion<SubtitleTrackRow> {
     Value<int>? offsetMs,
     Value<bool>? isPrimary,
     Value<String>? encoding,
+    Value<String?>? metaJson,
     Value<int>? createdAt,
     Value<int>? rowid,
   }) {
@@ -2459,6 +2505,7 @@ class SubtitleTracksCompanion extends UpdateCompanion<SubtitleTrackRow> {
       offsetMs: offsetMs ?? this.offsetMs,
       isPrimary: isPrimary ?? this.isPrimary,
       encoding: encoding ?? this.encoding,
+      metaJson: metaJson ?? this.metaJson,
       createdAt: createdAt ?? this.createdAt,
       rowid: rowid ?? this.rowid,
     );
@@ -2491,6 +2538,9 @@ class SubtitleTracksCompanion extends UpdateCompanion<SubtitleTrackRow> {
     if (encoding.present) {
       map['encoding'] = Variable<String>(encoding.value);
     }
+    if (metaJson.present) {
+      map['meta_json'] = Variable<String>(metaJson.value);
+    }
     if (createdAt.present) {
       map['created_at'] = Variable<int>(createdAt.value);
     }
@@ -2511,6 +2561,7 @@ class SubtitleTracksCompanion extends UpdateCompanion<SubtitleTrackRow> {
           ..write('offsetMs: $offsetMs, ')
           ..write('isPrimary: $isPrimary, ')
           ..write('encoding: $encoding, ')
+          ..write('metaJson: $metaJson, ')
           ..write('createdAt: $createdAt, ')
           ..write('rowid: $rowid')
           ..write(')'))
@@ -15788,6 +15839,7 @@ typedef $$SubtitleTracksTableCreateCompanionBuilder =
       Value<int> offsetMs,
       Value<bool> isPrimary,
       Value<String> encoding,
+      Value<String?> metaJson,
       required int createdAt,
       Value<int> rowid,
     });
@@ -15801,6 +15853,7 @@ typedef $$SubtitleTracksTableUpdateCompanionBuilder =
       Value<int> offsetMs,
       Value<bool> isPrimary,
       Value<String> encoding,
+      Value<String?> metaJson,
       Value<int> createdAt,
       Value<int> rowid,
     });
@@ -15892,6 +15945,11 @@ class $$SubtitleTracksTableFilterComposer
 
   ColumnFilters<String> get encoding => $composableBuilder(
     column: $table.encoding,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get metaJson => $composableBuilder(
+    column: $table.metaJson,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -15993,6 +16051,11 @@ class $$SubtitleTracksTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get metaJson => $composableBuilder(
+    column: $table.metaJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<int> get createdAt => $composableBuilder(
     column: $table.createdAt,
     builder: (column) => ColumnOrderings(column),
@@ -16051,6 +16114,9 @@ class $$SubtitleTracksTableAnnotationComposer
 
   GeneratedColumn<String> get encoding =>
       $composableBuilder(column: $table.encoding, builder: (column) => column);
+
+  GeneratedColumn<String> get metaJson =>
+      $composableBuilder(column: $table.metaJson, builder: (column) => column);
 
   GeneratedColumn<int> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
@@ -16142,6 +16208,7 @@ class $$SubtitleTracksTableTableManager
                 Value<int> offsetMs = const Value.absent(),
                 Value<bool> isPrimary = const Value.absent(),
                 Value<String> encoding = const Value.absent(),
+                Value<String?> metaJson = const Value.absent(),
                 Value<int> createdAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => SubtitleTracksCompanion(
@@ -16153,6 +16220,7 @@ class $$SubtitleTracksTableTableManager
                 offsetMs: offsetMs,
                 isPrimary: isPrimary,
                 encoding: encoding,
+                metaJson: metaJson,
                 createdAt: createdAt,
                 rowid: rowid,
               ),
@@ -16166,6 +16234,7 @@ class $$SubtitleTracksTableTableManager
                 Value<int> offsetMs = const Value.absent(),
                 Value<bool> isPrimary = const Value.absent(),
                 Value<String> encoding = const Value.absent(),
+                Value<String?> metaJson = const Value.absent(),
                 required int createdAt,
                 Value<int> rowid = const Value.absent(),
               }) => SubtitleTracksCompanion.insert(
@@ -16177,6 +16246,7 @@ class $$SubtitleTracksTableTableManager
                 offsetMs: offsetMs,
                 isPrimary: isPrimary,
                 encoding: encoding,
+                metaJson: metaJson,
                 createdAt: createdAt,
                 rowid: rowid,
               ),

@@ -43,6 +43,8 @@ class PreferencesRepository {
   static const _userFontPathKey = 'fonts.userPath';
   static const _userFontFamilyKey = 'fonts.userFamily';
   static const _shortcutsKey = 'shortcuts.review';
+  static const _asrExecutableKey = 'asr.whisperExecutable';
+  static const _asrModelKey = 'asr.whisperModelPath';
 
   Future<AppPreferences> load() async {
     return AppPreferences(
@@ -73,6 +75,8 @@ class PreferencesRepository {
       dailyGoal: await _settings.getInt(_dailyGoalKey) ?? 50,
       userFontPath: await _settings.getString(_userFontPathKey),
       userFontFamily: await _settings.getString(_userFontFamilyKey),
+      asrWhisperExecutable: await _settings.getString(_asrExecutableKey),
+      asrWhisperModelPath: await _settings.getString(_asrModelKey),
     );
   }
 
@@ -120,6 +124,18 @@ class PreferencesRepository {
 
   Future<void> setDailyGoal(int value) =>
       _settings.setInt(_dailyGoalKey, value: value);
+
+  Future<void> setAsrWhisperExecutable(String? path) {
+    return path == null || path.isEmpty
+        ? _settings.remove(_asrExecutableKey)
+        : _settings.setString(_asrExecutableKey, path);
+  }
+
+  Future<void> setAsrWhisperModelPath(String? path) {
+    return path == null || path.isEmpty
+        ? _settings.remove(_asrModelKey)
+        : _settings.setString(_asrModelKey, path);
+  }
 
   Future<void> setUserFont(String path, String family) async {
     await _settings.setString(_userFontPathKey, path);

@@ -1,0 +1,30 @@
+# Maintainer: Andillo maintainers <maintainers@andillo.invalid>
+# AUR scaffolding. Update pkgver and sha256sums from the GitHub release.
+pkgname=andillo-bin
+pkgver=1.2.2
+pkgrel=1
+pkgdesc="Local-first Japanese immersion learning desktop app"
+arch=('x86_64')
+url="https://github.com/kmk00/Andillo"
+license=('custom')
+depends=('gtk3' 'libsecret' 'ffmpeg' 'libepoxy')
+provides=('andillo')
+conflicts=('andillo')
+options=('!strip')
+source=("andillo-${pkgver}.tar.gz::https://github.com/kmk00/Andillo/releases/download/v${pkgver}/andillo-linux-x86_64.tar.gz")
+sha256sums=('SKIP')
+
+package() {
+  install -d "${pkgdir}/opt/andillo"
+  cp -a "${srcdir}/andillo-linux-x86_64/." "${pkgdir}/opt/andillo/"
+  install -d "${pkgdir}/usr/bin"
+  cat > "${pkgdir}/usr/bin/andillo" <<'EOF'
+#!/bin/sh
+exec /opt/andillo/andillo "$@"
+EOF
+  chmod 755 "${pkgdir}/usr/bin/andillo"
+  install -Dm644 "${pkgdir}/opt/andillo/andillo.png" \
+    "${pkgdir}/usr/share/icons/hicolor/512x512/apps/io.andillo.Andillo.png"
+  install -Dm644 "${pkgdir}/opt/andillo/io.andillo.Andillo.desktop" \
+    "${pkgdir}/usr/share/applications/io.andillo.Andillo.desktop"
+}

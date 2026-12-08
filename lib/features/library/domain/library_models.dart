@@ -197,7 +197,8 @@ class SubtitleTrack {
     this.offset = Duration.zero,
     this.isPrimary = false,
     this.encoding = SubtitleEncoding.utf8,
-  }) {
+    Map<String, dynamic> metadata = const {},
+  }) : metadata = Map.unmodifiable(metadata) {
     if (id.trim().isEmpty) {
       throw ArgumentError.value(id, 'id', 'must not be empty');
     }
@@ -220,7 +221,11 @@ class SubtitleTrack {
   final Duration offset;
   final bool isPrimary;
   final SubtitleEncoding encoding;
+  final Map<String, dynamic> metadata;
   final DateTime createdAt;
+
+  bool get isGenerated =>
+      metadata['origin'] == 'asr' || metadata['generated'] == true;
 
   SubtitleTrack copyWith({
     String? language,
@@ -229,6 +234,7 @@ class SubtitleTrack {
     Duration? offset,
     bool? isPrimary,
     SubtitleEncoding? encoding,
+    Map<String, dynamic>? metadata,
   }) {
     return SubtitleTrack(
       id: id,
@@ -239,6 +245,7 @@ class SubtitleTrack {
       offset: offset ?? this.offset,
       isPrimary: isPrimary ?? this.isPrimary,
       encoding: encoding ?? this.encoding,
+      metadata: metadata ?? this.metadata,
       createdAt: createdAt,
     );
   }

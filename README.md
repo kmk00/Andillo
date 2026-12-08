@@ -17,7 +17,7 @@ AI tutor for context-aware explanations.
 </p>
 
 <p align="center">
-  <strong>Version 1.2.2+7</strong> · Linux desktop · Flutter 3.50.2 · Dart 3.14.2
+  <strong>Version 1.3.0+8</strong> · Linux desktop · Flutter 3.50.2 · Dart 3.14.2
 </p>
 
 > The screenshots use *K-On!* episode 1 with Japanese subtitles as local sample
@@ -75,6 +75,10 @@ text context.
   (PGS/DVD) are intentionally not supported.
 - Subtitle offset, previous/next line navigation and an interactive shortcuts
   help dialog.
+- **Optional local ASR:** generate Japanese subtitles for media without any
+  subtitles using a configured whisper.cpp/OpenAI Whisper CLI. Missing binaries
+  or models produce an explicit "not installed" state, never a fake track. See
+  [docs/ASR.md](docs/ASR.md).
 - Keyboard shortcuts: `Space`/`K` play-pause, `←`/`→` ±15 s, `J`/`L` ±10 s,
   `A`/`D` subtitle lines, `F` fullscreen, `Esc` exit fullscreen, `M` mute,
   `[`/`]` speed, `Shift+T` explain the current line with the AI tutor, `H`/`?`
@@ -103,6 +107,10 @@ text context.
   `ref_count`, garbage collection and a persistent job queue.
 - Media dialog with statuses, previews, sizes, regeneration and per-role delete.
 - Deck tree, note search, tag filters and saved filters.
+- **Anki interoperability:** import `.apkg` decks/notes/tags/media with a
+  dry-run preview, duplicate skip/update and best-effort scheduling; export a
+  deck or subtree back to a `.apkg` with media and review history. See
+  [docs/ANKI.md](docs/ANKI.md).
 
 ### FSRS review
 
@@ -142,15 +150,20 @@ text context.
 - Backup ZIP with manifest, SQLite database, media and covers; staged restore
   on the next launch.
 - Diagnostics, log rotation, copy-to-clipboard and “Open data folder”.
-- Linux release bundle, portable `tar.gz` and AppImage packaging.
-- Windows packaging script is prepared but **not verified** on Windows.
+- Database integrity check, sync/foreign-key report and opt-in diagnostic ZIP
+  export (no database, media, AI keys or conversations).
+- **In-app update check** against the latest GitHub release, with a link to the
+  release page and no automatic download.
+- Linux release bundle, portable `tar.gz`, AppImage and checksums; Flatpak/AUR
+  scaffolding. Windows packaging script and CI build are prepared but **not
+  verified on a real Windows machine**.
 
 ## Tech stack
 
 - **Flutter 3.50.2 / Dart 3.14.2**
 - `material_ui` for Material widgets
 - `media_kit` fork with bundled libmpv/FFmpeg
-- `drift` + SQLite (schema v6)
+- `drift` + SQLite (schema v7)
 - `ffmpeg`/`ffprobe` for media clips, thumbnails and embedded subtitle extraction
 - `fsrs` for scheduling
 - `riverpod` for state, `go_router` for navigation
@@ -222,27 +235,39 @@ dart run tool/seed_library.dart [sqlite-path] [media-folder]
 
 These helpers are intended for local development, demos and screenshots.
 
+## Installation
+
+Download the artifact for your platform from the latest GitHub release:
+
+- **AppImage (Linux, recommended fallback):** `Andillo-x86_64.AppImage` —
+  `chmod +x`, then run it. No installation required.
+- **Portable Linux bundle:** `andillo-linux-x86_64.tar.gz` — extract and run
+  `./andillo`; bundled `ffmpeg`/`ffprobe` live in `bin/`.
+- **Windows:** `andillo-windows-x64.zip` — extract and run `andillo.exe`.
+  Windows support is still a manual verification target.
+- **Flatpak/AUR:** scaffolding is in `packaging/`; see
+  [docs/RELEASING.md](docs/RELEASING.md). These routes are not yet published or
+  verified on a clean machine.
+
+Every release publishes `SHA256SUMS-linux.txt` and
+`SHA256SUMS-windows.txt`. Settings → About → **Check for updates** compares the
+installed version with the latest GitHub release and links to its page.
+
 ## Release
 
-Linux:
+Building locally:
 
 ```bash
+# Linux: portable tar.gz + AppImage (and static ffmpeg)
 tool/package_linux.sh
-# dist/andillo-linux-x86_64.tar.gz
-# dist/Andillo-x86_64.AppImage
-```
 
-Windows (from a machine with Flutter + Visual Studio):
-
-```powershell
+# Windows (PowerShell with Flutter + Visual Studio C++ workload)
 ./tool/package_windows.ps1
-# dist/andillo-windows-x64.zip
 ```
 
-The Linux scripts bundle static `ffmpeg`/`ffprobe` when available, copy the
-release bundle, add an icon and `.desktop` file, and build an AppImage through
-`linuxdeploy`/`appimagetool`. Build artifacts and the packaging cache are
-gitignored.
+Pushing a `v*` tag runs `.github/workflows/release.yml`, which checks formatting,
+analysis and tests, builds Linux and Windows artifacts, computes checksums and
+publishes a GitHub release. See [docs/RELEASING.md](docs/RELEASING.md).
 
 ## Project structure
 
@@ -274,8 +299,14 @@ docs/             # public architecture, testing and screenshots
 
 - Linux desktop is the primary target. The Windows packaging script is prepared
   but has not been verified on a Windows VM.
-- Mobile review, Anki `.apkg` export/import and multi-device sync are out of
-  scope for the current release.
+- Mobile review and multi-device sync are out of scope for the current release.
+- Anki import/export has documented mapping limits: modern zstd
+  `collection.anki21b` needs `zstd`, rich templates/deck options are not
+  imported, and exporting one Andillo note with multiple card types produces
+  multiple Anki notes.
+- ASR is foreground-only, requires a user-provided Whisper CLI/model, has no
+  automatic model download or real-time generation, and remains a manual quality
+  gate.
 - AppImage has been smoke-tested on the development machine, not on a clean VM
   without GTK/keyring.
 - Bitmap subtitles (PGS/DVD) cannot be rendered by the custom overlay; external
@@ -289,6 +320,10 @@ docs/             # public architecture, testing and screenshots
 
 - [Architecture](docs/ARCHITECTURE.md)
 - [Testing](docs/TESTING.md)
+- [Anki interoperability](docs/ANKI.md)
+- [Local ASR subtitles](docs/ASR.md)
+- [Releasing](docs/RELEASING.md)
+- [Manual release gates](docs/MANUAL_GATES.md)
 - [Changelog](CHANGELOG.md)
 - [Screenshots](docs/screenshots/)
 

@@ -38,7 +38,7 @@ WHERE type = 'table'
 ORDER BY name
 ''').get();
 
-    expect(database.schemaVersion, 6);
+    expect(database.schemaVersion, 7);
     expect(rows.map((row) => row.read<String>('name')), [
       'ai_cache',
       'ai_messages',

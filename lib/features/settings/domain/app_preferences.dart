@@ -17,6 +17,8 @@ class AppPreferences {
     this.dailyGoal = 50,
     this.userFontPath,
     this.userFontFamily,
+    this.asrWhisperExecutable,
+    this.asrWhisperModelPath,
   });
 
   final double subtitleFontSize;
@@ -36,4 +38,6 @@ class AppPreferences {
   final int dailyGoal;
   final String? userFontPath;
   final String? userFontFamily;
+  final String? asrWhisperExecutable;
+  final String? asrWhisperModelPath;
 }

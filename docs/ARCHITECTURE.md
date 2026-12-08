@@ -11,8 +11,11 @@ Flutter UI (Riverpod + go_router)
         │
         ├── drift / SQLite  ── library, dictionary, notes, cards, reviews, AI cache
         ├── media_kit/libmpv ── video playback and audio tracks
-        ├── ffmpeg/ffprobe ─── clips, thumbnails, embedded subtitle extraction
-        └── HTTP (optional) ── OpenAI-compatible AI providers
+        ├── ffmpeg/ffprobe ─── clips, thumbnails, embedded subtitle extraction,
+        │                        ASR audio extraction
+        ├── Anki SQLite/ZIP ── .apkg import/export and media
+        ├── whisper CLI ────── optional local ASR subtitle generation
+        └── HTTP (optional) ── AI providers and GitHub update check
 ```
 
 `media_kit` is pinned to a fork that bundles libmpv and FFmpeg through build
@@ -88,17 +91,24 @@ UI code depends on repositories/services through Riverpod providers.
 Under the application support directory:
 
 ```text
-andillo.sqlite     # drift schema v6
+andillo.sqlite     # drift schema v7
 media/             # generated audio, image and video clips
 covers/            # AniList covers
 thumbnails/        # episode thumbnails
+generated-subtitles/ # optional ASR SRT tracks, per episode
 logs/              # rotating application logs
 backups/           # ZIP backups created by the app
 ```
 
 The database stores library, dictionary, notes, cards, reviews, media metadata,
 AI threads/cache and settings. AI keys are stored separately in the system
-keychain.
+keychain. Imported Anki packages are read from a temporary SQLite file; exported
+packages are built the same way and never touch the live database directly.
+
+Subtitle tracks carry optional JSON metadata (`meta_json`, schema v7). ASR tracks
+set `origin=asr`, provider, model, language and segment count so the UI can
+regenerate/delete them while treating the result as a normal track everywhere
+else.
 
 ## Security and privacy
 

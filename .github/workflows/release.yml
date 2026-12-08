@@ -1,0 +1,111 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  linux-release:
+    name: Linux artifacts
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Install Linux desktop dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev \
+            libsecret-1-dev libepoxy-dev libmpv-dev ffmpeg curl xz-utils
+      - name: Resolve packages
+        run: flutter pub get
+      - name: Format, analyze and test
+        run: |
+          dart format --output=none --set-exit-if-changed lib test integration_test tool
+          flutter analyze
+          flutter test --reporter expanded
+      - name: Build portable bundle and AppImage
+        run: tool/package_linux.sh
+      - name: Checksums
+        run: |
+          cd dist
+          sha256sum andillo-linux-x86_64.tar.gz Andillo-x86_64.AppImage \
+            > SHA256SUMS-linux.txt
+          cat SHA256SUMS-linux.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: andillo-linux-x86_64
+          path: |
+            dist/andillo-linux-x86_64.tar.gz
+            dist/Andillo-x86_64.AppImage
+            dist/SHA256SUMS-linux.txt
+          if-no-files-found: error
+
+  windows-release:
+    name: Windows artifacts
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Resolve packages
+        run: flutter pub get
+      - name: Format and analyze
+        shell: bash
+        run: |
+          dart format --output=none --set-exit-if-changed lib test integration_test tool
+          flutter analyze
+      - name: Portable Windows test subset
+        shell: bash
+        run: >
+          flutter test --reporter expanded
+          test/unit/app_database_test.dart
+          test/unit/anki_import_export_test.dart
+          test/unit/diagnostics_service_test.dart
+          test/unit/update_service_test.dart
+          test/unit/review_repository_test.dart
+          test/unit/mining_repository_test.dart
+          test/unit/library_models_test.dart
+      - name: Build Windows ZIP
+        shell: pwsh
+        run: ./tool/package_windows.ps1
+      - name: Checksums
+        shell: pwsh
+        run: |
+          Get-FileHash dist/andillo-windows-x64.zip -Algorithm SHA256 |
+            ForEach-Object { "$($_.Hash.ToLower())  dist/andillo-windows-x64.zip" } |
+            Out-File -Encoding ascii dist/SHA256SUMS-windows.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: andillo-windows-x64
+          path: |
+            dist/andillo-windows-x64.zip
+            dist/SHA256SUMS-windows.txt
+          if-no-files-found: error
+
+  publish:
+    name: Publish GitHub release
+    runs-on: ubuntu-24.04
+    needs: [linux-release, windows-release]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+      - name: List release assets
+        run: find artifacts -type f -maxdepth 2 -printf '%p\n'
+      - uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: artifacts/*
+          fail_on_unmatched_files: true

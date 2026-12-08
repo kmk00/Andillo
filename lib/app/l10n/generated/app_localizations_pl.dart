@@ -2015,4 +2015,227 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get aiDraftConfirmHint =>
       'Nic nie zostanie zapisane przed potwierdzeniem.';
+
+  @override
+  String get ankiImport => 'Import Anki';
+
+  @override
+  String get ankiExport => 'Eksport Anki';
+
+  @override
+  String get ankiImportTitle => 'Importuj .apkg';
+
+  @override
+  String get ankiImportSelect => 'Wybierz paczkę Anki';
+
+  @override
+  String get ankiImportPreviewTitle => 'Podgląd importu';
+
+  @override
+  String ankiImportSummary(int notes, int cards, int media) {
+    return '$notes notatek · $cards kart · $media odwołań do mediów';
+  }
+
+  @override
+  String ankiImportNew(int count) {
+    return 'Nowe notatki: $count';
+  }
+
+  @override
+  String ankiImportDuplicates(int count) {
+    return 'Istniejące notatki: $count';
+  }
+
+  @override
+  String get ankiImportDuplicatePolicy => 'Istniejące notatki';
+
+  @override
+  String get ankiImportPolicySkip => 'Pomiń';
+
+  @override
+  String get ankiImportPolicyUpdate =>
+      'Aktualizuj treść (zachowaj harmonogram)';
+
+  @override
+  String get ankiImportScheduling => 'Importuj stan harmonogramu (best effort)';
+
+  @override
+  String get ankiImportDecksLabel => 'Talie';
+
+  @override
+  String get ankiImportTagsLabel => 'Tagi';
+
+  @override
+  String get ankiImportWarnings => 'Ostrzeżenia';
+
+  @override
+  String get ankiImportUnsupported => 'Nieobsługiwane notatki';
+
+  @override
+  String get ankiImportConfirm => 'Importuj';
+
+  @override
+  String ankiImportDone(int imported, int updated, int skipped) {
+    return 'Zaimportowano $imported, zaktualizowano $updated, pominięto $skipped.';
+  }
+
+  @override
+  String ankiImportFailed(String error) {
+    return 'Import nie powiódł się: $error';
+  }
+
+  @override
+  String get ankiExportTitle => 'Eksportuj .apkg';
+
+  @override
+  String get ankiExportDeckLabel => 'Talia / poddrzewo';
+
+  @override
+  String get ankiExportChooseDestination => 'Zapisz paczkę Anki';
+
+  @override
+  String ankiExportDone(int notes, int cards, int media) {
+    return 'Wyeksportowano $notes notatek ($cards kart), plików mediów: $media.';
+  }
+
+  @override
+  String ankiExportFailed(String error) {
+    return 'Eksport nie powiódł się: $error';
+  }
+
+  @override
+  String get ankiExportNoDeck => 'Wybierz talię do eksportu';
+
+  @override
+  String get ankiImportMediaNote =>
+      'Media z importowanych notatek są kopiowane do magazynu Andillo. Role audio/obraz są przypisywane automatycznie.';
+
+  @override
+  String get ankiExportLimitation =>
+      'Każda karta Andillo jest eksportowana jako notatka Anki z modelem dla swojego typu. Harmonogram i historia powtórek są dołączane, gdy włączone.';
+
+  @override
+  String get settingsCheckIntegrity => 'Sprawdź integralność bazy';
+
+  @override
+  String get settingsIntegrityPassed => 'Baza danych jest poprawna';
+
+  @override
+  String settingsIntegrityFailed(String error) {
+    return 'Problem z bazą: $error';
+  }
+
+  @override
+  String get settingsExportDiagnostics => 'Eksportuj paczkę diagnostyczną';
+
+  @override
+  String settingsDiagnosticsExported(String path) {
+    return 'Zapisano diagnostykę: $path';
+  }
+
+  @override
+  String settingsDiagnosticsFailed(String error) {
+    return 'Nie udało się wyeksportować diagnostyki: $error';
+  }
+
+  @override
+  String get settingsCheckUpdates => 'Sprawdź aktualizacje';
+
+  @override
+  String settingsUpToDate(String version) {
+    return 'Andillo $version jest aktualne';
+  }
+
+  @override
+  String settingsUpdateAvailable(String version) {
+    return 'Dostępne jest Andillo $version';
+  }
+
+  @override
+  String settingsUpdateFailed(String error) {
+    return 'Nie udało się sprawdzić aktualizacji: $error';
+  }
+
+  @override
+  String get settingsOpenRelease => 'Otwórz stronę wydania';
+
+  @override
+  String settingsUpdateCurrent(String version) {
+    return 'Bieżąca wersja: $version';
+  }
+
+  @override
+  String get libraryGenerateSubtitles => 'Wygeneruj napisy (ASR)';
+
+  @override
+  String get asrNotInstalledTitle => 'Rozpoznawanie mowy nie jest gotowe';
+
+  @override
+  String asrNotInstalledBody(String reason) {
+    return '$reason';
+  }
+
+  @override
+  String get asrOpenSettings => 'Otwórz ustawienia napisów';
+
+  @override
+  String get asrConfirmTitle => 'Generuj napisy';
+
+  @override
+  String get asrConfirmBody =>
+      'Andillo wyodrębni dźwięk i uruchomi lokalny model Whisper. Może to potrwać kilka minut i używać CPU/GPU. Plik wideo nie jest modyfikowany.';
+
+  @override
+  String get asrGenerate => 'Generuj';
+
+  @override
+  String get asrGenerating => 'Generowanie napisów…';
+
+  @override
+  String get asrCancelled => 'Generowanie napisów anulowane';
+
+  @override
+  String asrFailed(String error) {
+    return 'Generowanie napisów nie powiodło się: $error';
+  }
+
+  @override
+  String asrDone(int segments) {
+    return 'Wygenerowano napisy: $segments linii';
+  }
+
+  @override
+  String get asrSettingsTitle => 'Lokalne rozpoznawanie mowy';
+
+  @override
+  String get asrSettingsHint =>
+      'Opcjonalnie: generuj japońskie napisy dla mediów bez napisów lokalnym whisper.cpp lub CLI OpenAI Whisper.';
+
+  @override
+  String get asrWhisperExecutable => 'Plik wykonywalny Whisper';
+
+  @override
+  String get asrWhisperModel => 'Plik modelu Whisper';
+
+  @override
+  String get asrChooseExecutable => 'Wybierz program';
+
+  @override
+  String get asrChooseModel => 'Wybierz model';
+
+  @override
+  String get asrDetect => 'Sprawdź instalację';
+
+  @override
+  String asrReady(String details) {
+    return 'Gotowe: $details';
+  }
+
+  @override
+  String asrMissing(String reason) {
+    return 'Nie gotowe: $reason';
+  }
+
+  @override
+  String get commonClose => 'Zamknij';
 }
