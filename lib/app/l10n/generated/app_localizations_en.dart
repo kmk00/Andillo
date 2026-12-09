@@ -2861,4 +2861,118 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aiDraftMediaQueued => 'Card saved; media generation queued.';
+
+  @override
+  String get settingsBackgroundTitle => 'App background';
+
+  @override
+  String get settingsBackgroundDesc =>
+      'Choose what is painted behind every screen and tune how strongly it shows through.';
+
+  @override
+  String get settingsBackgroundSource => 'Source';
+
+  @override
+  String get settingsBackgroundSourceMirror => 'Banner collage';
+
+  @override
+  String get settingsBackgroundSourceCustom => 'Local image';
+
+  @override
+  String get settingsBackgroundSourceUrl => 'Image URL';
+
+  @override
+  String get settingsBackgroundSourceLibrary => 'From library';
+
+  @override
+  String get settingsBackgroundChooseFile => 'Choose image…';
+
+  @override
+  String get settingsBackgroundUrlLabel => 'Image URL';
+
+  @override
+  String get settingsBackgroundDownload => 'Download';
+
+  @override
+  String get settingsBackgroundDownloading => 'Downloading…';
+
+  @override
+  String settingsBackgroundDownloadProgress(int percent) {
+    return 'Downloading… $percent%';
+  }
+
+  @override
+  String get settingsBackgroundDownloadDone => 'Background image saved.';
+
+  @override
+  String get settingsBackgroundLibraryShow => 'Show';
+
+  @override
+  String get settingsBackgroundLibraryEmpty => 'Your library is empty.';
+
+  @override
+  String get settingsBackgroundLibraryBanner => 'Using the show banner.';
+
+  @override
+  String get settingsBackgroundLibraryCover => 'Using the show cover.';
+
+  @override
+  String get settingsBackgroundLibraryAnilist => 'Using the AniList banner.';
+
+  @override
+  String get settingsBackgroundLibraryMissing =>
+      'No image is available for this show.';
+
+  @override
+  String get settingsBackgroundNoImage => 'No image selected yet.';
+
+  @override
+  String get settingsBackgroundMissingImage =>
+      'The selected image is missing. Showing the default gradient.';
+
+  @override
+  String get settingsBackgroundZoom => 'Zoom';
+
+  @override
+  String get settingsBackgroundHorizontal => 'Horizontal position';
+
+  @override
+  String get settingsBackgroundVertical => 'Vertical position';
+
+  @override
+  String get settingsBackgroundDim => 'Dimming';
+
+  @override
+  String get settingsBackgroundBlur => 'Blur';
+
+  @override
+  String get settingsBackgroundReset => 'Reset background';
+
+  @override
+  String get settingsBackgroundResetDone => 'Background settings reset.';
+
+  @override
+  String get settingsBackgroundUnsupported =>
+      'Unsupported image format. Choose a JPG, PNG or WebP file.';
+
+  @override
+  String get settingsBackgroundUnreadable =>
+      'This image could not be read. Choose a different file.';
+
+  @override
+  String get settingsBackgroundInvalidUrl => 'Enter a valid http(s) image URL.';
+
+  @override
+  String get settingsBackgroundDownloadFailed =>
+      'Could not download this image.';
+
+  @override
+  String get settingsBackgroundTooLarge => 'This image is larger than 20 MB.';
+
+  @override
+  String get settingsBackgroundMissingFile =>
+      'The selected file no longer exists.';
+
+  @override
+  String get settingsBackgroundPreview => 'Preview';
 }

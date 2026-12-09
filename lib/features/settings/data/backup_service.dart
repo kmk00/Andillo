@@ -80,9 +80,12 @@ class BackupService {
       archive.addFile(ArchiveFile(asset.relativePath, bytes.length, bytes));
     }
 
-    final covers = Directory(p.join(supportDirectory.path, 'covers'));
-    if (covers.existsSync()) {
-      await for (final entity in covers.list(recursive: true)) {
+    for (final name in const ['covers', 'backgrounds']) {
+      final directory = Directory(p.join(supportDirectory.path, name));
+      if (!directory.existsSync()) {
+        continue;
+      }
+      await for (final entity in directory.list(recursive: true)) {
         if (entity is! File) {
           continue;
         }
@@ -148,7 +151,7 @@ class BackupService {
     if (!marker.existsSync() || !staging.existsSync()) {
       return;
     }
-    for (final name in const ['media', 'covers']) {
+    for (final name in const ['media', 'covers', 'backgrounds']) {
       final current = Directory(p.join(supportDirectory.path, name));
       if (current.existsSync()) {
         await current.delete(recursive: true);

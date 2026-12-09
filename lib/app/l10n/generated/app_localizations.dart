@@ -5182,6 +5182,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Card saved; media generation queued.'**
   String get aiDraftMediaQueued;
+
+  /// Appearance section title for the background editor
+  ///
+  /// In en, this message translates to:
+  /// **'App background'**
+  String get settingsBackgroundTitle;
+
+  /// Explanation for the background editor
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what is painted behind every screen and tune how strongly it shows through.'**
+  String get settingsBackgroundDesc;
+
+  /// Background source selector label
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get settingsBackgroundSource;
+
+  /// Default rotating mirrored banner collage background
+  ///
+  /// In en, this message translates to:
+  /// **'Banner collage'**
+  String get settingsBackgroundSourceMirror;
+
+  /// Background source: local image file
+  ///
+  /// In en, this message translates to:
+  /// **'Local image'**
+  String get settingsBackgroundSourceCustom;
+
+  /// Background source: image downloaded from a URL
+  ///
+  /// In en, this message translates to:
+  /// **'Image URL'**
+  String get settingsBackgroundSourceUrl;
+
+  /// Background source: show banner or cover from the library
+  ///
+  /// In en, this message translates to:
+  /// **'From library'**
+  String get settingsBackgroundSourceLibrary;
+
+  /// Button to pick a local background image
+  ///
+  /// In en, this message translates to:
+  /// **'Choose image…'**
+  String get settingsBackgroundChooseFile;
+
+  /// Text field label for a background image URL
+  ///
+  /// In en, this message translates to:
+  /// **'Image URL'**
+  String get settingsBackgroundUrlLabel;
+
+  /// Button to download a background image URL
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get settingsBackgroundDownload;
+
+  /// Background download in progress
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading…'**
+  String get settingsBackgroundDownloading;
+
+  /// Background download progress
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading… {percent}%'**
+  String settingsBackgroundDownloadProgress(int percent);
+
+  /// Background image downloaded successfully
+  ///
+  /// In en, this message translates to:
+  /// **'Background image saved.'**
+  String get settingsBackgroundDownloadDone;
+
+  /// Dropdown label for picking a library show
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get settingsBackgroundLibraryShow;
+
+  /// Shown when no library shows are available
+  ///
+  /// In en, this message translates to:
+  /// **'Your library is empty.'**
+  String get settingsBackgroundLibraryEmpty;
+
+  /// Library background resolved from a local banner
+  ///
+  /// In en, this message translates to:
+  /// **'Using the show banner.'**
+  String get settingsBackgroundLibraryBanner;
+
+  /// Library background resolved from a local cover
+  ///
+  /// In en, this message translates to:
+  /// **'Using the show cover.'**
+  String get settingsBackgroundLibraryCover;
+
+  /// Library background downloaded from AniList
+  ///
+  /// In en, this message translates to:
+  /// **'Using the AniList banner.'**
+  String get settingsBackgroundLibraryAnilist;
+
+  /// Library show has no banner or cover
+  ///
+  /// In en, this message translates to:
+  /// **'No image is available for this show.'**
+  String get settingsBackgroundLibraryMissing;
+
+  /// No background image configured
+  ///
+  /// In en, this message translates to:
+  /// **'No image selected yet.'**
+  String get settingsBackgroundNoImage;
+
+  /// Selected background image file is missing
+  ///
+  /// In en, this message translates to:
+  /// **'The selected image is missing. Showing the default gradient.'**
+  String get settingsBackgroundMissingImage;
+
+  /// Background zoom slider label
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom'**
+  String get settingsBackgroundZoom;
+
+  /// Background horizontal position slider label
+  ///
+  /// In en, this message translates to:
+  /// **'Horizontal position'**
+  String get settingsBackgroundHorizontal;
+
+  /// Background vertical position slider label
+  ///
+  /// In en, this message translates to:
+  /// **'Vertical position'**
+  String get settingsBackgroundVertical;
+
+  /// Background dimming slider label
+  ///
+  /// In en, this message translates to:
+  /// **'Dimming'**
+  String get settingsBackgroundDim;
+
+  /// Background blur slider label
+  ///
+  /// In en, this message translates to:
+  /// **'Blur'**
+  String get settingsBackgroundBlur;
+
+  /// Button restoring default background settings
+  ///
+  /// In en, this message translates to:
+  /// **'Reset background'**
+  String get settingsBackgroundReset;
+
+  /// Background settings were reset
+  ///
+  /// In en, this message translates to:
+  /// **'Background settings reset.'**
+  String get settingsBackgroundResetDone;
+
+  /// Unsupported background image extension
+  ///
+  /// In en, this message translates to:
+  /// **'Unsupported image format. Choose a JPG, PNG or WebP file.'**
+  String get settingsBackgroundUnsupported;
+
+  /// Background image failed magic-byte validation
+  ///
+  /// In en, this message translates to:
+  /// **'This image could not be read. Choose a different file.'**
+  String get settingsBackgroundUnreadable;
+
+  /// Background image URL is invalid
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid http(s) image URL.'**
+  String get settingsBackgroundInvalidUrl;
+
+  /// Background image download failed
+  ///
+  /// In en, this message translates to:
+  /// **'Could not download this image.'**
+  String get settingsBackgroundDownloadFailed;
+
+  /// Downloaded background exceeds the size limit
+  ///
+  /// In en, this message translates to:
+  /// **'This image is larger than 20 MB.'**
+  String get settingsBackgroundTooLarge;
+
+  /// Local background file is missing
+  ///
+  /// In en, this message translates to:
+  /// **'The selected file no longer exists.'**
+  String get settingsBackgroundMissingFile;
+
+  /// Live background preview label
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get settingsBackgroundPreview;
 }
 
 class _AppLocalizationsDelegate

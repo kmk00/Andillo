@@ -1,6 +1,7 @@
 import 'package:andillo/core/database/app_database.dart';
 import 'package:andillo/core/settings/settings_repository.dart';
 import 'package:andillo/features/settings/data/preferences_repository.dart';
+import 'package:andillo/features/settings/domain/app_preferences.dart';
 import 'package:andillo/features/settings/domain/shortcuts.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -21,6 +22,15 @@ void main() {
     expect(prefs.uiTextScale, 1);
     expect(prefs.autoPauseOnLookup, isTrue);
     expect(prefs.mobileServerPort, 8642);
+    expect(prefs.backgroundMode, BackgroundSourceMode.mirror);
+    expect(prefs.backgroundPath, isNull);
+    expect(prefs.backgroundUrl, isNull);
+    expect(prefs.backgroundLibraryShowId, isNull);
+    expect(prefs.backgroundScale, 1);
+    expect(prefs.backgroundOffsetX, 0);
+    expect(prefs.backgroundOffsetY, 0);
+    expect(prefs.backgroundDim, 0.70);
+    expect(prefs.backgroundBlur, 3.8);
 
     await repository.setSubtitleFontSize(34);
     await repository.setShowFurigana(false);
@@ -31,6 +41,12 @@ void main() {
     await repository.setUiTextScale(1.2);
     await repository.setAutoPauseOnLookup(false);
     await repository.setMobileServerPort(9001);
+    await repository.setCustomBackground('/tmp/custom.png');
+    await repository.setBackgroundScale(1.8);
+    await repository.setBackgroundOffsetX(-0.4);
+    await repository.setBackgroundOffsetY(0.3);
+    await repository.setBackgroundDim(0.25);
+    await repository.setBackgroundBlur(12.5);
     prefs = await repository.load();
     expect(prefs.subtitleFontSize, 34);
     expect(prefs.showFurigana, isFalse);
@@ -41,6 +57,35 @@ void main() {
     expect(prefs.uiTextScale, 1.2);
     expect(prefs.autoPauseOnLookup, isFalse);
     expect(prefs.mobileServerPort, 9001);
+    expect(prefs.backgroundMode, BackgroundSourceMode.custom);
+    expect(prefs.backgroundPath, '/tmp/custom.png');
+    expect(prefs.backgroundScale, 1.8);
+    expect(prefs.backgroundOffsetX, -0.4);
+    expect(prefs.backgroundOffsetY, 0.3);
+    expect(prefs.backgroundDim, 0.25);
+    expect(prefs.backgroundBlur, 12.5);
+
+    await repository.setDownloadedBackground('/tmp/url.jpg', 'https://x/y.jpg');
+    prefs = await repository.load();
+    expect(prefs.backgroundMode, BackgroundSourceMode.url);
+    expect(prefs.backgroundPath, '/tmp/url.jpg');
+    expect(prefs.backgroundUrl, 'https://x/y.jpg');
+
+    await repository.setLibraryBackground('show-1', '/tmp/library.webp');
+    prefs = await repository.load();
+    expect(prefs.backgroundMode, BackgroundSourceMode.library);
+    expect(prefs.backgroundLibraryShowId, 'show-1');
+    expect(prefs.backgroundPath, '/tmp/library.webp');
+
+    await repository.resetBackground();
+    prefs = await repository.load();
+    expect(prefs.backgroundMode, BackgroundSourceMode.mirror);
+    expect(prefs.backgroundPath, isNull);
+    expect(prefs.backgroundUrl, isNull);
+    expect(prefs.backgroundLibraryShowId, isNull);
+    expect(prefs.backgroundScale, 1);
+    expect(prefs.backgroundDim, 0.70);
+    expect(prefs.backgroundBlur, 3.8);
 
     var map = await repository.loadShortcuts();
     expect(map.binding(ShortcutAction.reveal), 'space');

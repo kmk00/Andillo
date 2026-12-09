@@ -2886,4 +2886,118 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get aiDraftMediaQueued =>
       'Karta zapisana; generowanie mediów w kolejce.';
+
+  @override
+  String get settingsBackgroundTitle => 'Tło aplikacji';
+
+  @override
+  String get settingsBackgroundDesc =>
+      'Wybierz, co jest rysowane za każdym ekranem, i dostosuj, jak mocno je widać.';
+
+  @override
+  String get settingsBackgroundSource => 'Źródło';
+
+  @override
+  String get settingsBackgroundSourceMirror => 'Kolaż banerów';
+
+  @override
+  String get settingsBackgroundSourceCustom => 'Obraz lokalny';
+
+  @override
+  String get settingsBackgroundSourceUrl => 'URL obrazu';
+
+  @override
+  String get settingsBackgroundSourceLibrary => 'Z biblioteki';
+
+  @override
+  String get settingsBackgroundChooseFile => 'Wybierz obraz…';
+
+  @override
+  String get settingsBackgroundUrlLabel => 'URL obrazu';
+
+  @override
+  String get settingsBackgroundDownload => 'Pobierz';
+
+  @override
+  String get settingsBackgroundDownloading => 'Pobieranie…';
+
+  @override
+  String settingsBackgroundDownloadProgress(int percent) {
+    return 'Pobieranie… $percent%';
+  }
+
+  @override
+  String get settingsBackgroundDownloadDone => 'Zapisano obraz tła.';
+
+  @override
+  String get settingsBackgroundLibraryShow => 'Serial';
+
+  @override
+  String get settingsBackgroundLibraryEmpty => 'Twoja biblioteka jest pusta.';
+
+  @override
+  String get settingsBackgroundLibraryBanner => 'Używam baneru serialu.';
+
+  @override
+  String get settingsBackgroundLibraryCover => 'Używam okładki serialu.';
+
+  @override
+  String get settingsBackgroundLibraryAnilist => 'Używam baneru z AniList.';
+
+  @override
+  String get settingsBackgroundLibraryMissing =>
+      'Ten serial nie ma dostępnego obrazu.';
+
+  @override
+  String get settingsBackgroundNoImage => 'Nie wybrano jeszcze obrazu.';
+
+  @override
+  String get settingsBackgroundMissingImage =>
+      'Wybrany obraz nie istnieje. Wyświetlam domyślny gradient.';
+
+  @override
+  String get settingsBackgroundZoom => 'Powiększenie';
+
+  @override
+  String get settingsBackgroundHorizontal => 'Pozycja pozioma';
+
+  @override
+  String get settingsBackgroundVertical => 'Pozycja pionowa';
+
+  @override
+  String get settingsBackgroundDim => 'Przyciemnienie';
+
+  @override
+  String get settingsBackgroundBlur => 'Rozmycie';
+
+  @override
+  String get settingsBackgroundReset => 'Resetuj tło';
+
+  @override
+  String get settingsBackgroundResetDone => 'Zresetowano ustawienia tła.';
+
+  @override
+  String get settingsBackgroundUnsupported =>
+      'Nieobsługiwany format obrazu. Wybierz plik JPG, PNG lub WebP.';
+
+  @override
+  String get settingsBackgroundUnreadable =>
+      'Nie można odczytać tego obrazu. Wybierz inny plik.';
+
+  @override
+  String get settingsBackgroundInvalidUrl =>
+      'Podaj poprawny adres URL obrazu (http/https).';
+
+  @override
+  String get settingsBackgroundDownloadFailed =>
+      'Nie udało się pobrać tego obrazu.';
+
+  @override
+  String get settingsBackgroundTooLarge => 'Ten obraz jest większy niż 20 MB.';
+
+  @override
+  String get settingsBackgroundMissingFile => 'Wybrany plik już nie istnieje.';
+
+  @override
+  String get settingsBackgroundPreview => 'Podgląd';
 }

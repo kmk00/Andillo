@@ -15,6 +15,9 @@ class AppPaths {
   Directory get coversDirectory =>
       Directory(p.join(supportDirectory.path, 'covers'));
 
+  Directory get backgroundsDirectory =>
+      Directory(p.join(supportDirectory.path, 'backgrounds'));
+
   Directory get logsDirectory =>
       Directory(p.join(supportDirectory.path, 'logs'));
 
@@ -26,6 +29,7 @@ class AppPaths {
     for (final directory in <Directory>[
       mediaDirectory,
       coversDirectory,
+      backgroundsDirectory,
       logsDirectory,
       backupsDirectory,
     ]) {
