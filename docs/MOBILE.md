@@ -49,11 +49,41 @@ never exposes card data.
   address.
 - The phone and computer must be on the same Wi-Fi/VLAN; guest networks and AP
   isolation usually block client-to-client traffic.
-- Allow TCP port `8642` (or the chosen port) in the computer firewall.
+- Allow TCP port `8642` (or the chosen port) in the computer firewall. On Linux
+  with `ufw` enabled, the phone access screen detects it and shows a **Firewall
+  may be blocking port 8642** warning with an **Allow port in firewall** button.
+  The button first runs `pkexec ufw allow 8642/tcp`, which asks for your
+  administrator password through the desktop polkit prompt.
+
+  Some desktops (Cinnamon in particular) do not run a polkit authentication
+  agent, so `pkexec` can fail with *No authentication agent found*. The warning
+  panel therefore also offers, in order:
+
+  1. **Use password dialog** — runs `sudo -A ufw allow 8642/tcp` with a
+     temporary askpass script that opens a `zenity` (or `kdialog`) password
+     prompt. The script is owner-only and deleted afterwards.
+  2. **Open terminal to allow port** — opens the first available terminal
+     (`x-terminal-emulator`, `gnome-terminal`, `konsole`, `xfce4-terminal` or
+     `mate-terminal`) with the same sudo command, so you can type the password
+     there.
+  3. The copyable manual command:
+
+  ```bash
+  sudo ufw allow 8642/tcp
+  ```
+
+  Use the port shown in the app if you changed it from the default. The app
+  never changes the firewall on its own; every attempt starts from a button
+  press. Cancelling the password prompt does not retry automatically.
+- If two interfaces share a `/24` (for example Ethernet `192.168.1.109` and
+  Wi-Fi `192.168.1.110`), the screen shows a hint: the phone must be on that LAN
+  and you should copy only the address the phone can actually reach.
 - Turn off VPNs and try again; some VPN clients route the listening socket into
   another network namespace.
 - If **Requests received** stays at `0` after opening the link, the phone never
-  reached the desktop — fix the network/firewall before changing the token.
+  reached the desktop — fix the network/firewall before changing the token. After
+  allowing the port, press **Refresh diagnostics**; the server does not need to
+  be restarted.
 
 The screen shows the same troubleshooting block, so the information is
 available where the link is copied.

@@ -1902,6 +1902,116 @@ class AppLocalizationsPl extends AppLocalizations {
   String get mobileServerRefreshDiagnostics => 'Odśwież diagnostykę';
 
   @override
+  String get mobileServerFirewallTitle => 'Zapora ogniowa';
+
+  @override
+  String mobileServerFirewallWarning(int port) {
+    return 'Zapora może blokować port $port. Telefon nie połączy się, dopóki port nie zostanie dozwolony.';
+  }
+
+  @override
+  String mobileServerFirewallUnreadable(int port) {
+    return 'UFW jest włączony. Andillo nie może odczytać listy reguł, więc port $port może być zablokowany.';
+  }
+
+  @override
+  String mobileServerFirewallAllowed(int port) {
+    return 'UFW jest włączony, a port $port jest już dozwolony.';
+  }
+
+  @override
+  String get mobileServerFirewallZeroRequests =>
+      'Liczba żądań z telefonu nadal wynosi 0. Upewnij się, że telefon używa interfejsu, do którego faktycznie dociera.';
+
+  @override
+  String get mobileServerAllowPort => 'Dozwól port w zaporze';
+
+  @override
+  String mobileServerAllowingPort(int port) {
+    return 'Dozwalanie portu $port…';
+  }
+
+  @override
+  String mobileServerPortAllowed(int port) {
+    return 'Port $port dozwolony';
+  }
+
+  @override
+  String get mobileServerFirewallUnsupported =>
+      'Pomocnik zapory jest dostępny tylko w systemie Linux.';
+
+  @override
+  String get mobileServerFirewallUfwMissing =>
+      'Nie znaleziono UFW na tym komputerze.';
+
+  @override
+  String get mobileServerFirewallPkexecMissing =>
+      'Nie znaleziono pkexec. Uruchom poniższe polecenie w terminalu.';
+
+  @override
+  String get mobileServerFirewallCancelled =>
+      'Zmiana w zaporze została anulowana. Jeśli nie pojawiło się okno hasła, Cinnamon może nie mieć uruchomionego agenta polkit — użyj okna hasła lub przycisku terminala poniżej.';
+
+  @override
+  String get mobileServerFirewallNoAgent =>
+      'Nie znaleziono agenta uwierzytelniania polkit. Cinnamon może go nie uruchamiać; użyj okna hasła lub przycisku terminala poniżej.';
+
+  @override
+  String get mobileServerFirewallPolkitHint =>
+      'Jeśli nie pojawia się okno hasła, Cinnamon może nie mieć uruchomionego agenta polkit. Spróbuj okna hasła lub przycisku terminala poniżej.';
+
+  @override
+  String get mobileServerFirewallAskpassMissing =>
+      'Nie znaleziono zenity ani kdialog. Uruchom poniższe polecenie ręcznie.';
+
+  @override
+  String get mobileServerUsePasswordDialog => 'Użyj okna hasła';
+
+  @override
+  String get mobileServerUsingPasswordDialog => 'Oczekiwanie na hasło…';
+
+  @override
+  String get mobileServerPasswordDialogHint =>
+      'Otwiera graficzne okno hasła sudo (zenity lub kdialog).';
+
+  @override
+  String get mobileServerFirewallPasswordCancelled =>
+      'Okno hasła zostało anulowane. Zapora nie została zmieniona.';
+
+  @override
+  String get mobileServerOpenTerminal => 'Otwórz terminal, aby dozwolić port';
+
+  @override
+  String get mobileServerOpeningTerminal => 'Otwieranie terminala…';
+
+  @override
+  String get mobileServerTerminalOpened =>
+      'Terminal otwarty. Wpisz tam hasło, aby dozwolić port.';
+
+  @override
+  String get mobileServerTerminalError =>
+      'Nie udało się otworzyć terminala. Uruchom poniższe polecenie ręcznie.';
+
+  @override
+  String mobileServerFirewallError(int port, String error) {
+    return 'Nie udało się dozwolić portu $port: $error';
+  }
+
+  @override
+  String get mobileServerManualCommand =>
+      'Możesz też uruchomić to polecenie w terminalu:';
+
+  @override
+  String get mobileServerCopyCommand => 'Kopiuj polecenie';
+
+  @override
+  String get mobileServerCommandCopied => 'Skopiowano polecenie';
+
+  @override
+  String get mobileServerSharedSubnetHint =>
+      'Dwa interfejsy są w tej samej podsieci. Telefon musi być w tej sieci LAN; używaj tylko adresu, do którego telefon faktycznie dociera.';
+
+  @override
   String get mobileServerTroubleshooting => 'Telefon nie otwiera linku?';
 
   @override

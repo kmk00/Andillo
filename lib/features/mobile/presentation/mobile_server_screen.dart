@@ -5,6 +5,7 @@ import 'package:andillo/app/theme/theme_extensions.dart';
 import 'package:andillo/features/mining/data/mining_repository.dart';
 import 'package:andillo/features/mining/domain/mining_models.dart';
 import 'package:andillo/features/mobile/data/lan_interfaces.dart';
+import 'package:andillo/features/mobile/data/linux_firewall_service.dart';
 import 'package:andillo/features/mobile/data/mobile_card_server.dart';
 import 'package:andillo/features/mobile/data/mobile_card_server_controller.dart';
 import 'package:andillo/features/settings/data/preferences_repository.dart';
@@ -35,16 +36,62 @@ class _MobileServerScreenState extends ConsumerState<MobileServerScreen> {
   var _loading = true;
   var _loadError = false;
 
+  FirewallStatus? _firewallStatus;
+  FirewallAllowResult? _lastAllowResult;
+  FirewallTerminalResult? _lastTerminalResult;
+  var _allowingPort = false;
+  var _usingAskpass = false;
+  var _openingTerminal = false;
+  int? _allowedPort;
+
   @override
   void initState() {
     super.initState();
+    _portController.addListener(_handlePortChanged);
     WidgetsBinding.instance.addPostFrameCallback((_) => unawaited(_load()));
   }
 
   @override
   void dispose() {
+    _portController.removeListener(_handlePortChanged);
     _portController.dispose();
     super.dispose();
+  }
+
+  bool get _interfacesShareSubnet {
+    for (var left = 0; left < _interfaces.length; left++) {
+      for (var right = left + 1; right < _interfaces.length; right++) {
+        if (LanInterfaceDiscovery.sharesSubnet24(
+          _interfaces[left].address,
+          _interfaces[right].address,
+        )) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  void _handlePortChanged() {
+    final port = int.tryParse(_portController.text.trim());
+    if (port == null || port < 1 || port > 65535) {
+      return;
+    }
+    if (_firewallStatus?.port == port) {
+      return;
+    }
+    unawaited(_refreshFirewall(port));
+  }
+
+  Future<void> _refreshFirewall(int port) async {
+    try {
+      final status = await ref.read(linuxFirewallServiceProvider).check(port);
+      if (mounted) {
+        setState(() => _firewallStatus = status);
+      }
+    } on Object {
+      // Firewall detection is optional and must never block phone access.
+    }
   }
 
   Future<void> _load() async {
@@ -55,6 +102,14 @@ class _MobileServerScreenState extends ConsumerState<MobileServerScreen> {
       final interfaces = await ref
           .read(mobileCardServerControllerProvider.notifier)
           .discoverInterfaces();
+      FirewallStatus? firewall;
+      try {
+        firewall = await ref
+            .read(linuxFirewallServiceProvider)
+            .check(prefs.mobileServerPort);
+      } on Object {
+        firewall = null;
+      }
       if (!mounted) {
         return;
       }
@@ -74,6 +129,7 @@ class _MobileServerScreenState extends ConsumerState<MobileServerScreen> {
             ? runningInfo.bindAddress
             : null;
         _portController.text = prefs.mobileServerPort.toString();
+        _firewallStatus = firewall;
         _loading = false;
         _loadError = false;
       });
@@ -128,6 +184,126 @@ class _MobileServerScreenState extends ConsumerState<MobileServerScreen> {
     }
   }
 
+  Future<void> _allowPort(int port) async {
+    if (_allowingPort || _usingAskpass || _openingTerminal) {
+      return;
+    }
+    setState(() {
+      _allowingPort = true;
+      _lastAllowResult = null;
+      _lastTerminalResult = null;
+    });
+    final result = await ref.read(linuxFirewallServiceProvider).allowPort(port);
+    if (!mounted) {
+      return;
+    }
+    final l10n = AppLocalizations.of(context);
+    setState(() {
+      _allowingPort = false;
+      _lastAllowResult = result;
+      if (result.success) {
+        _allowedPort = port;
+        _firewallStatus = _firewallStatus?.copyWith(
+          port: port,
+          rulesInspected: true,
+          portRuleDetected: true,
+        );
+      }
+    });
+    if (result.success) {
+      _show(l10n.mobileServerPortAllowed(port));
+    }
+  }
+
+  Future<void> _allowPortWithAskpass(int port) async {
+    if (_allowingPort || _usingAskpass || _openingTerminal) {
+      return;
+    }
+    setState(() {
+      _usingAskpass = true;
+      _lastAllowResult = null;
+      _lastTerminalResult = null;
+    });
+    final result = await ref
+        .read(linuxFirewallServiceProvider)
+        .allowPortWithAskpass(port);
+    if (!mounted) {
+      return;
+    }
+    final l10n = AppLocalizations.of(context);
+    setState(() {
+      _usingAskpass = false;
+      _lastAllowResult = result;
+      if (result.success) {
+        _allowedPort = port;
+        _firewallStatus = _firewallStatus?.copyWith(
+          port: port,
+          rulesInspected: true,
+          portRuleDetected: true,
+        );
+      }
+    });
+    if (result.success) {
+      _show(l10n.mobileServerPortAllowed(port));
+    }
+  }
+
+  Future<void> _openTerminal(int port) async {
+    if (_openingTerminal || _allowingPort || _usingAskpass) {
+      return;
+    }
+    setState(() {
+      _openingTerminal = true;
+      _lastTerminalResult = null;
+    });
+    final result = await ref
+        .read(linuxFirewallServiceProvider)
+        .openTerminal(port);
+    if (!mounted) {
+      return;
+    }
+    final l10n = AppLocalizations.of(context);
+    setState(() {
+      _openingTerminal = false;
+      _lastTerminalResult = result;
+    });
+    if (result.launched) {
+      _show(l10n.mobileServerTerminalOpened);
+    }
+  }
+
+  Future<void> _copyCommand(String command) async {
+    final l10n = AppLocalizations.of(context);
+    await Clipboard.setData(ClipboardData(text: command));
+    if (mounted) {
+      _show(l10n.mobileServerCommandCopied);
+    }
+  }
+
+  String _firewallFailureText(
+    AppLocalizations l10n,
+    FirewallAllowResult result,
+    int port,
+  ) {
+    return switch (result.failure) {
+      FirewallAllowFailure.unsupportedPlatform =>
+        l10n.mobileServerFirewallUnsupported,
+      FirewallAllowFailure.ufwMissing => l10n.mobileServerFirewallUfwMissing,
+      FirewallAllowFailure.pkexecMissing =>
+        l10n.mobileServerFirewallPkexecMissing,
+      FirewallAllowFailure.askpassMissing =>
+        l10n.mobileServerFirewallAskpassMissing,
+      FirewallAllowFailure.passwordCancelled =>
+        l10n.mobileServerFirewallPasswordCancelled,
+      FirewallAllowFailure.authorizationCancelled =>
+        l10n.mobileServerFirewallCancelled,
+      FirewallAllowFailure.noAuthenticationAgent =>
+        l10n.mobileServerFirewallNoAgent,
+      FirewallAllowFailure.failed || FirewallAllowFailure.none =>
+        l10n.mobileServerFirewallError(port, result.error ?? '—'),
+    };
+  }
+
   void _show(String message) {
     ScaffoldMessenger.maybeOf(context)
         ?.showSnackBar(SnackBar(content: Text(message)));
@@ -138,6 +314,15 @@ class _MobileServerScreenState extends ConsumerState<MobileServerScreen> {
     final l10n = AppLocalizations.of(context);
     final state = ref.watch(mobileCardServerControllerProvider);
     final colors = context.andillo;
+    final port =
+        int.tryParse(_portController.text.trim()) ??
+        defaultMobileCardServerPort;
+    final firewall = _firewallStatus;
+    final showFirewall =
+        firewall != null &&
+        firewall.ufwActive &&
+        !_loadError &&
+        _decks.isNotEmpty;
 
     return BannerScaffold(
       appBar: AppBar(
@@ -162,15 +347,26 @@ class _MobileServerScreenState extends ConsumerState<MobileServerScreen> {
                         : _serverPanel(l10n, state),
                   ),
                 ),
+                if (showFirewall) ...[
+                  const SizedBox(height: 12),
+                  Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 760),
+                      child: _firewallPanel(
+                        l10n,
+                        firewall,
+                        port,
+                        runningWithoutRequests:
+                            state.isRunning && !state.stats.hasRequest,
+                      ),
+                    ),
+                  ),
+                ],
                 const SizedBox(height: 12),
                 Center(
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 760),
-                    child: _troubleshooting(
-                      l10n,
-                      int.tryParse(_portController.text.trim()) ??
-                          defaultMobileCardServerPort,
-                    ),
+                    child: _troubleshooting(l10n, port),
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -302,6 +498,15 @@ class _MobileServerScreenState extends ConsumerState<MobileServerScreen> {
                     () => _bindAddress = value == 'any' ? null : value,
                   ),
           ),
+          if (_interfacesShareSubnet) ...[
+            const SizedBox(height: 6),
+            Text(
+              l10n.mobileServerSharedSubnetHint,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: colors.textFaint,
+              ),
+            ),
+          ],
           const SizedBox(height: 12),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -537,6 +742,227 @@ class _MobileServerScreenState extends ConsumerState<MobileServerScreen> {
                   .refreshDiagnostics(),
               icon: const Icon(Icons.refresh, size: 18),
               label: Text(l10n.mobileServerRefreshDiagnostics),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _firewallPanel(
+    AppLocalizations l10n,
+    FirewallStatus status,
+    int port, {
+    required bool runningWithoutRequests,
+  }) {
+    final theme = Theme.of(context);
+    final colors = context.andillo;
+    final result = _lastAllowResult;
+    final allowed =
+        _allowedPort == port ||
+        (status.port == port &&
+            status.rulesInspected &&
+            status.portRuleDetected);
+    final command = ref.read(linuxFirewallServiceProvider).manualCommand(port);
+
+    return GlassSurface(
+      padding: const EdgeInsets.all(18),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.security_outlined, size: 20, color: colors.primary),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  l10n.mobileServerFirewallTitle,
+                  style: theme.textTheme.titleSmall,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          if (allowed)
+            _callout(
+              icon: Icons.check_circle_outline,
+              color: colors.primary,
+              text: l10n.mobileServerFirewallAllowed(port),
+            )
+          else
+            _callout(
+              icon: Icons.warning_amber_outlined,
+              color: colors.coral,
+              text: status.rulesInspected
+                  ? l10n.mobileServerFirewallWarning(port)
+                  : l10n.mobileServerFirewallUnreadable(port),
+            ),
+          if (allowed && runningWithoutRequests) ...[
+            const SizedBox(height: 8),
+            Text(
+              l10n.mobileServerFirewallZeroRequests,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: colors.textMuted,
+              ),
+            ),
+          ],
+          if (result != null && !result.success) ...[
+            const SizedBox(height: 10),
+            Text(
+              _firewallFailureText(l10n, result, port),
+              style: TextStyle(color: colors.coral),
+            ),
+            if (status.askpassAvailable || status.terminalAvailable) ...[
+              const SizedBox(height: 4),
+              Text(
+                l10n.mobileServerFirewallPolkitHint,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: colors.textMuted,
+                ),
+              ),
+            ],
+          ],
+          const SizedBox(height: 12),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: FilledButton.icon(
+              onPressed: _allowingPort || _usingAskpass || _openingTerminal
+                  ? null
+                  : () => _allowPort(port),
+              icon: _allowingPort
+                  ? const SizedBox(
+                      width: 16,
+                      height: 16,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Icons.lock_open_outlined),
+              label: Text(
+                _allowingPort
+                    ? l10n.mobileServerAllowingPort(port)
+                    : l10n.mobileServerAllowPort,
+              ),
+            ),
+          ),
+          if (_allowingPort) ...[
+            const SizedBox(height: 10),
+            const LinearProgressIndicator(),
+          ],
+          if (status.askpassAvailable) ...[
+            const SizedBox(height: 10),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: OutlinedButton.icon(
+                onPressed: _allowingPort || _usingAskpass || _openingTerminal
+                    ? null
+                    : () => _allowPortWithAskpass(port),
+                icon: _usingAskpass
+                    ? const SizedBox(
+                        width: 16,
+                        height: 16,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Icon(Icons.password_outlined),
+                label: Text(
+                  _usingAskpass
+                      ? l10n.mobileServerUsingPasswordDialog
+                      : l10n.mobileServerUsePasswordDialog,
+                ),
+              ),
+            ),
+            Text(
+              l10n.mobileServerPasswordDialogHint,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: colors.textFaint,
+              ),
+            ),
+          ],
+          if (_usingAskpass) ...[
+            const SizedBox(height: 10),
+            const LinearProgressIndicator(),
+          ],
+          if (status.terminalAvailable) ...[
+            const SizedBox(height: 10),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: OutlinedButton.icon(
+                onPressed: _allowingPort || _usingAskpass || _openingTerminal
+                    ? null
+                    : () => _openTerminal(port),
+                icon: _openingTerminal
+                    ? const SizedBox(
+                        width: 16,
+                        height: 16,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Icon(Icons.terminal_outlined),
+                label: Text(
+                  _openingTerminal
+                      ? l10n.mobileServerOpeningTerminal
+                      : l10n.mobileServerOpenTerminal,
+                ),
+              ),
+            ),
+          ],
+          if (_openingTerminal) ...[
+            const SizedBox(height: 10),
+            const LinearProgressIndicator(),
+          ],
+          if (_lastTerminalResult != null &&
+              !_lastTerminalResult!.launched) ...[
+            const SizedBox(height: 8),
+            Text(
+              l10n.mobileServerTerminalError,
+              style: TextStyle(color: colors.coral),
+            ),
+          ],
+          const SizedBox(height: 14),
+          Text(
+            l10n.mobileServerManualCommand,
+            style: theme.textTheme.bodySmall?.copyWith(color: colors.textMuted),
+          ),
+          const SizedBox(height: 4),
+          Row(
+            children: [
+              Expanded(
+                child: SelectableText(
+                  command,
+                  style: const TextStyle(fontFamily: 'monospace'),
+                ),
+              ),
+              IconButton(
+                tooltip: l10n.mobileServerCopyCommand,
+                onPressed: () => _copyCommand(command),
+                icon: const Icon(Icons.copy_all_outlined, size: 18),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _callout({
+    required IconData icon,
+    required Color color,
+    required String text,
+  }) {
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: color.withValues(alpha: 0.5)),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, size: 18, color: color),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              text,
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(color: color),
             ),
           ),
         ],

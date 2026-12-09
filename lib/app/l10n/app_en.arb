@@ -2515,6 +2515,151 @@
   "@mobileServerRefreshDiagnostics": {
     "description": "Refreshes request counters"
   },
+  "mobileServerFirewallTitle": "Firewall",
+  "@mobileServerFirewallTitle": {
+    "description": "Heading for the UFW firewall helper"
+  },
+  "mobileServerFirewallWarning": "Firewall may be blocking port {port}. The phone cannot connect until the port is allowed.",
+  "@mobileServerFirewallWarning": {
+    "description": "Warning shown when UFW is enabled without an allow rule",
+    "placeholders": {
+      "port": {
+        "type": "int"
+      }
+    }
+  },
+  "mobileServerFirewallUnreadable": "UFW is enabled. Andillo cannot read its rule list, so port {port} may be blocked.",
+  "@mobileServerFirewallUnreadable": {
+    "description": "Warning shown when the UFW rule list is not readable",
+    "placeholders": {
+      "port": {
+        "type": "int"
+      }
+    }
+  },
+  "mobileServerFirewallAllowed": "UFW is enabled and port {port} is already allowed.",
+  "@mobileServerFirewallAllowed": {
+    "description": "Shown when UFW already has an allow rule for the port",
+    "placeholders": {
+      "port": {
+        "type": "int"
+      }
+    }
+  },
+  "mobileServerFirewallZeroRequests": "Requests from the phone are still at 0. Make sure the phone uses the interface it can reach.",
+  "@mobileServerFirewallZeroRequests": {
+    "description": "Reminder when UFW allows the port but no phone request arrived"
+  },
+  "mobileServerAllowPort": "Allow port in firewall",
+  "@mobileServerAllowPort": {
+    "description": "Button that runs pkexec ufw allow"
+  },
+  "mobileServerAllowingPort": "Allowing port {port}…",
+  "@mobileServerAllowingPort": {
+    "description": "Progress label while waiting for polkit",
+    "placeholders": {
+      "port": {
+        "type": "int"
+      }
+    }
+  },
+  "mobileServerPortAllowed": "Port {port} allowed",
+  "@mobileServerPortAllowed": {
+    "description": "Success message after the firewall rule was added",
+    "placeholders": {
+      "port": {
+        "type": "int"
+      }
+    }
+  },
+  "mobileServerFirewallUnsupported": "The firewall helper is only available on Linux.",
+  "@mobileServerFirewallUnsupported": {
+    "description": "Shown when the firewall helper runs on another platform"
+  },
+  "mobileServerFirewallUfwMissing": "UFW was not found on this computer.",
+  "@mobileServerFirewallUfwMissing": {
+    "description": "Error when the ufw executable is missing"
+  },
+  "mobileServerFirewallPkexecMissing": "pkexec was not found. Run the command below in a terminal instead.",
+  "@mobileServerFirewallPkexecMissing": {
+    "description": "Error when polkit's pkexec is missing"
+  },
+  "mobileServerFirewallCancelled": "The firewall change was cancelled. If no password prompt appeared, Cinnamon may not have a polkit agent running — try the password dialog or terminal button below.",
+  "@mobileServerFirewallCancelled": {
+    "description": "Error when the polkit prompt was dismissed"
+  },
+  "mobileServerFirewallNoAgent": "No polkit authentication agent was found. Cinnamon may not be running one; use the password dialog or terminal button below.",
+  "@mobileServerFirewallNoAgent": {
+    "description": "Error when pkexec reports that no polkit agent is available"
+  },
+  "mobileServerFirewallPolkitHint": "If no password prompt appears, Cinnamon may not have a polkit agent running. Try the password dialog or terminal button below.",
+  "@mobileServerFirewallPolkitHint": {
+    "description": "Fallback hint shown after a pkexec failure"
+  },
+  "mobileServerFirewallAskpassMissing": "zenity or kdialog was not found. Run the command below manually.",
+  "@mobileServerFirewallAskpassMissing": {
+    "description": "Error when no graphical askpass helper is installed"
+  },
+  "mobileServerUsePasswordDialog": "Use password dialog",
+  "@mobileServerUsePasswordDialog": {
+    "description": "Button that runs sudo -A with a zenity/kdialog askpass helper"
+  },
+  "mobileServerUsingPasswordDialog": "Waiting for password…",
+  "@mobileServerUsingPasswordDialog": {
+    "description": "Progress label while the askpass dialog is open"
+  },
+  "mobileServerPasswordDialogHint": "Opens a graphical sudo password prompt (zenity or kdialog).",
+  "@mobileServerPasswordDialogHint": {
+    "description": "Explains the graphical askpass fallback"
+  },
+  "mobileServerFirewallPasswordCancelled": "The password dialog was cancelled. The firewall was not changed.",
+  "@mobileServerFirewallPasswordCancelled": {
+    "description": "Error when the graphical sudo password prompt was dismissed"
+  },
+  "mobileServerOpenTerminal": "Open terminal to allow port",
+  "@mobileServerOpenTerminal": {
+    "description": "Button that opens a terminal with the sudo ufw command"
+  },
+  "mobileServerOpeningTerminal": "Opening terminal…",
+  "@mobileServerOpeningTerminal": {
+    "description": "Progress label while the terminal is starting"
+  },
+  "mobileServerTerminalOpened": "Terminal opened. Enter your password there to allow the port.",
+  "@mobileServerTerminalOpened": {
+    "description": "Confirmation after the terminal fallback was launched"
+  },
+  "mobileServerTerminalError": "Could not open a terminal. Run the command below manually.",
+  "@mobileServerTerminalError": {
+    "description": "Error when the terminal fallback could not be launched"
+  },
+  "mobileServerFirewallError": "Could not allow port {port}: {error}",
+  "@mobileServerFirewallError": {
+    "description": "Generic firewall error",
+    "placeholders": {
+      "port": {
+        "type": "int"
+      },
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "mobileServerManualCommand": "Or run this command in a terminal:",
+  "@mobileServerManualCommand": {
+    "description": "Label before the manual sudo ufw command"
+  },
+  "mobileServerCopyCommand": "Copy command",
+  "@mobileServerCopyCommand": {
+    "description": "Copy the manual firewall command"
+  },
+  "mobileServerCommandCopied": "Command copied",
+  "@mobileServerCommandCopied": {
+    "description": "Confirmation after copying the firewall command"
+  },
+  "mobileServerSharedSubnetHint": "Two interfaces share the same subnet. The phone must be on that LAN; use only the address the phone can actually reach.",
+  "@mobileServerSharedSubnetHint": {
+    "description": "Hint when Ethernet and Wi-Fi share a /24 subnet"
+  },
   "mobileServerTroubleshooting": "Phone cannot open the link?",
   "@mobileServerTroubleshooting": {
     "description": "Troubleshooting section heading"

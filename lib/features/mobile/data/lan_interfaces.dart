@@ -132,6 +132,26 @@ class LanInterfaceDiscovery {
     ];
   }
 
+  /// True when two IPv4 addresses share the same `/24` subnet.
+  ///
+  /// Home routers commonly expose Ethernet and Wi-Fi addresses such as
+  /// `192.168.1.109` and `192.168.1.110`; the phone can only reach one of the
+  /// two physical links even though both look equally valid.
+  static bool sharesSubnet24(String left, String right) {
+    final leftParts = left.split('.');
+    final rightParts = right.split('.');
+    if (leftParts.length != 4 || rightParts.length != 4) {
+      return false;
+    }
+    if (leftParts.any((part) => int.tryParse(part) == null) ||
+        rightParts.any((part) => int.tryParse(part) == null)) {
+      return false;
+    }
+    return leftParts[0] == rightParts[0] &&
+        leftParts[1] == rightParts[1] &&
+        leftParts[2] == rightParts[2];
+  }
+
   static bool _isUsableIPv4(String value) {
     final address = InternetAddress.tryParse(value);
     if (address == null || address.type != InternetAddressType.IPv4) {

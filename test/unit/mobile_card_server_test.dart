@@ -276,6 +276,25 @@ void main() {
       expect(interfaces.last.kind, LanInterfaceKind.ethernet);
     });
 
+    test('detects interfaces that share a /24 subnet', () {
+      expect(
+        LanInterfaceDiscovery.sharesSubnet24('192.168.1.109', '192.168.1.110'),
+        isTrue,
+      );
+      expect(
+        LanInterfaceDiscovery.sharesSubnet24('192.168.1.109', '192.168.2.110'),
+        isFalse,
+      );
+      expect(
+        LanInterfaceDiscovery.sharesSubnet24('192.168.1', '192.168.1.110'),
+        isFalse,
+      );
+      expect(
+        LanInterfaceDiscovery.sharesSubnet24('not-an-ip', '192.168.1.110'),
+        isFalse,
+      );
+    });
+
     test('returns an empty list when discovery fails', () async {
       final interfaces = await LanInterfaceDiscovery.discover(
         list: () async => throw const SocketException('no network'),
