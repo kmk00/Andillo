@@ -105,6 +105,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get playerOpenVideo => 'Open video';
 
   @override
+  String get playerBoundEpisodeMessage =>
+      'This player is bound to the current episode. Return to the library to choose another.';
+
+  @override
+  String get playerBoundEpisodeEmptyBody =>
+      'This player is bound to a library episode. Return to the library to choose an episode.';
+
+  @override
   String get playerNoVideoTitle => 'No video loaded';
 
   @override
@@ -274,6 +282,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get playerTranslationClear => 'Clear translation subtitles';
+
+  @override
+  String get playerTranslationChooserTitle => 'Translation subtitles';
+
+  @override
+  String get playerTranslationExternal => 'External file…';
+
+  @override
+  String get playerTranslationNoEmbedded =>
+      'No embedded text tracks were found. Bitmap subtitles (PGS/DVD) cannot be rendered by the overlay.';
+
+  @override
+  String get playerTranslationPrimaryConflict =>
+      'This track is already the primary subtitle track.';
+
+  @override
+  String get playerTranslationExtracting => 'Extracting embedded subtitle…';
+
+  @override
+  String playerTranslationFailed(String error) {
+    return 'Could not load the translation subtitle: $error';
+  }
 
   @override
   String get playerShortcutLoopLine => 'Loop current line';
@@ -2409,6 +2439,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String asrMissing(String reason) {
     return 'Not ready: $reason';
   }
+
+  @override
+  String get playerGenerateWhisper => 'Generate subtitles with Whisper';
+
+  @override
+  String get playerGenerateWhisperHint =>
+      'No subtitles were found for this video. You can generate them locally with Whisper.';
+
+  @override
+  String get playerAsrChecking => 'Checking Whisper installation…';
+
+  @override
+  String get playerAsrReplaceTitle => 'Generated subtitles already exist';
+
+  @override
+  String get playerAsrReplaceBody =>
+      'Replace the existing generated subtitle track or keep it?';
+
+  @override
+  String get playerAsrReplace => 'Replace';
+
+  @override
+  String get playerAsrKeep => 'Keep existing';
+
+  @override
+  String get playerSubtitlesGenerated => 'Whisper subtitles';
 
   @override
   String get commonClose => 'Close';

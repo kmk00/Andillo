@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:andillo/app/l10n/generated/app_localizations.dart';
 import 'package:andillo/app/theme/theme_extensions.dart';
+import 'package:andillo/core/asr/asr_models.dart';
 import 'package:andillo/core/dictionary/dictionary_service.dart';
 import 'package:andillo/core/dictionary/models.dart';
 import 'package:andillo/core/media/embedded_subtitle_extractor.dart';
@@ -22,12 +23,19 @@ import 'package:andillo/core/subtitles/subtitle_timeline.dart';
 import 'package:andillo/features/ai/domain/ai_models.dart';
 import 'package:andillo/features/ai/presentation/ai_panel.dart';
 import 'package:andillo/features/dictionary/presentation/dictionary_hover_text.dart';
+import 'package:andillo/features/library/data/asr_subtitle_service.dart';
 import 'package:andillo/features/library/data/library_repository.dart';
 import 'package:andillo/features/library/domain/library_models.dart'
     show LibraryPlayback;
+import 'package:andillo/features/library/domain/library_models.dart'
+    as models
+    show SubtitleTrack;
 import 'package:andillo/features/mining/domain/mining_models.dart';
+import 'package:andillo/features/player/presentation/translation_subtitle_chooser.dart';
 import 'package:andillo/features/player/presentation/unknown_heatmap_strip.dart';
 import 'package:andillo/features/settings/data/preferences_repository.dart';
+import 'package:andillo/features/settings/domain/app_preferences.dart';
+import 'package:andillo/shared/widgets/asr_generation_dialog.dart';
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -38,10 +46,26 @@ import 'package:media_kit_video/media_kit_video.dart';
 import 'package:path/path.dart' as p;
 import 'package:window_manager/window_manager.dart' as wm;
 
+typedef SubtitleDocumentLoader = Future<SubtitleDocument> Function(String path);
+
 class PlayerSpikeScreen extends ConsumerStatefulWidget {
-  const PlayerSpikeScreen({this.playback, super.key});
+  const PlayerSpikeScreen({
+    this.playback,
+    this.initialVideoPath,
+    this.subtitleLoader,
+    super.key,
+  });
 
   final LibraryPlayback? playback;
+
+  /// Optional video opened when the screen starts without a library episode.
+  ///
+  /// Used by deep links and widget tests; the standalone player also reads
+  /// `ANDILLO_SPIKE_VIDEO`.
+  final String? initialVideoPath;
+
+  /// Overrides subtitle parsing for tests that cannot use real file I/O.
+  final SubtitleDocumentLoader? subtitleLoader;
 
   @override
   ConsumerState<PlayerSpikeScreen> createState() => _PlayerSpikeScreenState();
@@ -81,6 +105,7 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
   List<MediaStreamInfo> _embeddedSubtitles = const [];
   MediaStreamInfo? _selectedEmbeddedSubtitle;
   Directory? _extractedSubtitleDirectory;
+  final _embeddedExtractionCache = <String, File>{};
   bool _subtitleBusy = false;
   SubtitleLine? _activeSubtitle;
   int _subtitleOffsetMs = 0;
@@ -88,8 +113,13 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
   SubtitleTimeline? _translationTimeline;
   String? _translationPath;
   String? _translationSource;
+  int? _translationEmbeddedIndex;
   SubtitleLine? _activeTranslation;
   int _translationOffsetMs = 0;
+  Directory? _asrTempDirectory;
+  AsrAvailability? _asrAvailability;
+  bool _asrChecking = false;
+  bool _generatingSubtitles = false;
   LineLoop? _lineLoop;
   bool _loopSeeking = false;
   final _heatmapCache = UnknownWordHeatmapCache();
@@ -157,6 +187,7 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final autoOpen =
           widget.playback?.videoPath ??
+          widget.initialVideoPath ??
           Platform.environment['ANDILLO_SPIKE_VIDEO'];
       if (autoOpen != null && autoOpen.isNotEmpty) {
         unawaited(_openPath(autoOpen));
@@ -266,6 +297,10 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
   }
 
   Future<void> _pickVideo() async {
+    if (widget.playback != null) {
+      _showPlayerToast(AppLocalizations.of(context).playerBoundEpisodeMessage);
+      return;
+    }
     const typeGroup = XTypeGroup(
       label: 'Video',
       extensions: ['mkv', 'mp4', 'webm', 'avi', 'm4v', 'mov'],
@@ -287,6 +322,20 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
     }
   }
 
+  Future<void> _showTranslationChooser() async {
+    final l10n = AppLocalizations.of(context);
+    await showDialog<void>(
+      context: context,
+      builder: (context) => TranslationSubtitleChooserDialog(
+        embeddedTracks: _embeddedSubtitles,
+        primaryTrackIndex: _selectedEmbeddedSubtitle?.index,
+        onPickExternal: _pickTranslationSubtitle,
+        onSelectEmbedded: _loadTranslationEmbeddedTrack,
+        l10n: l10n,
+      ),
+    );
+  }
+
   Future<void> _pickTranslationSubtitle() async {
     const typeGroup = XTypeGroup(
       label: 'Translation subtitles',
@@ -298,9 +347,38 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
     }
   }
 
+  Future<void> _loadTranslationEmbeddedTrack(MediaStreamInfo track) async {
+    final videoPath = _path;
+    if (videoPath == null) {
+      throw const EmbeddedSubtitleFailure('No video is loaded');
+    }
+    if (_selectedEmbeddedSubtitle?.index == track.index) {
+      final l10n = AppLocalizations.of(context);
+      throw EmbeddedSubtitleFailure(l10n.playerTranslationPrimaryConflict);
+    }
+    final file = await _extractEmbeddedTrack(videoPath, track);
+    final document = await _loadDocument(file.path);
+    if (!mounted) {
+      return;
+    }
+    final l10n = AppLocalizations.of(context);
+    setState(() {
+      _translationTimeline = SubtitleTimeline(document.lines);
+      _translationPath = file.path;
+      _translationSource =
+          '${l10n.playerSubtitlesEmbedded} · '
+          '${embeddedSubtitleLabel(track)}';
+      _translationEmbeddedIndex = track.index;
+      _translationOffsetMs = 0;
+      _activeTranslation = null;
+      _subtitleKey = '';
+    });
+    _updateSubtitle();
+  }
+
   Future<void> _loadTranslationSubtitles(String path) async {
     try {
-      final document = await SubtitleLoader.load(path);
+      final document = await _loadDocument(path);
       if (!mounted) {
         return;
       }
@@ -308,6 +386,7 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
         _translationTimeline = SubtitleTimeline(document.lines);
         _translationPath = path;
         _translationSource = p.basename(path);
+        _translationEmbeddedIndex = null;
         _translationOffsetMs = 0;
         _activeTranslation = null;
         _subtitleKey = '';
@@ -325,6 +404,7 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
       _translationTimeline = null;
       _translationPath = null;
       _translationSource = null;
+      _translationEmbeddedIndex = null;
       _translationOffsetMs = 0;
       _activeTranslation = null;
       _subtitleKey = '';
@@ -340,12 +420,16 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
     _updateSubtitle();
   }
 
+  Future<SubtitleDocument> _loadDocument(String path) {
+    return (widget.subtitleLoader ?? SubtitleLoader.load)(path);
+  }
+
   Future<void> _loadSubtitles(String path, {String? sourceLabel}) async {
     if (sourceLabel == null) {
       _cleanupExtractedSubtitle();
     }
     try {
-      final document = await SubtitleLoader.load(path);
+      final document = await _loadDocument(path);
       if (!mounted) {
         return;
       }
@@ -407,22 +491,30 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
       _error = null;
     });
     try {
-      final file = await EmbeddedSubtitleExtractor(FfmpegLocator())
-          .extractTrack(videoPath, track);
+      final file = await _extractEmbeddedTrack(videoPath, track);
       if (!mounted) {
         return;
       }
-      _cleanupExtractedSubtitle();
-      _extractedSubtitleDirectory = file.parent;
       final l10n = AppLocalizations.of(context);
       await _loadSubtitles(
         file.path,
         sourceLabel:
             '${l10n.playerSubtitlesEmbedded} · '
-            '${_embeddedSubtitleLabel(track)}',
+            '${embeddedSubtitleLabel(track)}',
       );
       if (mounted) {
-        setState(() => _selectedEmbeddedSubtitle = track);
+        setState(() {
+          _selectedEmbeddedSubtitle = track;
+          if (_translationEmbeddedIndex == track.index) {
+            _translationTimeline = null;
+            _translationPath = null;
+            _translationSource = null;
+            _translationEmbeddedIndex = null;
+            _activeTranslation = null;
+            _translationOffsetMs = 0;
+          }
+        });
+        _updateSubtitle();
       }
     } on Object catch (error) {
       if (mounted) {
@@ -439,6 +531,28 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
     }
   }
 
+  /// Extracts an embedded text track once per video and reuses the temp file.
+  ///
+  /// The primary and translation pickers share this cache, so selecting the
+  /// same track twice does not run ffmpeg again. The whole directory is removed
+  /// when the video or player lifecycle ends.
+  Future<File> _extractEmbeddedTrack(
+    String videoPath,
+    MediaStreamInfo track,
+  ) async {
+    final key = '$videoPath#${track.index}';
+    final cached = _embeddedExtractionCache[key];
+    if (cached != null && cached.existsSync()) {
+      return cached;
+    }
+    final directory = _extractedSubtitleDirectory ??= await Directory.systemTemp
+        .createTemp('andillo-embedded-subs-');
+    final file = await EmbeddedSubtitleExtractor(FfmpegLocator())
+        .extractTrack(videoPath, track, workDirectory: directory);
+    _embeddedExtractionCache[key] = file;
+    return file;
+  }
+
   void _clearSubtitles() {
     _cleanupExtractedSubtitle();
     setState(() {
@@ -452,6 +566,7 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
       _translationTimeline = null;
       _translationPath = null;
       _translationSource = null;
+      _translationEmbeddedIndex = null;
       _activeTranslation = null;
       _translationOffsetMs = 0;
       _lineLoop = null;
@@ -460,6 +575,7 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
   }
 
   void _cleanupExtractedSubtitle() {
+    _embeddedExtractionCache.clear();
     final directory = _extractedSubtitleDirectory;
     _extractedSubtitleDirectory = null;
     if (directory == null || !directory.existsSync()) {
@@ -472,21 +588,23 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
     }
   }
 
-  String _embeddedSubtitleLabel(MediaStreamInfo track) {
-    final parts = <String>[
-      '${track.index}',
-      track.language ?? '?',
-      track.codec ?? '?',
-      if (track.title != null && track.title!.trim().isNotEmpty)
-        track.title!.trim(),
-    ];
-    return parts.join(' · ');
+  void _cleanupAsrTemp() {
+    final directory = _asrTempDirectory;
+    _asrTempDirectory = null;
+    if (directory == null || !directory.existsSync()) {
+      return;
+    }
+    try {
+      directory.deleteSync(recursive: true);
+    } on Object {
+      // Temp files are best-effort cleanup.
+    }
   }
 
   String _subtitleStatus(AppLocalizations l10n) {
     if (_selectedEmbeddedSubtitle != null) {
       return '${l10n.playerSubtitlesEmbedded} · '
-          '${_embeddedSubtitleLabel(_selectedEmbeddedSubtitle!)}';
+          '${embeddedSubtitleLabel(_selectedEmbeddedSubtitle!)}';
     }
     if (_subtitlePath != null) {
       return _subtitleSource ?? p.basename(_subtitlePath!);
@@ -639,7 +757,17 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
     if (_loading) {
       return;
     }
+    final playback = widget.playback;
+    if (playback != null && path != playback.videoPath) {
+      if (mounted) {
+        _showPlayerToast(
+          AppLocalizations.of(context).playerBoundEpisodeMessage,
+        );
+      }
+      return;
+    }
     _cleanupExtractedSubtitle();
+    _cleanupAsrTemp();
     setState(() {
       _loading = true;
       _error = null;
@@ -659,9 +787,11 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
       _translationTimeline = null;
       _translationPath = null;
       _translationSource = null;
+      _translationEmbeddedIndex = null;
       _activeTranslation = null;
       _translationOffsetMs = 0;
       _lineLoop = null;
+      _asrAvailability = null;
       _resetHeatmap();
     });
 
@@ -980,11 +1110,20 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
     );
   }
 
-  Future<void> _showPlayerSettings() {
+  bool get _hasUsableSubtitleTrack =>
+      _timeline != null || _embeddedSubtitles.isNotEmpty;
+
+  Future<void> _showPlayerSettings() async {
     final l10n = AppLocalizations.of(context);
-    return showDialog<void>(
+    if (_path != null && !_hasUsableSubtitleTrack) {
+      await _checkAsrAvailability();
+      if (!mounted) {
+        return;
+      }
+    }
+    await showDialog<void>(
       context: context,
-      builder: (context) => _PlayerSettingsDialog(
+      builder: (context) => PlayerSettingsDialog(
         path: _path,
         audioTracks: _audioTracks,
         selectedAudioId: _selectedAudioId,
@@ -1006,9 +1145,305 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
         subtitleBusy: _subtitleBusy,
         onSubtitleSelected: _selectEmbeddedSubtitle,
         onPickSubtitle: _pickSubtitle,
+        showGenerateSubtitles: _path != null && !_hasUsableSubtitleTrack,
+        asrChecking: _asrChecking,
+        asrAvailability: _asrAvailability,
+        onGenerateSubtitles: () {
+          Navigator.of(context).pop();
+          unawaited(_generateSubtitlesFromPlayer());
+        },
+        onOpenAsrSettings: () {
+          Navigator.of(context).pop();
+          unawaited(context.push('/settings?section=subtitles'));
+        },
         l10n: l10n,
       ),
     );
+  }
+
+  Future<void> _checkAsrAvailability() async {
+    if (_asrChecking) {
+      return;
+    }
+    setState(() => _asrChecking = true);
+    try {
+      final prefs = await ref.read(preferencesRepositoryProvider).load();
+      final availability = await ref
+          .read(asrSubtitleServiceProvider)
+          .availability(
+            executable: prefs.asrWhisperExecutable,
+            modelPath: prefs.asrWhisperModelPath,
+          );
+      if (mounted) {
+        setState(() => _asrAvailability = availability);
+      }
+    } on Object catch (error) {
+      if (mounted) {
+        setState(
+          () => _asrAvailability = AsrAvailability(
+            available: false,
+            reason: '$error',
+          ),
+        );
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _asrChecking = false);
+      }
+    }
+  }
+
+  Future<void> _generateSubtitlesFromPlayer() async {
+    if (_generatingSubtitles) {
+      return;
+    }
+    final playback = widget.playback;
+    final path = _path;
+    if (path == null) {
+      return;
+    }
+    final l10n = AppLocalizations.of(context);
+    if (_asrAvailability == null || !_asrAvailability!.available) {
+      await _checkAsrAvailability();
+      if (!mounted) {
+        return;
+      }
+    }
+    final availability = _asrAvailability;
+    if (availability == null || !availability.available) {
+      await _showAsrNotInstalled(
+        availability?.label ?? l10n.asrNotInstalledTitle,
+      );
+      return;
+    }
+    final prefs = await ref.read(preferencesRepositoryProvider).load();
+    if (!mounted) {
+      return;
+    }
+    setState(() => _generatingSubtitles = true);
+    try {
+      if (playback != null) {
+        await _generateForLibraryEpisode(
+          playback: playback,
+          prefs: prefs,
+          availability: availability,
+          l10n: l10n,
+        );
+      } else {
+        await _generateForStandaloneVideo(
+          path: path,
+          prefs: prefs,
+          availability: availability,
+          l10n: l10n,
+        );
+      }
+    } on Object catch (error) {
+      if (mounted) {
+        _showPlayerToast(l10n.asrFailed('$error'));
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _generatingSubtitles = false);
+      }
+    }
+  }
+
+  Future<void> _generateForLibraryEpisode({
+    required LibraryPlayback playback,
+    required AppPreferences prefs,
+    required AsrAvailability availability,
+    required AppLocalizations l10n,
+  }) async {
+    final existing = await _library.getTracks(playback.episodeId);
+    final generated = existing.where((track) => track.isGenerated).toList();
+    if (generated.isNotEmpty) {
+      if (!mounted) {
+        return;
+      }
+      final replace = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: Text(l10n.playerAsrReplaceTitle),
+          content: Text(l10n.playerAsrReplaceBody),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(false),
+              child: Text(l10n.playerAsrKeep),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.of(context).pop(true),
+              child: Text(l10n.playerAsrReplace),
+            ),
+          ],
+        ),
+      );
+      if (replace != true || !mounted) {
+        return;
+      }
+    }
+    if (!await _confirmAsrGeneration(availability, l10n) || !mounted) {
+      return;
+    }
+    await _pauseForGeneration();
+    if (!mounted) {
+      return;
+    }
+    final service = ref.read(asrSubtitleServiceProvider);
+    final outcome = await showDialog<AsrOutcome<models.SubtitleTrack>>(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => AsrGenerationDialog<models.SubtitleTrack>(
+        l10n: l10n,
+        run: (cancellation, onProgress) => service.generateForEpisode(
+          episodeId: playback.episodeId,
+          executable: prefs.asrWhisperExecutable,
+          modelPath: prefs.asrWhisperModelPath,
+          cancellation: cancellation,
+          onProgress: onProgress,
+        ),
+      ),
+    );
+    if (!mounted || outcome == null) {
+      return;
+    }
+    final track = outcome.value;
+    if (track != null) {
+      await _loadSubtitles(
+        track.path,
+        sourceLabel: l10n.playerSubtitlesGenerated,
+      );
+      if (mounted) {
+        setState(() => _selectedEmbeddedSubtitle = null);
+        final segments = track.metadata['segments'];
+        _showPlayerToast(l10n.asrDone(segments is int ? segments : 0));
+      }
+    } else if (outcome.cancelled) {
+      _showPlayerToast(l10n.asrCancelled);
+    } else {
+      _showPlayerToast(l10n.asrFailed('${outcome.error}'));
+    }
+  }
+
+  Future<void> _generateForStandaloneVideo({
+    required String path,
+    required AppPreferences prefs,
+    required AsrAvailability availability,
+    required AppLocalizations l10n,
+  }) async {
+    if (!await _confirmAsrGeneration(availability, l10n) || !mounted) {
+      return;
+    }
+    await _pauseForGeneration();
+    if (!mounted) {
+      return;
+    }
+    _cleanupAsrTemp();
+    final temp = Directory.systemTemp.createTempSync('andillo-player-asr-');
+    _asrTempDirectory = temp;
+    final output = File(p.join(temp.path, 'asr.srt'));
+    final outcome = await showDialog<AsrOutcome<AsrResult>>(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => AsrGenerationDialog<AsrResult>(
+        l10n: l10n,
+        run: (cancellation, onProgress) => ref
+            .read(asrServiceProvider)
+            .generate(
+              media: File(path),
+              output: output,
+              executable: prefs.asrWhisperExecutable,
+              modelPath: prefs.asrWhisperModelPath,
+              cancellation: cancellation,
+              onProgress: onProgress,
+            ),
+      ),
+    );
+    if (!mounted || outcome == null) {
+      return;
+    }
+    final result = outcome.value;
+    if (result != null) {
+      await _loadSubtitles(
+        result.file.path,
+        sourceLabel: l10n.playerSubtitlesGenerated,
+      );
+      if (mounted) {
+        setState(() => _selectedEmbeddedSubtitle = null);
+        _showPlayerToast(l10n.asrDone(result.segments));
+      }
+    } else if (outcome.cancelled) {
+      _showPlayerToast(l10n.asrCancelled);
+    } else {
+      _showPlayerToast(l10n.asrFailed('${outcome.error}'));
+    }
+  }
+
+  Future<void> _pauseForGeneration() async {
+    if (_player.state.playing || _playing) {
+      await _player.pause();
+    }
+  }
+
+  Future<bool> _confirmAsrGeneration(
+    AsrAvailability availability,
+    AppLocalizations l10n,
+  ) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.asrConfirmTitle),
+        content: SizedBox(
+          width: 520,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(availability.label),
+              const SizedBox(height: 8),
+              Text(l10n.asrConfirmBody),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(l10n.commonCancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(l10n.asrGenerate),
+          ),
+        ],
+      ),
+    );
+    return confirmed == true;
+  }
+
+  Future<void> _showAsrNotInstalled(String reason) async {
+    final l10n = AppLocalizations.of(context);
+    final openSettings = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.asrNotInstalledTitle),
+        content: SizedBox(
+          width: 520,
+          child: Text(l10n.asrNotInstalledBody(reason)),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(l10n.commonClose),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(l10n.asrOpenSettings),
+          ),
+        ],
+      ),
+    );
+    if (openSettings == true && mounted) {
+      await context.push('/settings?section=subtitles');
+    }
   }
 
   Map<ShortcutActivator, VoidCallback> _shortcutBindings() {
@@ -1197,6 +1632,12 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
     if (playback == null || !_videoReady || _resumePending != null) {
       return Future<void>.value();
     }
+    // A library session is bound to one episode. Never write a position from a
+    // different file (for example a video opened before the bound path) into
+    // that episode's progress.
+    if (_path != playback.videoPath) {
+      return Future<void>.value();
+    }
     final active = _progressSave;
     if (active != null) {
       return active;
@@ -1253,6 +1694,7 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
     _progressTimer?.cancel();
     _playerFocusNode.dispose();
     _cleanupExtractedSubtitle();
+    _cleanupAsrTemp();
     unawaited(_saveProgress());
     for (final subscription in _subscriptions) {
       unawaited(subscription.cancel());
@@ -1312,11 +1754,12 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
                 onPressed: _pickSubtitle,
                 icon: const Icon(Icons.subtitles_outlined),
               ),
-              IconButton(
-                tooltip: l10n.playerOpenVideo,
-                onPressed: _pickVideo,
-                icon: const Icon(Icons.folder_open_outlined),
-              ),
+              if (widget.playback == null)
+                IconButton(
+                  tooltip: l10n.playerOpenVideo,
+                  onPressed: _pickVideo,
+                  icon: const Icon(Icons.folder_open_outlined),
+                ),
               IconButton(
                 tooltip: l10n.playerSettings,
                 onPressed: _showPlayerSettings,
@@ -1339,9 +1782,13 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
                     Expanded(
                       child: _path == null
                           ? _EmptyPlayer(
-                              onOpen: _pickVideo,
+                              onOpen: widget.playback == null
+                                  ? _pickVideo
+                                  : null,
                               title: l10n.playerNoVideoTitle,
-                              body: l10n.playerNoVideoBody,
+                              body: widget.playback == null
+                                  ? l10n.playerNoVideoBody
+                                  : l10n.playerBoundEpisodeEmptyBody,
                               action: l10n.playerOpenVideo,
                             )
                           : Stack(
@@ -1379,7 +1826,7 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
                                               : p.basename(_translationPath!)),
                                       translationOffsetMs: _translationOffsetMs,
                                       onOpenTranslation:
-                                          _pickTranslationSubtitle,
+                                          _showTranslationChooser,
                                       onClearTranslation:
                                           _clearTranslationSubtitles,
                                       onTranslationEarlier: () =>
@@ -1482,7 +1929,7 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
                   playing: _playing,
                   volume: _volume,
                   rate: _rate,
-                  onOpen: _pickVideo,
+                  onOpen: widget.playback == null ? _pickVideo : null,
                   onTogglePlay: _togglePlay,
                   onSeekBy: _seekBy,
                   onSeek: (value) =>
@@ -1835,7 +2282,7 @@ class _EmptyPlayer extends StatelessWidget {
     required this.action,
   });
 
-  final VoidCallback onOpen;
+  final VoidCallback? onOpen;
   final String title;
   final String body;
   final String action;
@@ -1865,11 +2312,12 @@ class _EmptyPlayer extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 24),
-              FilledButton.icon(
-                onPressed: onOpen,
-                icon: const Icon(Icons.folder_open_outlined),
-                label: Text(action),
-              ),
+              if (onOpen != null)
+                FilledButton.icon(
+                  onPressed: onOpen,
+                  icon: const Icon(Icons.folder_open_outlined),
+                  label: Text(action),
+                ),
             ],
           ),
         ),
@@ -2005,7 +2453,7 @@ class _PlayerControls extends StatelessWidget {
   final bool playing;
   final double volume;
   final double rate;
-  final VoidCallback onOpen;
+  final VoidCallback? onOpen;
   final Future<void> Function() onTogglePlay;
   final Future<void> Function(Duration) onSeekBy;
   final ValueChanged<double> onSeek;
@@ -2038,11 +2486,12 @@ class _PlayerControls extends StatelessWidget {
         children: [
           Row(
             children: [
-              IconButton(
-                tooltip: l10n.playerOpenVideo,
-                onPressed: onOpen,
-                icon: const Icon(Icons.folder_open_outlined),
-              ),
+              if (onOpen != null)
+                IconButton(
+                  tooltip: l10n.playerOpenVideo,
+                  onPressed: onOpen,
+                  icon: const Icon(Icons.folder_open_outlined),
+                ),
               IconButton(
                 tooltip: l10n.playerBack10,
                 onPressed: () => onSeekBy(const Duration(seconds: -10)),
@@ -2124,8 +2573,8 @@ class _PlayerControls extends StatelessWidget {
   }
 }
 
-class _PlayerSettingsDialog extends StatefulWidget {
-  const _PlayerSettingsDialog({
+class PlayerSettingsDialog extends StatefulWidget {
+  const PlayerSettingsDialog({
     required this.path,
     required this.audioTracks,
     required this.selectedAudioId,
@@ -2141,7 +2590,13 @@ class _PlayerSettingsDialog extends StatefulWidget {
     required this.subtitleBusy,
     required this.onSubtitleSelected,
     required this.onPickSubtitle,
+    required this.showGenerateSubtitles,
+    required this.asrChecking,
+    required this.asrAvailability,
+    required this.onGenerateSubtitles,
+    required this.onOpenAsrSettings,
     required this.l10n,
+    super.key,
   });
 
   final String? path;
@@ -2159,13 +2614,18 @@ class _PlayerSettingsDialog extends StatefulWidget {
   final bool subtitleBusy;
   final Future<void> Function(MediaStreamInfo?) onSubtitleSelected;
   final Future<void> Function() onPickSubtitle;
+  final bool showGenerateSubtitles;
+  final bool asrChecking;
+  final AsrAvailability? asrAvailability;
+  final VoidCallback onGenerateSubtitles;
+  final VoidCallback onOpenAsrSettings;
   final AppLocalizations l10n;
 
   @override
-  State<_PlayerSettingsDialog> createState() => _PlayerSettingsDialogState();
+  State<PlayerSettingsDialog> createState() => _PlayerSettingsDialogState();
 }
 
-class _PlayerSettingsDialogState extends State<_PlayerSettingsDialog> {
+class _PlayerSettingsDialogState extends State<PlayerSettingsDialog> {
   late String? _selectedAudioId = widget.selectedAudioId;
   late String _subtitleSelection = widget.selectedEmbeddedSubtitleIndex != null
       ? 'embedded:${widget.selectedEmbeddedSubtitleIndex}'
@@ -2351,6 +2811,50 @@ class _PlayerSettingsDialogState extends State<_PlayerSettingsDialog> {
                     color: colors.textFaint,
                   ),
                 ),
+              ],
+              if (widget.showGenerateSubtitles) ...[
+                const SizedBox(height: 10),
+                Text(
+                  l10n.playerGenerateWhisperHint,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: colors.textMuted,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                if (widget.asrChecking) ...[
+                  Text(
+                    l10n.playerAsrChecking,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: colors.textMuted,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  const LinearProgressIndicator(minHeight: 2),
+                ] else if (widget.asrAvailability?.available ?? true)
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: FilledButton.tonalIcon(
+                      onPressed: widget.onGenerateSubtitles,
+                      icon: const Icon(Icons.auto_awesome, size: 18),
+                      label: Text(l10n.playerGenerateWhisper),
+                    ),
+                  )
+                else ...[
+                  Text(
+                    l10n.asrMissing(widget.asrAvailability!.label),
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: colors.coral,
+                    ),
+                  ),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: TextButton.icon(
+                      onPressed: widget.onOpenAsrSettings,
+                      icon: const Icon(Icons.settings_outlined, size: 18),
+                      label: Text(l10n.asrOpenSettings),
+                    ),
+                  ),
+                ],
               ],
               Align(
                 alignment: Alignment.centerLeft,

@@ -109,6 +109,14 @@ class AppLocalizationsPl extends AppLocalizations {
   String get playerOpenVideo => 'Otwórz wideo';
 
   @override
+  String get playerBoundEpisodeMessage =>
+      'Ten odtwarzacz jest powiązany z bieżącym odcinkiem. Wróć do biblioteki, aby wybrać inny.';
+
+  @override
+  String get playerBoundEpisodeEmptyBody =>
+      'Ten odtwarzacz jest powiązany z odcinkiem biblioteki. Wróć do biblioteki, aby wybrać odcinek.';
+
+  @override
   String get playerNoVideoTitle => 'Brak wideo';
 
   @override
@@ -279,6 +287,29 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get playerTranslationClear => 'Wyłącz napisy tłumaczenia';
+
+  @override
+  String get playerTranslationChooserTitle => 'Napisy tłumaczenia';
+
+  @override
+  String get playerTranslationExternal => 'Plik zewnętrzny…';
+
+  @override
+  String get playerTranslationNoEmbedded =>
+      'Nie znaleziono wbudowanych napisów tekstowych. Napisy bitmapowe (PGS/DVD) nie mogą być wyświetlone przez overlay.';
+
+  @override
+  String get playerTranslationPrimaryConflict =>
+      'Ta ścieżka jest już głównymi napisami.';
+
+  @override
+  String get playerTranslationExtracting =>
+      'Wyodrębnianie wbudowanych napisów…';
+
+  @override
+  String playerTranslationFailed(String error) {
+    return 'Nie udało się wczytać napisów tłumaczenia: $error';
+  }
 
   @override
   String get playerShortcutLoopLine => 'Zapętl bieżącą kwestię';
@@ -2430,6 +2461,32 @@ class AppLocalizationsPl extends AppLocalizations {
   String asrMissing(String reason) {
     return 'Nie gotowe: $reason';
   }
+
+  @override
+  String get playerGenerateWhisper => 'Generuj napisy z Whisper';
+
+  @override
+  String get playerGenerateWhisperHint =>
+      'Nie znaleziono napisów dla tego wideo. Możesz wygenerować je lokalnie za pomocą Whisper.';
+
+  @override
+  String get playerAsrChecking => 'Sprawdzanie instalacji Whisper…';
+
+  @override
+  String get playerAsrReplaceTitle => 'Wygenerowane napisy już istnieją';
+
+  @override
+  String get playerAsrReplaceBody =>
+      'Zastąpić istniejącą wygenerowaną ścieżkę napisów czy ją zachować?';
+
+  @override
+  String get playerAsrReplace => 'Zastąp';
+
+  @override
+  String get playerAsrKeep => 'Zachowaj istniejące';
+
+  @override
+  String get playerSubtitlesGenerated => 'Napisy Whisper';
 
   @override
   String get commonClose => 'Zamknij';

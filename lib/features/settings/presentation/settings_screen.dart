@@ -42,7 +42,10 @@ enum SettingsSection {
 }
 
 class SettingsScreen extends ConsumerStatefulWidget {
-  const SettingsScreen({super.key});
+  const SettingsScreen({this.initialSection, super.key});
+
+  /// Optional section name from the `?section=` query parameter.
+  final String? initialSection;
 
   @override
   ConsumerState<SettingsScreen> createState() => _SettingsScreenState();
@@ -58,7 +61,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   @override
   void initState() {
     super.initState();
-    final section = Platform.environment['ANDILLO_SETTINGS_SECTION'];
+    final section =
+        widget.initialSection ??
+        Platform.environment['ANDILLO_SETTINGS_SECTION'];
     if (section != null) {
       for (final value in SettingsSection.values) {
         if (value.name == section) {

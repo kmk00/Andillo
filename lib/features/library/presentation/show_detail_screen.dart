@@ -3,7 +3,6 @@ import 'dart:io';
 
 import 'package:andillo/app/l10n/generated/app_localizations.dart';
 import 'package:andillo/app/theme/theme_extensions.dart';
-import 'package:andillo/core/asr/asr_models.dart';
 import 'package:andillo/core/subtitles/models.dart';
 import 'package:andillo/features/library/data/anilist_client.dart';
 import 'package:andillo/features/library/data/asr_subtitle_service.dart';
@@ -14,6 +13,7 @@ import 'package:andillo/features/library/presentation/add_episode_dialog.dart';
 import 'package:andillo/features/library/presentation/show_cover.dart';
 import 'package:andillo/features/settings/data/preferences_repository.dart';
 import 'package:andillo/shared/background/banner_backdrop.dart';
+import 'package:andillo/shared/widgets/asr_generation_dialog.dart';
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -313,7 +313,7 @@ class _ShowDetailScreenState extends ConsumerState<ShowDetailScreen> {
             FilledButton(
               onPressed: () {
                 Navigator.of(context).pop();
-                unawaited(context.push('/settings'));
+                unawaited(context.push('/settings?section=subtitles'));
               },
               child: Text(l10n.asrOpenSettings),
             ),
@@ -353,10 +353,10 @@ class _ShowDetailScreenState extends ConsumerState<ShowDetailScreen> {
     if (confirmed != true || !mounted) {
       return;
     }
-    final outcome = await showDialog<_AsrOutcome>(
+    final outcome = await showDialog<AsrOutcome<SubtitleTrack>>(
       context: context,
       barrierDismissible: false,
-      builder: (context) => _AsrGenerationDialog(
+      builder: (context) => AsrGenerationDialog<SubtitleTrack>(
         l10n: l10n,
         run: (cancellation, onProgress) => service.generateForEpisode(
           episodeId: episode.id,
@@ -370,8 +370,8 @@ class _ShowDetailScreenState extends ConsumerState<ShowDetailScreen> {
     if (!mounted || outcome == null) {
       return;
     }
-    if (outcome.track != null) {
-      final segments = outcome.track!.metadata['segments'];
+    if (outcome.value != null) {
+      final segments = outcome.value!.metadata['segments'];
       _snack(l10n.asrDone(segments is int ? segments : 0));
       await _load();
     } else if (outcome.cancelled) {
@@ -1056,97 +1056,6 @@ class _EpisodeThumbnail extends StatelessWidget {
                 ),
               ),
       ),
-    );
-  }
-}
-
-class _AsrOutcome {
-  const _AsrOutcome({this.track, this.error, this.cancelled = false});
-
-  final SubtitleTrack? track;
-  final Object? error;
-  final bool cancelled;
-}
-
-class _AsrGenerationDialog extends StatefulWidget {
-  const _AsrGenerationDialog({required this.l10n, required this.run});
-
-  final AppLocalizations l10n;
-  final Future<SubtitleTrack> Function(
-    AsrCancellation cancellation,
-    void Function(AsrProgress progress) onProgress,
-  )
-  run;
-
-  @override
-  State<_AsrGenerationDialog> createState() => _AsrGenerationDialogState();
-}
-
-class _AsrGenerationDialogState extends State<_AsrGenerationDialog> {
-  final _cancellation = AsrCancellation();
-  AsrProgress? _progress;
-  var _cancelling = false;
-
-  @override
-  void initState() {
-    super.initState();
-    unawaited(_run());
-  }
-
-  Future<void> _run() async {
-    try {
-      final track = await widget.run(_cancellation, (progress) {
-        if (mounted) {
-          setState(() => _progress = progress);
-        }
-      });
-      if (mounted) {
-        Navigator.of(context).pop(_AsrOutcome(track: track));
-      }
-    } on AsrCancelledException {
-      if (mounted) {
-        Navigator.of(context).pop(const _AsrOutcome(cancelled: true));
-      }
-    } on Object catch (error) {
-      if (mounted) {
-        Navigator.of(context).pop(_AsrOutcome(error: error));
-      }
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final progress = _progress;
-    return AlertDialog(
-      title: Text(widget.l10n.asrGenerating),
-      content: SizedBox(
-        width: 520,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const LinearProgressIndicator(),
-            const SizedBox(height: 12),
-            Text(progress?.message ?? widget.l10n.asrGenerating),
-            const SizedBox(height: 6),
-            Text(
-              widget.l10n.asrConfirmBody,
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
-          ],
-        ),
-      ),
-      actions: [
-        TextButton(
-          onPressed: _cancelling
-              ? null
-              : () {
-                  setState(() => _cancelling = true);
-                  _cancellation.cancel();
-                },
-          child: Text(widget.l10n.commonCancel),
-        ),
-      ],
     );
   }
 }
