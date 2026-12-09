@@ -210,7 +210,8 @@ dialog::backdrop { background:rgba(2,8,4,.72); backdrop-filter:blur(2px);
   .card { gap:9px; padding:9px; }
   .thumb { width:56px; height:40px; flex-basis:56px; }
   .expression { font-size:16px; }
-  dialog { position:fixed; inset:0; width:100%; max-width:100%; height:100dvh;
+  dialog { position:fixed; inset:0; width:100%; max-width:100%;
+    height:100vh; max-height:100vh; height:100dvh;
     max-height:100dvh; margin:0; border:0; border-radius:0; }
   dialog[open] { display:flex; flex-direction:column; }
   .detail { padding:calc(16px + var(--safe-top)) calc(16px + var(--safe-right)) 16px calc(16px + var(--safe-left)); }
