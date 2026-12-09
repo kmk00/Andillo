@@ -778,15 +778,15 @@ class _AiPanelState extends ConsumerState<AiPanel> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 240),
+                      child: AiMascotBubble(state: mascotState, showTail: true),
+                    ),
+                    const SizedBox(height: 8),
                     AiMascotSticker(
                       state: mascotState,
                       size: 112,
                       variant: _reactionVariant,
-                    ),
-                    const SizedBox(height: 4),
-                    ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 240),
-                      child: AiMascotBubble(state: mascotState),
                     ),
                   ],
                 ),
@@ -923,32 +923,34 @@ class _AiPanelState extends ConsumerState<AiPanel> {
     ThemeData theme,
   ) {
     if (_error.isNotEmpty) {
-      return Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.error_outline, color: colors.coral, size: 34),
-            const SizedBox(height: 8),
-            SelectableText(
-              _error,
-              textAlign: TextAlign.center,
-              style: TextStyle(color: colors.textMuted),
-            ),
-            const SizedBox(height: 10),
-            Wrap(
-              spacing: 8,
-              children: [
-                OutlinedButton(
-                  onPressed: () => unawaited(_run(_action, regenerate: true)),
-                  child: Text(l10n.aiRetry),
-                ),
-                TextButton(
-                  onPressed: widget.onConfigure,
-                  child: Text(l10n.aiConfigure),
-                ),
-              ],
-            ),
-          ],
+      return SingleChildScrollView(
+        child: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.error_outline, color: colors.coral, size: 34),
+              const SizedBox(height: 8),
+              SelectableText(
+                _error,
+                textAlign: TextAlign.center,
+                style: TextStyle(color: colors.textMuted),
+              ),
+              const SizedBox(height: 10),
+              Wrap(
+                spacing: 8,
+                children: [
+                  OutlinedButton(
+                    onPressed: () => unawaited(_run(_action, regenerate: true)),
+                    child: Text(l10n.aiRetry),
+                  ),
+                  TextButton(
+                    onPressed: widget.onConfigure,
+                    child: Text(l10n.aiConfigure),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       );
     }

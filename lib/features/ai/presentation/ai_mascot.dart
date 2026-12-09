@@ -305,37 +305,90 @@ class AiMascotSticker extends StatelessWidget {
 
 /// Short localized speech bubble shown under the AI panel header.
 class AiMascotBubble extends StatelessWidget {
-  const AiMascotBubble({required this.state, super.key});
+  const AiMascotBubble({required this.state, this.showTail = false, super.key});
 
   final AiMascotState state;
+
+  /// Draws a small speech-bubble tail pointing down at the mascot sticker.
+  final bool showTail;
 
   @override
   Widget build(BuildContext context) {
     final look = aiMascotLook(state, context.andillo);
     final theme = Theme.of(context);
     final message = aiMascotMessage(AppLocalizations.of(context), state);
+    final bubble = Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(
+        color: look.accent.withValues(alpha: 0.10),
+        borderRadius: BorderRadius.circular(AndilloRadii.md),
+        border: Border.all(color: look.accent.withValues(alpha: 0.24)),
+      ),
+      child: Text(
+        message,
+        maxLines: 2,
+        overflow: TextOverflow.ellipsis,
+        style: theme.textTheme.labelSmall?.copyWith(
+          color: look.accent,
+          height: 1.25,
+        ),
+      ),
+    );
 
     return Semantics(
       liveRegion: true,
       label: message,
-      child: Container(
-        width: double.infinity,
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-        decoration: BoxDecoration(
-          color: look.accent.withValues(alpha: 0.10),
-          borderRadius: BorderRadius.circular(AndilloRadii.md),
-          border: Border.all(color: look.accent.withValues(alpha: 0.24)),
-        ),
-        child: Text(
-          message,
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-          style: theme.textTheme.labelSmall?.copyWith(
-            color: look.accent,
-            height: 1.25,
-          ),
-        ),
-      ),
+      child: showTail
+          ? Stack(
+              clipBehavior: Clip.none,
+              children: [
+                bubble,
+                Positioned(
+                  right: 48,
+                  bottom: -8,
+                  child: CustomPaint(
+                    size: const Size(16, 8),
+                    painter: _MascotBubbleTailPainter(
+                      fill: look.accent.withValues(alpha: 0.10),
+                      border: look.accent.withValues(alpha: 0.24),
+                    ),
+                  ),
+                ),
+              ],
+            )
+          : bubble,
     );
+  }
+}
+
+class _MascotBubbleTailPainter extends CustomPainter {
+  const _MascotBubbleTailPainter({required this.fill, required this.border});
+
+  final Color fill;
+  final Color border;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final tip = Offset(size.width * 0.68, size.height);
+    final path = Path()
+      ..moveTo(0, 0)
+      ..lineTo(size.width, 0)
+      ..lineTo(tip.dx, tip.dy)
+      ..close();
+
+    final stroke = Paint()
+      ..color = border
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1;
+    canvas
+      ..drawPath(path, Paint()..color = fill)
+      ..drawLine(Offset.zero, tip, stroke)
+      ..drawLine(Offset(size.width, 0), tip, stroke);
+  }
+
+  @override
+  bool shouldRepaint(covariant _MascotBubbleTailPainter oldDelegate) {
+    return oldDelegate.fill != fill || oldDelegate.border != border;
   }
 }
