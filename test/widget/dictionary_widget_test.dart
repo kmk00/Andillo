@@ -13,6 +13,7 @@ import 'package:andillo/core/settings/settings_repository.dart';
 import 'package:andillo/features/dictionary/presentation/dictionary_hover_text.dart';
 import 'package:andillo/features/dictionary/presentation/dictionary_popup.dart';
 import 'package:andillo/features/dictionary/presentation/dictionary_screen.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -127,6 +128,67 @@ void main() {
     await tester.tap(addButton);
     await tester.pump();
     expect(addToDeckTapped, isTrue);
+  });
+
+  testWidgets(
+    'Shift + right-click runs the current AI action without a popup',
+    (tester) async {
+      useDesktopSurface(tester);
+      final service = (await tester.runAsync(importAndLoad))!;
+      String? tappedExpression;
+
+      await tester.pumpWidget(
+        wrap(
+          Scaffold(
+            body: Center(
+              child: DictionaryHoverText(
+                text: '映画',
+                onShiftSecondaryTap: (match) =>
+                    tappedExpression = match.matchedForm,
+              ),
+            ),
+          ),
+          service: service,
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
+      await tester.tap(find.text('映画'), buttons: kSecondaryMouseButton);
+      await tester.pumpAndSettle();
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
+
+      expect(tappedExpression, '映画');
+      expect(find.byType(DictionaryPopup), findsNothing);
+    },
+  );
+
+  testWidgets('right-click without Shift does not run the AI action', (
+    tester,
+  ) async {
+    useDesktopSurface(tester);
+    final service = (await tester.runAsync(importAndLoad))!;
+    var tapped = false;
+
+    await tester.pumpWidget(
+      wrap(
+        Scaffold(
+          body: Center(
+            child: DictionaryHoverText(
+              text: '映画',
+              onShiftSecondaryTap: (_) => tapped = true,
+            ),
+          ),
+        ),
+        service: service,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('映画'), buttons: kSecondaryMouseButton);
+    await tester.pumpAndSettle();
+
+    expect(tapped, isFalse);
   });
 
   testWidgets('hovering a token opens the dictionary popup', (tester) async {

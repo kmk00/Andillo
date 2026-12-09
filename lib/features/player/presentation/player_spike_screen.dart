@@ -100,6 +100,7 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
   int _heatmapGeneration = 0;
   bool _showAiPanel = false;
   AiWordContext? _aiSelectedWord;
+  AiAction _aiAction = AiAction.explainLine;
   bool _aiAutoRun = false;
   bool _aiDemoStarted = false;
   int _aiRunRequest = 0;
@@ -1094,7 +1095,11 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
     );
   }
 
-  void _openAiPanel({DictionaryMatch? word, bool autoRunLine = false}) {
+  void _openAiPanel({
+    DictionaryMatch? word,
+    bool autoRunLine = false,
+    AiAction? action,
+  }) {
     if (autoRunLine && _activeSubtitle == null) {
       ScaffoldMessenger.maybeOf(context)?.showSnackBar(
         SnackBar(
@@ -1106,12 +1111,69 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
     }
     setState(() {
       _showAiPanel = true;
-      _aiSelectedWord = word == null ? null : _toAiWord(word);
-      _aiAutoRun = word != null || autoRunLine;
       if (autoRunLine) {
+        _aiSelectedWord = null;
+        _aiAction = AiAction.explainLine;
+        _aiAutoRun = true;
         _aiRunRequest++;
+        return;
       }
+      if (word != null) {
+        _aiSelectedWord = _toAiWord(word);
+        _aiAction =
+            action ??
+            (AiPanel.isWordAction(_aiAction)
+                ? _aiAction
+                : AiAction.explainWord);
+        _aiAutoRun = true;
+        _aiRunRequest++;
+        return;
+      }
+      _aiAutoRun = false;
     });
+  }
+
+  void _onAiActionChanged(AiAction action) {
+    if (_aiAction == action) {
+      return;
+    }
+    setState(() => _aiAction = action);
+  }
+
+  /// Runs the AI panel's current word action for [match] without opening the
+  /// dictionary popup first. Allowed while the tutor is open or playback is
+  /// paused.
+  void _runCurrentAiActionForWord(DictionaryMatch match) {
+    if (!_showAiPanel && _playing) {
+      return;
+    }
+    final action = AiPanel.isWordAction(_aiAction)
+        ? _aiAction
+        : AiAction.explainWord;
+    _openAiPanel(word: match, action: action);
+  }
+
+  AiPlaybackContext? _aiPlaybackContext() {
+    final line = _activeSubtitle;
+    final path = _path;
+    if (line == null || path == null) {
+      return null;
+    }
+    final audioIndex = _audioTracks.indexWhere(
+      (track) => track.id == _selectedAudioId,
+    );
+    final prefs = ref.read(appPreferencesProvider).value;
+    return AiPlaybackContext(
+      sourcePath: path,
+      sentenceStartMs: line.startMs,
+      sentenceEndMs: line.endMs,
+      audioTrack: audioIndex < 0 ? 0 : audioIndex,
+      sourceTitle: p.basename(path),
+      sourceEpisodeLabel: _episodeLabel,
+      videoHeight: prefs?.videoHeight ?? 540,
+      paddingMs: prefs?.miningPaddingMs ?? 150,
+      includeVideo: prefs?.includeVideo ?? true,
+    );
   }
 
   void _toggleTutorPanel() {
@@ -1413,6 +1475,8 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
                                       onAddToDeck: _openComposer,
                                       onAskAi: (match) =>
                                           _openAiPanel(word: match),
+                                      onShiftSecondaryTap:
+                                          _runCurrentAiActionForWord,
                                     ),
                                   ),
                                 if (_lineLoop != null)
@@ -1443,9 +1507,9 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
                           selectedWord: _aiSelectedWord,
                           autoRun: _aiAutoRun,
                           runRequest: _aiRunRequest,
-                          initialAction: _aiSelectedWord == null
-                              ? AiAction.explainLine
-                              : AiAction.explainWord,
+                          initialAction: _aiAction,
+                          playbackContext: _aiPlaybackContext(),
+                          onActionChanged: _onAiActionChanged,
                           onClose: () => setState(() => _showAiPanel = false),
                           onConfigure: () {
                             unawaited(context.push('/settings/ai'));
@@ -1751,6 +1815,7 @@ class _SubtitleOverlay extends StatelessWidget {
     this.onPopupOpened,
     this.onAddToDeck,
     this.onAskAi,
+    this.onShiftSecondaryTap,
   });
 
   final SubtitleLine line;
@@ -1764,6 +1829,7 @@ class _SubtitleOverlay extends StatelessWidget {
   final VoidCallback? onPopupOpened;
   final ValueChanged<DictionaryMatch>? onAddToDeck;
   final ValueChanged<DictionaryMatch>? onAskAi;
+  final ValueChanged<DictionaryMatch>? onShiftSecondaryTap;
 
   @override
   Widget build(BuildContext context) {
@@ -1795,6 +1861,7 @@ class _SubtitleOverlay extends StatelessWidget {
             textAlign: TextAlign.center,
             onAddToDeck: onAddToDeck,
             onAskAi: onAskAi,
+            onShiftSecondaryTap: onShiftSecondaryTap,
             onPopupOpened: onPopupOpened,
             showFurigana: showFurigana,
             hoverEnabled: hoverEnabled,
@@ -2473,6 +2540,7 @@ class _ShortcutHelpDialog extends StatelessWidget {
       ('R', l10n.playerShortcutToggleFurigana),
       ('[ / ]', l10n.playerShortcutSpeedDownUp),
       ('Shift + T', l10n.playerShortcutTutor),
+      ('Shift + right-click', l10n.playerShortcutAiWord),
       ('Ctrl + T', l10n.playerShortcutToggleTutor),
       ('F / F11', l10n.playerShortcutToggleFullscreen),
       ('Esc', l10n.playerShortcutExitFullscreen),

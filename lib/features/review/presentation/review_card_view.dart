@@ -7,6 +7,7 @@ import 'package:andillo/features/dictionary/presentation/dictionary_hover_text.d
 import 'package:andillo/features/mining/domain/mining_models.dart';
 import 'package:andillo/features/mining/presentation/mining_labels.dart';
 import 'package:andillo/features/review/data/review_repository.dart';
+import 'package:andillo/features/word_notes/presentation/word_notes_section.dart';
 import 'package:andillo/shared/widgets/card_definitions_view.dart';
 import 'package:andillo/shared/widgets/glass_surface.dart';
 import 'package:markdown_widget/markdown_widget.dart';
@@ -214,6 +215,17 @@ class ReviewCardView extends StatelessWidget {
                 const SizedBox(height: 12),
                 if (definitions.isNotEmpty)
                   CardDefinitionsView(definitions: definitions),
+                if (revealed) ...[
+                  const SizedBox(height: 10),
+                  WordNotesSection(
+                    expression: note.expression,
+                    reading: note.reading,
+                    dictionarySource: definitions.isEmpty
+                        ? null
+                        : definitions.first.source,
+                    compact: true,
+                  ),
+                ],
                 if (note.notes != null && note.notes!.isNotEmpty) ...[
                   const SizedBox(height: 4),
                   MarkdownBlock(

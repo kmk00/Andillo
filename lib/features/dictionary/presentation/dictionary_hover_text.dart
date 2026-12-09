@@ -24,6 +24,7 @@ class DictionaryHoverText extends ConsumerStatefulWidget {
     this.demo = false,
     this.onAddToDeck,
     this.onAskAi,
+    this.onShiftSecondaryTap,
     this.onPopupOpened,
     this.highlightExpression,
     this.hoverEnabled = true,
@@ -38,6 +39,10 @@ class DictionaryHoverText extends ConsumerStatefulWidget {
   final bool demo;
   final ValueChanged<DictionaryMatch>? onAddToDeck;
   final ValueChanged<DictionaryMatch>? onAskAi;
+
+  /// Runs the current AI action for a token when Shift + right-click is used,
+  /// without opening the dictionary popup first.
+  final ValueChanged<DictionaryMatch>? onShiftSecondaryTap;
 
   /// Called after the lookup popup is inserted into the overlay. Useful for
   /// optional playback auto-pause; it is never called when the popup fails to
@@ -225,6 +230,19 @@ class _DictionaryHoverTextState extends ConsumerState<DictionaryHoverText> {
       return;
     }
     _openPopup(match, tokenContext, pinned: true);
+  }
+
+  void _onTokenSecondaryTap(AnnotatedToken token) {
+    final callback = widget.onShiftSecondaryTap;
+    final match = token.match;
+    if (callback == null || match == null) {
+      return;
+    }
+    if (!HardwareKeyboard.instance.isShiftPressed) {
+      return;
+    }
+    _closePopup(refresh: false);
+    callback(match);
   }
 
   void _openPopup(
@@ -460,6 +478,7 @@ class _DictionaryHoverTextState extends ConsumerState<DictionaryHoverText> {
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: () => _onTokenTap(token, tokenContext),
+              onSecondaryTap: () => _onTokenSecondaryTap(token),
               child: hasFurigana
                   ? _withFurigana(token, text, tokenStyle)
                   : text,

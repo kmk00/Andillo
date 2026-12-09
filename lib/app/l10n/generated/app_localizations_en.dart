@@ -2412,4 +2412,150 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get commonClose => 'Close';
+
+  @override
+  String get wordNotesTitle => 'Word notes';
+
+  @override
+  String wordNotesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count notes',
+      one: '1 note',
+      zero: 'No notes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wordNotesAdd => 'Add note';
+
+  @override
+  String get wordNotesEdit => 'Edit note';
+
+  @override
+  String get wordNotesDelete => 'Delete note';
+
+  @override
+  String get wordNotesDeleteConfirm => 'Delete this word note?';
+
+  @override
+  String get wordNotesEmpty => 'No notes for this word yet.';
+
+  @override
+  String get wordNotesTitleField => 'Title (optional)';
+
+  @override
+  String get wordNotesBody => 'Note (Markdown)';
+
+  @override
+  String get wordNotesPreview => 'Preview';
+
+  @override
+  String get wordNotesWrite => 'Write';
+
+  @override
+  String get wordNotesSave => 'Save note';
+
+  @override
+  String get wordNotesSaved => 'Word note saved.';
+
+  @override
+  String get wordNotesDeleted => 'Word note deleted.';
+
+  @override
+  String get wordNotesBodyRequired => 'Note text is required.';
+
+  @override
+  String get wordNotesManual => 'Manual';
+
+  @override
+  String get wordNotesAi => 'AI';
+
+  @override
+  String get wordNotesShowMore => 'Show more';
+
+  @override
+  String get wordNotesShowLess => 'Show less';
+
+  @override
+  String get wordNotesLocalHint =>
+      'Word notes are stored locally and included in backups.';
+
+  @override
+  String get wordNotesSaveFromAi => 'Save to word notes';
+
+  @override
+  String get wordNotesSaveAiTitle => 'Save AI answer';
+
+  @override
+  String get wordNotesNeedWord => 'Select a word before saving to word notes.';
+
+  @override
+  String get wordNotesDuplicateTitle => 'A note already exists';
+
+  @override
+  String get wordNotesDuplicateBody =>
+      'An AI note for this word and action already exists. Replace it, append the new answer, or cancel.';
+
+  @override
+  String get wordNotesReplace => 'Replace';
+
+  @override
+  String get wordNotesAppend => 'Append';
+
+  @override
+  String get wordNotesAiSaved => 'Saved to word notes.';
+
+  @override
+  String get wordNotesAiAppended => 'Appended to word notes.';
+
+  @override
+  String get wordNotesAiReplaced => 'Word note replaced.';
+
+  @override
+  String wordNotesAiContext(String action) {
+    return 'AI action: $action';
+  }
+
+  @override
+  String get aiShiftRightClickHint =>
+      'Shift + right-click a word to run the current AI action.';
+
+  @override
+  String get playerShortcutAiWord =>
+      'Run current AI action for a word (Shift + right-click)';
+
+  @override
+  String get aiDraftMedia => 'Media';
+
+  @override
+  String get aiDraftMediaAudio => 'Audio clip';
+
+  @override
+  String get aiDraftMediaImage => 'Image';
+
+  @override
+  String get aiDraftMediaVideo => 'Video clip';
+
+  @override
+  String get aiDraftMediaUnavailable =>
+      'Media generation needs an active playback source. This draft will be saved as text only.';
+
+  @override
+  String aiDraftMediaSummary(String items) {
+    return 'Will generate: $items';
+  }
+
+  @override
+  String get aiDraftMediaNone => 'Text only — no media will be generated.';
+
+  @override
+  String aiDraftSource(String source) {
+    return 'Source: $source';
+  }
+
+  @override
+  String get aiDraftMediaQueued => 'Card saved; media generation queued.';
 }

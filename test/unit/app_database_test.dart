@@ -33,12 +33,13 @@ WHERE type = 'table'
     'ai_profiles',
     'ai_threads',
     'ai_messages',
-    'ai_cache'
+    'ai_cache',
+    'word_notes'
   )
 ORDER BY name
 ''').get();
 
-    expect(database.schemaVersion, 7);
+    expect(database.schemaVersion, 8);
     expect(rows.map((row) => row.read<String>('name')), [
       'ai_cache',
       'ai_messages',
@@ -64,6 +65,7 @@ ORDER BY name
       'subtitle_lines',
       'subtitle_tracks',
       'tags',
+      'word_notes',
     ]);
   });
 }

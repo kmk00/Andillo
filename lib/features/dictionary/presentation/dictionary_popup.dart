@@ -4,6 +4,7 @@ import 'package:andillo/core/dictionary/dictionary_meta.dart';
 import 'package:andillo/core/dictionary/dictionary_service.dart';
 import 'package:andillo/core/dictionary/models.dart';
 import 'package:andillo/features/dictionary/presentation/structured_glossary.dart';
+import 'package:andillo/features/word_notes/presentation/word_notes_section.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -34,6 +35,10 @@ class DictionaryPopup extends StatefulWidget {
 class _DictionaryPopupState extends State<DictionaryPopup> {
   late Future<List<DictionaryKanji>> _kanji;
   late bool _known;
+
+  String get _wordExpression => widget.match.entries.isEmpty
+      ? widget.match.matchedForm
+      : widget.match.entries.first.expression;
 
   @override
   void initState() {
@@ -178,6 +183,15 @@ class _DictionaryPopupState extends State<DictionaryPopup> {
                           }
                           return _KanjiSection(entries: kanji, l10n: l10n);
                         },
+                      ),
+                      const SizedBox(height: 12),
+                      WordNotesSection(
+                        expression: _wordExpression,
+                        reading: widget.match.reading,
+                        dictionarySource: widget.match.entries.isEmpty
+                            ? null
+                            : widget.match.entries.first.sourceName,
+                        compact: true,
                       ),
                     ],
                   ),

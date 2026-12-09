@@ -3236,5 +3236,193 @@
   },
   "@asrDetect": {
     "description": "asrDetect"
+  },
+  "wordNotesTitle": "Word notes",
+  "@wordNotesTitle": {
+    "description": "Word notes section title"
+  },
+  "wordNotesCount": "{count, plural, =0{No notes} =1{1 note} other{{count} notes}}",
+  "@wordNotesCount": {
+    "description": "Word note count",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wordNotesAdd": "Add note",
+  "@wordNotesAdd": {
+    "description": "Add a word note"
+  },
+  "wordNotesEdit": "Edit note",
+  "@wordNotesEdit": {
+    "description": "Edit a word note"
+  },
+  "wordNotesDelete": "Delete note",
+  "@wordNotesDelete": {
+    "description": "Delete a word note"
+  },
+  "wordNotesDeleteConfirm": "Delete this word note?",
+  "@wordNotesDeleteConfirm": {
+    "description": "Confirm word note deletion"
+  },
+  "wordNotesEmpty": "No notes for this word yet.",
+  "@wordNotesEmpty": {
+    "description": "Empty word notes state"
+  },
+  "wordNotesTitleField": "Title (optional)",
+  "@wordNotesTitleField": {
+    "description": "Word note title field"
+  },
+  "wordNotesBody": "Note (Markdown)",
+  "@wordNotesBody": {
+    "description": "Word note body field"
+  },
+  "wordNotesPreview": "Preview",
+  "@wordNotesPreview": {
+    "description": "Show rendered Markdown"
+  },
+  "wordNotesWrite": "Write",
+  "@wordNotesWrite": {
+    "description": "Show Markdown editor"
+  },
+  "wordNotesSave": "Save note",
+  "@wordNotesSave": {
+    "description": "Save word note"
+  },
+  "wordNotesSaved": "Word note saved.",
+  "@wordNotesSaved": {
+    "description": "Word note saved confirmation"
+  },
+  "wordNotesDeleted": "Word note deleted.",
+  "@wordNotesDeleted": {
+    "description": "Word note deleted confirmation"
+  },
+  "wordNotesBodyRequired": "Note text is required.",
+  "@wordNotesBodyRequired": {
+    "description": "Word note validation error"
+  },
+  "wordNotesManual": "Manual",
+  "@wordNotesManual": {
+    "description": "Manual word note badge"
+  },
+  "wordNotesAi": "AI",
+  "@wordNotesAi": {
+    "description": "AI word note badge"
+  },
+  "wordNotesShowMore": "Show more",
+  "@wordNotesShowMore": {
+    "description": "Expand a long word note"
+  },
+  "wordNotesShowLess": "Show less",
+  "@wordNotesShowLess": {
+    "description": "Collapse a long word note"
+  },
+  "wordNotesLocalHint": "Word notes are stored locally and included in backups.",
+  "@wordNotesLocalHint": {
+    "description": "Word notes privacy hint"
+  },
+  "wordNotesSaveFromAi": "Save to word notes",
+  "@wordNotesSaveFromAi": {
+    "description": "Save the current AI answer as a word note"
+  },
+  "wordNotesSaveAiTitle": "Save AI answer",
+  "@wordNotesSaveAiTitle": {
+    "description": "Dialog title for saving an AI answer"
+  },
+  "wordNotesNeedWord": "Select a word before saving to word notes.",
+  "@wordNotesNeedWord": {
+    "description": "Shown when no word is selected"
+  },
+  "wordNotesDuplicateTitle": "A note already exists",
+  "@wordNotesDuplicateTitle": {
+    "description": "Duplicate AI word note title"
+  },
+  "wordNotesDuplicateBody": "An AI note for this word and action already exists. Replace it, append the new answer, or cancel.",
+  "@wordNotesDuplicateBody": {
+    "description": "Duplicate AI word note explanation"
+  },
+  "wordNotesReplace": "Replace",
+  "@wordNotesReplace": {
+    "description": "Replace an existing word note"
+  },
+  "wordNotesAppend": "Append",
+  "@wordNotesAppend": {
+    "description": "Append to an existing word note"
+  },
+  "wordNotesAiSaved": "Saved to word notes.",
+  "@wordNotesAiSaved": {
+    "description": "AI answer saved confirmation"
+  },
+  "wordNotesAiAppended": "Appended to word notes.",
+  "@wordNotesAiAppended": {
+    "description": "AI answer appended confirmation"
+  },
+  "wordNotesAiReplaced": "Word note replaced.",
+  "@wordNotesAiReplaced": {
+    "description": "AI word note replaced confirmation"
+  },
+  "wordNotesAiContext": "AI action: {action}",
+  "@wordNotesAiContext": {
+    "description": "AI word note metadata",
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "aiShiftRightClickHint": "Shift + right-click a word to run the current AI action.",
+  "@aiShiftRightClickHint": {
+    "description": "Hint for running the current AI action on a subtitle word"
+  },
+  "playerShortcutAiWord": "Run current AI action for a word (Shift + right-click)",
+  "@playerShortcutAiWord": {
+    "description": "Keyboard/mouse shortcut help row"
+  },
+  "aiDraftMedia": "Media",
+  "@aiDraftMedia": {
+    "description": "AI draft media section title"
+  },
+  "aiDraftMediaAudio": "Audio clip",
+  "@aiDraftMediaAudio": {
+    "description": "Generate an audio clip"
+  },
+  "aiDraftMediaImage": "Image",
+  "@aiDraftMediaImage": {
+    "description": "Generate a still image"
+  },
+  "aiDraftMediaVideo": "Video clip",
+  "@aiDraftMediaVideo": {
+    "description": "Generate a video clip"
+  },
+  "aiDraftMediaUnavailable": "Media generation needs an active playback source. This draft will be saved as text only.",
+  "@aiDraftMediaUnavailable": {
+    "description": "Explains why AI draft media is disabled"
+  },
+  "aiDraftMediaSummary": "Will generate: {items}",
+  "@aiDraftMediaSummary": {
+    "description": "Summary of generated media",
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "aiDraftMediaNone": "Text only — no media will be generated.",
+  "@aiDraftMediaNone": {
+    "description": "No media will be generated"
+  },
+  "aiDraftSource": "Source: {source}",
+  "@aiDraftSource": {
+    "description": "AI draft playback source",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "aiDraftMediaQueued": "Card saved; media generation queued.",
+  "@aiDraftMediaQueued": {
+    "description": "AI draft saved with media jobs"
   }
 }
