@@ -13,7 +13,7 @@ sentences into media-rich flashcards, review them with FSRS, and ask an optional
 AI tutor for context-aware explanations.
 
 <p align="center">
-  <img src="docs/screenshots/04-player-dictionary.png" alt="Andillo player with Japanese subtitles and Yomitan dictionary popup" width="920">
+  <img src="docs/screenshots/player-bound.webp" alt="Andillo player with K-ON! episode, Japanese subtitles, heatmap and dictionary hover" width="920">
 </p>
 
 <p align="center">
@@ -25,26 +25,97 @@ AI tutor for context-aware explanations.
 
 ## Screenshots
 
-| Home | Library |
-| --- | --- |
-| ![Home](docs/screenshots/01-home.png) | ![Library](docs/screenshots/02-library.png) |
-| **Show detail** | **Dictionary on hover** |
-| ![Show detail](docs/screenshots/03-show-detail.png) | ![Dictionary popup](docs/screenshots/04-player-dictionary.png) |
-| **AI tutor** | **Interactive quiz** |
-| ![AI tutor](docs/screenshots/05-ai-tutor.png) | ![Interactive quiz](docs/screenshots/06-ai-quiz.png) |
-| **Card composer** | **Card media** |
-| ![Card composer](docs/screenshots/07-card-composer.png) | ![Card media](docs/screenshots/08-card-media.png) |
-| **FSRS review** | **Statistics** |
-| ![Review](docs/screenshots/09-review.png) | ![Statistics](docs/screenshots/10-statistics.png) |
-| **Dictionary management** | **Settings** |
-| ![Dictionary](docs/screenshots/11-dictionary.png) | ![Settings](docs/screenshots/12-settings.png) |
+All captures come from the current desktop build using the user's own K-ON!
+library, Japanese subtitles, word notes and the K-ON! cover as the app
+background. Images are published as compact WebP files in
+[`docs/screenshots/`](docs/screenshots/).
 
-More screenshots, including AI profile and thinking-effort settings, live in
-[`docs/screenshots/`](docs/screenshots/). Local review captures for the 2026-12
-feature set (phone access, backgrounds, translated subtitles, word notes, AI
-drafts and the mobile PWA) are in
-`.docs/agent-screenshots/features-2026-12/`; that folder is local-only and is
-not published.
+### Core workflow
+
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/home.webp" alt="Home with Continue watching" width="100%"><br><sub><b>Home</b> — Continue watching, daily study target and the real feature menu (no debug entries).</sub></td>
+<td width="50%"><img src="docs/screenshots/library.webp" alt="Library grid with real covers" width="100%"><br><sub><b>Library</b> — real covers, search, filters, optional manual cover and bottom-inset titles.</sub></td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/show-detail.webp" alt="Show detail" width="100%"><br><sub><b>Show detail</b> — AniList metadata, episodes, subtitles and progress.</sub></td>
+<td><img src="docs/screenshots/composer.webp" alt="Card composer" width="100%"><br><sub><b>Card composer</b> — word, reading, sentence, translation, card types, media and deck.</sub></td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/review.webp" alt="FSRS review" width="100%"><br><sub><b>Review</b> — FSRS session with media, heatmap and reveal controls.</sub></td>
+<td><img src="docs/screenshots/stats.webp" alt="Statistics" width="100%"><br><sub><b>Statistics</b> — review forecast, retention and deck activity.</sub></td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/dictionary.webp" alt="Dictionary management" width="100%"><br><sub><b>Dictionary</b> — Jitendex source, priorities, updates and lookup preview.</sub></td>
+<td><img src="docs/screenshots/settings.webp" alt="Settings" width="100%"><br><sub><b>Settings</b> — appearance, subtitles, playback, SRS, AI, data and shortcuts.</sub></td>
+</tr>
+</table>
+
+### Player and subtitles
+
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/player-bound.webp" alt="Library-bound player" width="100%"><br><sub><b>Library-bound player</b> — episode scope, Japanese subtitles, heatmap and no “Open video” replacement.</sub></td>
+<td width="50%"><img src="docs/screenshots/player-standalone.webp" alt="Standalone player" width="100%"><br><sub><b>Standalone player</b> — local file opening stays available outside library episodes.</sub></td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/translation-chooser.webp" alt="Translation subtitle chooser" width="100%"><br><sub><b>Translation chooser</b> — external file or embedded text tracks; bitmap PGS/DVD tracks filtered out.</sub></td>
+<td><img src="docs/screenshots/translation-active.webp" alt="Translation subtitles active" width="100%"><br><sub><b>Translation active</b> — second track below the primary line with its own offset and clear action.</sub></td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/translation-hidden.webp" alt="Translation hidden with T" width="100%"><br><sub><b>Toggle with T</b> — hides only the translation; primary subtitles and dictionary hover keep working.</sub></td>
+<td><img src="docs/screenshots/whisper.webp" alt="Whisper from player settings" width="100%"><br><sub><b>Whisper</b> — generate subtitles from player settings when no track exists; installed CLI/model is detected.</sub></td>
+</tr>
+</table>
+
+### AI tutor and word notes
+
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/ai-tutor.webp" alt="AI tutor panel" width="100%"><br><sub><b>AI tutor</b> — actions, preserved selection and the Shift + right-click hint.</sub></td>
+<td width="50%"><img src="docs/screenshots/ai-draft.webp" alt="AI card draft" width="100%"><br><sub><b>AI card draft</b> — source, definitions, notes and media options; falls back to text without a source.</sub></td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/word-notes.webp" alt="Word notes on a card" width="100%"><br><sub><b>Word notes</b> — notes attached to the dictionary word, visible in card preview and review.</sub></td>
+<td><img src="docs/screenshots/word-note-editor.webp" alt="Word note editor" width="100%"><br><sub><b>Note editor</b> — Markdown, live preview and the full shortcut list.</sub></td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/word-note-ai.webp" alt="AI note generation" width="100%"><br><sub><b>AI note generation</b> — Word/Kanji/Examples/Quiz/Translate categories plus a custom prompt.</sub></td>
+<td><img src="docs/screenshots/word-note-examples.webp" alt="AI word examples" width="100%"><br><sub><b>Examples</b> — three usage sentences with readings and translations, not a form analysis.</sub></td>
+</tr>
+</table>
+
+### Library, decks and backgrounds
+
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/decks.webp" alt="Decks with per-deck thumbnail" width="100%"><br><sub><b>Decks</b> — deck list with the K-ON! background thumbnail and study plan.</sub></td>
+<td width="50%"><img src="docs/screenshots/deck-background.webp" alt="Deck background editor" width="100%"><br><sub><b>Deck background</b> — choose, preview or remove the image used while browsing and reviewing that deck.</sub></td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/card-preview.webp" alt="Card preview" width="100%"><br><sub><b>Card preview</b> — arrow spacing, dictionary details and word notes.</sub></td>
+<td><img src="docs/screenshots/add-show-cover.webp" alt="Manual show cover" width="100%"><br><sub><b>Manual cover</b> — optional local JPG/PNG/WebP with preview and validation.</sub></td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/background-editor.webp" alt="Background editor" width="100%"><br><sub><b>Background editor</b> — mirror, zoom, position, dim and blur; the K-ON! cover is the selected background.</sub></td>
+<td><img src="docs/screenshots/background-playlist.webp" alt="Background playlist" width="100%"><br><sub><b>Playlist</b> — saved backgrounds with automatic rotation and a configurable interval.</sub></td>
+</tr>
+<tr>
+<td colspan="2"><img src="docs/screenshots/background-anilist-results.webp" alt="AniList banner search" width="100%"><br><sub><b>AniList search</b> — find an anime banner and set it as the background or add it to the playlist.</sub></td>
+</tr>
+</table>
+
+### Phone access and PWA
+
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/phone-access.webp" alt="Phone access with firewall helper" width="100%"><br><sub><b>Phone access</b> — recommended LAN interface, <code>/health</code>, request diagnostics and the UFW firewall helper.</sub></td>
+<td width="50%"><img src="docs/screenshots/pwa-mobile-list.webp" alt="Mobile PWA card list" width="100%"><br><sub><b>Mobile list</b> — responsive card list with safe-area padding and real scrolling.</sub></td>
+</tr>
+<tr>
+<td colspan="2"><img src="docs/screenshots/pwa-mobile-detail.webp" alt="Mobile PWA card detail" width="100%"><br><sub><b>Mobile detail</b> — full-screen dialog with independently scrolling content and a sticky close button.</sub></td>
+</tr>
+</table>
 
 ## What Andillo does
 
