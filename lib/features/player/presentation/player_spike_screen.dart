@@ -52,6 +52,7 @@ class PlayerSpikeScreen extends ConsumerStatefulWidget {
   const PlayerSpikeScreen({
     this.playback,
     this.initialVideoPath,
+    this.initialTranslationPath,
     this.subtitleLoader,
     super.key,
   });
@@ -63,6 +64,12 @@ class PlayerSpikeScreen extends ConsumerStatefulWidget {
   /// Used by deep links and widget tests; the standalone player also reads
   /// `ANDILLO_SPIKE_VIDEO`.
   final String? initialVideoPath;
+
+  /// Optional translation subtitle opened at startup.
+  ///
+  /// Used by deep links and widget tests; the standalone player also reads
+  /// `ANDILLO_SPIKE_TRANSLATION`.
+  final String? initialTranslationPath;
 
   /// Overrides subtitle parsing for tests that cannot use real file I/O.
   final SubtitleDocumentLoader? subtitleLoader;
@@ -116,6 +123,7 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
   int? _translationEmbeddedIndex;
   SubtitleLine? _activeTranslation;
   int _translationOffsetMs = 0;
+  bool _showTranslation = true;
   Directory? _asrTempDirectory;
   AsrAvailability? _asrAvailability;
   bool _asrChecking = false;
@@ -199,7 +207,9 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
       if (autoSubtitle != null && autoSubtitle.isNotEmpty) {
         unawaited(_loadSubtitles(autoSubtitle));
       }
-      final autoTranslation = Platform.environment['ANDILLO_SPIKE_TRANSLATION'];
+      final autoTranslation =
+          widget.initialTranslationPath ??
+          Platform.environment['ANDILLO_SPIKE_TRANSLATION'];
       if (autoTranslation != null && autoTranslation.isNotEmpty) {
         unawaited(_loadTranslationSubtitles(autoTranslation));
       }
@@ -372,6 +382,7 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
       _translationEmbeddedIndex = track.index;
       _translationOffsetMs = 0;
       _activeTranslation = null;
+      _showTranslation = true;
       _subtitleKey = '';
     });
     _updateSubtitle();
@@ -390,6 +401,7 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
         _translationEmbeddedIndex = null;
         _translationOffsetMs = 0;
         _activeTranslation = null;
+        _showTranslation = true;
         _subtitleKey = '';
       });
       _updateSubtitle();
@@ -408,9 +420,17 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
       _translationEmbeddedIndex = null;
       _translationOffsetMs = 0;
       _activeTranslation = null;
+      _showTranslation = true;
       _subtitleKey = '';
     });
     _updateSubtitle();
+  }
+
+  void _toggleTranslationVisibility() {
+    if (_translationTimeline == null) {
+      return;
+    }
+    setState(() => _showTranslation = !_showTranslation);
   }
 
   void _changeTranslationOffset(int deltaMs) {
@@ -513,6 +533,7 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
             _translationEmbeddedIndex = null;
             _activeTranslation = null;
             _translationOffsetMs = 0;
+            _showTranslation = true;
           }
         });
         _updateSubtitle();
@@ -570,6 +591,7 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
       _translationEmbeddedIndex = null;
       _activeTranslation = null;
       _translationOffsetMs = 0;
+      _showTranslation = true;
       _lineLoop = null;
       _resetHeatmap();
     });
@@ -791,6 +813,7 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
       _translationEmbeddedIndex = null;
       _activeTranslation = null;
       _translationOffsetMs = 0;
+      _showTranslation = true;
       _lineLoop = null;
       _asrAvailability = null;
       _resetHeatmap();
@@ -1494,6 +1517,8 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
           unawaited(_changeRate(1)),
       const SingleActivator(LogicalKeyboardKey.keyH): () =>
           unawaited(_showShortcutHelp()),
+      const SingleActivator(LogicalKeyboardKey.keyT):
+          _toggleTranslationVisibility,
       const SingleActivator(LogicalKeyboardKey.keyT, shift: true): () =>
           _openAiPanel(autoRunLine: true),
       const SingleActivator(LogicalKeyboardKey.slash, shift: true): () =>
@@ -1905,8 +1930,9 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
                                     bottom: 16,
                                     child: _SubtitleOverlay(
                                       line: _activeSubtitle!,
-                                      translation: _activeTranslation?.text
-                                          .trim(),
+                                      translation: _showTranslation
+                                          ? _activeTranslation?.text.trim()
+                                          : null,
                                       fontSize: prefs?.subtitleFontSize ?? 30,
                                       fontFamily:
                                           prefs?.subtitleFontFamily ??
@@ -3042,6 +3068,7 @@ class _ShortcutHelpDialog extends StatelessWidget {
       ('↑ / ↓', l10n.playerShortcutVolumeUpDown),
       ('M', l10n.playerShortcutMute),
       ('R', l10n.playerShortcutToggleFurigana),
+      ('T', l10n.playerShortcutToggleTranslation),
       ('[ / ]', l10n.playerShortcutSpeedDownUp),
       ('Shift + T', l10n.playerShortcutTutor),
       ('Shift + right-click', l10n.playerShortcutAiWord),

@@ -220,6 +220,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get playerShortcutToggleFurigana => 'Toggle furigana';
 
   @override
+  String get playerShortcutToggleTranslation =>
+      'Show / hide translation subtitles';
+
+  @override
   String get playerFuriganaOn => 'Furigana on';
 
   @override

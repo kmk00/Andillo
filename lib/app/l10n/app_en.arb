@@ -263,6 +263,10 @@
   "@playerShortcutToggleFurigana": {
     "description": "Keyboard shortcut action"
   },
+  "playerShortcutToggleTranslation": "Show / hide translation subtitles",
+  "@playerShortcutToggleTranslation": {
+    "description": "Keyboard shortcut action"
+  },
   "playerFuriganaOn": "Furigana on",
   "@playerFuriganaOn": {
     "description": "Confirmation shown after enabling furigana"

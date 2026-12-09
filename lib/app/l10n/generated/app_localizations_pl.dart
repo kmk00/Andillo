@@ -224,6 +224,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String get playerShortcutToggleFurigana => 'Pokaż / ukryj furiganę';
 
   @override
+  String get playerShortcutToggleTranslation =>
+      'Pokaż / ukryj napisy tłumaczenia';
+
+  @override
   String get playerFuriganaOn => 'Furigana włączona';
 
   @override
