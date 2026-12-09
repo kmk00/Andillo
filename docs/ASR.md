@@ -14,9 +14,12 @@ that generation succeeded when no local recognizer is installed.
     (`--model … --language ja --output_format srt --output_dir …`).
 - A local model file, e.g. a whisper.cpp `ggml-*.bin` model.
 
-The app does **not** download models automatically. Download a model from the
-whisper.cpp project or convert one with its tools, then choose it in
-**Settings → Subtitles → Local speech recognition**.
+Generate a model from the whisper.cpp project or convert one with its tools,
+then choose it in **Settings → Subtitles → Local speech recognition**. A known
+working local setup is `~/.local/opt/whisper.cpp/whisper-cli` with
+`ggml-large-v3-turbo-q5_0.bin`; that exact CLI/model pair was used for the
+manual verification described below. The app does not assume that path — select
+the executable and model explicitly.
 
 The `ANDILLO_WHISPER` and `ANDILLO_WHISPER_MODEL` environment variables are
 accepted as fallbacks for development and packaged builds.
@@ -81,6 +84,18 @@ Generated tracks store JSON metadata in `subtitle_tracks.meta_json`:
 This is how the UI and repository distinguish generated tracks from external
 files. Schema version 7 adds the `meta_json` column with an in-place migration.
 
+## Manual verification (2026-12)
+
+A local whisper.cpp build at `~/.local/opt/whisper.cpp/whisper-cli` with the
+`ggml-large-v3-turbo-q5_0.bin` model was run against a 31-second Japanese clip.
+It produced 15 Japanese segments in about 22 seconds and wrote an SRT next to
+the source file. That test validates the CLI flags, model and Japanese output on
+real speech; the app itself still stores library tracks under
+`generated-subtitles/<episode-id>/` and keeps the source video untouched.
+
+The remaining long-form quality gate (a full 24-minute episode, cancellation and
+regeneration) is tracked in [MANUAL_GATES.md](MANUAL_GATES.md).
+
 ## Current limitations
 
 - Generation is foreground and synchronous from the UI. It supports cancel, but
@@ -91,6 +106,8 @@ files. Schema version 7 adds the `meta_json` column with an in-place migration.
   depends on the model and CLI flags.
 - Subtitle alignment against an existing track is out of scope.
 - Only one generated track per episode is kept; regenerating replaces it.
+- Standalone-video generation is session-only: the SRT lives in a temporary
+  directory and is removed when the player closes or opens another video.
 
 ## Tests
 

@@ -40,7 +40,11 @@ AI tutor for context-aware explanations.
 | ![Dictionary](docs/screenshots/11-dictionary.png) | ![Settings](docs/screenshots/12-settings.png) |
 
 More screenshots, including AI profile and thinking-effort settings, live in
-[`docs/screenshots/`](docs/screenshots/).
+[`docs/screenshots/`](docs/screenshots/). Local review captures for the 2026-12
+feature set (phone access, backgrounds, translated subtitles, word notes, AI
+drafts and the mobile PWA) are in
+`.docs/agent-screenshots/features-2026-12/`; that folder is local-only and is
+not published.
 
 ## What Andillo does
 
@@ -63,7 +67,8 @@ receives text context.
 ### Library and playback
 
 - Local library with covers, search, filters, sorting and “Continue watching”.
-- Manual show creation and AniList GraphQL search with cached covers.
+- Manual show creation with an optional local JPG/PNG/WebP cover, plus AniList
+  GraphQL search with cached covers.
 - Folder import with filename parsing, recursive scanning, subtitle pairing and
   duplicate skipping.
 - Episode thumbnails generated from video frames and stored as WebP.
@@ -74,16 +79,25 @@ receives text context.
 - Embedded text subtitles: detects tracks with `ffprobe`, extracts them with
   `ffmpeg` and renders them through Andillo’s own overlay. Bitmap subtitles
   (PGS/DVD) are intentionally not supported.
+- **Translation subtitles:** a second embedded text track or external file can
+  be shown below the primary line. The chooser filters bitmap tracks, reuses
+  extracted files from a session cache and refuses to reuse the primary track.
+  `T` shows or hides the translation at any time.
 - Subtitle offset, previous/next line navigation and an interactive shortcuts
   help dialog.
 - **Optional local ASR:** generate Japanese subtitles for media without any
-  subtitles using a configured whisper.cpp/OpenAI Whisper CLI. Missing binaries
-  or models produce an explicit "not installed" state, never a fake track. See
-  [docs/ASR.md](docs/ASR.md).
+  subtitles using a configured whisper.cpp/OpenAI Whisper CLI. Generation is
+  available from Show detail and from player settings; library episodes register
+  a normal persistent track, while standalone videos use a temporary SRT.
+  Missing binaries or models produce an explicit "not installed" state with a
+  link to settings, never a fake track. See [docs/ASR.md](docs/ASR.md).
+- Library-bound playback is scoped to its episode: **Open video** is hidden and
+  progress is only written when the loaded file matches the bound episode.
+  Standalone sessions still open local files normally.
 - Keyboard shortcuts: `Space`/`K` play-pause, `←`/`→` ±15 s, `J`/`L` ±10 s,
-  `A`/`D` subtitle lines, `F` fullscreen, `Esc` exit fullscreen, `M` mute,
-  `[`/`]` speed, `Shift+T` explain the current line with the AI tutor, `H`/`?`
-  help.
+  `A`/`D` subtitle lines, `T` translation visibility, `F` fullscreen, `Esc` exit
+  fullscreen, `M` mute, `[`/`]` speed, `Shift+T` explain the current line with
+  the AI tutor, `H`/`?` help.
 
 ### Yomitan dictionary
 
@@ -96,6 +110,20 @@ receives text context.
   and “Add to deck”.
 - Known words are dimmed in subtitles and previews.
 - Demo fixture and seeding tools for development.
+
+### Word notes
+
+- Notes attached to a dictionary expression, independent of mined cards.
+- Shown in the dictionary popup, card preview and review card view.
+- Markdown editor with a live preview and shortcuts: `Ctrl+B` bold, `Ctrl+I`
+  italic, `Ctrl+Shift+X` strikethrough, `Ctrl+K` link, `Ctrl+E` code,
+  `Ctrl+Shift+1/2/3` headings and `Ctrl+Shift+U` bullet.
+- AI note generation from the editor: choose word/kanji/examples/quiz/translate,
+  add an optional custom prompt and insert the Markdown into the note.
+- AI answers can be saved directly from the tutor; duplicate AI notes for the
+  same word and action offer replace, append or cancel.
+- Notes store their AI action/profile/context metadata and are included in
+  backups and snapshot sync through the SQLite database.
 
 ### Mining and media
 
@@ -131,34 +159,55 @@ receives text context.
 - API keys stored in the system keychain, never in SQLite or logs.
 - Streaming SSE responses with stop, regenerate, copy and clear.
 - Context-aware actions: explain line, explain word, kanji breakdown,
-  translation, examples, quiz and free-form questions.
+  translation, examples, quiz, card draft and free-form questions.
 - **Interactive quiz mode:** structured multiple-choice questions with clickable
   answers, immediate feedback, explanations and a “Next question” action.
+- **Card draft:** the tutor proposes an editable expression, reading, sentence,
+  translation, definitions and notes, then saves a normal card only after
+  confirmation. Inside the player, the draft also offers audio, image and video
+  generation from the current playback source; without a playback source it
+  saves as a text-only card with a clear warning.
+- Word/Kanji/Examples/Quiz/Draft actions are preserved when the selected word
+  changes; `Shift + right-click` on a subtitle word runs the current action
+  directly. A subtle Shift-hover highlight and a second hint paragraph make the
+  gesture discoverable.
+- The Examples action returns usage examples with readings and translations
+  instead of grammar/form analysis.
 - **Thinking effort per profile:** default/provider, off/none, low, medium, high
   and max. Sent as `reasoning_effort` when configured.
 - 30-day response cache and per-line/action conversation history.
-- AI panel in the player and “Ask AI” from the dictionary popup.
+- AI panel in the player and “Ask AI” from the dictionary popup; answers can be
+  saved as word notes.
 - `Ctrl+T` toggles the tutor panel; `Shift+T` opens it and explains the current
   subtitle line.
 
 ### Settings, data and release
 
 - English/Polish UI, dark crocodile theme and bundled Japanese fonts.
+- App background editor: banner collage, local image, downloaded image URL or a
+  show banner/cover from the library, plus a timed playlist and AniList banner
+  search. Zoom, position, dim, blur and a mirror toggle apply to every
+  single-image source and to playlist items. Decks can override the global
+  background with their own image.
 - First-run onboarding wizard, resumable from Settings.
 - Snapshot sync to a user-managed cloud folder or a self-hosted WebDAV server
   (Nextcloud/ownCloud): upload a full backup, inspect remote size/timestamp and
   stage a restore on the next start. See [docs/SYNC.md](docs/SYNC.md).
 - Read-only mobile card export: one self-contained HTML file with search, card
   detail, definitions, tags and embedded images.
-- Phone access: a token-gated LAN card server with a PWA manifest, mobile meta
-  tags and home-screen shortcut support. It is a browser companion, not a
-  native mobile app; see `docs/MOBILE.md`.
+- Phone access: a token-gated LAN card server with physical-interface filtering,
+  a recommended Wi-Fi/Ethernet link, a token-free `/health` probe, request
+  diagnostics, a same-subnet warning and a Linux UFW helper (pkexec, zenity or
+  kdialog password dialog, terminal fallback and the manual `ufw` command). The
+  responsive PWA has safe-area padding, a full-screen card dialog, a service
+  worker shell cache and a home-screen manifest. It is a browser companion, not
+  a native mobile app; see [docs/MOBILE.md](docs/MOBILE.md).
 - Subtitle size/font, custom font import, furigana and playback preferences.
 - SRS, dictionary, AI and library settings in one place.
 - Review shortcut editor with conflict detection.
 - Data tools: media usage, verify, GC, VACUUM, clear AI cache/history and reset.
-- Backup ZIP with manifest, SQLite database, media and covers; staged restore
-  on the next launch.
+- Backup ZIP with manifest, SQLite database, media, covers and backgrounds;
+  staged restore on the next launch.
 - Diagnostics, log rotation, copy-to-clipboard and “Open data folder”.
 - Database integrity check, sync/foreign-key report and opt-in diagnostic ZIP
   export (no database, media, AI keys or conversations).
@@ -173,7 +222,7 @@ receives text context.
 - **Flutter 3.50.2 / Dart 3.14.2**
 - `material_ui` for Material widgets
 - `media_kit` fork with bundled libmpv/FFmpeg
-- `drift` + SQLite (schema v7)
+- `drift` + SQLite (schema v9: word notes in v8, per-deck backgrounds in v9)
 - `ffmpeg`/`ffprobe` for media clips, thumbnails and embedded subtitle extraction
 - `fsrs` for scheduling
 - `riverpod` for state, `go_router` for navigation
@@ -286,7 +335,7 @@ publishes a GitHub release. See [docs/RELEASING.md](docs/RELEASING.md).
 lib/
 ├── app/          # MaterialApp, theme, routing, localization
 ├── core/         # database, subtitles, dictionary, media, SRS, settings
-├── features/     # library, player, dictionary, mining, decks, review, AI, settings
+├── features/     # library, player, dictionary, word notes, mining, decks, review, AI, settings
 └── shared/       # shared widgets
 
 assets/           # fonts, images and bundled dictionary rules
@@ -298,12 +347,16 @@ docs/             # public architecture, testing and screenshots
 ## Data and privacy
 
 - All user data stays on the machine, under the application support directory:
-  SQLite database, `media/`, `covers/`, `thumbnails/`, `logs/` and `backups/`.
+  SQLite database, `media/`, `covers/`, `backgrounds/`, `thumbnails/`,
+  `generated-subtitles/`, `logs/` and `backups/`.
 - AI keys live in the system keychain. They are never written to SQLite or logs.
 - AI requests send text context only (line, previous lines, selected word and
-  dictionary definitions); no video, audio or file paths are sent.
-- Backups contain the database, media and covers. They do **not** contain logs,
-  API keys or user-imported fonts.
+  dictionary definitions); no video, audio or file paths are sent. AI card
+  drafts can use local playback metadata to queue media generation, but that
+  metadata stays on the machine.
+- Backups contain the database, media, covers and backgrounds. They do **not**
+  contain logs, API keys or user-imported fonts. Word notes are part of the
+  database.
 - No telemetry or managed accounts. Optional snapshot sync writes a backup ZIP
   to a folder or WebDAV server chosen by the user.
 
@@ -325,7 +378,11 @@ docs/             # public architecture, testing and screenshots
   multiple Anki notes.
 - ASR is foreground-only, requires a user-provided Whisper CLI/model, has no
   automatic model download or real-time generation, and remains a manual quality
-  gate.
+  gate. Standalone-video tracks are temporary and are not added to the library;
+  only library episodes persist them under `generated-subtitles/`.
+- Phone access is plain HTTP on the LAN. The app detects UFW and offers an
+  explicit firewall helper, but it never changes firewall rules on its own; the
+  user still has to confirm the polkit/sudo prompt.
 - AppImage has been smoke-tested on the development machine, not on a clean VM
   without GTK/keyring.
 - Bitmap subtitles (PGS/DVD) cannot be rendered by the custom overlay; external
@@ -339,6 +396,8 @@ docs/             # public architecture, testing and screenshots
 
 - [Architecture](docs/ARCHITECTURE.md)
 - [Testing](docs/TESTING.md)
+- [Phone access](docs/MOBILE.md)
+- [Cloud snapshot sync](docs/SYNC.md)
 - [Anki interoperability](docs/ANKI.md)
 - [Local ASR subtitles](docs/ASR.md)
 - [Releasing](docs/RELEASING.md)

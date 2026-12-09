@@ -40,8 +40,8 @@ While the server runs, the screen shows:
 - a **Refresh diagnostics** button.
 
 The token-gated diagnostics endpoint `/<token>/health` additionally reports the
-bind address, recommended URL and last request path. The public `/health` route
-never exposes card data.
+bind address, recommended URL/interface, request count and last request
+path/IP/time. The public `/health` route never exposes card data.
 
 ## Troubleshooting
 
@@ -98,9 +98,12 @@ available where the link is copied.
   and no request can change SRS state.
 
 The HTML is self-contained: card content and images are embedded, so once the
-page is loaded it can be browsed without further network requests. The server
-also exposes a web app manifest, a service worker, mobile meta tags and an app
-icon.
+page is loaded it can be browsed without further network requests. The layout is
+responsive: the page scrolls with the phone, respects `env(safe-area-inset-*)`
+for notches/home indicators, and opens a card detail in a full-screen dialog on
+small screens (with a close button, backdrop tap and reduced-motion support).
+The server also exposes a web app manifest, a service worker with a versioned
+shell cache (`andillo-<token>-v2`), mobile meta tags and an app icon.
 
 ## Security model
 
@@ -133,7 +136,8 @@ caching, standalone launch) requires a secure context. Browsers treat plain
   applies.
 - Android Chrome may add a simple shortcut rather than an installable WebAPK.
 - The service worker registers only where the browser allows it; over plain
-  LAN HTTP it is usually skipped.
+  LAN HTTP it is usually skipped. When it does register, it caches the page
+  shell and serves the last navigation from `andillo-<token>-v2` offline.
 - Once the page itself is loaded, its embedded cards remain readable offline.
 
 Serving HTTPS with a certificate the phone trusts, or exposing the server
@@ -173,9 +177,13 @@ and does not power this LAN browser.
 
 - Unit tests cover token gating, redirects, manifest/service-worker routes,
   URL generation, port conflicts, interface filtering/ranking, the public
-  `/health` probe, diagnostics counters and HTML/PWA rendering.
+  `/health` probe, diagnostics counters, Linux UFW detection/allow/askpass
+  helpers and HTML/PWA rendering.
 - Widget tests cover start/stop, the interface picker, the recommended link,
-  diagnostics and troubleshooting, and the empty-deck state without opening a
-  public port (the test factory binds loopback).
+  diagnostics and troubleshooting, the firewall panel and the empty-deck state
+  without opening a public port (the test factory binds loopback).
 - Screenshots and logs are under
-  `.docs/agent-screenshots/mobile-server/`.
+  `.docs/agent-screenshots/mobile-server/`; the 2026-12 review captures
+  `06-phone-access.png`, `25-pwa-mobile-list.png` and
+  `26-pwa-mobile-detail.png` are in
+  `.docs/agent-screenshots/features-2026-12/`.

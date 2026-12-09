@@ -32,6 +32,80 @@
   exit, and is documented as a browser companion rather than a native app in
   `docs/MOBILE.md`.
 
+### Word notes and AI study aids
+- Added the `word_notes` table (schema v8) with manual and AI notes keyed by
+  dictionary expression. Notes appear in the dictionary popup, card preview and
+  review card view and are included in ZIP backups and snapshot sync.
+- Markdown word-note editor with preview and shortcuts: `Ctrl+B`, `Ctrl+I`,
+  `Ctrl+Shift+X`, `Ctrl+K`, `Ctrl+E`, `Ctrl+Shift+1/2/3` and `Ctrl+Shift+U`.
+- AI note generation from the editor with word/kanji/examples/quiz/translate
+  categories, an optional custom prompt and existing-note context. Saving an AI
+  answer for the same word/action offers replace, append or cancel.
+- Word notes store AI action/profile/context metadata and can be saved directly
+  from the AI tutor.
+- AI tutor keeps Word/Kanji/Examples/Quiz/Draft card actions when the selected
+  word changes; `Shift + right-click` on a subtitle word runs the current action.
+  Added a subtle Shift-hover token highlight and a second hint paragraph.
+- Examples now returns usage examples with readings and translations instead of
+  grammar/form analysis. AI card drafts include local source metadata and can
+  queue audio/image/video media, with a text-only fallback when no source is
+  available.
+
+### Player subtitles and Whisper
+- Embedded text tracks can be used as a second translation subtitle. The chooser
+  filters bitmap tracks, shares the session extraction cache with the primary
+  track, rejects the primary track and supports external translation files.
+- `T` toggles translation visibility; translation offset controls sit in the
+  subtitle toolbar.
+- Library-bound playback hides **Open video** and only writes progress when the
+  loaded file matches the bound episode. Standalone playback still opens local
+  files.
+- Whisper generation is available from player settings when no subtitle track
+  exists. Library episodes call `generateForEpisode`, register a normal track and
+  select it immediately; standalone videos use a temporary SRT. Existing
+  generated tracks offer replace/keep, and generation pauses playback with
+  progress/cancel. Missing CLI/model links to subtitle settings.
+- Manually verified a local `whisper.cpp` setup
+  (`~/.local/opt/whisper.cpp/whisper-cli` with
+  `ggml-large-v3-turbo-q5_0.bin`): a 31-second file produced 15 Japanese
+  segments in about 22 seconds.
+
+### Phone access firewall and PWA
+- Physical-interface filtering with a recommended Wi-Fi/Ethernet link and a
+  same-subnet hint; loopback, Docker, veth, VPN and Tailscale addresses are
+  hidden.
+- Token-free `/health` reachability probe and token-gated diagnostics for bind
+  address, request count, last request time/IP/path.
+- Linux firewall helper for UFW: detection, explicit `pkexec ufw allow`, a
+  `zenity`/`kdialog` sudo askpass dialog, terminal fallback and copyable manual
+  `sudo ufw allow 8642/tcp`.
+- Responsive phone UI: scrollable/safe-area layout, full-screen card dialog,
+  service worker cache v2 and an updated PWA manifest.
+
+### Background editor and library UI
+- App background editor with banner-collage, local image, image URL and library
+  show sources; the mirror toggle applies to every single-image source and to
+  playlist items.
+- Timed background playlist with add/remove, source labels and a configurable
+  10 s – 30 min rotation interval. Reduced motion disables rotation.
+- AniList banner search can set a result as the background or add it to the
+  playlist.
+- Per-deck background images (schema v9 `decks.background_path`) set from deck
+  options, shown as a deck-list thumbnail and used as the active backdrop in the
+  deck browser, card preview and review. Files live under `backgrounds/`.
+- Manual Add show accepts an optional JPG/PNG/WebP cover with preview, header
+  validation and stable storage under `covers/`.
+- Card preview arrow spacing and library-card bottom text inset were adjusted;
+  the Hover spike was removed from Home and is debug-only behind
+  `ANDILLO_DEBUG_TOOLS=1`.
+- The internal PDF guide layout was compacted from 22 to 16 pages.
+
+### Data and schema
+- Schema v8 adds `word_notes`; schema v9 adds nullable `decks.background_path`.
+  Both use in-place migrations.
+- Backups now explicitly include `covers/` and `backgrounds/` alongside the
+  database and media.
+
 ### Anki interoperability
 - Import `.apkg` packages with decks, notes, cards, tags, media and best-effort
   scheduling; dry-run preview with duplicate skip/update and warnings.
