@@ -180,4 +180,58 @@ void main() {
 
     expect(await cache.cacheUrl('show-id', '  '), isNull);
   });
+
+  test('cover cache stores a local image under a stable key', () async {
+    final directory = await Directory.systemTemp.createTemp('andillo-cover-');
+    final sourceDirectory = await Directory.systemTemp.createTemp(
+      'andillo-cover-source-',
+    );
+    addTearDown(() async {
+      if (directory.existsSync()) {
+        await directory.delete(recursive: true);
+      }
+      if (sourceDirectory.existsSync()) {
+        await sourceDirectory.delete(recursive: true);
+      }
+    });
+    final cache = CoverCache(directory);
+    final source = File(p.join(sourceDirectory.path, 'cover.png'));
+    await source.writeAsBytes(base64Decode(_pngBase64));
+
+    final path = await cache.storeLocalFile('show-1', source);
+    expect(path, p.join(directory.path, 'show-1.png'));
+    expect(File(path!).existsSync(), isTrue);
+
+    final replacement = File(p.join(sourceDirectory.path, 'replacement.webp'));
+    await replacement.writeAsBytes([
+      ...'RIFF'.codeUnits,
+      0,
+      0,
+      0,
+      0,
+      ...'WEBP'.codeUnits,
+      1,
+      2,
+      3,
+    ]);
+    final replaced = await cache.storeLocalFile('show-1', replacement);
+    expect(replaced, p.join(directory.path, 'show-1.webp'));
+    expect(File(path).existsSync(), isFalse);
+
+    final unsupported = File(p.join(sourceDirectory.path, 'cover.gif'));
+    await unsupported.writeAsBytes(base64Decode(_pngBase64));
+    expect(await cache.storeLocalFile('show-2', unsupported), isNull);
+
+    final corrupt = File(p.join(sourceDirectory.path, 'corrupt.png'));
+    await corrupt.writeAsBytes([1, 2, 3, 4]);
+    expect(await cache.storeLocalFile('show-3', corrupt), isNull);
+  });
 }
+
+const _pngBase64 =
+    'iVBORw0KGgoAAAANSUhEUgAAAAIAAAACAQMAAABIeJ9nAAAAIGNIUk0AAHomAACAhAAA'
+    '+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAADUExURS+eYtgVm+cAAAAHdElNRQfq'
+    'DAkGGjkoVj6uAAAAJXRFWHRkYXRlOmNyZWF0ZQAyMDI2LTEyLTA5VDA2OjI2OjU3KzAw'
+    'OjAwyhUpqgAAACV0RVh0ZGF0ZTptb2RpZnkAMjAyNi0xMi0wOVQwNjoyNjo1NyswMDow'
+    'MLtIkRYAAAAodEVYdGRhdGU6dGltZXN0YW1wADIwMjYtMTItMDlUMDY6MjY6NTcrMDA6'
+    'MDDsXbDJAAAADElEQVQI12NgYGAAAAAEAAEnNCcKAAAAAElFTkSuQmCC';
