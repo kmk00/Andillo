@@ -39,12 +39,12 @@ Release builds keep the route disabled unless `ANDILLO_DEBUG_TOOLS=1` is set.
 
 | Layer | Location | Covers |
 | --- | --- | --- |
-| Unit | `test/unit/` | Database/migrations/integrity, library, dictionary, subtitles, media pipeline, SRS, AI, settings, backups, diagnostics, Anki import/export, ASR, update checks, stress budgets |
-| Widget | `test/widget/` | Home, dictionary, mining composer, decks, review, library, settings, ASR configuration, AI settings |
+| Unit | `test/unit/` | Database/migrations/integrity, library, dictionary, subtitles, media pipeline, SRS, AI, settings, backups, diagnostics, Anki import/export, ASR, update checks, stress budgets, word notes, background store/rotation, deck backgrounds, Linux firewall helper |
+| Widget | `test/widget/` | Home, dictionary, mining composer, decks, review, library, settings, ASR configuration, AI settings, translation chooser/toggle, word notes/AI notes, background editor, deck background thumbnail, manual show cover, player bound/standalone open-video behaviour |
 | Golden | `test/golden/` | Home screen baseline (`goldens/home_en.png`) |
 | Integration | `integration_test/` | Real `media_kit` player smoke test (display required) |
 | Fixtures | `test/fixtures/` | Mini Yomitan dictionary, generated video, subtitle formats, AniList and AI SSE fixtures |
-| Manual | `docs/MANUAL_GATES.md` | Clean VM AppImage, real player/media, real AI/ASR, Windows, Anki packages, Flatpak/AUR |
+| Manual | `docs/MANUAL_GATES.md` | Clean VM AppImage, real player/media, real AI/ASR, phone firewall/PWA, backgrounds, Windows, Anki packages, Flatpak/AUR |
 
 The suite uses in-memory drift databases, fake clocks where needed, local mock
 HTTP servers and generated media. It does not require network access.
@@ -63,22 +63,77 @@ when missing.
 
 ## Manual smoke checklist
 
-1. **Library** — add a show, add an episode with video + subtitles, play it,
-   seek, close and confirm resume; rename the video and verify missing/relink.
+1. **Library** — add a show with and without a local cover, add an episode with
+   video + subtitles, play it, seek, close and confirm resume; rename the video
+   and verify missing/relink.
 2. **Player** — check audio track switching, subtitle offset, speed, fullscreen,
-   keyboard shortcuts and embedded subtitle selection.
+   keyboard shortcuts, embedded subtitle selection, a translation track plus
+   `T`, and that a library-bound session hides **Open video** and never writes
+   progress for a different file.
 3. **Dictionary** — import Jitendex or the mini fixture, hover a word, check
-   definitions, furigana, kanji, frequency/pitch, known state and “Add to deck”.
+   definitions, furigana, kanji, frequency/pitch, known state, “Add to deck” and
+   word notes in the popup.
 4. **Mining** — save a card with audio, image and video; open the media dialog
    and verify statuses, previews and regeneration.
 5. **SRS** — run a review session with reveal, ratings, undo, summary and stats.
 6. **AI** — configure a provider, stream an explanation, stop/regenerate, try
-   the interactive quiz, change thinking effort and verify the key survives a
-   restart.
+   the interactive quiz, change thinking effort, run Word/Kanji/Examples/Quiz/
+   Draft actions with Shift + right-click, generate an AI word note (including a
+   duplicate replace/append), and try a draft card with and without playback
+   media. Verify the key survives a restart.
 7. **Data** — create a backup, change data, restore the backup, restart and
-   verify the restored state; run verify/GC/VACUUM.
-8. **Packaging** — run the release bundle and portable package; AppImage should
-   be checked on a clean VM without system ffmpeg.
+   verify the restored state including word notes, covers and backgrounds; run
+   verify/GC/VACUUM.
+8. **Appearance** — try every background source, mirror, zoom/offset/dim/blur,
+   a two-item timed playlist, AniList search set/add and a per-deck background
+   in deck browsing, card preview and review.
+9. **Phone access** — start the server, open the recommended link on a phone,
+   check `/health`, request diagnostics, the responsive card dialog and the UFW
+   helper (including cancel/no-polkit paths).
+10. **Packaging** — run the release bundle and portable package; AppImage should
+    be checked on a clean VM without system ffmpeg.
+
+## Feature visual evidence (2026-12)
+
+These local captures support the manual review of the current feature set. They
+are stored outside the published repository and are not bundled into releases.
+
+| Feature | Capture |
+| --- | --- |
+| Phone access and firewall diagnostics | `.docs/agent-screenshots/features-2026-12/06-phone-access.png` |
+| Background editor | `.docs/agent-screenshots/features-2026-12/07-background-editor.png` |
+| Background playlist | `.docs/agent-screenshots/features-2026-12/08-background-playlist.png` |
+| AniList banner search/results | `.docs/agent-screenshots/features-2026-12/09-background-anilist.png`, `10-background-anilist-results.png` |
+| Per-deck background | `.docs/agent-screenshots/features-2026-12/11-deck-background.png` |
+| Bound vs standalone player | `.docs/agent-screenshots/features-2026-12/12-player-bound.png`, `13-player-standalone.png` |
+| Translation chooser/active/hidden | `.docs/agent-screenshots/features-2026-12/14-translation-chooser.png`, `17-translation-active.png`, `18-translation-hidden.png` |
+| Whisper ready state | `.docs/agent-screenshots/features-2026-12/15-whisper-ready.png` |
+| AI panel and draft media | `.docs/agent-screenshots/features-2026-12/19-ai-panel.png`, `20-ai-draft-media.png` |
+| Word notes and AI note generation | `.docs/agent-screenshots/features-2026-12/21-word-note-editor.png`, `22-word-note-ai.png`, `23-word-note-ai-examples.png`, `24-word-notes.png` |
+| Manual show cover | `.docs/agent-screenshots/features-2026-12/05-add-show-cover.png` |
+| Responsive PWA on a phone | `.docs/agent-screenshots/features-2026-12/25-pwa-mobile-list.png`, `26-pwa-mobile-detail.png` |
+
+## New automated coverage
+
+- `test/unit/word_note_repository_test.dart` and `test/unit/backup_service_test.dart`
+  cover word-note CRUD, AI duplicate lookup and backup/restore of word notes and
+  `backgrounds/`.
+- `test/unit/background_store_test.dart`, `background_rotation_test.dart` and
+  `deck_background_test.dart` cover imports, playlist rotation, schema v9
+  migration and deck background persistence.
+- `test/widget/player_translation_chooser_test.dart`,
+  `player_translation_toggle_test.dart`, `player_open_video_test.dart`,
+  `player_settings_asr_test.dart` and `player_asr_generation_test.dart` cover the
+  player and ASR additions.
+- `test/widget/word_notes_widget_test.dart`, `word_note_ai_test.dart`,
+  `ai_action_test.dart` and `ai_draft_media_test.dart` cover word notes, tutor
+  action preservation, Shift + right-click and draft media.
+- `test/unit/linux_firewall_service_test.dart` and
+  `test/widget/mobile_server_widget_test.dart` cover UFW detection, pkexec/
+  askpass/terminal fallbacks and the diagnostics UI.
+- `test/widget/add_show_cover_test.dart`, `background_editor_test.dart`,
+  `deck_options_background_test.dart` and `decks_background_thumbnail_test.dart`
+  cover the library/background UI additions.
 
 ## Player integration test
 
@@ -122,7 +177,10 @@ See [MANUAL_GATES.md](MANUAL_GATES.md) for the exact procedures. In short:
 - Windows build and packaging are built in CI but not verified on real Windows
   hardware.
 - Real OpenCode Go/Ollama conversations and real Whisper quality are manual;
-  automated tests use mocks/fakes.
+  automated tests use mocks/fakes. A 31-second Japanese clip was verified with
+  whisper.cpp, but a full episode remains a manual gate.
+- Real phone access over a physical Wi-Fi/Ethernet link, the UFW helper with a
+  real polkit agent and the full-screen PWA dialog are manual.
 - Real Anki shared decks and opening exports in Anki are manual.
 - Flatpak/AUR installation is unverified scaffolding.
 - The *K-On!* sample used for documentation screenshots is local only and is not

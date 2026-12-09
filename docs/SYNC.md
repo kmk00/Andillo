@@ -10,10 +10,11 @@ optional, manual snapshot workflow, not a managed account or real-time merge.
 - **WebDAV** — upload the same ZIP directly to a Nextcloud, ownCloud or generic
   WebDAV server with HTTP Basic auth.
 
-Both backends reuse `BackupService`: the ZIP contains the SQLite database,
-media, covers and `manifest.json`. Upload replaces the remote snapshot.
-Restore downloads/copies it, then stages it for the **next** application start
-so the running database is never replaced underneath an open connection.
+Both backends reuse `BackupService`: the ZIP contains the SQLite database
+(including word notes), media, covers, backgrounds and `manifest.json`. Upload
+replaces the remote snapshot. Restore downloads/copies it, then stages it for the
+**next** application start so the running database is never replaced underneath
+an open connection.
 
 ## WebDAV setup
 
@@ -52,7 +53,8 @@ Buttons:
   development and tests.
 - Transport protection is HTTPS. Snapshots are **not** additionally encrypted
   by Andillo and are not encrypted at rest by the app; rely on the server's
-  HTTPS and storage controls. The backup contains user data and media.
+  HTTPS and storage controls. The backup contains user data and media, including
+  word notes, custom covers, app/deck backgrounds and playlist images.
 - AI API keys are not part of the snapshot.
 
 ## Timestamps and restore behaviour
@@ -74,7 +76,8 @@ Close Andillo on other devices before uploading or restoring.
 
 - **No incremental sync or merge.** Each operation transfers and replaces the
   whole snapshot. There is no per-table revision tracking, mutation queue or
-  conflict resolution for reviews/card scheduling.
+  conflict resolution for reviews, card scheduling, word notes or background
+  choices.
 - **No automatic retry/background scheduling.** Sync is manual.
 - **Folder creation is not automated.** The remote WebDAV folder must exist;
   Andillo does not run MKCOL to create missing collections.

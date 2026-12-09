@@ -78,7 +78,7 @@ does not download or install anything, and fails visibly with an error message.
 
 ## Versioning
 
-- `pubspec.yaml` `version:` is the source of truth (`1.2.2+7`).
+- `pubspec.yaml` `version:` is the source of truth (`1.3.0+8`).
 - Tags use `v<version>`.
 - Release notes currently use GitHub's generated notes; keep `CHANGELOG.md`
   updated for users who read the repository.
@@ -86,5 +86,6 @@ does not download or install anything, and fails visibly with an error message.
 ## Manual gates that automation cannot cover
 
 See [MANUAL_GATES.md](MANUAL_GATES.md): clean VM AppImage, real player/media,
-real AI providers, real Whisper quality, Windows on real hardware and
-Flatpak/AUR installation.
+translation subtitles, real AI providers, word notes/backgrounds, real phone
+access with the UFW helper and PWA, real Whisper quality, Windows on real
+hardware and Flatpak/AUR installation.
