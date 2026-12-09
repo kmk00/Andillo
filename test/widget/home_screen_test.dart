@@ -29,6 +29,15 @@ void main() {
     expect(find.text('Nauka'), findsOneWidget);
   });
 
+  testWidgets('home menu does not expose the debug hover spike link', (
+    tester,
+  ) async {
+    await pumpAndilloApp(tester);
+
+    expect(find.text('Hover spike'), findsNothing);
+    expect(find.text('Test hovera'), findsNothing);
+  });
+
   testWidgets('study opens decks and home returns to the menu', (tester) async {
     tester.view.physicalSize = const Size(1400, 1000);
     tester.view.devicePixelRatio = 1;

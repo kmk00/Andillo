@@ -107,6 +107,26 @@ void main() {
     expect(find.textContaining('0/1'), findsOneWidget);
   });
 
+  testWidgets('library tile text is inset from the card border', (
+    tester,
+  ) async {
+    useDesktop(tester);
+    await tester.runAsync(seedShow);
+    await tester.pumpWidget(wrap(const LibraryScreen()));
+    await tester.pumpAndSettle();
+
+    final padding = tester.widget<Padding>(
+      find.byKey(LibraryScreen.tileTextKey),
+    );
+    final insets = padding.padding as EdgeInsets;
+    expect(insets.left, greaterThanOrEqualTo(8));
+    expect(insets.right, greaterThanOrEqualTo(8));
+
+    final title = tester.widget<Text>(find.text('Frieren'));
+    expect(title.maxLines, 2);
+    expect(title.overflow, TextOverflow.ellipsis);
+  });
+
   testWidgets('deleting a show refreshes the library on return', (
     tester,
   ) async {

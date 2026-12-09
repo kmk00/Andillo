@@ -677,12 +677,6 @@ abstract class AppLocalizations {
   /// **'Hover spike'**
   String get hoverSpikeTitle;
 
-  /// Home shortcut to the hover spike
-  ///
-  /// In en, this message translates to:
-  /// **'Hover spike'**
-  String get hoverSpikeLabel;
-
   /// Hover spike instructions
   ///
   /// In en, this message translates to:
@@ -2506,6 +2500,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not download the cover image'**
   String get libraryCoverFetchFailed;
+
+  /// Label for the optional manual show cover picker
+  ///
+  /// In en, this message translates to:
+  /// **'Cover image'**
+  String get libraryCoverLabel;
+
+  /// Hint for the optional manual show cover picker
+  ///
+  /// In en, this message translates to:
+  /// **'Optional. Choose a JPG, PNG or WebP image.'**
+  String get libraryCoverHint;
+
+  /// Button that opens the cover image picker
+  ///
+  /// In en, this message translates to:
+  /// **'Choose image'**
+  String get libraryChooseCover;
+
+  /// Button that clears the selected manual cover
+  ///
+  /// In en, this message translates to:
+  /// **'Clear cover'**
+  String get libraryClearCover;
+
+  /// Semantics label for the manual cover preview
+  ///
+  /// In en, this message translates to:
+  /// **'Cover preview'**
+  String get libraryCoverPreview;
+
+  /// Error shown when the selected cover has an unsupported extension
+  ///
+  /// In en, this message translates to:
+  /// **'Unsupported image format. Choose a JPG, PNG or WebP file.'**
+  String get libraryCoverUnsupported;
+
+  /// Error shown when the selected cover cannot be decoded
+  ///
+  /// In en, this message translates to:
+  /// **'This image could not be read. Choose a different file.'**
+  String get libraryCoverInvalid;
+
+  /// Error shown when storing the manual cover fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the cover image.'**
+  String get libraryCoverSaveFailed;
 
   /// libraryContinueEmpty
   ///

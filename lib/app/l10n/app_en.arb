@@ -427,10 +427,6 @@
   "@hoverSpikeTitle": {
     "description": "Debug hover performance screen title"
   },
-  "hoverSpikeLabel": "Hover spike",
-  "@hoverSpikeLabel": {
-    "description": "Home shortcut to the hover spike"
-  },
   "hoverSpikeHint": "Hover a token to measure popup latency and frame timings.",
   "@hoverSpikeHint": {
     "description": "Hover spike instructions"
@@ -1742,6 +1738,38 @@
   "libraryCoverFetchFailed": "Could not download the cover image",
   "@libraryCoverFetchFailed": {
     "description": "libraryCoverFetchFailed"
+  },
+  "libraryCoverLabel": "Cover image",
+  "@libraryCoverLabel": {
+    "description": "Label for the optional manual show cover picker"
+  },
+  "libraryCoverHint": "Optional. Choose a JPG, PNG or WebP image.",
+  "@libraryCoverHint": {
+    "description": "Hint for the optional manual show cover picker"
+  },
+  "libraryChooseCover": "Choose image",
+  "@libraryChooseCover": {
+    "description": "Button that opens the cover image picker"
+  },
+  "libraryClearCover": "Clear cover",
+  "@libraryClearCover": {
+    "description": "Button that clears the selected manual cover"
+  },
+  "libraryCoverPreview": "Cover preview",
+  "@libraryCoverPreview": {
+    "description": "Semantics label for the manual cover preview"
+  },
+  "libraryCoverUnsupported": "Unsupported image format. Choose a JPG, PNG or WebP file.",
+  "@libraryCoverUnsupported": {
+    "description": "Error shown when the selected cover has an unsupported extension"
+  },
+  "libraryCoverInvalid": "This image could not be read. Choose a different file.",
+  "@libraryCoverInvalid": {
+    "description": "Error shown when the selected cover cannot be decoded"
+  },
+  "libraryCoverSaveFailed": "Could not save the cover image.",
+  "@libraryCoverSaveFailed": {
+    "description": "Error shown when storing the manual cover fails"
   },
   "libraryContinueEmpty": "Start watching to see continue watching here.",
   "@libraryContinueEmpty": {

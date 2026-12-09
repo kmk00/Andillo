@@ -1,15 +1,25 @@
+import 'dart:io';
+
 import 'package:andillo/app/l10n/generated/app_localizations.dart';
 import 'package:andillo/app/theme/theme_extensions.dart';
 import 'package:andillo/features/library/data/anilist_client.dart';
 import 'package:andillo/features/library/data/library_repository.dart';
 import 'package:andillo/features/library/domain/anilist_models.dart';
 import 'package:andillo/features/library/domain/library_models.dart';
+import 'package:file_selector/file_selector.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:uuid/uuid.dart';
 
+typedef CoverFilePicker = Future<XFile?> Function();
+
 class AddShowDialog extends ConsumerStatefulWidget {
-  const AddShowDialog({super.key});
+  const AddShowDialog({super.key, this.coverPicker});
+
+  /// Overridable in tests; defaults to the platform file picker.
+  final CoverFilePicker? coverPicker;
+
+  static const coverPreviewKey = ValueKey<String>('add-show-cover-preview');
 
   @override
   ConsumerState<AddShowDialog> createState() => _AddShowDialogState();
@@ -25,6 +35,8 @@ class _AddShowDialogState extends ConsumerState<AddShowDialog> {
   var _tab = 0;
   var _loading = false;
   String? _error;
+  File? _coverFile;
+  String? _coverError;
   List<AniListMedia> _results = const [];
 
   @override
@@ -36,6 +48,53 @@ class _AddShowDialogState extends ConsumerState<AddShowDialog> {
     _manualYear.dispose();
     _manualEpisodes.dispose();
     super.dispose();
+  }
+
+  Future<XFile?> _pickCoverFile() {
+    const typeGroup = XTypeGroup(
+      label: 'Image',
+      extensions: ['jpg', 'jpeg', 'png', 'webp'],
+    );
+    return openFile(acceptedTypeGroups: [typeGroup]);
+  }
+
+  Future<void> _chooseCover() async {
+    final l10n = AppLocalizations.of(context);
+    final picked = await (widget.coverPicker ?? _pickCoverFile)();
+    if (picked == null || !mounted) {
+      return;
+    }
+    final file = File(picked.path);
+    if (!CoverCache.isSupportedLocalFile(file.path)) {
+      setState(() {
+        _coverFile = null;
+        _coverError = l10n.libraryCoverUnsupported;
+      });
+      return;
+    }
+    if (!await CoverCache.hasValidImageHeader(file)) {
+      if (mounted) {
+        setState(() {
+          _coverFile = null;
+          _coverError = l10n.libraryCoverInvalid;
+        });
+      }
+      return;
+    }
+    if (!mounted) {
+      return;
+    }
+    setState(() {
+      _coverFile = file;
+      _coverError = null;
+    });
+  }
+
+  void _clearCover() {
+    setState(() {
+      _coverFile = null;
+      _coverError = null;
+    });
   }
 
   Future<void> _searchAniList() async {
@@ -117,14 +176,34 @@ class _AddShowDialogState extends ConsumerState<AddShowDialog> {
   }
 
   Future<void> _saveManual() async {
+    final l10n = AppLocalizations.of(context);
     final title = _manualTitle.text.trim();
     if (title.isEmpty) {
-      setState(() => _error = AppLocalizations.of(context).miningRequired);
+      setState(() => _error = l10n.miningRequired);
       return;
+    }
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
+    final id = const Uuid().v4();
+    String? coverPath;
+    final cover = _coverFile;
+    if (cover != null) {
+      coverPath = await ref.read(coverCacheProvider).storeLocalFile(id, cover);
+      if (coverPath == null) {
+        if (mounted) {
+          setState(() {
+            _loading = false;
+            _coverError = l10n.libraryCoverSaveFailed;
+          });
+        }
+        return;
+      }
     }
     final now = DateTime.now();
     final show = Show(
-      id: const Uuid().v4(),
+      id: id,
       title: title,
       titleNative: _manualNative.text.trim().isEmpty
           ? null
@@ -132,12 +211,23 @@ class _AddShowDialogState extends ConsumerState<AddShowDialog> {
       titleRomaji: _manualRomaji.text.trim().isEmpty
           ? null
           : _manualRomaji.text.trim(),
+      coverPath: coverPath,
       totalEpisodes: int.tryParse(_manualEpisodes.text.trim()),
       seasonYear: int.tryParse(_manualYear.text.trim()),
       createdAt: now,
       updatedAt: now,
     );
-    await ref.read(libraryRepositoryProvider).upsertShow(show);
+    try {
+      await ref.read(libraryRepositoryProvider).upsertShow(show);
+    } on Object catch (error) {
+      if (mounted) {
+        setState(() {
+          _loading = false;
+          _error = '$error';
+        });
+      }
+      return;
+    }
     if (mounted) {
       Navigator.of(context).pop(show);
     }
@@ -322,7 +412,120 @@ class _AddShowDialogState extends ConsumerState<AddShowDialog> {
             ),
           ],
         ),
+        const SizedBox(height: 16),
+        _buildCoverPicker(l10n),
       ],
+    );
+  }
+
+  Widget _buildCoverPicker(AppLocalizations l10n) {
+    final colors = context.andillo;
+    final theme = Theme.of(context);
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _CoverPreview(
+          file: _coverFile,
+          title: _manualTitle.text,
+          semanticsLabel: l10n.libraryCoverPreview,
+        ),
+        const SizedBox(width: 14),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(l10n.libraryCoverLabel, style: theme.textTheme.titleSmall),
+              const SizedBox(height: 2),
+              Text(
+                l10n.libraryCoverHint,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: colors.textMuted,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                runSpacing: 6,
+                children: [
+                  OutlinedButton.icon(
+                    onPressed: _loading ? null : _chooseCover,
+                    icon: const Icon(Icons.add_photo_alternate_outlined),
+                    label: Text(l10n.libraryChooseCover),
+                  ),
+                  if (_coverFile != null)
+                    TextButton.icon(
+                      onPressed: _loading ? null : _clearCover,
+                      icon: const Icon(Icons.close),
+                      label: Text(l10n.libraryClearCover),
+                    ),
+                ],
+              ),
+              if (_coverError != null) ...[
+                const SizedBox(height: 6),
+                Text(
+                  _coverError!,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: colors.coral,
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _CoverPreview extends StatelessWidget {
+  const _CoverPreview({
+    required this.file,
+    required this.title,
+    required this.semanticsLabel,
+  });
+
+  final File? file;
+  final String title;
+  final String semanticsLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.andillo;
+    final initials = title.trim().isEmpty
+        ? '?'
+        : title.trim().substring(0, title.trim().length >= 2 ? 2 : 1);
+    return Semantics(
+      label: semanticsLabel,
+      image: true,
+      child: Container(
+        key: AddShowDialog.coverPreviewKey,
+        width: 92,
+        height: 130,
+        decoration: BoxDecoration(
+          color: colors.surfaceAlt,
+          borderRadius: BorderRadius.circular(AndilloRadii.md),
+          border: Border.all(color: colors.border),
+        ),
+        clipBehavior: Clip.antiAlias,
+        alignment: Alignment.center,
+        child: file == null
+            ? Text(
+                initials,
+                style: TextStyle(
+                  color: colors.primary.withValues(alpha: 0.7),
+                  fontSize: 28,
+                  fontWeight: FontWeight.w700,
+                ),
+              )
+            : Image.file(
+                file!,
+                width: 92,
+                height: 130,
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) =>
+                    Icon(Icons.broken_image_outlined, color: colors.textFaint),
+              ),
+      ),
     );
   }
 }

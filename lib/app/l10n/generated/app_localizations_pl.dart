@@ -344,9 +344,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get hoverSpikeTitle => 'Test hovera';
 
   @override
-  String get hoverSpikeLabel => 'Test hovera';
-
-  @override
   String get hoverSpikeHint =>
       'Najedź na token, aby zmierzyć opóźnienie popupu i czasy klatek.';
 
@@ -1309,6 +1306,32 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get libraryCoverFetchFailed => 'Nie udało się pobrać okładki';
+
+  @override
+  String get libraryCoverLabel => 'Okładka';
+
+  @override
+  String get libraryCoverHint => 'Opcjonalna. Wybierz obraz JPG, PNG lub WebP.';
+
+  @override
+  String get libraryChooseCover => 'Wybierz obraz';
+
+  @override
+  String get libraryClearCover => 'Wyczyść okładkę';
+
+  @override
+  String get libraryCoverPreview => 'Podgląd okładki';
+
+  @override
+  String get libraryCoverUnsupported =>
+      'Nieobsługiwany format obrazu. Wybierz plik JPG, PNG lub WebP.';
+
+  @override
+  String get libraryCoverInvalid =>
+      'Nie udało się odczytać tego obrazu. Wybierz inny plik.';
+
+  @override
+  String get libraryCoverSaveFailed => 'Nie udało się zapisać okładki.';
 
   @override
   String get libraryContinueEmpty =>

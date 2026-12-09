@@ -19,6 +19,8 @@ import 'package:material_ui/material_ui.dart';
 class CardPreviewScreen extends ConsumerStatefulWidget {
   const CardPreviewScreen({this.deckId, super.key});
 
+  static const navigationKey = ValueKey<String>('card-preview-navigation');
+
   final String? deckId;
 
   @override
@@ -297,7 +299,8 @@ class _CardPreviewScreenState extends ConsumerState<CardPreviewScreen> {
                     ),
                   ),
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+                    key: CardPreviewScreen.navigationKey,
+                    padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [

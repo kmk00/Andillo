@@ -337,9 +337,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hoverSpikeTitle => 'Hover spike';
 
   @override
-  String get hoverSpikeLabel => 'Hover spike';
-
-  @override
   String get hoverSpikeHint =>
       'Hover a token to measure popup latency and frame timings.';
 
@@ -1300,6 +1297,32 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get libraryCoverFetchFailed => 'Could not download the cover image';
+
+  @override
+  String get libraryCoverLabel => 'Cover image';
+
+  @override
+  String get libraryCoverHint => 'Optional. Choose a JPG, PNG or WebP image.';
+
+  @override
+  String get libraryChooseCover => 'Choose image';
+
+  @override
+  String get libraryClearCover => 'Clear cover';
+
+  @override
+  String get libraryCoverPreview => 'Cover preview';
+
+  @override
+  String get libraryCoverUnsupported =>
+      'Unsupported image format. Choose a JPG, PNG or WebP file.';
+
+  @override
+  String get libraryCoverInvalid =>
+      'This image could not be read. Choose a different file.';
+
+  @override
+  String get libraryCoverSaveFailed => 'Could not save the cover image.';
 
   @override
   String get libraryContinueEmpty =>
