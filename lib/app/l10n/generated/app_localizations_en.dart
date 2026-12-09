@@ -1895,6 +1895,115 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mobileServerRefreshDiagnostics => 'Refresh diagnostics';
 
   @override
+  String get mobileServerFirewallTitle => 'Firewall';
+
+  @override
+  String mobileServerFirewallWarning(int port) {
+    return 'Firewall may be blocking port $port. The phone cannot connect until the port is allowed.';
+  }
+
+  @override
+  String mobileServerFirewallUnreadable(int port) {
+    return 'UFW is enabled. Andillo cannot read its rule list, so port $port may be blocked.';
+  }
+
+  @override
+  String mobileServerFirewallAllowed(int port) {
+    return 'UFW is enabled and port $port is already allowed.';
+  }
+
+  @override
+  String get mobileServerFirewallZeroRequests =>
+      'Requests from the phone are still at 0. Make sure the phone uses the interface it can reach.';
+
+  @override
+  String get mobileServerAllowPort => 'Allow port in firewall';
+
+  @override
+  String mobileServerAllowingPort(int port) {
+    return 'Allowing port $port…';
+  }
+
+  @override
+  String mobileServerPortAllowed(int port) {
+    return 'Port $port allowed';
+  }
+
+  @override
+  String get mobileServerFirewallUnsupported =>
+      'The firewall helper is only available on Linux.';
+
+  @override
+  String get mobileServerFirewallUfwMissing =>
+      'UFW was not found on this computer.';
+
+  @override
+  String get mobileServerFirewallPkexecMissing =>
+      'pkexec was not found. Run the command below in a terminal instead.';
+
+  @override
+  String get mobileServerFirewallCancelled =>
+      'The firewall change was cancelled. If no password prompt appeared, Cinnamon may not have a polkit agent running — try the password dialog or terminal button below.';
+
+  @override
+  String get mobileServerFirewallNoAgent =>
+      'No polkit authentication agent was found. Cinnamon may not be running one; use the password dialog or terminal button below.';
+
+  @override
+  String get mobileServerFirewallPolkitHint =>
+      'If no password prompt appears, Cinnamon may not have a polkit agent running. Try the password dialog or terminal button below.';
+
+  @override
+  String get mobileServerFirewallAskpassMissing =>
+      'zenity or kdialog was not found. Run the command below manually.';
+
+  @override
+  String get mobileServerUsePasswordDialog => 'Use password dialog';
+
+  @override
+  String get mobileServerUsingPasswordDialog => 'Waiting for password…';
+
+  @override
+  String get mobileServerPasswordDialogHint =>
+      'Opens a graphical sudo password prompt (zenity or kdialog).';
+
+  @override
+  String get mobileServerFirewallPasswordCancelled =>
+      'The password dialog was cancelled. The firewall was not changed.';
+
+  @override
+  String get mobileServerOpenTerminal => 'Open terminal to allow port';
+
+  @override
+  String get mobileServerOpeningTerminal => 'Opening terminal…';
+
+  @override
+  String get mobileServerTerminalOpened =>
+      'Terminal opened. Enter your password there to allow the port.';
+
+  @override
+  String get mobileServerTerminalError =>
+      'Could not open a terminal. Run the command below manually.';
+
+  @override
+  String mobileServerFirewallError(int port, String error) {
+    return 'Could not allow port $port: $error';
+  }
+
+  @override
+  String get mobileServerManualCommand => 'Or run this command in a terminal:';
+
+  @override
+  String get mobileServerCopyCommand => 'Copy command';
+
+  @override
+  String get mobileServerCommandCopied => 'Command copied';
+
+  @override
+  String get mobileServerSharedSubnetHint =>
+      'Two interfaces share the same subnet. The phone must be on that LAN; use only the address the phone can actually reach.';
+
+  @override
   String get mobileServerTroubleshooting => 'Phone cannot open the link?';
 
   @override

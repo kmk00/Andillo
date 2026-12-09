@@ -3587,6 +3587,174 @@ abstract class AppLocalizations {
   /// **'Refresh diagnostics'**
   String get mobileServerRefreshDiagnostics;
 
+  /// Heading for the UFW firewall helper
+  ///
+  /// In en, this message translates to:
+  /// **'Firewall'**
+  String get mobileServerFirewallTitle;
+
+  /// Warning shown when UFW is enabled without an allow rule
+  ///
+  /// In en, this message translates to:
+  /// **'Firewall may be blocking port {port}. The phone cannot connect until the port is allowed.'**
+  String mobileServerFirewallWarning(int port);
+
+  /// Warning shown when the UFW rule list is not readable
+  ///
+  /// In en, this message translates to:
+  /// **'UFW is enabled. Andillo cannot read its rule list, so port {port} may be blocked.'**
+  String mobileServerFirewallUnreadable(int port);
+
+  /// Shown when UFW already has an allow rule for the port
+  ///
+  /// In en, this message translates to:
+  /// **'UFW is enabled and port {port} is already allowed.'**
+  String mobileServerFirewallAllowed(int port);
+
+  /// Reminder when UFW allows the port but no phone request arrived
+  ///
+  /// In en, this message translates to:
+  /// **'Requests from the phone are still at 0. Make sure the phone uses the interface it can reach.'**
+  String get mobileServerFirewallZeroRequests;
+
+  /// Button that runs pkexec ufw allow
+  ///
+  /// In en, this message translates to:
+  /// **'Allow port in firewall'**
+  String get mobileServerAllowPort;
+
+  /// Progress label while waiting for polkit
+  ///
+  /// In en, this message translates to:
+  /// **'Allowing port {port}…'**
+  String mobileServerAllowingPort(int port);
+
+  /// Success message after the firewall rule was added
+  ///
+  /// In en, this message translates to:
+  /// **'Port {port} allowed'**
+  String mobileServerPortAllowed(int port);
+
+  /// Shown when the firewall helper runs on another platform
+  ///
+  /// In en, this message translates to:
+  /// **'The firewall helper is only available on Linux.'**
+  String get mobileServerFirewallUnsupported;
+
+  /// Error when the ufw executable is missing
+  ///
+  /// In en, this message translates to:
+  /// **'UFW was not found on this computer.'**
+  String get mobileServerFirewallUfwMissing;
+
+  /// Error when polkit's pkexec is missing
+  ///
+  /// In en, this message translates to:
+  /// **'pkexec was not found. Run the command below in a terminal instead.'**
+  String get mobileServerFirewallPkexecMissing;
+
+  /// Error when the polkit prompt was dismissed
+  ///
+  /// In en, this message translates to:
+  /// **'The firewall change was cancelled. If no password prompt appeared, Cinnamon may not have a polkit agent running — try the password dialog or terminal button below.'**
+  String get mobileServerFirewallCancelled;
+
+  /// Error when pkexec reports that no polkit agent is available
+  ///
+  /// In en, this message translates to:
+  /// **'No polkit authentication agent was found. Cinnamon may not be running one; use the password dialog or terminal button below.'**
+  String get mobileServerFirewallNoAgent;
+
+  /// Fallback hint shown after a pkexec failure
+  ///
+  /// In en, this message translates to:
+  /// **'If no password prompt appears, Cinnamon may not have a polkit agent running. Try the password dialog or terminal button below.'**
+  String get mobileServerFirewallPolkitHint;
+
+  /// Error when no graphical askpass helper is installed
+  ///
+  /// In en, this message translates to:
+  /// **'zenity or kdialog was not found. Run the command below manually.'**
+  String get mobileServerFirewallAskpassMissing;
+
+  /// Button that runs sudo -A with a zenity/kdialog askpass helper
+  ///
+  /// In en, this message translates to:
+  /// **'Use password dialog'**
+  String get mobileServerUsePasswordDialog;
+
+  /// Progress label while the askpass dialog is open
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for password…'**
+  String get mobileServerUsingPasswordDialog;
+
+  /// Explains the graphical askpass fallback
+  ///
+  /// In en, this message translates to:
+  /// **'Opens a graphical sudo password prompt (zenity or kdialog).'**
+  String get mobileServerPasswordDialogHint;
+
+  /// Error when the graphical sudo password prompt was dismissed
+  ///
+  /// In en, this message translates to:
+  /// **'The password dialog was cancelled. The firewall was not changed.'**
+  String get mobileServerFirewallPasswordCancelled;
+
+  /// Button that opens a terminal with the sudo ufw command
+  ///
+  /// In en, this message translates to:
+  /// **'Open terminal to allow port'**
+  String get mobileServerOpenTerminal;
+
+  /// Progress label while the terminal is starting
+  ///
+  /// In en, this message translates to:
+  /// **'Opening terminal…'**
+  String get mobileServerOpeningTerminal;
+
+  /// Confirmation after the terminal fallback was launched
+  ///
+  /// In en, this message translates to:
+  /// **'Terminal opened. Enter your password there to allow the port.'**
+  String get mobileServerTerminalOpened;
+
+  /// Error when the terminal fallback could not be launched
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open a terminal. Run the command below manually.'**
+  String get mobileServerTerminalError;
+
+  /// Generic firewall error
+  ///
+  /// In en, this message translates to:
+  /// **'Could not allow port {port}: {error}'**
+  String mobileServerFirewallError(int port, String error);
+
+  /// Label before the manual sudo ufw command
+  ///
+  /// In en, this message translates to:
+  /// **'Or run this command in a terminal:'**
+  String get mobileServerManualCommand;
+
+  /// Copy the manual firewall command
+  ///
+  /// In en, this message translates to:
+  /// **'Copy command'**
+  String get mobileServerCopyCommand;
+
+  /// Confirmation after copying the firewall command
+  ///
+  /// In en, this message translates to:
+  /// **'Command copied'**
+  String get mobileServerCommandCopied;
+
+  /// Hint when Ethernet and Wi-Fi share a /24 subnet
+  ///
+  /// In en, this message translates to:
+  /// **'Two interfaces share the same subnet. The phone must be on that LAN; use only the address the phone can actually reach.'**
+  String get mobileServerSharedSubnetHint;
+
   /// Troubleshooting section heading
   ///
   /// In en, this message translates to:
