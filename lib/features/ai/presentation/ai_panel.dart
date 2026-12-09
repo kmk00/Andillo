@@ -615,19 +615,7 @@ class _AiPanelState extends ConsumerState<AiPanel> {
           if (mascotEnabled && !_needsSelectedWord)
             Padding(
               padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
-              child: Row(
-                children: [
-                  Expanded(child: AiMascotBubble(state: mascotState)),
-                  if ((_answer.isNotEmpty && !_streaming) ||
-                      _error.isNotEmpty) ...[
-                    const SizedBox(width: 8),
-                    AiMascotSticker(
-                      state: mascotState,
-                      variant: _reactionVariant,
-                    ),
-                  ],
-                ],
-              ),
+              child: AiMascotBubble(state: mascotState),
             ),
           if (_loadingProfile)
             const Expanded(child: Center(child: CircularProgressIndicator()))
@@ -780,6 +768,20 @@ class _AiPanelState extends ConsumerState<AiPanel> {
                     : _buildResponse(l10n, colors, theme),
               ),
             ),
+            if (mascotEnabled &&
+                !_needsSelectedWord &&
+                ((_answer.isNotEmpty && !_streaming) || _error.isNotEmpty))
+              Padding(
+                padding: const EdgeInsets.fromLTRB(12, 0, 12, 0),
+                child: Align(
+                  alignment: Alignment.centerRight,
+                  child: AiMascotSticker(
+                    state: mascotState,
+                    size: 112,
+                    variant: _reactionVariant,
+                  ),
+                ),
+              ),
             if (!_needsSelectedWord)
               Padding(
                 padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
