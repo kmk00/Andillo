@@ -35,6 +35,22 @@ accepted as fallbacks for development and packaged builds.
 5. The generated track is usable by the player, dictionary hover, mining and
    review exactly like an external subtitle file.
 
+### From the player
+
+**Player settings → Subtitles** shows **Generate subtitles with Whisper** when
+the current video has no external, embedded or generated track:
+
+- For a library episode the player calls `AsrSubtitleService.generateForEpisode`,
+  registers the track, and loads it immediately. Existing generated tracks can
+  be replaced or kept.
+- For a standalone video the player runs the same local recognizer into a
+  temporary SRT and loads it for the session; the file is removed when the
+  player closes or opens another video.
+- Playback pauses while generation runs. Progress and cancel reuse the same ASR
+  dialog as Show detail.
+- When the CLI or model is missing the action links directly to
+  **Settings → Subtitles** instead of pretending generation can start.
+
 Generated files live under:
 
 ```text
