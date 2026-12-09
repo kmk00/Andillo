@@ -93,7 +93,7 @@ void main() {
     final worker = await _request(info.localUrl.resolve('sw.js'));
     expect(worker.statusCode, 200);
     expect(worker.headers['content-type'], contains('javascript'));
-    expect(worker.body, contains("const CACHE = 'andillo-test-token-v1'"));
+    expect(worker.body, contains("const CACHE = 'andillo-test-token-v2'"));
 
     final icon = await _request(info.localUrl.resolve('icon-512.png'));
     expect(icon.statusCode, 200);

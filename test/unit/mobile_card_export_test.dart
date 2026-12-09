@@ -46,6 +46,47 @@ void main() {
     expect(html, contains('serviceWorker'));
   });
 
+  test('generated HTML is mobile-first and scrolls on phones', () async {
+    final fixture = await _seed();
+
+    final html = await fixture.service.buildHtml(
+      deckId: fixture.deckId,
+      deckName: 'Anime',
+      pwa: true,
+    );
+
+    // Page scrolling and dynamic viewport units.
+    expect(html, contains('min-height:100dvh'));
+    expect(html, contains('overflow-y:auto'));
+    expect(html, contains('-webkit-overflow-scrolling:touch'));
+    expect(html, contains('overscroll-behavior-y:contain'));
+
+    // Safe-area handling for notches and the home indicator.
+    expect(html, contains('env(safe-area-inset-top)'));
+    expect(html, contains('env(safe-area-inset-bottom)'));
+    expect(html, contains('env(safe-area-inset-left)'));
+    expect(html, contains('env(safe-area-inset-right)'));
+
+    // Phone layout and full-screen detail dialog.
+    expect(html, contains('@media (max-width: 640px)'));
+    expect(html, contains('height:100dvh'));
+    expect(html, contains('max-height:100dvh'));
+    expect(html, contains('max-height:none'));
+    expect(html, contains('dialog::backdrop'));
+
+    // Long unbroken strings and button reset must not overflow at 320px.
+    expect(html, contains('overflow-wrap:anywhere'));
+    expect(html, contains('word-break:break-word'));
+    expect(html, contains('appearance:none'));
+    expect(html, contains('min-width:0'));
+    expect(html, contains('cursor:pointer'));
+
+    // Accessibility and iOS input zoom.
+    expect(html, contains('@media (prefers-reduced-motion: reduce)'));
+    expect(html, contains('font-size:16px'));
+    expect(html, contains('modal-open'));
+  });
+
   test('empty decks render a friendly browser empty state', () async {
     final fixture = await _seed(withNote: false);
 
