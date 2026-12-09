@@ -373,7 +373,7 @@ class _ShowTile extends StatelessWidget {
               const SizedBox(height: 8),
               Padding(
                 key: LibraryScreen.tileTextKey,
-                padding: const EdgeInsets.symmetric(horizontal: 10),
+                padding: const EdgeInsets.fromLTRB(10, 0, 10, 10),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [

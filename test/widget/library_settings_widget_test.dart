@@ -121,6 +121,7 @@ void main() {
     final insets = padding.padding as EdgeInsets;
     expect(insets.left, greaterThanOrEqualTo(8));
     expect(insets.right, greaterThanOrEqualTo(8));
+    expect(insets.bottom, greaterThanOrEqualTo(8));
 
     final title = tester.widget<Text>(find.text('Frieren'));
     expect(title.maxLines, 2);

@@ -467,6 +467,12 @@ abstract class AppLocalizations {
   /// **'Toggle furigana'**
   String get playerShortcutToggleFurigana;
 
+  /// Keyboard shortcut action
+  ///
+  /// In en, this message translates to:
+  /// **'Show / hide translation subtitles'**
+  String get playerShortcutToggleTranslation;
+
   /// Confirmation shown after enabling furigana
   ///
   /// In en, this message translates to:
