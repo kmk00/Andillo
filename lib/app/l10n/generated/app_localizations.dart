@@ -632,9 +632,6 @@ abstract class AppLocalizations {
   /// Home shortcut to the hover spike
   ///
   /// In en, this message translates to:
-  /// **'Hover spike'**
-  String get hoverSpikeLabel;
-
   /// Hover spike instructions
   ///
   /// In en, this message translates to:

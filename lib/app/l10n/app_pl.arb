@@ -133,7 +133,6 @@
   "playerTutorNoLine": "Brak aktywnej kwestii napisów do wyjaśnienia.",
   "playerShortcutAiNote": "Gdy aktywne jest pole pytania w panelu AI, wpisywanie tekstu nie jest przechwytywane. Ctrl+T otwiera i zamyka panel korepetytora.",
   "hoverSpikeTitle": "Test hovera",
-  "hoverSpikeLabel": "Test hovera",
   "hoverSpikeHint": "Najedź na token, aby zmierzyć opóźnienie popupu i czasy klatek.",
   "hoverSpikeDummyNote": "Testowe wpisy słownika — prawdziwy lookup w P2.",
   "hoverSpikeHoverLatency": "Opóźnienie hovera",

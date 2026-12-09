@@ -22,6 +22,19 @@ tool/verify_v1.sh
 `tool/verify_v1.sh` regenerates fixtures, formats, analyzes, runs the full test
 suite and builds a Linux release bundle.
 
+## Development-only routes
+
+The hover performance spike is no longer linked from the Home menu. Its route is
+registered only in debug builds or when debug tools are explicitly enabled:
+
+```bash
+ANDILLO_DEBUG_TOOLS=1 flutter run -d linux
+# then open /hover-spike from the app's router (for example via a deep link)
+ANDILLO_START_ROUTE=/hover-spike flutter run -d linux
+```
+
+Release builds keep the route disabled unless `ANDILLO_DEBUG_TOOLS=1` is set.
+
 ## Test layers
 
 | Layer | Location | Covers |

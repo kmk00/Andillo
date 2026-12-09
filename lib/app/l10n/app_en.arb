@@ -390,10 +390,6 @@
   "@hoverSpikeTitle": {
     "description": "Debug hover performance screen title"
   },
-  "hoverSpikeLabel": "Hover spike",
-  "@hoverSpikeLabel": {
-    "description": "Home shortcut to the hover spike"
-  },
   "hoverSpikeHint": "Hover a token to measure popup latency and frame timings.",
   "@hoverSpikeHint": {
     "description": "Hover spike instructions"

@@ -313,9 +313,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get hoverSpikeTitle => 'Test hovera';
 
   @override
-  String get hoverSpikeLabel => 'Test hovera';
-
-  @override
   String get hoverSpikeHint =>
       'Najedź na token, aby zmierzyć opóźnienie popupu i czasy klatek.';
 

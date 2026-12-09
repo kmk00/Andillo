@@ -23,6 +23,7 @@ import 'package:andillo/features/review/presentation/stats_screen.dart';
 import 'package:andillo/features/settings/presentation/settings_screen.dart';
 import 'package:andillo/features/sync/presentation/cloud_sync_screen.dart';
 import 'package:andillo/shared/widgets/placeholder_screen.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -30,6 +31,8 @@ GoRouter createAppRouter({Future<bool> Function()? shouldShowOnboarding}) {
   final spikeVideo = Platform.environment['ANDILLO_SPIKE_VIDEO'];
   final startRoute = Platform.environment['ANDILLO_START_ROUTE'];
   final skipOnboarding = Platform.environment['ANDILLO_SKIP_ONBOARDING'] == '1';
+  final debugToolsEnabled =
+      kDebugMode || Platform.environment['ANDILLO_DEBUG_TOOLS'] == '1';
   final initialLocation = startRoute != null && startRoute.isNotEmpty
       ? startRoute
       : (spikeVideo != null && spikeVideo.isNotEmpty ? '/player/spike' : '/');
@@ -100,10 +103,11 @@ GoRouter createAppRouter({Future<bool> Function()? shouldShowOnboarding}) {
         path: '/dictionary',
         builder: (context, state) => const DictionaryScreen(),
       ),
-      GoRoute(
-        path: '/hover-spike',
-        builder: (context, state) => const HoverSpikeScreen(),
-      ),
+      if (debugToolsEnabled)
+        GoRoute(
+          path: '/hover-spike',
+          builder: (context, state) => const HoverSpikeScreen(),
+        ),
       GoRoute(
         path: '/player/spike',
         builder: (context, state) => PlayerSpikeScreen(

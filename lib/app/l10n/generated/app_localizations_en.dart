@@ -307,9 +307,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hoverSpikeTitle => 'Hover spike';
 
   @override
-  String get hoverSpikeLabel => 'Hover spike';
-
-  @override
   String get hoverSpikeHint =>
       'Hover a token to measure popup latency and frame timings.';
 
