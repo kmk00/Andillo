@@ -85,6 +85,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.textContaining('hold Shift'), findsOneWidget);
+    expect(find.textContaining('Tip: Shift + right-click'), findsOneWidget);
     expect(find.text('Retry'), findsNothing);
     expect(find.text('Configure AI'), findsNothing);
     expect(find.byType(TextField), findsNothing);

@@ -57,7 +57,8 @@ class AiPanel extends ConsumerStatefulWidget {
     return action == AiAction.explainWord ||
         action == AiAction.kanjiBreakdown ||
         action == AiAction.examples ||
-        action == AiAction.quiz;
+        action == AiAction.quiz ||
+        action == AiAction.draftCard;
   }
 
   @override
@@ -106,8 +107,9 @@ class _AiPanelState extends ConsumerState<AiPanel> {
         oldWidget.selectedWord?.expression != widget.selectedWord?.expression ||
         oldWidget.currentLine.text != widget.currentLine.text;
     if (wordChanged && widget.autoRun && widget.selectedWord != null) {
-      // Keep Examples/Kanji/Quiz/Word when a new word arrives from the
-      // dictionary. Only fall back to Explain word for line-only actions.
+      // Keep word actions (Examples, Kanji, Quiz, Draft card, Word) when a new
+      // word arrives from the dictionary. Only fall back to Explain word for
+      // line-only actions.
       final action = AiPanel.isWordAction(_action)
           ? _action
           : AiAction.explainWord;
@@ -166,9 +168,11 @@ class _AiPanelState extends ConsumerState<AiPanel> {
   bool get _needsSelectedWord => _needsWordFor(_action);
 
   bool _needsWordFor(AiAction action) {
-    return _usesSelectedWord(action) &&
-        widget.selectedWord == null &&
-        action != AiAction.quiz;
+    // Quiz and draft card can also be generated from the current line alone.
+    if (action == AiAction.quiz || action == AiAction.draftCard) {
+      return false;
+    }
+    return _usesSelectedWord(action) && widget.selectedWord == null;
   }
 
   AiContext _context({required AiAction action, String? question}) {
@@ -871,6 +875,14 @@ class _AiPanelState extends ConsumerState<AiPanel> {
               textAlign: TextAlign.center,
               style: theme.textTheme.bodySmall?.copyWith(
                 color: colors.textMuted,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              l10n.aiShiftRightClickDirectHint,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: colors.textFaint,
               ),
             ),
           ],

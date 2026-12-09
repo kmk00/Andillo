@@ -4805,6 +4805,78 @@ abstract class AppLocalizations {
   /// **'Word notes are stored locally and included in backups.'**
   String get wordNotesLocalHint;
 
+  /// Button that opens the AI note generator
+  ///
+  /// In en, this message translates to:
+  /// **'Generate AI note'**
+  String get wordNotesGenerateAi;
+
+  /// Title of the AI note generator dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Generate an AI note'**
+  String get wordNotesGenerateAiTitle;
+
+  /// Label for the AI action chips in the note generator
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get wordNotesAiCategory;
+
+  /// Label for the custom prompt field in the note generator
+  ///
+  /// In en, this message translates to:
+  /// **'Custom prompt (optional)'**
+  String get wordNotesAiCustomPrompt;
+
+  /// Hint for the custom prompt field in the note generator
+  ///
+  /// In en, this message translates to:
+  /// **'For example: add a mnemonic or a pitch accent tip.'**
+  String get wordNotesAiCustomPromptHint;
+
+  /// Start AI note generation
+  ///
+  /// In en, this message translates to:
+  /// **'Generate'**
+  String get wordNotesAiGenerate;
+
+  /// Insert the generated Markdown into the note body
+  ///
+  /// In en, this message translates to:
+  /// **'Insert into note'**
+  String get wordNotesAiInsert;
+
+  /// Shown when the AI note generator has no active profile
+  ///
+  /// In en, this message translates to:
+  /// **'No AI profile is configured. Add one in AI settings to generate notes.'**
+  String get wordNotesAiNoProfile;
+
+  /// Link to AI settings from the note generator
+  ///
+  /// In en, this message translates to:
+  /// **'Open AI settings'**
+  String get wordNotesAiOpenSettings;
+
+  /// Error shown when AI note generation returns nothing
+  ///
+  /// In en, this message translates to:
+  /// **'The AI returned an empty answer. Try again or adjust the prompt.'**
+  String get wordNotesAiEmptyAnswer;
+
+  /// AI note generation failure
+  ///
+  /// In en, this message translates to:
+  /// **'Could not generate the note: {message}'**
+  String wordNotesAiFailed(String message);
+
+  /// Keyboard shortcut hint for the Markdown note body
+  ///
+  /// In en, this message translates to:
+  /// **'Markdown: Ctrl+B bold · Ctrl+I italic · Ctrl+Shift+X strikethrough · Ctrl+K link · Ctrl+E code · Ctrl+Shift+1/2/3 heading · Ctrl+Shift+U bullet'**
+  String get wordNotesMarkdownHint;
+
   /// Save the current AI answer as a word note
   ///
   /// In en, this message translates to:
@@ -4876,6 +4948,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Shift + right-click a word to run the current AI action.'**
   String get aiShiftRightClickHint;
+
+  /// Second hint in the AI panel empty state about Shift + right-click
+  ///
+  /// In en, this message translates to:
+  /// **'Tip: Shift + right-click (RMB) on a subtitle word runs the currently selected AI action directly.'**
+  String get aiShiftRightClickDirectHint;
 
   /// Keyboard/mouse shortcut help row
   ///

@@ -2632,6 +2632,48 @@ class AppLocalizationsEn extends AppLocalizations {
       'Word notes are stored locally and included in backups.';
 
   @override
+  String get wordNotesGenerateAi => 'Generate AI note';
+
+  @override
+  String get wordNotesGenerateAiTitle => 'Generate an AI note';
+
+  @override
+  String get wordNotesAiCategory => 'Category';
+
+  @override
+  String get wordNotesAiCustomPrompt => 'Custom prompt (optional)';
+
+  @override
+  String get wordNotesAiCustomPromptHint =>
+      'For example: add a mnemonic or a pitch accent tip.';
+
+  @override
+  String get wordNotesAiGenerate => 'Generate';
+
+  @override
+  String get wordNotesAiInsert => 'Insert into note';
+
+  @override
+  String get wordNotesAiNoProfile =>
+      'No AI profile is configured. Add one in AI settings to generate notes.';
+
+  @override
+  String get wordNotesAiOpenSettings => 'Open AI settings';
+
+  @override
+  String get wordNotesAiEmptyAnswer =>
+      'The AI returned an empty answer. Try again or adjust the prompt.';
+
+  @override
+  String wordNotesAiFailed(String message) {
+    return 'Could not generate the note: $message';
+  }
+
+  @override
+  String get wordNotesMarkdownHint =>
+      'Markdown: Ctrl+B bold · Ctrl+I italic · Ctrl+Shift+X strikethrough · Ctrl+K link · Ctrl+E code · Ctrl+Shift+1/2/3 heading · Ctrl+Shift+U bullet';
+
+  @override
   String get wordNotesSaveFromAi => 'Save to word notes';
 
   @override
@@ -2670,6 +2712,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get aiShiftRightClickHint =>
       'Shift + right-click a word to run the current AI action.';
+
+  @override
+  String get aiShiftRightClickDirectHint =>
+      'Tip: Shift + right-click (RMB) on a subtitle word runs the currently selected AI action directly.';
 
   @override
   String get playerShortcutAiWord =>
