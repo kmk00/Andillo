@@ -21,6 +21,8 @@ enum _LibrarySort { recent, title, year, progress }
 class LibraryScreen extends ConsumerStatefulWidget {
   const LibraryScreen({super.key});
 
+  static const tileTextKey = ValueKey<String>('library-show-tile-text');
+
   @override
   ConsumerState<LibraryScreen> createState() => _LibraryScreenState();
 }
@@ -369,17 +371,28 @@ class _ShowTile extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 8),
-              Text(
-                summary.show.title,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: theme.textTheme.titleSmall?.copyWith(color: colors.text),
-              ),
-              Text(
-                '${summary.watchedCount}/${summary.episodeCount} · '
-                '${summary.show.seasonYear ?? ''}',
-                style: theme.textTheme.labelSmall?.copyWith(
-                  color: colors.textFaint,
+              Padding(
+                key: LibraryScreen.tileTextKey,
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      summary.show.title,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        color: colors.text,
+                      ),
+                    ),
+                    Text(
+                      '${summary.watchedCount}/${summary.episodeCount} · '
+                      '${summary.show.seasonYear ?? ''}',
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: colors.textFaint,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ],

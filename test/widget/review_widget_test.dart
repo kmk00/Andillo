@@ -92,6 +92,12 @@ void main() {
     expect(find.text('1 / 2'), findsWidgets);
     expect(find.byIcon(Icons.image_outlined), findsNWidgets(2));
 
+    final navigation = tester.widget<Padding>(
+      find.byKey(CardPreviewScreen.navigationKey),
+    );
+    final navigationPadding = navigation.padding as EdgeInsets;
+    expect(navigationPadding.top, greaterThanOrEqualTo(12));
+
     final first = tester
         .widget<ReviewCardView>(find.byType(ReviewCardView))
         .item
