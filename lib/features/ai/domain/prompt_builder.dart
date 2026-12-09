@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:andillo/features/ai/domain/ai_models.dart';
 
-const aiPromptVersion = 4;
+const aiPromptVersion = 5;
 
 class PromptBuilder {
   const PromptBuilder();
@@ -114,8 +114,13 @@ Rules:
         'Give a natural $language translation of the current line, then a literal '
             'gloss. Mark anything that is an inference.',
       AiAction.examples =>
-        'Write 3 original Japanese sentences using the selected word or grammar, '
-            'in different registers. Include reading and $language translation.',
+        'Give 3 short, natural Japanese example sentences that USE the selected '
+            'word or expression in context. For each example include the Japanese '
+            'sentence, its reading in kana, and a $language translation. '
+            'Do NOT explain what grammatical form this is, do NOT conjugate or '
+            'parse the token, and do NOT answer "what form is this". '
+            'If the selected token is conjugated, show its dictionary form as '
+            'the headword, but still return usage examples only.',
       AiAction.quiz =>
         'Create one short multiple-choice question based on the current line and '
             'selected word when present. Test understanding, grammar, or the '

@@ -56,6 +56,7 @@ void main() {
     Widget child, {
     OpenAiCompatibleClient? aiClient,
     bool showDialogHost = true,
+    Locale locale = const Locale('en'),
   }) {
     return ProviderScope(
       overrides: [
@@ -64,7 +65,7 @@ void main() {
         if (aiClient != null) aiClientProvider.overrideWithValue(aiClient),
       ],
       child: MaterialApp(
-        locale: const Locale('en'),
+        locale: locale,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         theme: AndilloTheme.dark(),
@@ -183,6 +184,50 @@ void main() {
       expect(selectedWord['reading'], 'えいが');
     },
   );
+
+  testWidgets('Przykłady sends examples action with a no-form-analysis guard', (
+    tester,
+  ) async {
+    useDesktopSurface(tester);
+    await tester.runAsync(saveProfile);
+    final client = _FakeNoteAiClient('## Przykłady\n\n- まだ決めてなかった。');
+    await tester.pumpWidget(
+      wrap(
+        const WordNoteEditorDialog(expression: '決める', reading: 'きめる'),
+        aiClient: client,
+        locale: const Locale('pl'),
+      ),
+    );
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.widgetWithText(TextButton, 'Wygeneruj notatkę AI'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.widgetWithText(FilterChip, 'Przykłady'));
+    await tester.pump();
+
+    final prompt = find.descendant(
+      of: find.byType(WordNoteAiDialog),
+      matching: find.byType(TextField),
+    );
+    await tester.enterText(prompt, 'Dodaj wskazówkę.');
+    await tester.tap(find.widgetWithText(FilledButton, 'Generuj'));
+    await tester.pumpAndSettle();
+
+    expect(client.requests, hasLength(1));
+    final messages = client.requests.single;
+    final payload = jsonDecode(messages.last.content) as Map<String, dynamic>;
+    expect(payload['action'], AiAction.examples.value);
+    final context = payload['context'] as Map<String, dynamic>;
+    expect(context['userQuestion'], 'Dodaj wskazówkę.');
+    final customInstruction = context['customInstruction'] as String;
+    expect(customInstruction, contains('The user explicitly chose Examples'));
+    expect(customInstruction, contains('Return usage examples only'));
+    expect(customInstruction, contains('do not explain the form'));
+    expect(messages.first.content, contains('Return usage examples only'));
+    expect(payload['instruction'], contains('Do NOT explain'));
+  });
 
   testWidgets('Markdown shortcuts wrap the selection and toggle headings', (
     tester,
