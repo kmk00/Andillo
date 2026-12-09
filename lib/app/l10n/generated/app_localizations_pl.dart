@@ -873,6 +873,22 @@ class AppLocalizationsPl extends AppLocalizations {
   String get decksOptions => 'Opcje talii';
 
   @override
+  String get deckBackgroundTitle => 'Tło talii';
+
+  @override
+  String get deckBackgroundDesc =>
+      'Wyświetlane za notatkami, podglądem i powtórkami tej talii. Używa ustawień rozmycia, przyciemnienia i skali tła aplikacji.';
+
+  @override
+  String get deckBackgroundChoose => 'Wybierz obraz…';
+
+  @override
+  String get deckBackgroundRemove => 'Usuń tło';
+
+  @override
+  String get deckBackgroundNone => 'Nie wybrano tła';
+
+  @override
   String get srsNewPerDay => 'Nowe karty/dzień';
 
   @override

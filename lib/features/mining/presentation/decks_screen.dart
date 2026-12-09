@@ -22,6 +22,9 @@ import 'package:material_ui/material_ui.dart';
 class DecksScreen extends ConsumerStatefulWidget {
   const DecksScreen({super.key});
 
+  static ValueKey<String> deckThumbnailKey(String deckId) =>
+      ValueKey('deck-background-thumbnail-$deckId');
+
   @override
   ConsumerState<DecksScreen> createState() => _DecksScreenState();
 }
@@ -41,10 +44,12 @@ class _DecksScreenState extends ConsumerState<DecksScreen> {
   bool _loading = true;
   Timer? _searchDebounce;
   final _searchController = TextEditingController();
+  late final ActiveDeckBackground _deckBackground;
 
   @override
   void initState() {
     super.initState();
+    _deckBackground = ref.read(activeDeckBackgroundProvider.notifier);
     WidgetsBinding.instance.addPostFrameCallback((_) => _loadAll());
   }
 
@@ -52,6 +57,16 @@ class _DecksScreenState extends ConsumerState<DecksScreen> {
   void dispose() {
     _searchDebounce?.cancel();
     _searchController.dispose();
+    final controller = _deckBackground;
+    unawaited(
+      Future.microtask(() {
+        try {
+          controller.path = null;
+        } on Object {
+          // The provider container may already be disposed with the app.
+        }
+      }),
+    );
     super.dispose();
   }
 
@@ -75,6 +90,7 @@ class _DecksScreenState extends ConsumerState<DecksScreen> {
         _selectedDeckId = selected;
         _loading = false;
       });
+      _syncActiveDeckBackground();
       await _loadNotes();
       if (Platform.environment['ANDILLO_OPEN_FIRST_NOTE'] == '1' &&
           _notes.isNotEmpty) {
@@ -137,7 +153,13 @@ class _DecksScreenState extends ConsumerState<DecksScreen> {
       _selectedDeckId = id;
       _selectedNoteIds.clear();
     });
+    _syncActiveDeckBackground();
     unawaited(_loadNotes());
+  }
+
+  void _syncActiveDeckBackground() {
+    final deck = _decks.where((node) => node.id == _selectedDeckId).firstOrNull;
+    ref.read(activeDeckBackgroundProvider.notifier).path = deck?.backgroundPath;
   }
 
   Future<void> _createDeck() async {
@@ -276,7 +298,14 @@ class _DecksScreenState extends ConsumerState<DecksScreen> {
   Future<void> _openOptions(DeckNode deck) async {
     await showDialog<bool>(
       context: context,
-      builder: (context) => DeckOptionsDialog(deckId: deck.id),
+      builder: (context) => DeckOptionsDialog(
+        deckId: deck.id,
+        onBackgroundChanged: (path) {
+          if (_selectedDeckId == deck.id) {
+            ref.read(activeDeckBackgroundProvider.notifier).path = path;
+          }
+        },
+      ),
     );
     await _loadAll();
   }
@@ -702,6 +731,9 @@ class _DecksScreenState extends ConsumerState<DecksScreen> {
         ? '/decks/preview'
         : '/decks/preview?deckId=${Uri.encodeQueryComponent(deckId)}';
     await context.push(path);
+    if (mounted) {
+      _syncActiveDeckBackground();
+    }
   }
 
   @override
@@ -1330,14 +1362,9 @@ class _DeckList extends StatelessWidget {
                             selectedTileColor: colors.primary.withValues(
                               alpha: 0.12,
                             ),
-                            leading: Icon(
-                              deck.depth == 0
-                                  ? Icons.folder_outlined
-                                  : Icons.subdirectory_arrow_right,
-                              size: 18,
-                              color: selected
-                                  ? colors.primary
-                                  : colors.textMuted,
+                            leading: _DeckAvatar(
+                              deck: deck,
+                              selected: selected,
                             ),
                             title: Text(deck.name),
                             subtitle: Text(
@@ -1387,6 +1414,81 @@ class _DeckList extends StatelessWidget {
             label: Text(l10n.miningCreateDeck),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _DeckAvatar extends StatelessWidget {
+  const _DeckAvatar({required this.deck, required this.selected});
+
+  final DeckNode deck;
+  final bool selected;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.andillo;
+    final path = deck.backgroundPath;
+    final hasImage = path != null && path.isNotEmpty && File(path).existsSync();
+    final radius = BorderRadius.circular(8);
+    return SizedBox(
+      width: 34,
+      height: 34,
+      child: ClipRRect(
+        key: DecksScreen.deckThumbnailKey(deck.id),
+        borderRadius: radius,
+        child: hasImage
+            ? Stack(
+                fit: StackFit.expand,
+                children: [
+                  Image.file(
+                    File(path),
+                    fit: BoxFit.cover,
+                    errorBuilder: (context, error, stackTrace) =>
+                        _fallback(colors),
+                  ),
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      border: Border.all(
+                        color: selected ? colors.primary : colors.border,
+                      ),
+                      borderRadius: radius,
+                    ),
+                  ),
+                  if (deck.depth > 0)
+                    Align(
+                      alignment: Alignment.bottomRight,
+                      child: Container(
+                        padding: const EdgeInsets.all(2),
+                        decoration: BoxDecoration(
+                          color: colors.bgDeep.withValues(alpha: 0.7),
+                          borderRadius: const BorderRadius.only(
+                            topLeft: Radius.circular(6),
+                          ),
+                        ),
+                        child: Icon(
+                          Icons.subdirectory_arrow_right,
+                          size: 11,
+                          color: colors.textMuted,
+                        ),
+                      ),
+                    ),
+                ],
+              )
+            : _fallback(colors),
+      ),
+    );
+  }
+
+  Widget _fallback(AndilloColors colors) {
+    return ColoredBox(
+      color: colors.surface.withValues(alpha: 0.8),
+      child: Icon(
+        deck.depth == 0
+            ? Icons.folder_outlined
+            : Icons.subdirectory_arrow_right,
+        size: 18,
+        color: selected ? colors.primary : colors.textMuted,
       ),
     );
   }

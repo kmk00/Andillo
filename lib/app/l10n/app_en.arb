@@ -1156,6 +1156,26 @@
   "@decksOptions": {
     "description": "decksOptions"
   },
+  "deckBackgroundTitle": "Deck background",
+  "@deckBackgroundTitle": {
+    "description": "Section title for choosing a background image for one deck"
+  },
+  "deckBackgroundDesc": "Shown behind this deck's notes, preview and reviews. Uses the app background blur, dim and scale settings.",
+  "@deckBackgroundDesc": {
+    "description": "Explanation of the per-deck background"
+  },
+  "deckBackgroundChoose": "Choose image…",
+  "@deckBackgroundChoose": {
+    "description": "Button that picks a local image for the deck background"
+  },
+  "deckBackgroundRemove": "Remove background",
+  "@deckBackgroundRemove": {
+    "description": "Button that clears the deck background"
+  },
+  "deckBackgroundNone": "No background selected",
+  "@deckBackgroundNone": {
+    "description": "Placeholder when the deck has no background image"
+  },
   "srsNewPerDay": "New cards/day",
   "@srsNewPerDay": {
     "description": "srsNewPerDay"

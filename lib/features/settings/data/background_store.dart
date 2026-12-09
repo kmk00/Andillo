@@ -79,7 +79,35 @@ class BackgroundStore {
   static const _extensions = {'jpg', 'jpeg', 'png', 'webp'};
 
   /// Copies a local JPG/PNG/WebP into `backgrounds/custom.<ext>`.
-  Future<BackgroundImportResult> importLocal(File source) async {
+  Future<BackgroundImportResult> importLocal(File source) {
+    return _import(source, 'custom');
+  }
+
+  /// Copies a local image into `backgrounds/deck_<deckId>.<ext>`.
+  ///
+  /// Each deck owns a single background file, so importing a replacement with
+  /// a different extension removes the previous one.
+  Future<BackgroundImportResult> importDeckBackground(
+    File source,
+    String deckId,
+  ) {
+    return _import(source, _deckPrefix(deckId));
+  }
+
+  /// Removes every stored background file belonging to [deckId].
+  Future<void> removeDeckBackground(String deckId) async {
+    final prefix = _deckPrefix(deckId);
+    for (final extension in const ['jpg', 'jpeg', 'png', 'webp']) {
+      final file = File(
+        p.join(backgroundsDirectory.path, '$prefix.$extension'),
+      );
+      if (file.existsSync()) {
+        await file.delete();
+      }
+    }
+  }
+
+  Future<BackgroundImportResult> _import(File source, String prefix) async {
     if (!source.existsSync()) {
       return const BackgroundImportResult.failed(BackgroundFailure.missingFile);
     }
@@ -99,8 +127,13 @@ class BackgroundStore {
         BackgroundFailure.unreadableImage,
       );
     }
-    final path = await _storeBytes('custom', bytes, format);
+    final path = await _storeBytes(prefix, bytes, format);
     return BackgroundImportResult.success(path);
+  }
+
+  static String _deckPrefix(String deckId) {
+    final safeId = deckId.replaceAll(RegExp('[^A-Za-z0-9_-]'), '_');
+    return 'deck_$safeId';
   }
 
   /// Downloads an explicitly entered http(s) URL into `backgrounds/url.<ext>`.

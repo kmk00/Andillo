@@ -1661,6 +1661,36 @@ abstract class AppLocalizations {
   /// **'Deck options'**
   String get decksOptions;
 
+  /// Section title for choosing a background image for one deck
+  ///
+  /// In en, this message translates to:
+  /// **'Deck background'**
+  String get deckBackgroundTitle;
+
+  /// Explanation of the per-deck background
+  ///
+  /// In en, this message translates to:
+  /// **'Shown behind this deck\'s notes, preview and reviews. Uses the app background blur, dim and scale settings.'**
+  String get deckBackgroundDesc;
+
+  /// Button that picks a local image for the deck background
+  ///
+  /// In en, this message translates to:
+  /// **'Choose image…'**
+  String get deckBackgroundChoose;
+
+  /// Button that clears the deck background
+  ///
+  /// In en, this message translates to:
+  /// **'Remove background'**
+  String get deckBackgroundRemove;
+
+  /// Placeholder when the deck has no background image
+  ///
+  /// In en, this message translates to:
+  /// **'No background selected'**
+  String get deckBackgroundNone;
+
   /// srsNewPerDay
   ///
   /// In en, this message translates to:

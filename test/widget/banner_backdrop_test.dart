@@ -316,6 +316,134 @@ void main() {
     expect(find.byKey(BannerBackdrop.imageKey), findsNothing);
     expect(find.byKey(BannerBackdrop.fallbackKey), findsOneWidget);
   });
+
+  testWidgets('deck background overrides the global image and playlist', (
+    tester,
+  ) async {
+    final temp = Directory.systemTemp.createTempSync('andillo-deck-backdrop-');
+    addTearDown(() => temp.deleteSync(recursive: true));
+    final global = File('${temp.path}/global.png')
+      ..writeAsBytesSync(base64Decode(_pngBase64));
+    final deck = File('${temp.path}/deck.png')
+      ..writeAsBytesSync(base64Decode(_pngBase64));
+    final playlist = File('${temp.path}/playlist.png')
+      ..writeAsBytesSync(base64Decode(_pngBase64));
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          appPreferencesProvider.overrideWith(
+            (ref) async => AppPreferences(
+              backgroundMode: BackgroundSourceMode.custom,
+              backgroundPath: global.path,
+              backgroundPlaylist: [
+                BackgroundPlaylistItem(
+                  id: 'playlist',
+                  path: playlist.path,
+                  label: 'Playlist',
+                ),
+              ],
+              backgroundPlaylistEnabled: true,
+              backgroundBlur: 0,
+            ),
+          ),
+          activeDeckBackgroundProvider.overrideWith(
+            () => _FixedDeckBackground(deck.path),
+          ),
+          bannerListProvider.overrideWith((ref) async => const <String>[]),
+        ],
+        child: MaterialApp(
+          theme: AndilloTheme.dark(),
+          home: const BannerBackdrop(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final image = tester.widget<Image>(find.byKey(BannerBackdrop.imageKey));
+    expect((image.image as FileImage).file.path, deck.path);
+    expect(find.byKey(BannerBackdrop.mirrorRowKey(0)), findsNothing);
+  });
+
+  testWidgets('deck background can use the mirrored row effect', (
+    tester,
+  ) async {
+    final temp = Directory.systemTemp.createTempSync('andillo-deck-backdrop-');
+    addTearDown(() => temp.deleteSync(recursive: true));
+    final deck = File('${temp.path}/deck.png')
+      ..writeAsBytesSync(base64Decode(_pngBase64));
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          appPreferencesProvider.overrideWith(
+            (ref) async => const AppPreferences(
+              backgroundMode: BackgroundSourceMode.custom,
+              backgroundMirror: true,
+              backgroundBlur: 0,
+            ),
+          ),
+          activeDeckBackgroundProvider.overrideWith(
+            () => _FixedDeckBackground(deck.path),
+          ),
+          bannerListProvider.overrideWith((ref) async => const <String>[]),
+        ],
+        child: MaterialApp(
+          theme: AndilloTheme.dark(),
+          home: const BannerBackdrop(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(BannerBackdrop.imageKey), findsNothing);
+    expect(find.byKey(BannerBackdrop.mirrorRowKey(0)), findsOneWidget);
+    expect(find.byKey(BannerBackdrop.mirrorRowKey(1)), findsOneWidget);
+  });
+
+  testWidgets('missing deck background falls back to the global image', (
+    tester,
+  ) async {
+    final temp = Directory.systemTemp.createTempSync('andillo-deck-backdrop-');
+    addTearDown(() => temp.deleteSync(recursive: true));
+    final global = File('${temp.path}/global.png')
+      ..writeAsBytesSync(base64Decode(_pngBase64));
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          appPreferencesProvider.overrideWith(
+            (ref) async => AppPreferences(
+              backgroundMode: BackgroundSourceMode.custom,
+              backgroundPath: global.path,
+              backgroundBlur: 0,
+            ),
+          ),
+          activeDeckBackgroundProvider.overrideWith(
+            () => _FixedDeckBackground('${temp.path}/missing.png'),
+          ),
+          bannerListProvider.overrideWith((ref) async => const <String>[]),
+        ],
+        child: MaterialApp(
+          theme: AndilloTheme.dark(),
+          home: const BannerBackdrop(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final image = tester.widget<Image>(find.byKey(BannerBackdrop.imageKey));
+    expect((image.image as FileImage).file.path, global.path);
+  });
+}
+
+class _FixedDeckBackground extends ActiveDeckBackground {
+  _FixedDeckBackground(this.value);
+
+  final String? value;
+
+  @override
+  String? build() => value;
 }
 
 const _pngBase64 =

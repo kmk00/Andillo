@@ -865,6 +865,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get decksOptions => 'Deck options';
 
   @override
+  String get deckBackgroundTitle => 'Deck background';
+
+  @override
+  String get deckBackgroundDesc =>
+      'Shown behind this deck\'s notes, preview and reviews. Uses the app background blur, dim and scale settings.';
+
+  @override
+  String get deckBackgroundChoose => 'Choose image…';
+
+  @override
+  String get deckBackgroundRemove => 'Remove background';
+
+  @override
+  String get deckBackgroundNone => 'No background selected';
+
+  @override
   String get srsNewPerDay => 'New cards/day';
 
   @override

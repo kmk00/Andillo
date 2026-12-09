@@ -1,14 +1,36 @@
+import 'dart:io';
+
 import 'package:andillo/app/l10n/generated/app_localizations.dart';
 import 'package:andillo/app/theme/theme_extensions.dart';
 import 'package:andillo/core/srs/fsrs_adapter.dart';
+import 'package:andillo/features/mining/data/mining_repository.dart';
 import 'package:andillo/features/review/data/review_repository.dart';
+import 'package:andillo/features/settings/data/background_store.dart';
+import 'package:file_selector/file_selector.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 class DeckOptionsDialog extends ConsumerStatefulWidget {
-  const DeckOptionsDialog({required this.deckId, super.key});
+  const DeckOptionsDialog({
+    required this.deckId,
+    this.pickBackgroundFile,
+    this.onBackgroundChanged,
+    super.key,
+  });
+
+  static const backgroundChooseKey = ValueKey<String>('deck-background-choose');
+  static const backgroundRemoveKey = ValueKey<String>('deck-background-remove');
+  static const backgroundPreviewKey = ValueKey<String>(
+    'deck-background-preview',
+  );
 
   final String deckId;
+
+  /// Overrides the native file picker so tests can inject a file.
+  final Future<XFile?> Function()? pickBackgroundFile;
+
+  /// Called with the new path after the deck background is set or cleared.
+  final ValueChanged<String?>? onBackgroundChanged;
 
   @override
   ConsumerState<DeckOptionsDialog> createState() => _DeckOptionsDialogState();
@@ -26,6 +48,9 @@ class _DeckOptionsDialogState extends ConsumerState<DeckOptionsDialog> {
   var _newOrder = 'source';
   var _loading = true;
   String? _error;
+  String? _backgroundPath;
+  var _backgroundBusy = false;
+  String? _backgroundError;
 
   @override
   void initState() {
@@ -37,6 +62,9 @@ class _DeckOptionsDialogState extends ConsumerState<DeckOptionsDialog> {
     final options = await ref
         .read(reviewRepositoryProvider)
         .optionsForDeck(widget.deckId);
+    final deck = await ref
+        .read(miningRepositoryProvider)
+        .getDeck(widget.deckId);
     if (!mounted) {
       return;
     }
@@ -50,6 +78,7 @@ class _DeckOptionsDialogState extends ConsumerState<DeckOptionsDialog> {
       _retention = options.desiredRetention;
       _burySiblings = options.burySiblings;
       _newOrder = options.newOrder;
+      _backgroundPath = deck?.backgroundPath;
       _loading = false;
     });
   }
@@ -63,6 +92,104 @@ class _DeckOptionsDialogState extends ConsumerState<DeckOptionsDialog> {
     _maximumInterval.dispose();
     _leechThreshold.dispose();
     super.dispose();
+  }
+
+  Future<void> _pickBackground() async {
+    final l10n = AppLocalizations.of(context);
+    setState(() {
+      _backgroundBusy = true;
+      _backgroundError = null;
+    });
+    try {
+      final picked =
+          await (widget.pickBackgroundFile ??
+              () => openFile(
+                acceptedTypeGroups: const [
+                  XTypeGroup(
+                    label: 'Images',
+                    extensions: ['jpg', 'jpeg', 'png', 'webp'],
+                  ),
+                ],
+              ))();
+      if (picked == null || !mounted) {
+        return;
+      }
+      final result = await ref
+          .read(backgroundStoreProvider)
+          .importDeckBackground(File(picked.path), widget.deckId);
+      if (!mounted) {
+        return;
+      }
+      if (!result.ok) {
+        setState(
+          () => _backgroundError = _backgroundFailureMessage(
+            l10n,
+            result.failure,
+          ),
+        );
+        return;
+      }
+      await ref
+          .read(miningRepositoryProvider)
+          .setDeckBackground(widget.deckId, result.path);
+      if (!mounted) {
+        return;
+      }
+      setState(() => _backgroundPath = result.path);
+      widget.onBackgroundChanged?.call(result.path);
+    } on Object {
+      if (mounted) {
+        setState(() => _backgroundError = l10n.settingsBackgroundUnreadable);
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _backgroundBusy = false);
+      }
+    }
+  }
+
+  Future<void> _clearBackground() async {
+    setState(() {
+      _backgroundBusy = true;
+      _backgroundError = null;
+    });
+    try {
+      await ref
+          .read(miningRepositoryProvider)
+          .setDeckBackground(widget.deckId, null);
+      try {
+        await ref
+            .read(backgroundStoreProvider)
+            .removeDeckBackground(widget.deckId);
+      } on Object {
+        // The database reference is already cleared; leftover files are
+        // harmless and still included in backups.
+      }
+      if (!mounted) {
+        return;
+      }
+      setState(() => _backgroundPath = null);
+      widget.onBackgroundChanged?.call(null);
+    } finally {
+      if (mounted) {
+        setState(() => _backgroundBusy = false);
+      }
+    }
+  }
+
+  String _backgroundFailureMessage(
+    AppLocalizations l10n,
+    BackgroundFailure? failure,
+  ) {
+    return switch (failure) {
+      BackgroundFailure.missingFile => l10n.settingsBackgroundMissingFile,
+      BackgroundFailure.unsupportedFormat => l10n.settingsBackgroundUnsupported,
+      BackgroundFailure.unreadableImage => l10n.settingsBackgroundUnreadable,
+      BackgroundFailure.tooLarge => l10n.settingsBackgroundTooLarge,
+      BackgroundFailure.invalidUrl ||
+      BackgroundFailure.downloadFailed ||
+      null => l10n.settingsBackgroundUnreadable,
+    };
   }
 
   Future<void> _save() async {
@@ -102,6 +229,50 @@ class _DeckOptionsDialogState extends ConsumerState<DeckOptionsDialog> {
     }
   }
 
+  Widget _buildBackgroundPreview(AppLocalizations l10n) {
+    final path = _backgroundPath;
+    final theme = Theme.of(context);
+    final colors = context.andillo;
+    if (path == null) {
+      return Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.image_not_supported_outlined, color: colors.textFaint),
+            const SizedBox(height: 6),
+            Text(
+              l10n.deckBackgroundNone,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: colors.textMuted,
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+    final file = File(path);
+    if (!file.existsSync()) {
+      return Center(
+        child: Text(
+          l10n.settingsBackgroundMissingFile,
+          style: theme.textTheme.bodySmall?.copyWith(color: colors.coral),
+        ),
+      );
+    }
+    return Image.file(
+      file,
+      width: double.infinity,
+      height: double.infinity,
+      fit: BoxFit.cover,
+      errorBuilder: (context, error, stackTrace) => Center(
+        child: Text(
+          l10n.settingsBackgroundUnreadable,
+          style: theme.textTheme.bodySmall?.copyWith(color: colors.coral),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -136,6 +307,68 @@ class _DeckOptionsDialogState extends ConsumerState<DeckOptionsDialog> {
                       ],
                     ),
                     const SizedBox(height: 10),
+                    const Divider(height: 24),
+                    Text(
+                      l10n.deckBackgroundTitle,
+                      style: theme.textTheme.titleMedium,
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      l10n.deckBackgroundDesc,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: colors.textMuted,
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(AndilloRadii.md),
+                      child: Container(
+                        key: DeckOptionsDialog.backgroundPreviewKey,
+                        height: 150,
+                        decoration: BoxDecoration(
+                          color: colors.surface.withValues(alpha: 0.6),
+                          border: Border.all(color: colors.border),
+                          borderRadius: BorderRadius.circular(AndilloRadii.md),
+                        ),
+                        child: _buildBackgroundPreview(l10n),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 6,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        OutlinedButton.icon(
+                          key: DeckOptionsDialog.backgroundChooseKey,
+                          onPressed: _backgroundBusy ? null : _pickBackground,
+                          icon: const Icon(Icons.image_outlined, size: 18),
+                          label: Text(l10n.deckBackgroundChoose),
+                        ),
+                        TextButton.icon(
+                          key: DeckOptionsDialog.backgroundRemoveKey,
+                          onPressed: _backgroundBusy || _backgroundPath == null
+                              ? null
+                              : _clearBackground,
+                          icon: const Icon(Icons.delete_outline, size: 18),
+                          label: Text(l10n.deckBackgroundRemove),
+                        ),
+                        if (_backgroundBusy)
+                          const SizedBox(
+                            width: 18,
+                            height: 18,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          ),
+                      ],
+                    ),
+                    if (_backgroundError != null) ...[
+                      const SizedBox(height: 6),
+                      Text(
+                        _backgroundError!,
+                        style: TextStyle(color: colors.coral),
+                      ),
+                    ],
+                    const SizedBox(height: 12),
                     Row(
                       children: [
                         Expanded(

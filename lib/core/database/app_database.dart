@@ -71,7 +71,7 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 8;
+  int get schemaVersion => 9;
 
   @override
   MigrationStrategy get migration {
@@ -151,6 +151,18 @@ class AppDatabase extends _$AppDatabase {
           await migrator.createTable(wordNotes);
           for (final statement in _v8Indexes) {
             await customStatement(statement);
+          }
+        }
+        if (from < 9) {
+          final columns = await customSelect('PRAGMA table_info(decks)').get();
+          final hasBackground = columns.any(
+            (row) => row.read<String>('name') == 'background_path',
+          );
+          // Very old or hand-built fixtures may not have the decks table yet.
+          if (columns.isNotEmpty && !hasBackground) {
+            await customStatement(
+              'ALTER TABLE decks ADD COLUMN background_path TEXT',
+            );
           }
         }
       },
