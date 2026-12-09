@@ -7,6 +7,7 @@ import 'package:andillo/features/library/data/anilist_client.dart';
 import 'package:andillo/features/library/data/library_repository.dart';
 import 'package:andillo/features/settings/data/preferences_repository.dart';
 import 'package:andillo/features/settings/domain/app_preferences.dart';
+import 'package:andillo/features/settings/domain/background_playlist_item.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -75,6 +76,53 @@ class BannerRotation extends Notifier<int> {
   }
 }
 
+/// Playlist items whose local image still exists, in stored order.
+List<BackgroundPlaylistItem> usablePlaylistItems(AppPreferences prefs) {
+  return [
+    for (final item in prefs.backgroundPlaylist)
+      if (item.path.isNotEmpty && File(item.path).existsSync()) item,
+  ];
+}
+
+/// Returns the next rotation index, wrapping around a playlist.
+int nextPlaylistIndex(int current, int length) {
+  if (length <= 1) {
+    return 0;
+  }
+  return (current + 1) % length;
+}
+
+/// Shared rotation index for the timed background playlist.
+final NotifierProvider<PlaylistRotation, int>
+backgroundPlaylistRotationProvider = NotifierProvider<PlaylistRotation, int>(
+  PlaylistRotation.new,
+);
+
+class PlaylistRotation extends Notifier<int> {
+  Timer? _timer;
+
+  @override
+  int build() {
+    final prefs =
+        ref.watch(appPreferencesProvider).value ?? const AppPreferences();
+    final items = usablePlaylistItems(prefs);
+    _timer?.cancel();
+    _timer = null;
+    ref.onDispose(() {
+      _timer?.cancel();
+    });
+    if (prefs.backgroundPlaylistEnabled &&
+        !prefs.reducedMotion &&
+        items.length > 1) {
+      final seconds = prefs.backgroundRotationSeconds.clamp(10, 1800);
+      _timer = Timer.periodic(Duration(seconds: seconds), (_) {
+        state = nextPlaylistIndex(state, items.length);
+      });
+    }
+    return 0;
+  }
+}
+
 /// Full-window rotating banner collage with the gradient fallback.
 ///
 /// This is intentionally a single blurred layer: glass surfaces above it use
@@ -86,6 +134,10 @@ class BannerBackdrop extends ConsumerWidget {
   static const ValueKey<String> fallbackKey = ValueKey('app-banner-fallback');
   static const ValueKey<String> imageKey = ValueKey('app-background-image');
 
+  /// Identifies one mirrored row so tests can assert the mirror layout.
+  static ValueKey<String> mirrorRowKey(int row) =>
+      ValueKey('app-background-mirror-row-$row');
+
   /// When true, the crocodile frame asset is layered over the banners.
   final bool showFrame;
 
@@ -96,7 +148,18 @@ class BannerBackdrop extends ConsumerWidget {
     final reducedMotion = media?.disableAnimations ?? false;
     final prefs =
         ref.watch(appPreferencesProvider).value ?? const AppPreferences();
-    final banners = ref.watch(bannerListProvider).value ?? const <String>[];
+    final playlistItems = usablePlaylistItems(prefs);
+    final usePlaylist =
+        prefs.backgroundPlaylistEnabled && playlistItems.isNotEmpty;
+    final playlistIndex = usePlaylist
+        ? ref.watch(backgroundPlaylistRotationProvider) % playlistItems.length
+        : 0;
+    final playlistItem = usePlaylist ? playlistItems[playlistIndex] : null;
+    final useCollage =
+        !usePlaylist && prefs.backgroundMode == BackgroundSourceMode.mirror;
+    final banners = useCollage
+        ? (ref.watch(bannerListProvider).value ?? const <String>[])
+        : const <String>[];
     final index = banners.isEmpty ? 0 : ref.watch(bannerRotationProvider);
     final transition = reducedMotion
         ? Duration.zero
@@ -105,15 +168,39 @@ class BannerBackdrop extends ConsumerWidget {
     final dim = prefs.backgroundDim.clamp(0.0, 0.95);
     final imagePath = prefs.backgroundPath;
     final hasImage =
+        !usePlaylist &&
         prefs.backgroundMode != BackgroundSourceMode.mirror &&
         imagePath != null &&
         File(imagePath).existsSync();
 
-    final artwork = prefs.backgroundMode == BackgroundSourceMode.mirror
-        ? (banners.isEmpty
-              ? null
-              : _buildMirror(banners, index, transition, prefs))
-        : (hasImage ? _buildSingleImage(imagePath, prefs) : null);
+    final Widget? artwork;
+    if (playlistItem != null) {
+      artwork = prefs.backgroundMirror
+          ? _buildMirrorRows(
+              <String>[playlistItem.path],
+              0,
+              transition,
+              prefs,
+              animate: false,
+            )
+          : _buildSingleImage(playlistItem.path, prefs);
+    } else if (useCollage) {
+      artwork = banners.isEmpty
+          ? null
+          : _buildMirrorRows(banners, index, transition, prefs);
+    } else if (hasImage) {
+      artwork = prefs.backgroundMirror
+          ? _buildMirrorRows(
+              <String>[imagePath],
+              0,
+              transition,
+              prefs,
+              animate: false,
+            )
+          : _buildSingleImage(imagePath, prefs);
+    } else {
+      artwork = null;
+    }
 
     return ClipRect(
       key: backdropKey,
@@ -175,24 +262,27 @@ class BannerBackdrop extends ConsumerWidget {
     );
   }
 
-  Widget _buildMirror(
-    List<String> banners,
+  /// Builds alternating vertically flipped image rows.
+  ///
+  /// [images] can hold one path (single-image mirror) or the collage banners;
+  /// [index] selects the starting image for the collage.
+  Widget _buildMirrorRows(
+    List<String> images,
     int index,
     Duration transition,
-    AppPreferences prefs,
-  ) {
+    AppPreferences prefs, {
+    bool animate = true,
+  }) {
     return LayoutBuilder(
       builder: (context, constraints) {
         final rows = constraints.maxHeight >= 820 ? 4 : 3;
-        final collage = AnimatedSwitcher(
-          duration: transition,
-          switchInCurve: Curves.easeOut,
-          switchOutCurve: Curves.easeIn,
-          child: Column(
+        Widget buildRows() {
+          return Column(
             key: ValueKey(index),
             children: [
               for (var row = 0; row < rows; row++)
                 Expanded(
+                  key: BannerBackdrop.mirrorRowKey(row),
                   child: ClipRect(
                     child: Transform(
                       alignment: Alignment.center,
@@ -202,7 +292,7 @@ class BannerBackdrop extends ConsumerWidget {
                         1,
                       ),
                       child: Image.file(
-                        File(banners[(index + row) % banners.length]),
+                        File(images[(index + row) % images.length]),
                         width: double.infinity,
                         height: double.infinity,
                         fit: BoxFit.cover,
@@ -214,8 +304,17 @@ class BannerBackdrop extends ConsumerWidget {
                   ),
                 ),
             ],
-          ),
-        );
+          );
+        }
+
+        final collage = animate
+            ? AnimatedSwitcher(
+                duration: transition,
+                switchInCurve: Curves.easeOut,
+                switchOutCurve: Curves.easeIn,
+                child: buildRows(),
+              )
+            : buildRows();
         return _applyAdjustments(collage, prefs, constraints);
       },
     );

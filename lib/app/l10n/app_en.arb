@@ -3966,5 +3966,138 @@
   "settingsBackgroundPreview": "Preview",
   "@settingsBackgroundPreview": {
     "description": "Live background preview label"
+  },
+  "settingsBackgroundMirror": "Mirror effect",
+  "@settingsBackgroundMirror": {
+    "description": "Toggle that mirrors single images into flipped rows"
+  },
+  "settingsBackgroundMirrorDesc": "Flip alternating rows vertically, like the banner collage.",
+  "@settingsBackgroundMirrorDesc": {
+    "description": "Explanation of the mirrored row effect"
+  },
+  "settingsBackgroundPlaylistTitle": "Background playlist",
+  "@settingsBackgroundPlaylistTitle": {
+    "description": "Title of the timed background playlist section"
+  },
+  "settingsBackgroundPlaylistDesc": "Rotate several saved backgrounds automatically while the app is open.",
+  "@settingsBackgroundPlaylistDesc": {
+    "description": "Explanation of the background playlist"
+  },
+  "settingsBackgroundPlaylistAdd": "Add current background",
+  "@settingsBackgroundPlaylistAdd": {
+    "description": "Button that adds the selected background to the playlist"
+  },
+  "settingsBackgroundPlaylistEmpty": "No backgrounds in the playlist yet.",
+  "@settingsBackgroundPlaylistEmpty": {
+    "description": "Shown when the playlist has no items"
+  },
+  "settingsBackgroundPlaylistRemove": "Remove from playlist",
+  "@settingsBackgroundPlaylistRemove": {
+    "description": "Tooltip for removing a playlist item"
+  },
+  "settingsBackgroundPlaylistDuplicate": "This background is already in the playlist.",
+  "@settingsBackgroundPlaylistDuplicate": {
+    "description": "Shown when adding a duplicate playlist item"
+  },
+  "settingsBackgroundPlaylistAdded": "Added to the background playlist.",
+  "@settingsBackgroundPlaylistAdded": {
+    "description": "Playlist item added confirmation"
+  },
+  "settingsBackgroundPlaylistRemoved": "Removed from the background playlist.",
+  "@settingsBackgroundPlaylistRemoved": {
+    "description": "Playlist item removed confirmation"
+  },
+  "settingsBackgroundPlaylistUpdateFailed": "Could not update the background playlist.",
+  "@settingsBackgroundPlaylistUpdateFailed": {
+    "description": "Playlist update failed"
+  },
+  "settingsBackgroundPlaylistNeedImage": "Set a single background image first.",
+  "@settingsBackgroundPlaylistNeedImage": {
+    "description": "Playlist add button requires a selected single image"
+  },
+  "settingsBackgroundPlaylistSourceCustom": "Local file",
+  "@settingsBackgroundPlaylistSourceCustom": {
+    "description": "Playlist item source: local file"
+  },
+  "settingsBackgroundPlaylistSourceUrl": "Image URL",
+  "@settingsBackgroundPlaylistSourceUrl": {
+    "description": "Playlist item source: downloaded URL"
+  },
+  "settingsBackgroundPlaylistSourceLibrary": "Library",
+  "@settingsBackgroundPlaylistSourceLibrary": {
+    "description": "Playlist item source: library show"
+  },
+  "settingsBackgroundPlaylistSourceAniList": "AniList",
+  "@settingsBackgroundPlaylistSourceAniList": {
+    "description": "Playlist item source: AniList search"
+  },
+  "settingsBackgroundPlaylistRotate": "Rotate automatically",
+  "@settingsBackgroundPlaylistRotate": {
+    "description": "Toggle automatic background rotation"
+  },
+  "settingsBackgroundPlaylistRotateDesc": "Changes the background at the interval below.",
+  "@settingsBackgroundPlaylistRotateDesc": {
+    "description": "Explanation of automatic background rotation"
+  },
+  "settingsBackgroundPlaylistNeedTwo": "Add at least two available backgrounds to rotate.",
+  "@settingsBackgroundPlaylistNeedTwo": {
+    "description": "Rotation needs at least two usable playlist items"
+  },
+  "settingsBackgroundRotationEvery": "Change every {interval}",
+  "@settingsBackgroundRotationEvery": {
+    "description": "Rotation interval label",
+    "placeholders": {
+      "interval": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsBackgroundAniListTitle": "Search AniList banners",
+  "@settingsBackgroundAniListTitle": {
+    "description": "Title of the AniList banner search section"
+  },
+  "settingsBackgroundAniListDesc": "Find an anime banner by title, then set it or add it to the playlist.",
+  "@settingsBackgroundAniListDesc": {
+    "description": "Explanation of AniList banner search"
+  },
+  "settingsBackgroundAniListQuery": "Anime title",
+  "@settingsBackgroundAniListQuery": {
+    "description": "AniList search field label"
+  },
+  "settingsBackgroundAniListSearch": "Search",
+  "@settingsBackgroundAniListSearch": {
+    "description": "AniList search button"
+  },
+  "settingsBackgroundAniListEmpty": "No banners found.",
+  "@settingsBackgroundAniListEmpty": {
+    "description": "AniList search returned no results"
+  },
+  "settingsBackgroundAniListFailed": "AniList search failed. Check your connection and try again.",
+  "@settingsBackgroundAniListFailed": {
+    "description": "AniList search network error"
+  },
+  "settingsBackgroundAniListNoBanner": "This result has no banner image.",
+  "@settingsBackgroundAniListNoBanner": {
+    "description": "AniList result without a banner"
+  },
+  "settingsBackgroundAniListSet": "Set as background",
+  "@settingsBackgroundAniListSet": {
+    "description": "Apply an AniList banner as the app background"
+  },
+  "settingsBackgroundAniListAdd": "Add to playlist",
+  "@settingsBackgroundAniListAdd": {
+    "description": "Add an AniList banner to the background playlist"
+  },
+  "settingsBackgroundAniListSetDone": "AniList banner set as the background.",
+  "@settingsBackgroundAniListSetDone": {
+    "description": "AniList banner applied confirmation"
+  },
+  "settingsBackgroundAniListAdded": "AniList banner added to the playlist.",
+  "@settingsBackgroundAniListAdded": {
+    "description": "AniList banner added to playlist confirmation"
+  },
+  "settingsBackgroundAniListDownloadFailed": "Could not download the AniList banner.",
+  "@settingsBackgroundAniListDownloadFailed": {
+    "description": "AniList banner download failed"
   }
 }

@@ -125,12 +125,24 @@ Settings → Appearance lets users replace the default rotating mirrored banner
 collage with a single image. Sources are the library collage (`mirror`, the
 default), a local JPG/PNG/WebP copied into `backgrounds/`, an explicit http(s)
 image URL downloaded into `backgrounds/`, or a show banner/cover from the
-library (falling back to the cached AniList banner). Downloads only happen on an
-explicit button press and are capped at 20 MB with magic-byte validation.
-Zoom, horizontal/vertical offset, dimming and blur are persisted preferences and
-apply to every source; missing or corrupt files fall back to the built-in
-gradient. `backgrounds/` is included in ZIP backups and staged restores. Imported Anki packages are read from a temporary SQLite file; exported
-packages are built the same way and never touch the live database directly.
+library (falling back to the cached AniList banner). The same editor can search
+AniList by title and download a result banner into `covers/` without adding
+another API dependency. Downloads only happen on an explicit button press and
+are capped at 20 MB with magic-byte validation. Zoom, horizontal/vertical
+offset, dimming and blur are persisted preferences and apply to every source;
+missing or corrupt files fall back to the built-in gradient.
+
+Single images can opt into the collage's mirror effect (`background.mirror`),
+which repeats the image in alternating vertically flipped rows. A persisted
+background playlist (`background.playlist`, stored as JSON in `app_settings`)
+can hold local, URL, library and AniList items. When rotation is enabled and at
+least two files still exist, a shared Riverpod timer advances the playlist at
+`background.rotationSeconds` (10 s – 30 min, default 30 s); reduced motion
+disables automatic rotation, and missing files are skipped. Playlist images live
+in `backgrounds/` or `covers/`, both of which are included in ZIP backups and
+staged restores. Imported Anki packages are read from a temporary SQLite file;
+exported packages are built the same way and never touch the live database
+directly.
 
 Subtitle tracks carry optional JSON metadata (`meta_json`, schema v7). ASR tracks
 set `origin=asr`, provider, model, language and segment count so the UI can

@@ -2,6 +2,7 @@ import 'package:andillo/core/database/app_database.dart';
 import 'package:andillo/core/settings/settings_repository.dart';
 import 'package:andillo/features/settings/data/preferences_repository.dart';
 import 'package:andillo/features/settings/domain/app_preferences.dart';
+import 'package:andillo/features/settings/domain/background_playlist_item.dart';
 import 'package:andillo/features/settings/domain/shortcuts.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -31,6 +32,10 @@ void main() {
     expect(prefs.backgroundOffsetY, 0);
     expect(prefs.backgroundDim, 0.70);
     expect(prefs.backgroundBlur, 3.8);
+    expect(prefs.backgroundMirror, isFalse);
+    expect(prefs.backgroundPlaylist, isEmpty);
+    expect(prefs.backgroundPlaylistEnabled, isFalse);
+    expect(prefs.backgroundRotationSeconds, 30);
 
     await repository.setSubtitleFontSize(34);
     await repository.setShowFurigana(false);
@@ -47,6 +52,20 @@ void main() {
     await repository.setBackgroundOffsetY(0.3);
     await repository.setBackgroundDim(0.25);
     await repository.setBackgroundBlur(12.5);
+    await repository.setBackgroundMirror(true);
+    await repository.setBackgroundPlaylist(const [
+      BackgroundPlaylistItem(id: 'one', path: '/tmp/one.png', label: 'One'),
+      BackgroundPlaylistItem(
+        id: 'two',
+        path: '/tmp/two.jpg',
+        label: 'Two',
+        source: BackgroundPlaylistSource.anilist,
+        originalUrl: 'https://example.invalid/two.jpg',
+        showId: '42',
+      ),
+    ]);
+    await repository.setBackgroundPlaylistEnabled(true);
+    await repository.setBackgroundRotationSeconds(120);
     prefs = await repository.load();
     expect(prefs.subtitleFontSize, 34);
     expect(prefs.showFurigana, isFalse);
@@ -64,6 +83,25 @@ void main() {
     expect(prefs.backgroundOffsetY, 0.3);
     expect(prefs.backgroundDim, 0.25);
     expect(prefs.backgroundBlur, 12.5);
+    expect(prefs.backgroundMirror, isTrue);
+    expect(prefs.backgroundPlaylistEnabled, isTrue);
+    expect(prefs.backgroundRotationSeconds, 120);
+    expect(prefs.backgroundPlaylist, hasLength(2));
+    expect(prefs.backgroundPlaylist.first.id, 'one');
+    expect(prefs.backgroundPlaylist.first.label, 'One');
+    expect(
+      prefs.backgroundPlaylist.first.source,
+      BackgroundPlaylistSource.custom,
+    );
+    expect(
+      prefs.backgroundPlaylist.last.source,
+      BackgroundPlaylistSource.anilist,
+    );
+    expect(
+      prefs.backgroundPlaylist.last.originalUrl,
+      'https://example.invalid/two.jpg',
+    );
+    expect(prefs.backgroundPlaylist.last.showId, '42');
 
     await repository.setDownloadedBackground('/tmp/url.jpg', 'https://x/y.jpg');
     prefs = await repository.load();
@@ -86,6 +124,10 @@ void main() {
     expect(prefs.backgroundScale, 1);
     expect(prefs.backgroundDim, 0.70);
     expect(prefs.backgroundBlur, 3.8);
+    expect(prefs.backgroundMirror, isFalse);
+    expect(prefs.backgroundPlaylist, isEmpty);
+    expect(prefs.backgroundPlaylistEnabled, isFalse);
+    expect(prefs.backgroundRotationSeconds, 30);
 
     var map = await repository.loadShortcuts();
     expect(map.binding(ShortcutAction.reveal), 'space');
@@ -103,6 +145,33 @@ void main() {
       'space',
     );
   });
+
+  test(
+    'background rotation clamps and malformed playlist JSON is ignored',
+    () async {
+      final database = AppDatabase.memory();
+      addTearDown(database.close);
+      final settings = SettingsRepository(database);
+      final repository = PreferencesRepository(settings);
+
+      await repository.setBackgroundRotationSeconds(1);
+      expect((await repository.load()).backgroundRotationSeconds, 10);
+      await repository.setBackgroundRotationSeconds(99999);
+      expect((await repository.load()).backgroundRotationSeconds, 1800);
+
+      await settings.setString('background.playlist', 'not json');
+      expect((await repository.load()).backgroundPlaylist, isEmpty);
+
+      await settings.setString(
+        'background.playlist',
+        '[{"id":"ok","path":"/tmp/a.png"},{"id":7,"path":"/tmp/b.png"},{}]',
+      );
+      final parsed = (await repository.load()).backgroundPlaylist;
+      expect(parsed, hasLength(1));
+      expect(parsed.single.id, 'ok');
+      expect(parsed.single.label, 'a.png');
+    },
+  );
 
   test('shortcut activators map common keys', () {
     final activator = ShortcutMap.activatorFor('ctrl+z');
