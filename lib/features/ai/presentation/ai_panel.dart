@@ -548,6 +548,10 @@ class _AiPanelState extends ConsumerState<AiPanel> {
       selectedQuizOption: _selectedQuizOption,
       quizAnswerIndex: _quiz?.answerIndex,
     );
+    final showMascotReaction =
+        mascotEnabled &&
+        !_needsSelectedWord &&
+        ((_answer.isNotEmpty && !_streaming) || _error.isNotEmpty);
     final reducedMotion = context.andilloReducedMotion;
 
     return Container(
@@ -612,7 +616,7 @@ class _AiPanelState extends ConsumerState<AiPanel> {
             ),
           ),
           const Divider(height: 1),
-          if (mascotEnabled && !_needsSelectedWord)
+          if (mascotEnabled && !_needsSelectedWord && !showMascotReaction)
             Padding(
               padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
               child: AiMascotBubble(state: mascotState),
@@ -768,18 +772,23 @@ class _AiPanelState extends ConsumerState<AiPanel> {
                     : _buildResponse(l10n, colors, theme),
               ),
             ),
-            if (mascotEnabled &&
-                !_needsSelectedWord &&
-                ((_answer.isNotEmpty && !_streaming) || _error.isNotEmpty))
+            if (showMascotReaction)
               Padding(
                 padding: const EdgeInsets.fromLTRB(12, 0, 12, 0),
-                child: Align(
-                  alignment: Alignment.centerRight,
-                  child: AiMascotSticker(
-                    state: mascotState,
-                    size: 112,
-                    variant: _reactionVariant,
-                  ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    AiMascotSticker(
+                      state: mascotState,
+                      size: 112,
+                      variant: _reactionVariant,
+                    ),
+                    const SizedBox(height: 4),
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 240),
+                      child: AiMascotBubble(state: mascotState),
+                    ),
+                  ],
                 ),
               ),
             if (!_needsSelectedWord)
