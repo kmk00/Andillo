@@ -56,6 +56,10 @@ class _WordNoteAiDialogState extends ConsumerState<WordNoteAiDialog> {
     AiAction.translate,
   ];
 
+  static const _examplesGuard =
+      'The user explicitly chose Examples. Return usage examples only; do not '
+      'explain the form, grammar, or conjugation of the selected word.';
+
   @override
   void initState() {
     super.initState();
@@ -119,6 +123,7 @@ class _WordNoteAiDialogState extends ConsumerState<WordNoteAiDialog> {
     final notes = widget.existingNotes.trim();
     final instructions = [
       if (profile.customInstruction != null) profile.customInstruction!,
+      if (_action == AiAction.examples) _examplesGuard,
       if (notes.isNotEmpty)
         'Existing word notes for context. Do not repeat them verbatim; build on them when useful:\n$notes',
     ].join('\n\n');

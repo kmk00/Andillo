@@ -160,6 +160,32 @@ void main() {
       expect(messages.last.content, contains('reading'));
     });
 
+    test('examples asks for usage examples instead of form analysis', () {
+      const context = AiContext(
+        locale: 'en',
+        currentLine: AiLine(text: 'まだ決めてなかった。'),
+        selectedWord: AiWordContext(
+          expression: '決める',
+          matchedForm: '決めてなかった',
+          reading: 'きめる',
+          deinflection: ['negative', 'past'],
+        ),
+      );
+      final messages = const PromptBuilder().build(
+        context: context,
+        action: AiAction.examples,
+      );
+      final payload = jsonDecode(messages.last.content) as Map<String, dynamic>;
+      final instruction = payload['instruction'] as String;
+      expect(instruction, contains('usage examples'));
+      expect(instruction, contains('Do NOT explain'));
+      expect(instruction, contains('do NOT conjugate'));
+      expect(instruction, contains('example sentences'));
+      expect(instruction, isNot(contains('Explain the selected word')));
+      expect(instruction, isNot(contains('Break down')));
+      expect(instruction, isNot(contains('deinflection')));
+    });
+
     test('truncates long definitions', () {
       final context = AiContext(
         locale: 'en',
