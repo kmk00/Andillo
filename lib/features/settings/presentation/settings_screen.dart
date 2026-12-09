@@ -7,7 +7,9 @@ import 'package:andillo/app/theme/theme_extensions.dart';
 import 'package:andillo/core/media/media_models.dart';
 import 'package:andillo/core/settings/settings_repository.dart';
 import 'package:andillo/features/library/data/asr_subtitle_service.dart';
+import 'package:andillo/features/library/domain/library_models.dart';
 import 'package:andillo/features/onboarding/data/onboarding_repository.dart';
+import 'package:andillo/features/settings/data/background_store.dart';
 import 'package:andillo/features/settings/data/backup_service.dart';
 import 'package:andillo/features/settings/data/data_tools.dart';
 import 'package:andillo/features/settings/data/diagnostics_service.dart';
@@ -44,6 +46,37 @@ enum SettingsSection {
 class SettingsScreen extends ConsumerStatefulWidget {
   const SettingsScreen({this.initialSection, super.key});
 
+  static const backgroundSourceKey = ValueKey<String>(
+    'settings-background-source',
+  );
+  static const backgroundPreviewKey = ValueKey<String>(
+    'settings-background-preview',
+  );
+  static const backgroundChooseFileKey = ValueKey<String>(
+    'settings-background-choose-file',
+  );
+  static const backgroundUrlFieldKey = ValueKey<String>(
+    'settings-background-url-field',
+  );
+  static const backgroundDownloadKey = ValueKey<String>(
+    'settings-background-download',
+  );
+  static const backgroundLibraryKey = ValueKey<String>(
+    'settings-background-library',
+  );
+  static const backgroundZoomKey = ValueKey<String>('settings-background-zoom');
+  static const backgroundOffsetXKey = ValueKey<String>(
+    'settings-background-offset-x',
+  );
+  static const backgroundOffsetYKey = ValueKey<String>(
+    'settings-background-offset-y',
+  );
+  static const backgroundDimKey = ValueKey<String>('settings-background-dim');
+  static const backgroundBlurKey = ValueKey<String>('settings-background-blur');
+  static const backgroundResetKey = ValueKey<String>(
+    'settings-background-reset',
+  );
+
   /// Optional section name from the `?section=` query parameter.
   final String? initialSection;
 
@@ -57,6 +90,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   UpdateCheckResult? _update;
   var _checkingUpdate = false;
   var _busy = false;
+  final _backgroundUrlController = TextEditingController();
+  var _backgroundDownloading = false;
+  double? _backgroundDownloadProgress;
 
   @override
   void initState() {
@@ -73,6 +109,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       }
     }
     WidgetsBinding.instance.addPostFrameCallback((_) => _loadUsage());
+  }
+
+  @override
+  void dispose() {
+    _backgroundUrlController.dispose();
+    super.dispose();
   }
 
   Future<void> _loadUsage() async {
@@ -181,6 +223,139 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         .read(preferencesRepositoryProvider)
         .setAsrWhisperModelPath(file.path);
     ref.invalidate(appPreferencesProvider);
+  }
+
+  Future<void> _pickBackgroundFile() async {
+    final l10n = AppLocalizations.of(context);
+    const typeGroup = XTypeGroup(
+      label: 'Images',
+      extensions: ['jpg', 'jpeg', 'png', 'webp'],
+    );
+    final file = await openFile(acceptedTypeGroups: [typeGroup]);
+    if (file == null || !mounted) {
+      return;
+    }
+    BackgroundImportResult result;
+    try {
+      result = await ref
+          .read(backgroundStoreProvider)
+          .importLocal(File(file.path));
+    } on Object {
+      result = const BackgroundImportResult.failed(
+        BackgroundFailure.unreadableImage,
+      );
+    }
+    if (!mounted) {
+      return;
+    }
+    if (!result.ok) {
+      _snack(_backgroundFailureMessage(l10n, result.failure));
+      return;
+    }
+    await _savePreference(
+      ref.read(preferencesRepositoryProvider).setCustomBackground(result.path!),
+    );
+  }
+
+  Future<void> _downloadBackground(String rawUrl) async {
+    final l10n = AppLocalizations.of(context);
+    setState(() {
+      _backgroundDownloading = true;
+      _backgroundDownloadProgress = null;
+    });
+    try {
+      final result = await ref
+          .read(backgroundStoreProvider)
+          .downloadFromUrl(
+            rawUrl,
+            onProgress: (progress) {
+              if (mounted) {
+                setState(() => _backgroundDownloadProgress = progress);
+              }
+            },
+          );
+      if (!mounted) {
+        return;
+      }
+      if (!result.ok) {
+        _snack(_backgroundFailureMessage(l10n, result.failure));
+        return;
+      }
+      await _savePreference(
+        ref
+            .read(preferencesRepositoryProvider)
+            .setDownloadedBackground(result.path!, rawUrl.trim()),
+      );
+      if (mounted) {
+        _snack(l10n.settingsBackgroundDownloadDone);
+      }
+    } on Object {
+      if (mounted) {
+        _snack(l10n.settingsBackgroundDownloadFailed);
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _backgroundDownloading = false);
+      }
+    }
+  }
+
+  Future<void> _selectLibraryBackground(Show show) async {
+    final l10n = AppLocalizations.of(context);
+    final resolved = await ref
+        .read(backgroundStoreProvider)
+        .resolveLibrary(show);
+    if (!mounted) {
+      return;
+    }
+    if (resolved == null) {
+      _snack(l10n.settingsBackgroundLibraryMissing);
+      return;
+    }
+    await _savePreference(
+      ref
+          .read(preferencesRepositoryProvider)
+          .setLibraryBackground(show.id, resolved.path),
+    );
+    if (mounted) {
+      _snack(_libraryBackgroundMessage(l10n, resolved.source));
+    }
+  }
+
+  Future<void> _resetBackground() async {
+    final l10n = AppLocalizations.of(context);
+    await _savePreference(
+      ref.read(preferencesRepositoryProvider).resetBackground(),
+    );
+    if (mounted) {
+      _snack(l10n.settingsBackgroundResetDone);
+    }
+  }
+
+  String _backgroundFailureMessage(
+    AppLocalizations l10n,
+    BackgroundFailure? failure,
+  ) {
+    return switch (failure) {
+      BackgroundFailure.missingFile => l10n.settingsBackgroundMissingFile,
+      BackgroundFailure.unsupportedFormat => l10n.settingsBackgroundUnsupported,
+      BackgroundFailure.unreadableImage => l10n.settingsBackgroundUnreadable,
+      BackgroundFailure.invalidUrl => l10n.settingsBackgroundInvalidUrl,
+      BackgroundFailure.downloadFailed => l10n.settingsBackgroundDownloadFailed,
+      BackgroundFailure.tooLarge => l10n.settingsBackgroundTooLarge,
+      null => l10n.settingsBackgroundDownloadFailed,
+    };
+  }
+
+  String _libraryBackgroundMessage(
+    AppLocalizations l10n,
+    BackgroundLibrarySource source,
+  ) {
+    return switch (source) {
+      BackgroundLibrarySource.banner => l10n.settingsBackgroundLibraryBanner,
+      BackgroundLibrarySource.cover => l10n.settingsBackgroundLibraryCover,
+      BackgroundLibrarySource.anilist => l10n.settingsBackgroundLibraryAnilist,
+    };
   }
 
   Future<void> _detectWhisper(AppPreferences prefs) async {
@@ -562,8 +737,332 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             }
           },
         ),
+        const Divider(height: 28),
+        ..._backgroundEditor(l10n, prefs),
       ],
     );
+  }
+
+  List<Widget> _backgroundEditor(AppLocalizations l10n, AppPreferences prefs) {
+    final mode = prefs.backgroundMode;
+    final imagePath = prefs.backgroundPath;
+    final imageExists = imagePath != null && File(imagePath).existsSync();
+    if (prefs.backgroundUrl != null && _backgroundUrlController.text.isEmpty) {
+      _backgroundUrlController.text = prefs.backgroundUrl!;
+    }
+    final mutedStyle = Theme.of(context).textTheme.bodySmall
+        ?.copyWith(color: context.andillo.textMuted);
+    return [
+      Text(
+        l10n.settingsBackgroundTitle,
+        style: Theme.of(context).textTheme.titleSmall,
+      ),
+      const SizedBox(height: 4),
+      Text(l10n.settingsBackgroundDesc, style: mutedStyle),
+      const SizedBox(height: 12),
+      Text(l10n.settingsBackgroundSource),
+      const SizedBox(height: 6),
+      SegmentedButton<BackgroundSourceMode>(
+        key: SettingsScreen.backgroundSourceKey,
+        segments: [
+          ButtonSegment(
+            value: BackgroundSourceMode.mirror,
+            label: Text(l10n.settingsBackgroundSourceMirror),
+          ),
+          ButtonSegment(
+            value: BackgroundSourceMode.custom,
+            label: Text(l10n.settingsBackgroundSourceCustom),
+          ),
+          ButtonSegment(
+            value: BackgroundSourceMode.url,
+            label: Text(l10n.settingsBackgroundSourceUrl),
+          ),
+          ButtonSegment(
+            value: BackgroundSourceMode.library,
+            label: Text(l10n.settingsBackgroundSourceLibrary),
+          ),
+        ],
+        selected: {mode},
+        onSelectionChanged: (value) => unawaited(
+          _savePreference(
+            ref
+                .read(preferencesRepositoryProvider)
+                .setBackgroundMode(value.first),
+          ),
+        ),
+      ),
+      const SizedBox(height: 12),
+      if (mode == BackgroundSourceMode.custom)
+        Align(
+          alignment: Alignment.centerLeft,
+          child: OutlinedButton.icon(
+            key: SettingsScreen.backgroundChooseFileKey,
+            onPressed: _pickBackgroundFile,
+            icon: const Icon(Icons.upload_file, size: 18),
+            label: Text(l10n.settingsBackgroundChooseFile),
+          ),
+        ),
+      if (mode == BackgroundSourceMode.url) ...[
+        TextField(
+          key: SettingsScreen.backgroundUrlFieldKey,
+          controller: _backgroundUrlController,
+          decoration: InputDecoration(
+            labelText: l10n.settingsBackgroundUrlLabel,
+            hintText: 'https://…',
+            border: const OutlineInputBorder(),
+          ),
+          onSubmitted: (value) {
+            if (!_backgroundDownloading && value.trim().isNotEmpty) {
+              unawaited(_downloadBackground(value));
+            }
+          },
+        ),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            FilledButton.icon(
+              key: SettingsScreen.backgroundDownloadKey,
+              onPressed: _backgroundDownloading
+                  ? null
+                  : () => unawaited(
+                      _downloadBackground(_backgroundUrlController.text),
+                    ),
+              icon: _backgroundDownloading
+                  ? const SizedBox(
+                      width: 16,
+                      height: 16,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Icons.download_outlined, size: 18),
+              label: Text(l10n.settingsBackgroundDownload),
+            ),
+            if (_backgroundDownloading) ...[
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    LinearProgressIndicator(value: _backgroundDownloadProgress),
+                    const SizedBox(height: 4),
+                    Text(
+                      _backgroundDownloadProgress == null
+                          ? l10n.settingsBackgroundDownloading
+                          : l10n.settingsBackgroundDownloadProgress(
+                              (_backgroundDownloadProgress! * 100).round(),
+                            ),
+                      style: mutedStyle,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ],
+        ),
+      ],
+      if (mode == BackgroundSourceMode.library)
+        _backgroundLibraryPicker(l10n, prefs),
+      if (mode != BackgroundSourceMode.mirror && !imageExists)
+        Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: Text(
+            imagePath == null
+                ? l10n.settingsBackgroundNoImage
+                : l10n.settingsBackgroundMissingImage,
+            style: mutedStyle,
+          ),
+        ),
+      const SizedBox(height: 14),
+      Text(
+        l10n.settingsBackgroundPreview,
+        style: Theme.of(context).textTheme.titleSmall,
+      ),
+      const SizedBox(height: 6),
+      ClipRRect(
+        key: SettingsScreen.backgroundPreviewKey,
+        borderRadius: BorderRadius.circular(AndilloRadii.md),
+        child: const SizedBox(
+          height: 150,
+          width: double.infinity,
+          child: BannerBackdrop(),
+        ),
+      ),
+      const SizedBox(height: 14),
+      Text(
+        '${l10n.settingsBackgroundZoom}: '
+        '${prefs.backgroundScale.toStringAsFixed(2)}×',
+      ),
+      Slider(
+        key: SettingsScreen.backgroundZoomKey,
+        min: 1,
+        max: 2.5,
+        divisions: 30,
+        value: prefs.backgroundScale.clamp(1, 2.5),
+        onChanged: (value) => unawaited(
+          _savePreference(
+            ref.read(preferencesRepositoryProvider).setBackgroundScale(value),
+          ),
+        ),
+      ),
+      Text(
+        '${l10n.settingsBackgroundHorizontal}: '
+        '${prefs.backgroundOffsetX.toStringAsFixed(2)}',
+      ),
+      Slider(
+        key: SettingsScreen.backgroundOffsetXKey,
+        min: -1,
+        max: 1,
+        divisions: 20,
+        value: prefs.backgroundOffsetX.clamp(-1, 1),
+        onChanged: (value) => unawaited(
+          _savePreference(
+            ref.read(preferencesRepositoryProvider).setBackgroundOffsetX(value),
+          ),
+        ),
+      ),
+      Text(
+        '${l10n.settingsBackgroundVertical}: '
+        '${prefs.backgroundOffsetY.toStringAsFixed(2)}',
+      ),
+      Slider(
+        key: SettingsScreen.backgroundOffsetYKey,
+        min: -1,
+        max: 1,
+        divisions: 20,
+        value: prefs.backgroundOffsetY.clamp(-1, 1),
+        onChanged: (value) => unawaited(
+          _savePreference(
+            ref.read(preferencesRepositoryProvider).setBackgroundOffsetY(value),
+          ),
+        ),
+      ),
+      Text(
+        '${l10n.settingsBackgroundDim}: '
+        '${(prefs.backgroundDim * 100).round()}%',
+      ),
+      Slider(
+        key: SettingsScreen.backgroundDimKey,
+        min: 0,
+        max: 0.85,
+        divisions: 17,
+        value: prefs.backgroundDim.clamp(0, 0.85),
+        onChanged: (value) => unawaited(
+          _savePreference(
+            ref.read(preferencesRepositoryProvider).setBackgroundDim(value),
+          ),
+        ),
+      ),
+      Text(
+        '${l10n.settingsBackgroundBlur}: '
+        '${prefs.backgroundBlur.toStringAsFixed(1)}',
+      ),
+      Slider(
+        key: SettingsScreen.backgroundBlurKey,
+        min: 0,
+        max: 20,
+        divisions: 40,
+        value: prefs.backgroundBlur.clamp(0, 20),
+        onChanged: (value) => unawaited(
+          _savePreference(
+            ref.read(preferencesRepositoryProvider).setBackgroundBlur(value),
+          ),
+        ),
+      ),
+      Align(
+        alignment: Alignment.centerLeft,
+        child: TextButton.icon(
+          key: SettingsScreen.backgroundResetKey,
+          onPressed: _resetBackground,
+          icon: const Icon(Icons.restart_alt, size: 18),
+          label: Text(l10n.settingsBackgroundReset),
+        ),
+      ),
+    ];
+  }
+
+  Widget _backgroundLibraryPicker(AppLocalizations l10n, AppPreferences prefs) {
+    return FutureBuilder<List<Show>>(
+      future: ref.watch(backgroundLibraryShowsProvider.future),
+      builder: (context, snapshot) {
+        final shows = snapshot.data ?? const <Show>[];
+        if (!snapshot.hasData) {
+          return const Padding(
+            padding: EdgeInsets.symmetric(vertical: 8),
+            child: LinearProgressIndicator(),
+          );
+        }
+        if (shows.isEmpty) {
+          return Text(
+            l10n.settingsBackgroundLibraryEmpty,
+            style: Theme.of(context).textTheme.bodySmall,
+          );
+        }
+        Show? selected;
+        for (final show in shows) {
+          if (show.id == prefs.backgroundLibraryShowId) {
+            selected = show;
+          }
+        }
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            InputDecorator(
+              decoration: InputDecoration(
+                labelText: l10n.settingsBackgroundLibraryShow,
+                border: const OutlineInputBorder(),
+              ),
+              child: DropdownButtonHideUnderline(
+                child: DropdownButton<String>(
+                  key: SettingsScreen.backgroundLibraryKey,
+                  value: selected?.id,
+                  isExpanded: true,
+                  hint: Text(l10n.settingsBackgroundSourceLibrary),
+                  items: [
+                    for (final show in shows)
+                      DropdownMenuItem(value: show.id, child: Text(show.title)),
+                  ],
+                  onChanged: (id) {
+                    if (id == null || id == selected?.id) {
+                      return;
+                    }
+                    unawaited(
+                      _selectLibraryBackground(
+                        shows.firstWhere((show) => show.id == id),
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ),
+            if (selected != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Text(
+                  _libraryIndicator(l10n, selected),
+                  style: Theme.of(context).textTheme.bodySmall
+                      ?.copyWith(color: context.andillo.textMuted),
+                ),
+              ),
+          ],
+        );
+      },
+    );
+  }
+
+  String _libraryIndicator(AppLocalizations l10n, Show show) {
+    final banner = show.bannerPath;
+    if (banner != null && File(banner).existsSync()) {
+      return l10n.settingsBackgroundLibraryBanner;
+    }
+    final cover = show.coverPath;
+    if (cover != null && File(cover).existsSync()) {
+      return l10n.settingsBackgroundLibraryCover;
+    }
+    final anilist = show.metadata['anilist'];
+    final url = anilist is Map ? anilist['banner'] : null;
+    if (url is String && url.trim().isNotEmpty) {
+      return l10n.settingsBackgroundLibraryAnilist;
+    }
+    return l10n.settingsBackgroundLibraryMissing;
   }
 
   Widget _player(AppLocalizations l10n, AppPreferences prefs) {

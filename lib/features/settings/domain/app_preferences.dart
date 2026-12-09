@@ -1,3 +1,25 @@
+/// How the app window background is sourced.
+enum BackgroundSourceMode {
+  /// The default rotating, mirrored collage built from library banners.
+  mirror,
+
+  /// A single image copied from the user's disk.
+  custom,
+
+  /// A single image downloaded from an explicit user-provided URL.
+  url,
+
+  /// A banner or cover taken from the local library.
+  library;
+
+  static BackgroundSourceMode fromName(String? value) {
+    return values.firstWhere(
+      (mode) => mode.name == value,
+      orElse: () => BackgroundSourceMode.mirror,
+    );
+  }
+}
+
 class AppPreferences {
   const AppPreferences({
     this.subtitleFontSize = 30,
@@ -15,6 +37,15 @@ class AppPreferences {
     this.highContrast = false,
     this.uiTextScale = 1,
     this.dailyGoal = 50,
+    this.backgroundMode = BackgroundSourceMode.mirror,
+    this.backgroundPath,
+    this.backgroundUrl,
+    this.backgroundLibraryShowId,
+    this.backgroundScale = 1,
+    this.backgroundOffsetX = 0,
+    this.backgroundOffsetY = 0,
+    this.backgroundDim = 0.70,
+    this.backgroundBlur = 3.8,
     this.userFontPath,
     this.userFontFamily,
     this.asrWhisperExecutable,
@@ -37,6 +68,15 @@ class AppPreferences {
   final bool highContrast;
   final double uiTextScale;
   final int dailyGoal;
+  final BackgroundSourceMode backgroundMode;
+  final String? backgroundPath;
+  final String? backgroundUrl;
+  final String? backgroundLibraryShowId;
+  final double backgroundScale;
+  final double backgroundOffsetX;
+  final double backgroundOffsetY;
+  final double backgroundDim;
+  final double backgroundBlur;
   final String? userFontPath;
   final String? userFontFamily;
   final String? asrWhisperExecutable;

@@ -108,6 +108,7 @@ Under the application support directory:
 andillo.sqlite     # drift schema v8
 media/             # generated audio, image and video clips
 covers/            # AniList covers
+backgrounds/       # user-selected custom/URL app backgrounds
 thumbnails/        # episode thumbnails
 generated-subtitles/ # optional ASR SRT tracks, per episode
 logs/              # rotating application logs
@@ -116,7 +117,19 @@ backups/           # ZIP backups created by the app
 
 The database stores library, dictionary, notes, cards, reviews, media metadata,
 word notes, AI threads/cache and settings. AI keys are stored separately in the system
-keychain. Imported Anki packages are read from a temporary SQLite file; exported
+keychain.
+
+### App background
+
+Settings → Appearance lets users replace the default rotating mirrored banner
+collage with a single image. Sources are the library collage (`mirror`, the
+default), a local JPG/PNG/WebP copied into `backgrounds/`, an explicit http(s)
+image URL downloaded into `backgrounds/`, or a show banner/cover from the
+library (falling back to the cached AniList banner). Downloads only happen on an
+explicit button press and are capped at 20 MB with magic-byte validation.
+Zoom, horizontal/vertical offset, dimming and blur are persisted preferences and
+apply to every source; missing or corrupt files fall back to the built-in
+gradient. `backgrounds/` is included in ZIP backups and staged restores. Imported Anki packages are read from a temporary SQLite file; exported
 packages are built the same way and never touch the live database directly.
 
 Subtitle tracks carry optional JSON metadata (`meta_json`, schema v7). ASR tracks

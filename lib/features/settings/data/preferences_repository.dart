@@ -46,6 +46,15 @@ class PreferencesRepository {
   static const _asrExecutableKey = 'asr.whisperExecutable';
   static const _asrModelKey = 'asr.whisperModelPath';
   static const _mobileServerPortKey = 'mobile.serverPort';
+  static const _backgroundModeKey = 'background.mode';
+  static const _backgroundPathKey = 'background.path';
+  static const _backgroundUrlKey = 'background.url';
+  static const _backgroundLibraryShowKey = 'background.libraryShowId';
+  static const _backgroundScaleKey = 'background.scale';
+  static const _backgroundOffsetXKey = 'background.offsetX';
+  static const _backgroundOffsetYKey = 'background.offsetY';
+  static const _backgroundDimKey = 'background.dim';
+  static const _backgroundBlurKey = 'background.blur';
 
   Future<AppPreferences> load() async {
     return AppPreferences(
@@ -74,6 +83,19 @@ class PreferencesRepository {
       highContrast: await _settings.getBool(_highContrastKey),
       uiTextScale: await _settings.getDouble(_uiTextScaleKey) ?? 1,
       dailyGoal: await _settings.getInt(_dailyGoalKey) ?? 50,
+      backgroundMode: BackgroundSourceMode.fromName(
+        await _settings.getString(_backgroundModeKey),
+      ),
+      backgroundPath: await _settings.getString(_backgroundPathKey),
+      backgroundUrl: await _settings.getString(_backgroundUrlKey),
+      backgroundLibraryShowId: await _settings.getString(
+        _backgroundLibraryShowKey,
+      ),
+      backgroundScale: await _settings.getDouble(_backgroundScaleKey) ?? 1,
+      backgroundOffsetX: await _settings.getDouble(_backgroundOffsetXKey) ?? 0,
+      backgroundOffsetY: await _settings.getDouble(_backgroundOffsetYKey) ?? 0,
+      backgroundDim: await _settings.getDouble(_backgroundDimKey) ?? 0.70,
+      backgroundBlur: await _settings.getDouble(_backgroundBlurKey) ?? 3.8,
       userFontPath: await _settings.getString(_userFontPathKey),
       userFontFamily: await _settings.getString(_userFontFamilyKey),
       asrWhisperExecutable: await _settings.getString(_asrExecutableKey),
@@ -141,6 +163,79 @@ class PreferencesRepository {
 
   Future<void> setMobileServerPort(int port) =>
       _settings.setInt(_mobileServerPortKey, value: port);
+
+  Future<void> setBackgroundMode(BackgroundSourceMode mode) =>
+      _settings.setString(_backgroundModeKey, mode.name);
+
+  Future<void> setBackgroundPath(String? path) {
+    return path == null || path.isEmpty
+        ? _settings.remove(_backgroundPathKey)
+        : _settings.setString(_backgroundPathKey, path);
+  }
+
+  Future<void> setBackgroundUrl(String? url) {
+    return url == null || url.isEmpty
+        ? _settings.remove(_backgroundUrlKey)
+        : _settings.setString(_backgroundUrlKey, url);
+  }
+
+  Future<void> setBackgroundLibraryShowId(String? id) {
+    return id == null || id.isEmpty
+        ? _settings.remove(_backgroundLibraryShowKey)
+        : _settings.setString(_backgroundLibraryShowKey, id);
+  }
+
+  Future<void> setBackgroundScale(double value) =>
+      _settings.setDouble(_backgroundScaleKey, value: value);
+
+  Future<void> setBackgroundOffsetX(double value) =>
+      _settings.setDouble(_backgroundOffsetXKey, value: value);
+
+  Future<void> setBackgroundOffsetY(double value) =>
+      _settings.setDouble(_backgroundOffsetYKey, value: value);
+
+  Future<void> setBackgroundDim(double value) =>
+      _settings.setDouble(_backgroundDimKey, value: value);
+
+  Future<void> setBackgroundBlur(double value) =>
+      _settings.setDouble(_backgroundBlurKey, value: value);
+
+  /// Stores [path] as the custom local background and selects that mode.
+  Future<void> setCustomBackground(String path) async {
+    await setBackgroundPath(path);
+    await setBackgroundMode(BackgroundSourceMode.custom);
+  }
+
+  /// Stores a downloaded [path] together with the original [url].
+  Future<void> setDownloadedBackground(String path, String url) async {
+    await setBackgroundPath(path);
+    await setBackgroundUrl(url);
+    await setBackgroundMode(BackgroundSourceMode.url);
+  }
+
+  /// Stores the resolved image [path] for a library [showId].
+  Future<void> setLibraryBackground(String showId, String path) async {
+    await setBackgroundPath(path);
+    await setBackgroundLibraryShowId(showId);
+    await setBackgroundMode(BackgroundSourceMode.library);
+  }
+
+  /// Returns every background setting to its default value (mirror mode).
+  Future<void> resetBackground() async {
+    for (final key in const [
+      _backgroundModeKey,
+      _backgroundPathKey,
+      _backgroundUrlKey,
+      _backgroundLibraryShowKey,
+      _backgroundScaleKey,
+      _backgroundOffsetXKey,
+      _backgroundOffsetYKey,
+      _backgroundDimKey,
+      _backgroundBlurKey,
+    ]) {
+      await _settings.remove(key);
+    }
+  }
 
   Future<void> setUserFont(String path, String family) async {
     await _settings.setString(_userFontPathKey, path);

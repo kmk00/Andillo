@@ -3821,5 +3821,150 @@
   "aiDraftMediaQueued": "Card saved; media generation queued.",
   "@aiDraftMediaQueued": {
     "description": "AI draft saved with media jobs"
+  },
+  "settingsBackgroundTitle": "App background",
+  "@settingsBackgroundTitle": {
+    "description": "Appearance section title for the background editor"
+  },
+  "settingsBackgroundDesc": "Choose what is painted behind every screen and tune how strongly it shows through.",
+  "@settingsBackgroundDesc": {
+    "description": "Explanation for the background editor"
+  },
+  "settingsBackgroundSource": "Source",
+  "@settingsBackgroundSource": {
+    "description": "Background source selector label"
+  },
+  "settingsBackgroundSourceMirror": "Banner collage",
+  "@settingsBackgroundSourceMirror": {
+    "description": "Default rotating mirrored banner collage background"
+  },
+  "settingsBackgroundSourceCustom": "Local image",
+  "@settingsBackgroundSourceCustom": {
+    "description": "Background source: local image file"
+  },
+  "settingsBackgroundSourceUrl": "Image URL",
+  "@settingsBackgroundSourceUrl": {
+    "description": "Background source: image downloaded from a URL"
+  },
+  "settingsBackgroundSourceLibrary": "From library",
+  "@settingsBackgroundSourceLibrary": {
+    "description": "Background source: show banner or cover from the library"
+  },
+  "settingsBackgroundChooseFile": "Choose image…",
+  "@settingsBackgroundChooseFile": {
+    "description": "Button to pick a local background image"
+  },
+  "settingsBackgroundUrlLabel": "Image URL",
+  "@settingsBackgroundUrlLabel": {
+    "description": "Text field label for a background image URL"
+  },
+  "settingsBackgroundDownload": "Download",
+  "@settingsBackgroundDownload": {
+    "description": "Button to download a background image URL"
+  },
+  "settingsBackgroundDownloading": "Downloading…",
+  "@settingsBackgroundDownloading": {
+    "description": "Background download in progress"
+  },
+  "settingsBackgroundDownloadProgress": "Downloading… {percent}%",
+  "@settingsBackgroundDownloadProgress": {
+    "description": "Background download progress",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsBackgroundDownloadDone": "Background image saved.",
+  "@settingsBackgroundDownloadDone": {
+    "description": "Background image downloaded successfully"
+  },
+  "settingsBackgroundLibraryShow": "Show",
+  "@settingsBackgroundLibraryShow": {
+    "description": "Dropdown label for picking a library show"
+  },
+  "settingsBackgroundLibraryEmpty": "Your library is empty.",
+  "@settingsBackgroundLibraryEmpty": {
+    "description": "Shown when no library shows are available"
+  },
+  "settingsBackgroundLibraryBanner": "Using the show banner.",
+  "@settingsBackgroundLibraryBanner": {
+    "description": "Library background resolved from a local banner"
+  },
+  "settingsBackgroundLibraryCover": "Using the show cover.",
+  "@settingsBackgroundLibraryCover": {
+    "description": "Library background resolved from a local cover"
+  },
+  "settingsBackgroundLibraryAnilist": "Using the AniList banner.",
+  "@settingsBackgroundLibraryAnilist": {
+    "description": "Library background downloaded from AniList"
+  },
+  "settingsBackgroundLibraryMissing": "No image is available for this show.",
+  "@settingsBackgroundLibraryMissing": {
+    "description": "Library show has no banner or cover"
+  },
+  "settingsBackgroundNoImage": "No image selected yet.",
+  "@settingsBackgroundNoImage": {
+    "description": "No background image configured"
+  },
+  "settingsBackgroundMissingImage": "The selected image is missing. Showing the default gradient.",
+  "@settingsBackgroundMissingImage": {
+    "description": "Selected background image file is missing"
+  },
+  "settingsBackgroundZoom": "Zoom",
+  "@settingsBackgroundZoom": {
+    "description": "Background zoom slider label"
+  },
+  "settingsBackgroundHorizontal": "Horizontal position",
+  "@settingsBackgroundHorizontal": {
+    "description": "Background horizontal position slider label"
+  },
+  "settingsBackgroundVertical": "Vertical position",
+  "@settingsBackgroundVertical": {
+    "description": "Background vertical position slider label"
+  },
+  "settingsBackgroundDim": "Dimming",
+  "@settingsBackgroundDim": {
+    "description": "Background dimming slider label"
+  },
+  "settingsBackgroundBlur": "Blur",
+  "@settingsBackgroundBlur": {
+    "description": "Background blur slider label"
+  },
+  "settingsBackgroundReset": "Reset background",
+  "@settingsBackgroundReset": {
+    "description": "Button restoring default background settings"
+  },
+  "settingsBackgroundResetDone": "Background settings reset.",
+  "@settingsBackgroundResetDone": {
+    "description": "Background settings were reset"
+  },
+  "settingsBackgroundUnsupported": "Unsupported image format. Choose a JPG, PNG or WebP file.",
+  "@settingsBackgroundUnsupported": {
+    "description": "Unsupported background image extension"
+  },
+  "settingsBackgroundUnreadable": "This image could not be read. Choose a different file.",
+  "@settingsBackgroundUnreadable": {
+    "description": "Background image failed magic-byte validation"
+  },
+  "settingsBackgroundInvalidUrl": "Enter a valid http(s) image URL.",
+  "@settingsBackgroundInvalidUrl": {
+    "description": "Background image URL is invalid"
+  },
+  "settingsBackgroundDownloadFailed": "Could not download this image.",
+  "@settingsBackgroundDownloadFailed": {
+    "description": "Background image download failed"
+  },
+  "settingsBackgroundTooLarge": "This image is larger than 20 MB.",
+  "@settingsBackgroundTooLarge": {
+    "description": "Downloaded background exceeds the size limit"
+  },
+  "settingsBackgroundMissingFile": "The selected file no longer exists.",
+  "@settingsBackgroundMissingFile": {
+    "description": "Local background file is missing"
+  },
+  "settingsBackgroundPreview": "Preview",
+  "@settingsBackgroundPreview": {
+    "description": "Live background preview label"
   }
 }

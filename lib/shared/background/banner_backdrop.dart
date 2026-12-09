@@ -6,6 +6,7 @@ import 'package:andillo/app/theme/theme_extensions.dart';
 import 'package:andillo/features/library/data/anilist_client.dart';
 import 'package:andillo/features/library/data/library_repository.dart';
 import 'package:andillo/features/settings/data/preferences_repository.dart';
+import 'package:andillo/features/settings/domain/app_preferences.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -56,14 +57,16 @@ class BannerRotation extends Notifier<int> {
   @override
   int build() {
     final banners = ref.watch(bannerListProvider).value ?? const <String>[];
-    final reducedMotion =
-        ref.watch(appPreferencesProvider).value?.reducedMotion ?? false;
+    final prefs =
+        ref.watch(appPreferencesProvider).value ?? const AppPreferences();
     _timer?.cancel();
     _timer = null;
     ref.onDispose(() {
       _timer?.cancel();
     });
-    if (!reducedMotion && banners.length > 1) {
+    if (prefs.backgroundMode == BackgroundSourceMode.mirror &&
+        !prefs.reducedMotion &&
+        banners.length > 1) {
       _timer = Timer.periodic(rotationInterval, (_) {
         state = (state + 1) % banners.length;
       });
@@ -81,6 +84,7 @@ class BannerBackdrop extends ConsumerWidget {
 
   static const ValueKey<String> backdropKey = ValueKey('app-banner-backdrop');
   static const ValueKey<String> fallbackKey = ValueKey('app-banner-fallback');
+  static const ValueKey<String> imageKey = ValueKey('app-background-image');
 
   /// When true, the crocodile frame asset is layered over the banners.
   final bool showFrame;
@@ -90,11 +94,26 @@ class BannerBackdrop extends ConsumerWidget {
     final colors = context.andillo;
     final media = MediaQuery.maybeOf(context);
     final reducedMotion = media?.disableAnimations ?? false;
+    final prefs =
+        ref.watch(appPreferencesProvider).value ?? const AppPreferences();
     final banners = ref.watch(bannerListProvider).value ?? const <String>[];
     final index = banners.isEmpty ? 0 : ref.watch(bannerRotationProvider);
     final transition = reducedMotion
         ? Duration.zero
         : const Duration(milliseconds: 900);
+    final blurSigma = prefs.backgroundBlur.clamp(0.0, 40.0);
+    final dim = prefs.backgroundDim.clamp(0.0, 0.95);
+    final imagePath = prefs.backgroundPath;
+    final hasImage =
+        prefs.backgroundMode != BackgroundSourceMode.mirror &&
+        imagePath != null &&
+        File(imagePath).existsSync();
+
+    final artwork = prefs.backgroundMode == BackgroundSourceMode.mirror
+        ? (banners.isEmpty
+              ? null
+              : _buildMirror(banners, index, transition, prefs))
+        : (hasImage ? _buildSingleImage(imagePath, prefs) : null);
 
     return ClipRect(
       key: backdropKey,
@@ -117,53 +136,18 @@ class BannerBackdrop extends ConsumerWidget {
               ),
             ),
           ),
-          if (banners.isNotEmpty)
-            ImageFiltered(
-              imageFilter: ImageFilter.blur(
-                sigmaX: AndilloGlass.bannerBlurSigma,
-                sigmaY: AndilloGlass.bannerBlurSigma,
-              ),
-              child: LayoutBuilder(
-                builder: (context, constraints) {
-                  final rows = constraints.maxHeight >= 820 ? 4 : 3;
-                  return AnimatedSwitcher(
-                    duration: transition,
-                    switchInCurve: Curves.easeOut,
-                    switchOutCurve: Curves.easeIn,
-                    child: Column(
-                      key: ValueKey(index),
-                      children: [
-                        for (var row = 0; row < rows; row++)
-                          Expanded(
-                            child: ClipRect(
-                              child: Transform(
-                                alignment: Alignment.center,
-                                transform: Matrix4.diagonal3Values(
-                                  1,
-                                  row.isOdd ? -1 : 1,
-                                  1,
-                                ),
-                                child: Image.file(
-                                  File(banners[(index + row) % banners.length]),
-                                  width: double.infinity,
-                                  height: double.infinity,
-                                  fit: BoxFit.cover,
-                                  gaplessPlayback: true,
-                                  errorBuilder: (context, error, stackTrace) =>
-                                      const SizedBox.shrink(),
-                                ),
-                              ),
-                            ),
-                          ),
-                      ],
-                    ),
-                  );
-                },
-              ),
-            ),
-          const ColoredBox(
-            color: Color.fromRGBO(0, 0, 0, AndilloGlass.bannerOverlayAlpha),
-          ),
+          if (artwork != null)
+            if (blurSigma > 0.01)
+              ImageFiltered(
+                imageFilter: ImageFilter.blur(
+                  sigmaX: blurSigma,
+                  sigmaY: blurSigma,
+                ),
+                child: artwork,
+              )
+            else
+              artwork,
+          ColoredBox(color: Color.fromRGBO(0, 0, 0, dim)),
           DecoratedBox(
             decoration: BoxDecoration(
               gradient: LinearGradient(
@@ -187,6 +171,92 @@ class BannerBackdrop extends ConsumerWidget {
               ),
             ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildMirror(
+    List<String> banners,
+    int index,
+    Duration transition,
+    AppPreferences prefs,
+  ) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final rows = constraints.maxHeight >= 820 ? 4 : 3;
+        final collage = AnimatedSwitcher(
+          duration: transition,
+          switchInCurve: Curves.easeOut,
+          switchOutCurve: Curves.easeIn,
+          child: Column(
+            key: ValueKey(index),
+            children: [
+              for (var row = 0; row < rows; row++)
+                Expanded(
+                  child: ClipRect(
+                    child: Transform(
+                      alignment: Alignment.center,
+                      transform: Matrix4.diagonal3Values(
+                        1,
+                        row.isOdd ? -1 : 1,
+                        1,
+                      ),
+                      child: Image.file(
+                        File(banners[(index + row) % banners.length]),
+                        width: double.infinity,
+                        height: double.infinity,
+                        fit: BoxFit.cover,
+                        gaplessPlayback: true,
+                        errorBuilder: (context, error, stackTrace) =>
+                            const SizedBox.shrink(),
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        );
+        return _applyAdjustments(collage, prefs, constraints);
+      },
+    );
+  }
+
+  Widget _buildSingleImage(String path, AppPreferences prefs) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return _applyAdjustments(
+          Image.file(
+            File(path),
+            key: imageKey,
+            width: double.infinity,
+            height: double.infinity,
+            fit: BoxFit.cover,
+            gaplessPlayback: true,
+            errorBuilder: (context, error, stackTrace) =>
+                const SizedBox.shrink(),
+          ),
+          prefs,
+          constraints,
+        );
+      },
+    );
+  }
+
+  Widget _applyAdjustments(
+    Widget child,
+    AppPreferences prefs,
+    BoxConstraints constraints,
+  ) {
+    final scale = prefs.backgroundScale.clamp(1.0, 2.5);
+    final offsetX = prefs.backgroundOffsetX.clamp(-1.0, 1.0);
+    final offsetY = prefs.backgroundOffsetY.clamp(-1.0, 1.0);
+    return ClipRect(
+      child: Transform.translate(
+        offset: Offset(
+          offsetX * constraints.maxWidth * 0.2,
+          offsetY * constraints.maxHeight * 0.2,
+        ),
+        child: Transform.scale(scale: scale, child: child),
       ),
     );
   }

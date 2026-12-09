@@ -49,6 +49,10 @@ void main() {
     final media = MediaRepository(database);
     final asset = await media.register(stored);
     await media.link(noteId, asset.id, role: 'sentence_audio');
+    final backgrounds = Directory(p.join(support.path, 'backgrounds'))
+      ..createSync(recursive: true);
+    File(p.join(backgrounds.path, 'custom.png'))
+        .writeAsBytesSync(const [1, 2, 3, 4]);
 
     final service = BackupService(
       supportDirectory: support,
@@ -73,6 +77,10 @@ void main() {
     final restoredDb = File(p.join(target.path, 'andillo.sqlite'));
     expect(restoredDb.existsSync(), isTrue);
     expect(File(p.join(target.path, asset.relativePath)).existsSync(), isTrue);
+    expect(
+      File(p.join(target.path, 'backgrounds', 'custom.png')).existsSync(),
+      isTrue,
+    );
     final restored = AppDatabase.open(restoredDb.path);
     addTearDown(restored.close);
     final notes = await MiningRepository(restored).getNotes();
@@ -98,10 +106,16 @@ void main() {
     final mediaDir = Directory(p.join(staging.path, 'media', 'aa'))
       ..createSync(recursive: true);
     File(p.join(mediaDir.path, 'clip.m4a')).writeAsStringSync('clip');
+    final stagedBackgrounds = Directory(p.join(staging.path, 'backgrounds'))
+      ..createSync(recursive: true);
+    File(p.join(stagedBackgrounds.path, 'custom.png'))
+        .writeAsStringSync('image');
     File(p.join(support.path, 'restore-pending')).writeAsStringSync('x');
     // Simulate the current installation having old data.
     File(p.join(support.path, 'andillo.sqlite')).writeAsStringSync('old');
     Directory(p.join(support.path, 'media', 'old')).createSync(recursive: true);
+    Directory(p.join(support.path, 'backgrounds', 'old'))
+        .createSync(recursive: true);
 
     await BackupService.applyStagedRestore(support);
 
@@ -115,6 +129,14 @@ void main() {
     );
     expect(
       Directory(p.join(support.path, 'media', 'old')).existsSync(),
+      isFalse,
+    );
+    expect(
+      File(p.join(support.path, 'backgrounds', 'custom.png')).existsSync(),
+      isTrue,
+    );
+    expect(
+      Directory(p.join(support.path, 'backgrounds', 'old')).existsSync(),
       isFalse,
     );
     expect(File(p.join(support.path, 'restore-pending')).existsSync(), isFalse);

@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:andillo/app/theme/app_theme.dart';
 import 'package:andillo/features/settings/data/preferences_repository.dart';
 import 'package:andillo/features/settings/domain/app_preferences.dart';
@@ -117,4 +120,69 @@ void main() {
 
     expect(switcher().child?.key, const ValueKey(0));
   });
+
+  testWidgets('renders a custom background image', (tester) async {
+    final temp = Directory.systemTemp.createTempSync('andillo-backdrop-');
+    addTearDown(() => temp.deleteSync(recursive: true));
+    final image = File('${temp.path}/wallpaper.png')
+      ..writeAsBytesSync(base64Decode(_pngBase64));
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          appPreferencesProvider.overrideWith(
+            (ref) async => AppPreferences(
+              backgroundMode: BackgroundSourceMode.custom,
+              backgroundPath: image.path,
+              backgroundBlur: 0,
+            ),
+          ),
+          bannerListProvider.overrideWith((ref) async => const <String>[]),
+        ],
+        child: MaterialApp(
+          theme: AndilloTheme.dark(),
+          home: const BannerBackdrop(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(BannerBackdrop.imageKey), findsOneWidget);
+    expect(find.byType(AnimatedSwitcher), findsNothing);
+    expect(find.byKey(BannerBackdrop.fallbackKey), findsOneWidget);
+  });
+
+  testWidgets('falls back to the gradient when the image is missing', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          appPreferencesProvider.overrideWith(
+            (ref) async => const AppPreferences(
+              backgroundMode: BackgroundSourceMode.custom,
+              backgroundPath: '/does/not/exist/background.png',
+            ),
+          ),
+          bannerListProvider.overrideWith((ref) async => const <String>[]),
+        ],
+        child: MaterialApp(
+          theme: AndilloTheme.dark(),
+          home: const BannerBackdrop(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(BannerBackdrop.imageKey), findsNothing);
+    expect(find.byKey(BannerBackdrop.fallbackKey), findsOneWidget);
+  });
 }
+
+const _pngBase64 =
+    'iVBORw0KGgoAAAANSUhEUgAAAAIAAAACAQMAAABIeJ9nAAAAIGNIUk0AAHomAACAhAAA'
+    '+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAADUExURS+eYtgVm+cAAAAHdElNRQfq'
+    'DAkGGjkoVj6uAAAAJXRFWHRkYXRlOmNyZWF0ZQAyMDI2LTEyLTA5VDA2OjI2OjU3KzAw'
+    'OjAwyhUpqgAAACV0RVh0ZGF0ZTptb2RpZnkAMjAyNi0xMi0wOVQwNjoyNjo1NyswMDow'
+    'MLtIkRYAAAAodEVYdGRhdGU6dGltZXN0YW1wADIwMjYtMTItMDlUMDY6MjY6NTcrMDA6'
+    'MDDsXbDJAAAADElEQVQI12NgYGAAAAAEAAEnNCcKAAAAAElFTkSuQmCC';
