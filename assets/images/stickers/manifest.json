@@ -1,0 +1,367 @@
+{
+  "source": "/home/lukasz/Pulpit/Anidillo",
+  "note": "44 reaction stickers for the Andillo AI tutor. Each file keeps its original number from the source folder; use manifest.json to map it back.",
+  "total": 44,
+  "extra_preserved": "assets/images/croc_buddy.png (source: krokodyl)",
+  "groups": [
+    {
+      "id": "01_neutral",
+      "label_pl": "Neutralny / spokój",
+      "when": [
+        "idle",
+        "oczekiwanie",
+        "spokojna rozmowa"
+      ],
+      "files": [
+        {
+          "file": "01_neutral/01.png",
+          "source": "1.png",
+          "description_pl": "spokojna, lekko znudzona, „...”"
+        },
+        {
+          "file": "01_neutral/15.png",
+          "source": "15.png",
+          "description_pl": "zmęczona, przymknięte oczy"
+        },
+        {
+          "file": "01_neutral/30.png",
+          "source": "30.png",
+          "description_pl": "znudzona, „...”"
+        },
+        {
+          "file": "01_neutral/42.png",
+          "source": "42.png",
+          "description_pl": "spokojna, „...”"
+        },
+        {
+          "file": "01_neutral/44.png",
+          "source": "44.png",
+          "description_pl": "spokojna, przymknięte oczy"
+        }
+      ]
+    },
+    {
+      "id": "02_happy",
+      "label_pl": "Radość / entuzjazm",
+      "when": [
+        "sukces",
+        "poprawna odpowiedź",
+        "dobre wieści"
+      ],
+      "files": [
+        {
+          "file": "02_happy/02.png",
+          "source": "2.png",
+          "description_pl": "radosny śmiech z iskierkami"
+        },
+        {
+          "file": "02_happy/04.png",
+          "source": "4.png",
+          "description_pl": "uśmiech z iskierką, zadowolenie"
+        },
+        {
+          "file": "02_happy/10.png",
+          "source": "10.png",
+          "description_pl": "rozmawia z entuzjazmem, iskierka"
+        },
+        {
+          "file": "02_happy/12.png",
+          "source": "12.png",
+          "description_pl": "mówi z ożywieniem, otwarte usta"
+        },
+        {
+          "file": "02_happy/19.png",
+          "source": "19.png",
+          "description_pl": "celebruje, ręce w górze, „!!”"
+        },
+        {
+          "file": "02_happy/26.png",
+          "source": "26.png",
+          "description_pl": "uśmiech, gest peace, iskierka"
+        },
+        {
+          "file": "02_happy/33.png",
+          "source": "33.png",
+          "description_pl": "celebruje, ręce w górze"
+        }
+      ]
+    },
+    {
+      "id": "03_love",
+      "label_pl": "Ciepło / wdzięczność",
+      "when": [
+        "podziękowanie",
+        "zaangażowanie",
+        "wzruszenie"
+      ],
+      "files": [
+        {
+          "file": "03_love/13.png",
+          "source": "13.png",
+          "description_pl": "przytula pluszowego krokodyla, serce"
+        },
+        {
+          "file": "03_love/22.png",
+          "source": "22.png",
+          "description_pl": "przytula pluszaka, serce"
+        },
+        {
+          "file": "03_love/35.png",
+          "source": "35.png",
+          "description_pl": "przytula pluszaka, serca"
+        },
+        {
+          "file": "03_love/41.png",
+          "source": "41.png",
+          "description_pl": "przytula pluszaka, serca"
+        }
+      ]
+    },
+    {
+      "id": "04_approval",
+      "label_pl": "Aprobata / „cool”",
+      "when": [
+        "dobra robota",
+        "pewny siebie gest",
+        "potwierdzenie"
+      ],
+      "files": [
+        {
+          "file": "04_approval/28.png",
+          "source": "28.png",
+          "description_pl": "telefon, mrugnięcie, peace"
+        },
+        {
+          "file": "04_approval/38.png",
+          "source": "38.png",
+          "description_pl": "telefon, okulary, kciuk w górę"
+        },
+        {
+          "file": "04_approval/40.png",
+          "source": "40.png",
+          "description_pl": "okulary, kciuk w górę, iskierka"
+        }
+      ]
+    },
+    {
+      "id": "05_thinking",
+      "label_pl": "Myślenie / analiza",
+      "when": [
+        "myślenie",
+        "niejasne pytanie",
+        "weryfikacja"
+      ],
+      "files": [
+        {
+          "file": "05_thinking/05.png",
+          "source": "5.png",
+          "description_pl": "chowa się i zastanawia, „?”"
+        },
+        {
+          "file": "05_thinking/21.png",
+          "source": "21.png",
+          "description_pl": "zastanawia się, „?”"
+        },
+        {
+          "file": "05_thinking/23.png",
+          "source": "23.png",
+          "description_pl": "myśli, dłoń na brodzie, „?”"
+        },
+        {
+          "file": "05_thinking/39.png",
+          "source": "39.png",
+          "description_pl": "myśli, „?”, palec przy brodzie"
+        }
+      ]
+    },
+    {
+      "id": "06_shy",
+      "label_pl": "Nieśmiałość / wstyd",
+      "when": [
+        "komplement",
+        "zawstydzenie",
+        "pierwszy kontakt"
+      ],
+      "files": [
+        {
+          "file": "06_shy/03.png",
+          "source": "3.png",
+          "description_pl": "chowa się w kapturze, zawstydzona"
+        },
+        {
+          "file": "06_shy/08.png",
+          "source": "8.png",
+          "description_pl": "zasłania twarz łapkami"
+        },
+        {
+          "file": "06_shy/16.png",
+          "source": "16.png",
+          "description_pl": "wystaje zza kaptura, „!”"
+        },
+        {
+          "file": "06_shy/20.png",
+          "source": "20.png",
+          "description_pl": "wystaje zza ściany, nieśmiała"
+        },
+        {
+          "file": "06_shy/24.png",
+          "source": "24.png",
+          "description_pl": "chowa się pod kołdrą, „...”"
+        },
+        {
+          "file": "06_shy/32.png",
+          "source": "32.png",
+          "description_pl": "odwrócona plecami, zawstydzona"
+        },
+        {
+          "file": "06_shy/37.png",
+          "source": "37.png",
+          "description_pl": "zasłania twarz, „...”"
+        }
+      ]
+    },
+    {
+      "id": "07_sad",
+      "label_pl": "Smutek / empatia",
+      "when": [
+        "porażka",
+        "zniechęcenie",
+        "trudny moment"
+      ],
+      "files": [
+        {
+          "file": "07_sad/09.png",
+          "source": "9.png",
+          "description_pl": "płacze, zasłania twarz"
+        },
+        {
+          "file": "07_sad/25.png",
+          "source": "25.png",
+          "description_pl": "płacze, zasłania twarz, pot"
+        },
+        {
+          "file": "07_sad/27.png",
+          "source": "27.png",
+          "description_pl": "płacze, zasłania twarz"
+        }
+      ]
+    },
+    {
+      "id": "08_annoyed",
+      "label_pl": "Irytacja / złość",
+      "when": [
+        "powtarzany błąd",
+        "ignorowanie wskazówek",
+        "granica"
+      ],
+      "files": [
+        {
+          "file": "08_annoyed/06.png",
+          "source": "6.png",
+          "description_pl": "zła mina, czerwona ikona złości"
+        },
+        {
+          "file": "08_annoyed/14.png",
+          "source": "14.png",
+          "description_pl": "nadąsana, spojrzenie z ukosa"
+        },
+        {
+          "file": "08_annoyed/17.png",
+          "source": "17.png",
+          "description_pl": "zniecierpliwiona, gryzmoli"
+        },
+        {
+          "file": "08_annoyed/29.png",
+          "source": "29.png",
+          "description_pl": "zła, czerwona ikona złości"
+        },
+        {
+          "file": "08_annoyed/36.png",
+          "source": "36.png",
+          "description_pl": "zła mina, „!!”"
+        }
+      ]
+    },
+    {
+      "id": "09_shocked",
+      "label_pl": "Szok / zaskoczenie",
+      "when": [
+        "wow",
+        "nietypowy błąd",
+        "niespodzianka"
+      ],
+      "files": [
+        {
+          "file": "09_shocked/11.png",
+          "source": "11.png",
+          "description_pl": "szok, szeroko otwarte oczy, „!!”"
+        },
+        {
+          "file": "09_shocked/31.png",
+          "source": "31.png",
+          "description_pl": "krzyczy, szok, „!!”"
+        },
+        {
+          "file": "09_shocked/43.png",
+          "source": "43.png",
+          "description_pl": "szok, szeroko otwarte oczy, „!!”"
+        }
+      ]
+    },
+    {
+      "id": "10_sleepy",
+      "label_pl": "Znużenie / sen",
+      "when": [
+        "przestój",
+        "monotonny temat",
+        "długa przerwa"
+      ],
+      "files": [
+        {
+          "file": "10_sleepy/07.png",
+          "source": "7.png",
+          "description_pl": "śpi, „Zzz”"
+        },
+        {
+          "file": "10_sleepy/18.png",
+          "source": "18.png",
+          "description_pl": "śpiąca, „...”"
+        },
+        {
+          "file": "10_sleepy/34.png",
+          "source": "34.png",
+          "description_pl": "przymknięte oczy, „...”"
+        }
+      ]
+    }
+  ],
+  "state_map": {
+    "idle": [
+      "01_neutral",
+      "10_sleepy"
+    ],
+    "thinking": [
+      "05_thinking"
+    ],
+    "answer": [
+      "02_happy/10.png",
+      "02_happy/12.png",
+      "04_approval",
+      "01_neutral"
+    ],
+    "quizCorrect": [
+      "02_happy",
+      "03_love",
+      "04_approval"
+    ],
+    "quizIncorrect": [
+      "08_annoyed",
+      "07_sad"
+    ],
+    "error": [
+      "09_shocked",
+      "06_shy",
+      "07_sad"
+    ]
+  }
+}

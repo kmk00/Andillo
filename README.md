@@ -249,6 +249,8 @@ receives text context.
 - 30-day response cache and per-line/action conversation history.
 - AI panel in the player and “Ask AI” from the dictionary popup; answers can be
   saved as word notes.
+- 44-expression crocodile reaction sticker set for the AI tutor, grouped by
+  mood and rotated by tutor state (idle, thinking, answer, quiz feedback, error).
 - `Ctrl+T` toggles the tutor panel; `Shift+T` opens it and explains the current
   subtitle line.
 

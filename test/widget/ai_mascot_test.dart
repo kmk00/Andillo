@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:andillo/app/l10n/generated/app_localizations.dart';
 import 'package:andillo/app/theme/app_theme.dart';
 import 'package:andillo/features/ai/presentation/ai_mascot.dart';
@@ -5,6 +7,28 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
+  test('every tutor state has existing sticker variants', () {
+    final seen = <String>{};
+    for (final state in AiMascotState.values) {
+      final assets = aiMascotAssetsFor(state);
+      expect(assets, isNotEmpty, reason: state.name);
+      for (final asset in assets) {
+        expect(File(asset).existsSync(), isTrue, reason: asset);
+        seen.add(asset);
+      }
+    }
+    expect(seen.length, 44);
+  });
+
+  test('sticker variant rotates and wraps around', () {
+    const look = AiMascotLook(assets: ['a.png', 'b.png'], accent: Colors.black);
+
+    expect(look.assetFor(0), 'a.png');
+    expect(look.assetFor(1), 'b.png');
+    expect(look.assetFor(3), 'b.png');
+    expect(look.assetFor(-1), 'b.png');
+  });
+
   test('resolves every tutor state to a distinct mascot state', () {
     expect(
       aiMascotStateFor(

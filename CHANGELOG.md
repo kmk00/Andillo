@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.3.0 — 2026-12-09
 
 ### Onboarding and study workflow
 - Resumable first-run setup wizard: language, dictionary, library, AI and ready
@@ -14,6 +14,10 @@
 ### Immersion and accessibility
 - Optional pause-on-dictionary-lookup and line-loop/shadowing mode in the player.
 - AI tutor mascot stickers and localized speech bubbles, with a disable setting.
+- AI tutor now rotates through 44 sorted crocodile reaction stickers (neutral,
+  happy, love, approval, thinking, shy, sad, annoyed, shocked, sleepy) and shows
+  a larger reaction sticker with every completed answer and error instead of two
+  static mascot images.
 - App-wide banner backdrop with darker overlay/blur and liquid-glass surfaces.
 - Reduced motion, high contrast, UI text scale and improved keyboard/semantic
   labels across primary flows.

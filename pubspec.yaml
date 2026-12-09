@@ -70,6 +70,17 @@ flutter:
   uses-material-design: true
   assets:
     - assets/images/
+    - assets/images/stickers/
+    - assets/images/stickers/01_neutral/
+    - assets/images/stickers/02_happy/
+    - assets/images/stickers/03_love/
+    - assets/images/stickers/04_approval/
+    - assets/images/stickers/05_thinking/
+    - assets/images/stickers/06_shy/
+    - assets/images/stickers/07_sad/
+    - assets/images/stickers/08_annoyed/
+    - assets/images/stickers/09_shocked/
+    - assets/images/stickers/10_sleepy/
     - assets/dictionary/
   fonts:
     - family: KomikaDisplay

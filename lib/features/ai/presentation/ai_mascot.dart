@@ -9,20 +9,132 @@ enum AiMascotState { idle, thinking, answer, quizCorrect, quizIncorrect, error }
 @immutable
 class AiMascotLook {
   const AiMascotLook({
-    required this.asset,
+    required this.assets,
     required this.accent,
-    this.flip = false,
     this.pulse = false,
   });
 
-  final String asset;
+  /// Sticker variants for this state, in the order they are rotated.
+  final List<String> assets;
   final Color accent;
-  final bool flip;
   final bool pulse;
+
+  String assetFor(int variant) {
+    assert(assets.isNotEmpty, 'Every mascot state needs at least one sticker.');
+    return assets[variant.abs() % assets.length];
+  }
 }
 
-const _sticker = 'assets/images/croc_sticker.png';
-const _mascot = 'assets/images/croc_mascot.png';
+// The 44 tutor stickers live in assets/images/stickers/ and are grouped by
+// expression. Keep the groups here so the state -> artwork mapping stays
+// explicit and testable.
+const _neutralAssets = <String>[
+  'assets/images/stickers/01_neutral/01.png',
+  'assets/images/stickers/01_neutral/15.png',
+  'assets/images/stickers/01_neutral/30.png',
+  'assets/images/stickers/01_neutral/42.png',
+  'assets/images/stickers/01_neutral/44.png',
+];
+
+const _happyTalkingAssets = <String>[
+  'assets/images/stickers/02_happy/10.png',
+  'assets/images/stickers/02_happy/12.png',
+];
+
+const _happyAssets = <String>[
+  'assets/images/stickers/02_happy/02.png',
+  'assets/images/stickers/02_happy/04.png',
+  ..._happyTalkingAssets,
+  'assets/images/stickers/02_happy/19.png',
+  'assets/images/stickers/02_happy/26.png',
+  'assets/images/stickers/02_happy/33.png',
+];
+
+const _loveAssets = <String>[
+  'assets/images/stickers/03_love/13.png',
+  'assets/images/stickers/03_love/22.png',
+  'assets/images/stickers/03_love/35.png',
+  'assets/images/stickers/03_love/41.png',
+];
+
+const _approvalAssets = <String>[
+  'assets/images/stickers/04_approval/28.png',
+  'assets/images/stickers/04_approval/38.png',
+  'assets/images/stickers/04_approval/40.png',
+];
+
+const _thinkingAssets = <String>[
+  'assets/images/stickers/05_thinking/05.png',
+  'assets/images/stickers/05_thinking/21.png',
+  'assets/images/stickers/05_thinking/23.png',
+  'assets/images/stickers/05_thinking/39.png',
+];
+
+const _shyAssets = <String>[
+  'assets/images/stickers/06_shy/03.png',
+  'assets/images/stickers/06_shy/08.png',
+  'assets/images/stickers/06_shy/16.png',
+  'assets/images/stickers/06_shy/20.png',
+  'assets/images/stickers/06_shy/24.png',
+  'assets/images/stickers/06_shy/32.png',
+  'assets/images/stickers/06_shy/37.png',
+];
+
+const _sadAssets = <String>[
+  'assets/images/stickers/07_sad/09.png',
+  'assets/images/stickers/07_sad/25.png',
+  'assets/images/stickers/07_sad/27.png',
+];
+
+const _annoyedAssets = <String>[
+  'assets/images/stickers/08_annoyed/06.png',
+  'assets/images/stickers/08_annoyed/14.png',
+  'assets/images/stickers/08_annoyed/17.png',
+  'assets/images/stickers/08_annoyed/29.png',
+  'assets/images/stickers/08_annoyed/36.png',
+];
+
+const _shockedAssets = <String>[
+  'assets/images/stickers/09_shocked/11.png',
+  'assets/images/stickers/09_shocked/31.png',
+  'assets/images/stickers/09_shocked/43.png',
+];
+
+const _sleepyAssets = <String>[
+  'assets/images/stickers/10_sleepy/07.png',
+  'assets/images/stickers/10_sleepy/18.png',
+  'assets/images/stickers/10_sleepy/34.png',
+];
+
+const _idleAssets = <String>[..._neutralAssets, ..._sleepyAssets];
+
+const _answerAssets = <String>[
+  ..._happyTalkingAssets,
+  ..._approvalAssets,
+  ..._neutralAssets,
+];
+
+const _correctAssets = <String>[
+  ..._happyAssets,
+  ..._loveAssets,
+  ..._approvalAssets,
+];
+
+const _incorrectAssets = <String>[..._annoyedAssets, ..._sadAssets];
+
+const _errorAssets = <String>[..._shockedAssets, ..._shyAssets, ..._sadAssets];
+
+/// All sticker variants for a tutor state.
+List<String> aiMascotAssetsFor(AiMascotState state) {
+  return switch (state) {
+    AiMascotState.idle => _idleAssets,
+    AiMascotState.thinking => _thinkingAssets,
+    AiMascotState.answer => _answerAssets,
+    AiMascotState.quizCorrect => _correctAssets,
+    AiMascotState.quizIncorrect => _incorrectAssets,
+    AiMascotState.error => _errorAssets,
+  };
+}
 
 /// Pure state resolver so the mapping can be unit tested without a widget tree.
 AiMascotState aiMascotStateFor({
@@ -70,26 +182,31 @@ String aiMascotMessage(AppLocalizations l10n, AiMascotState state) {
 
 AiMascotLook aiMascotLook(AiMascotState state, AndilloColors colors) {
   return switch (state) {
-    AiMascotState.idle => AiMascotLook(asset: _sticker, accent: colors.primary),
+    AiMascotState.idle => AiMascotLook(
+      assets: _idleAssets,
+      accent: colors.primary,
+    ),
     AiMascotState.thinking => AiMascotLook(
-      asset: _mascot,
+      assets: _thinkingAssets,
       accent: colors.sky,
       pulse: true,
     ),
     AiMascotState.answer => AiMascotLook(
-      asset: _mascot,
+      assets: _answerAssets,
       accent: colors.secondary,
     ),
     AiMascotState.quizCorrect => AiMascotLook(
-      asset: _sticker,
+      assets: _correctAssets,
       accent: colors.primary,
     ),
     AiMascotState.quizIncorrect => AiMascotLook(
-      asset: _sticker,
+      assets: _incorrectAssets,
       accent: colors.coral,
-      flip: true,
     ),
-    AiMascotState.error => AiMascotLook(asset: _mascot, accent: colors.coral),
+    AiMascotState.error => AiMascotLook(
+      assets: _errorAssets,
+      accent: colors.coral,
+    ),
   };
 }
 
@@ -99,12 +216,16 @@ class AiMascot extends StatelessWidget {
     required this.state,
     this.size = 36,
     this.animate = true,
+    this.variant = 0,
     super.key,
   });
 
   final AiMascotState state;
   final double size;
   final bool animate;
+
+  /// Rotates through the sticker variants for [state].
+  final int variant;
 
   @override
   Widget build(BuildContext context) {
@@ -126,10 +247,7 @@ class AiMascot extends StatelessWidget {
         ],
       ),
       child: ClipOval(
-        child: Transform.flip(
-          flipX: look.flip,
-          child: Image.asset(look.asset, fit: BoxFit.cover),
-        ),
+        child: Image.asset(look.assetFor(variant), fit: BoxFit.cover),
       ),
     );
 
@@ -148,6 +266,39 @@ class AiMascot extends StatelessWidget {
       image: true,
       label: message,
       child: Tooltip(message: message, child: avatar),
+    );
+  }
+}
+
+/// Larger, transparent reaction sticker shown with a completed tutor answer.
+class AiMascotSticker extends StatelessWidget {
+  const AiMascotSticker({
+    required this.state,
+    this.size = 64,
+    this.variant = 0,
+    super.key,
+  });
+
+  final AiMascotState state;
+  final double size;
+  final int variant;
+
+  @override
+  Widget build(BuildContext context) {
+    final look = aiMascotLook(state, context.andillo);
+    final message = aiMascotMessage(AppLocalizations.of(context), state);
+
+    return Semantics(
+      image: true,
+      label: message,
+      child: Tooltip(
+        message: message,
+        child: Image.asset(
+          look.assetFor(variant),
+          height: size,
+          fit: BoxFit.contain,
+        ),
+      ),
     );
   }
 }

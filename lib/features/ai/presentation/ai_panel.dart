@@ -82,6 +82,7 @@ class _AiPanelState extends ConsumerState<AiPanel> {
   List<AiPromptPreset> _presets = const [];
   AiPromptPreset? _activePreset;
   int _relatedCount = 0;
+  int _reactionVariant = 0;
   AiCancelToken? _token;
   StreamSubscription<AiChunk>? _subscription;
 
@@ -197,6 +198,7 @@ class _AiPanelState extends ConsumerState<AiPanel> {
     String? question,
   }) async {
     _setAction(action);
+    _reactionVariant++;
     final profile = _profile;
     final l10n = AppLocalizations.of(context);
     if (profile == null) {
@@ -564,6 +566,7 @@ class _AiPanelState extends ConsumerState<AiPanel> {
                     state: mascotState,
                     size: 32,
                     animate: !reducedMotion,
+                    variant: _reactionVariant,
                   )
                 else
                   Icon(Icons.auto_awesome, color: colors.primary, size: 18),
@@ -612,7 +615,19 @@ class _AiPanelState extends ConsumerState<AiPanel> {
           if (mascotEnabled && !_needsSelectedWord)
             Padding(
               padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
-              child: AiMascotBubble(state: mascotState),
+              child: Row(
+                children: [
+                  Expanded(child: AiMascotBubble(state: mascotState)),
+                  if ((_answer.isNotEmpty && !_streaming) ||
+                      _error.isNotEmpty) ...[
+                    const SizedBox(width: 8),
+                    AiMascotSticker(
+                      state: mascotState,
+                      variant: _reactionVariant,
+                    ),
+                  ],
+                ],
+              ),
             ),
           if (_loadingProfile)
             const Expanded(child: Center(child: CircularProgressIndicator()))
@@ -1243,7 +1258,10 @@ class _AiPanelState extends ConsumerState<AiPanel> {
           borderRadius: BorderRadius.circular(AndilloRadii.md),
           onTap: answered
               ? null
-              : () => setState(() => _selectedQuizOption = index),
+              : () => setState(() {
+                  _selectedQuizOption = index;
+                  _reactionVariant++;
+                }),
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
             decoration: BoxDecoration(
