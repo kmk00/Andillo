@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:andillo/app/theme/app_theme.dart';
 import 'package:andillo/features/settings/data/preferences_repository.dart';
 import 'package:andillo/features/settings/domain/app_preferences.dart';
+import 'package:andillo/features/settings/domain/background_playlist_item.dart';
 import 'package:andillo/shared/background/banner_backdrop.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -150,6 +151,144 @@ void main() {
     expect(find.byKey(BannerBackdrop.imageKey), findsOneWidget);
     expect(find.byType(AnimatedSwitcher), findsNothing);
     expect(find.byKey(BannerBackdrop.fallbackKey), findsOneWidget);
+  });
+
+  testWidgets('mirrors a single image into alternating flipped rows', (
+    tester,
+  ) async {
+    final temp = Directory.systemTemp.createTempSync('andillo-backdrop-');
+    addTearDown(() => temp.deleteSync(recursive: true));
+    final image = File('${temp.path}/wallpaper.png')
+      ..writeAsBytesSync(base64Decode(_pngBase64));
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          appPreferencesProvider.overrideWith(
+            (ref) async => AppPreferences(
+              backgroundMode: BackgroundSourceMode.custom,
+              backgroundPath: image.path,
+              backgroundMirror: true,
+              backgroundBlur: 0,
+            ),
+          ),
+          bannerListProvider.overrideWith((ref) async => const <String>[]),
+        ],
+        child: MaterialApp(
+          theme: AndilloTheme.dark(),
+          home: const BannerBackdrop(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(BannerBackdrop.imageKey), findsNothing);
+    expect(find.byKey(BannerBackdrop.mirrorRowKey(0)), findsOneWidget);
+    expect(find.byKey(BannerBackdrop.mirrorRowKey(1)), findsOneWidget);
+    expect(find.byKey(BannerBackdrop.mirrorRowKey(2)), findsOneWidget);
+
+    final evenRow = tester.widget<Transform>(
+      find.descendant(
+        of: find.byKey(BannerBackdrop.mirrorRowKey(0)),
+        matching: find.byType(Transform),
+      ),
+    );
+    final oddRow = tester.widget<Transform>(
+      find.descendant(
+        of: find.byKey(BannerBackdrop.mirrorRowKey(1)),
+        matching: find.byType(Transform),
+      ),
+    );
+    expect(evenRow.transform.storage[5], 1);
+    expect(oddRow.transform.storage[5], -1);
+  });
+
+  testWidgets('renders a single unmirrored row by default', (tester) async {
+    final temp = Directory.systemTemp.createTempSync('andillo-backdrop-');
+    addTearDown(() => temp.deleteSync(recursive: true));
+    final image = File('${temp.path}/wallpaper.png')
+      ..writeAsBytesSync(base64Decode(_pngBase64));
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          appPreferencesProvider.overrideWith(
+            (ref) async => AppPreferences(
+              backgroundMode: BackgroundSourceMode.custom,
+              backgroundPath: image.path,
+              backgroundBlur: 0,
+            ),
+          ),
+          bannerListProvider.overrideWith((ref) async => const <String>[]),
+        ],
+        child: MaterialApp(
+          theme: AndilloTheme.dark(),
+          home: const BannerBackdrop(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(BannerBackdrop.imageKey), findsOneWidget);
+    expect(find.byKey(BannerBackdrop.mirrorRowKey(0)), findsNothing);
+  });
+
+  testWidgets('uses and rotates playlist items instead of the single image', (
+    tester,
+  ) async {
+    final temp = Directory.systemTemp.createTempSync('andillo-backdrop-');
+    addTearDown(() => temp.deleteSync(recursive: true));
+    final first = File('${temp.path}/first.png')
+      ..writeAsBytesSync(base64Decode(_pngBase64));
+    final second = File('${temp.path}/second.png')
+      ..writeAsBytesSync(base64Decode(_pngBase64));
+    final single = File('${temp.path}/single.png')
+      ..writeAsBytesSync(base64Decode(_pngBase64));
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          appPreferencesProvider.overrideWith(
+            (ref) async => AppPreferences(
+              backgroundMode: BackgroundSourceMode.custom,
+              backgroundPath: single.path,
+              backgroundPlaylist: [
+                BackgroundPlaylistItem(
+                  id: 'first',
+                  path: first.path,
+                  label: 'First',
+                ),
+                BackgroundPlaylistItem(
+                  id: 'second',
+                  path: second.path,
+                  label: 'Second',
+                ),
+              ],
+              backgroundPlaylistEnabled: true,
+              backgroundRotationSeconds: 10,
+              backgroundBlur: 0,
+            ),
+          ),
+          bannerListProvider.overrideWith((ref) async => const <String>[]),
+        ],
+        child: MaterialApp(
+          theme: AndilloTheme.dark(),
+          home: const BannerBackdrop(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    String shownPath() {
+      final image = tester.widget<Image>(find.byKey(BannerBackdrop.imageKey));
+      return (image.image as FileImage).file.path;
+    }
+
+    expect(shownPath(), first.path);
+    await tester.pump(const Duration(seconds: 10));
+    expect(shownPath(), second.path);
+    await tester.pump(const Duration(seconds: 10));
+    expect(shownPath(), first.path);
   });
 
   testWidgets('falls back to the gradient when the image is missing', (

@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:andillo/core/settings/settings_repository.dart';
 import 'package:andillo/features/library/data/anilist_client.dart';
 import 'package:andillo/features/library/data/library_repository.dart';
+import 'package:andillo/features/library/domain/anilist_models.dart';
 import 'package:andillo/features/library/domain/library_models.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
@@ -187,6 +188,27 @@ class BackgroundStore {
     final cache = CoverCache(coversDirectory, client: client);
     final key = 'banner_${show.anilistId ?? show.id}';
     final path = await cache.cacheStable(key, url.trim());
+    if (path == null || !File(path).existsSync()) {
+      return null;
+    }
+    return LibraryBackground(
+      path: path,
+      source: BackgroundLibrarySource.anilist,
+    );
+  }
+
+  /// Downloads the banner for an AniList search result into `covers/`.
+  ///
+  /// The stable key lets repeated selections reuse the cached file. Returns
+  /// `null` when the result has no banner or the download fails.
+  Future<LibraryBackground?> downloadAniListBanner(AniListMedia media) async {
+    final url = media.bannerUrl?.trim();
+    if (url == null || url.isEmpty) {
+      return null;
+    }
+    final cache = CoverCache(coversDirectory, client: client);
+    final key = 'background_anilist_${media.id}';
+    final path = await cache.cacheStable(key, url);
     if (path == null || !File(path).existsSync()) {
       return null;
     }

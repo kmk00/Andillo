@@ -1,9 +1,12 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:andillo/features/library/data/anilist_client.dart';
+import 'package:andillo/features/library/domain/anilist_models.dart';
 import 'package:andillo/features/library/domain/library_models.dart';
 import 'package:andillo/features/settings/data/background_store.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
 import 'package:path/path.dart' as p;
 
 import '../helpers/mock_http_server.dart';
@@ -143,6 +146,60 @@ void main() {
       isNull,
     );
   });
+
+  test(
+    'AniList search result banner downloads into the covers cache',
+    () async {
+      final fixture = jsonDecode(
+        File('test/fixtures/anilist/search.json').readAsStringSync(),
+      ) as Map<String, dynamic>;
+      final server = await MockHttpServer.start((request) async {
+        if (request.uri.path == '/banner.png') {
+          request.response
+            ..statusCode = HttpStatus.ok
+            ..headers.contentType = ContentType('image', 'png')
+            ..add(base64Decode(_pngBase64));
+          await request.response.close();
+          return;
+        }
+        final media =
+            ((fixture['data'] as Map)['Page'] as Map)['media'] as List<dynamic>;
+        (media.first as Map<String, dynamic>)['bannerImage'] = request
+            .requestedUri
+            .resolve('/banner.png')
+            .toString();
+        await MockHttpServer.respondJson(request, fixture);
+      });
+      addTearDown(server.close);
+      final httpClient = http.Client();
+      addTearDown(httpClient.close);
+      final client = AniListClient(
+        httpClient,
+        endpoint: server.baseUri,
+        rateLimit: Duration.zero,
+      );
+
+      final results = await client.search('frieren');
+      expect(results, hasLength(1));
+      expect(results.single.title, "Frieren: Beyond Journey's End");
+
+      final resolved = await store.downloadAniListBanner(results.single);
+      expect(resolved, isNotNull);
+      expect(
+        resolved!.path,
+        endsWith(p.join('covers', 'background_anilist_52991.png')),
+      );
+      expect(File(resolved.path).existsSync(), isTrue);
+      expect(File(resolved.path).readAsBytesSync(), base64Decode(_pngBase64));
+
+      expect(
+        await store.downloadAniListBanner(
+          const AniListMedia(id: 7, title: 'No banner'),
+        ),
+        isNull,
+      );
+    },
+  );
 
   test('library resolution downloads an AniList banner when needed', () async {
     final server = await MockHttpServer.start((request) async {

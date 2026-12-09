@@ -6,7 +6,9 @@ import 'package:andillo/app/locale_provider.dart';
 import 'package:andillo/app/theme/theme_extensions.dart';
 import 'package:andillo/core/media/media_models.dart';
 import 'package:andillo/core/settings/settings_repository.dart';
+import 'package:andillo/features/library/data/anilist_client.dart';
 import 'package:andillo/features/library/data/asr_subtitle_service.dart';
+import 'package:andillo/features/library/domain/anilist_models.dart';
 import 'package:andillo/features/library/domain/library_models.dart';
 import 'package:andillo/features/onboarding/data/onboarding_repository.dart';
 import 'package:andillo/features/settings/data/background_store.dart';
@@ -16,6 +18,7 @@ import 'package:andillo/features/settings/data/diagnostics_service.dart';
 import 'package:andillo/features/settings/data/preferences_repository.dart';
 import 'package:andillo/features/settings/data/update_service.dart';
 import 'package:andillo/features/settings/domain/app_preferences.dart';
+import 'package:andillo/features/settings/domain/background_playlist_item.dart';
 import 'package:andillo/features/settings/domain/shortcuts.dart';
 import 'package:andillo/shared/background/banner_backdrop.dart';
 import 'package:andillo/shared/widgets/glass_surface.dart';
@@ -76,6 +79,33 @@ class SettingsScreen extends ConsumerStatefulWidget {
   static const backgroundResetKey = ValueKey<String>(
     'settings-background-reset',
   );
+  static const backgroundMirrorKey = ValueKey<String>(
+    'settings-background-mirror',
+  );
+  static const backgroundPlaylistAddKey = ValueKey<String>(
+    'settings-background-playlist-add',
+  );
+  static const backgroundPlaylistRotateKey = ValueKey<String>(
+    'settings-background-playlist-rotate',
+  );
+  static const backgroundRotationIntervalKey = ValueKey<String>(
+    'settings-background-rotation-interval',
+  );
+  static const backgroundAniListQueryKey = ValueKey<String>(
+    'settings-background-anilist-query',
+  );
+  static const backgroundAniListSearchKey = ValueKey<String>(
+    'settings-background-anilist-search',
+  );
+
+  static ValueKey<String> backgroundPlaylistRemoveKey(String id) =>
+      ValueKey('settings-background-playlist-remove-$id');
+
+  static ValueKey<String> backgroundAniListSetKey(int id) =>
+      ValueKey('settings-background-anilist-set-$id');
+
+  static ValueKey<String> backgroundAniListAddKey(int id) =>
+      ValueKey('settings-background-anilist-add-$id');
 
   /// Optional section name from the `?section=` query parameter.
   final String? initialSection;
@@ -91,8 +121,15 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   var _checkingUpdate = false;
   var _busy = false;
   final _backgroundUrlController = TextEditingController();
+  final _backgroundAniListController = TextEditingController();
   var _backgroundDownloading = false;
   double? _backgroundDownloadProgress;
+  var _backgroundPlaylistBusy = false;
+  var _backgroundAniListSearching = false;
+  var _backgroundAniListSearched = false;
+  var _backgroundAniListFailed = false;
+  var _backgroundAniListBusyId = -1;
+  List<AniListMedia> _backgroundAniListResults = const [];
 
   @override
   void initState() {
@@ -114,6 +151,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   @override
   void dispose() {
     _backgroundUrlController.dispose();
+    _backgroundAniListController.dispose();
     super.dispose();
   }
 
@@ -330,6 +368,262 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     if (mounted) {
       _snack(l10n.settingsBackgroundResetDone);
     }
+  }
+
+  Future<void> _addCurrentBackgroundToPlaylist() async {
+    if (_backgroundPlaylistBusy) {
+      return;
+    }
+    final l10n = AppLocalizations.of(context);
+    final prefs =
+        ref.read(appPreferencesProvider).value ?? const AppPreferences();
+    final path = prefs.backgroundPath;
+    if (prefs.backgroundMode == BackgroundSourceMode.mirror ||
+        path == null ||
+        !File(path).existsSync()) {
+      _snack(l10n.settingsBackgroundPlaylistNeedImage);
+      return;
+    }
+    if (prefs.backgroundPlaylist.any((item) => item.path == path)) {
+      _snack(l10n.settingsBackgroundPlaylistDuplicate);
+      return;
+    }
+    var label = p.basename(path);
+    if (prefs.backgroundMode == BackgroundSourceMode.library) {
+      final shows = ref.read(backgroundLibraryShowsProvider).value;
+      for (final show in shows ?? const <Show>[]) {
+        if (show.id == prefs.backgroundLibraryShowId) {
+          label = show.title;
+          break;
+        }
+      }
+    } else if (prefs.backgroundMode == BackgroundSourceMode.url) {
+      final url = Uri.tryParse(prefs.backgroundUrl ?? '');
+      final name = url == null ? '' : p.basename(url.path);
+      if (name.isNotEmpty) {
+        label = name;
+      }
+    }
+    final item = BackgroundPlaylistItem(
+      id: 'playlist-${DateTime.now().microsecondsSinceEpoch}',
+      path: path,
+      label: label,
+      source: switch (prefs.backgroundMode) {
+        BackgroundSourceMode.url => BackgroundPlaylistSource.url,
+        BackgroundSourceMode.library => BackgroundPlaylistSource.library,
+        _ => BackgroundPlaylistSource.custom,
+      },
+      originalUrl: prefs.backgroundUrl,
+      showId: prefs.backgroundLibraryShowId,
+    );
+    setState(() => _backgroundPlaylistBusy = true);
+    try {
+      await _savePreference(
+        ref.read(preferencesRepositoryProvider).setBackgroundPlaylist([
+          ...prefs.backgroundPlaylist,
+          item,
+        ]),
+      );
+      if (mounted) {
+        _snack(l10n.settingsBackgroundPlaylistAdded);
+      }
+    } on Object {
+      if (mounted) {
+        _snack(l10n.settingsBackgroundPlaylistUpdateFailed);
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _backgroundPlaylistBusy = false);
+      }
+    }
+  }
+
+  Future<void> _removePlaylistItem(String id) async {
+    final l10n = AppLocalizations.of(context);
+    final prefs =
+        ref.read(appPreferencesProvider).value ?? const AppPreferences();
+    final items = [
+      for (final item in prefs.backgroundPlaylist)
+        if (item.id != id) item,
+    ];
+    await _savePreference(
+      ref.read(preferencesRepositoryProvider).setBackgroundPlaylist(items),
+    );
+    if (mounted) {
+      _snack(l10n.settingsBackgroundPlaylistRemoved);
+    }
+  }
+
+  Future<void> _setPlaylistRotation(bool value) => _savePreference(
+    ref.read(preferencesRepositoryProvider).setBackgroundPlaylistEnabled(value),
+  );
+
+  Future<void> _setRotationSeconds(int seconds) => _savePreference(
+    ref
+        .read(preferencesRepositoryProvider)
+        .setBackgroundRotationSeconds(seconds),
+  );
+
+  Future<void> _searchAniList() async {
+    if (_backgroundAniListSearching) {
+      return;
+    }
+    final query = _backgroundAniListController.text.trim();
+    if (query.isEmpty) {
+      return;
+    }
+    setState(() {
+      _backgroundAniListSearching = true;
+      _backgroundAniListSearched = true;
+      _backgroundAniListFailed = false;
+      _backgroundAniListResults = const [];
+    });
+    try {
+      final results = await ref.read(anilistClientProvider).search(query);
+      if (!mounted) {
+        return;
+      }
+      setState(() {
+        _backgroundAniListSearching = false;
+        _backgroundAniListResults = results;
+      });
+    } on Object {
+      if (!mounted) {
+        return;
+      }
+      setState(() {
+        _backgroundAniListSearching = false;
+        _backgroundAniListFailed = true;
+      });
+    }
+  }
+
+  Future<void> _setAniListBackground(AniListMedia media) async {
+    if (_backgroundAniListBusyId != -1) {
+      return;
+    }
+    final l10n = AppLocalizations.of(context);
+    final url = media.bannerUrl?.trim();
+    if (url == null || url.isEmpty) {
+      _snack(l10n.settingsBackgroundAniListNoBanner);
+      return;
+    }
+    setState(() => _backgroundAniListBusyId = media.id);
+    try {
+      final resolved = await ref
+          .read(backgroundStoreProvider)
+          .downloadAniListBanner(media);
+      if (!mounted) {
+        return;
+      }
+      if (resolved == null) {
+        _snack(l10n.settingsBackgroundAniListDownloadFailed);
+        return;
+      }
+      await _savePreference(
+        ref
+            .read(preferencesRepositoryProvider)
+            .setDownloadedBackground(resolved.path, url),
+      );
+      if (mounted) {
+        _snack(l10n.settingsBackgroundAniListSetDone);
+      }
+    } on Object {
+      if (mounted) {
+        _snack(l10n.settingsBackgroundAniListDownloadFailed);
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _backgroundAniListBusyId = -1);
+      }
+    }
+  }
+
+  Future<void> _addAniListToPlaylist(AniListMedia media) async {
+    if (_backgroundAniListBusyId != -1) {
+      return;
+    }
+    final l10n = AppLocalizations.of(context);
+    final url = media.bannerUrl?.trim();
+    if (url == null || url.isEmpty) {
+      _snack(l10n.settingsBackgroundAniListNoBanner);
+      return;
+    }
+    final prefs =
+        ref.read(appPreferencesProvider).value ?? const AppPreferences();
+    if (prefs.backgroundPlaylist.any(
+      (item) =>
+          item.originalUrl == url ||
+          (item.source == BackgroundPlaylistSource.anilist &&
+              item.showId == '${media.id}'),
+    )) {
+      _snack(l10n.settingsBackgroundPlaylistDuplicate);
+      return;
+    }
+    setState(() => _backgroundAniListBusyId = media.id);
+    try {
+      final resolved = await ref
+          .read(backgroundStoreProvider)
+          .downloadAniListBanner(media);
+      if (!mounted) {
+        return;
+      }
+      if (resolved == null) {
+        _snack(l10n.settingsBackgroundAniListDownloadFailed);
+        return;
+      }
+      final item = BackgroundPlaylistItem(
+        id: 'playlist-${DateTime.now().microsecondsSinceEpoch}',
+        path: resolved.path,
+        label: media.title,
+        source: BackgroundPlaylistSource.anilist,
+        originalUrl: url,
+        showId: media.id > 0 ? '${media.id}' : null,
+      );
+      await _savePreference(
+        ref.read(preferencesRepositoryProvider).setBackgroundPlaylist([
+          ...prefs.backgroundPlaylist,
+          item,
+        ]),
+      );
+      if (mounted) {
+        _snack(l10n.settingsBackgroundAniListAdded);
+      }
+    } on Object {
+      if (mounted) {
+        _snack(l10n.settingsBackgroundAniListDownloadFailed);
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _backgroundAniListBusyId = -1);
+      }
+    }
+  }
+
+  String _playlistSourceLabel(
+    AppLocalizations l10n,
+    BackgroundPlaylistSource source,
+  ) {
+    return switch (source) {
+      BackgroundPlaylistSource.custom =>
+        l10n.settingsBackgroundPlaylistSourceCustom,
+      BackgroundPlaylistSource.url => l10n.settingsBackgroundPlaylistSourceUrl,
+      BackgroundPlaylistSource.library =>
+        l10n.settingsBackgroundPlaylistSourceLibrary,
+      BackgroundPlaylistSource.anilist =>
+        l10n.settingsBackgroundPlaylistSourceAniList,
+    };
+  }
+
+  String _rotationIntervalLabel(AppLocalizations l10n, int seconds) {
+    final totalMinutes = seconds ~/ 60;
+    final remainingSeconds = seconds % 60;
+    final value = switch ((totalMinutes, remainingSeconds)) {
+      (0, final onlySeconds) => '$onlySeconds s',
+      (final minutes, 0) => '$minutes min',
+      (final minutes, final rest) => '$minutes min $rest s',
+    };
+    return l10n.settingsBackgroundRotationEvery(value);
   }
 
   String _backgroundFailureMessage(
@@ -762,32 +1056,35 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       const SizedBox(height: 12),
       Text(l10n.settingsBackgroundSource),
       const SizedBox(height: 6),
-      SegmentedButton<BackgroundSourceMode>(
-        key: SettingsScreen.backgroundSourceKey,
-        segments: [
-          ButtonSegment(
-            value: BackgroundSourceMode.mirror,
-            label: Text(l10n.settingsBackgroundSourceMirror),
-          ),
-          ButtonSegment(
-            value: BackgroundSourceMode.custom,
-            label: Text(l10n.settingsBackgroundSourceCustom),
-          ),
-          ButtonSegment(
-            value: BackgroundSourceMode.url,
-            label: Text(l10n.settingsBackgroundSourceUrl),
-          ),
-          ButtonSegment(
-            value: BackgroundSourceMode.library,
-            label: Text(l10n.settingsBackgroundSourceLibrary),
-          ),
-        ],
-        selected: {mode},
-        onSelectionChanged: (value) => unawaited(
-          _savePreference(
-            ref
-                .read(preferencesRepositoryProvider)
-                .setBackgroundMode(value.first),
+      SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: SegmentedButton<BackgroundSourceMode>(
+          key: SettingsScreen.backgroundSourceKey,
+          segments: [
+            ButtonSegment(
+              value: BackgroundSourceMode.mirror,
+              label: Text(l10n.settingsBackgroundSourceMirror),
+            ),
+            ButtonSegment(
+              value: BackgroundSourceMode.custom,
+              label: Text(l10n.settingsBackgroundSourceCustom),
+            ),
+            ButtonSegment(
+              value: BackgroundSourceMode.url,
+              label: Text(l10n.settingsBackgroundSourceUrl),
+            ),
+            ButtonSegment(
+              value: BackgroundSourceMode.library,
+              label: Text(l10n.settingsBackgroundSourceLibrary),
+            ),
+          ],
+          selected: {mode},
+          onSelectionChanged: (value) => unawaited(
+            _savePreference(
+              ref
+                  .read(preferencesRepositoryProvider)
+                  .setBackgroundMode(value.first),
+            ),
           ),
         ),
       ),
@@ -869,6 +1166,22 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 ? l10n.settingsBackgroundNoImage
                 : l10n.settingsBackgroundMissingImage,
             style: mutedStyle,
+          ),
+        ),
+      if (mode != BackgroundSourceMode.mirror ||
+          prefs.backgroundPlaylistEnabled)
+        SwitchListTile(
+          key: SettingsScreen.backgroundMirrorKey,
+          contentPadding: EdgeInsets.zero,
+          value: prefs.backgroundMirror,
+          title: Text(l10n.settingsBackgroundMirror),
+          subtitle: Text(l10n.settingsBackgroundMirrorDesc),
+          onChanged: (value) => unawaited(
+            _savePreference(
+              ref
+                  .read(preferencesRepositoryProvider)
+                  .setBackgroundMirror(value),
+            ),
           ),
         ),
       const SizedBox(height: 14),
@@ -967,6 +1280,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ),
         ),
       ),
+      ..._backgroundPlaylistSection(l10n, prefs, mutedStyle),
+      ..._backgroundAniListSection(l10n, mutedStyle),
+      const SizedBox(height: 8),
       Align(
         alignment: Alignment.centerLeft,
         child: TextButton.icon(
@@ -977,6 +1293,257 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         ),
       ),
     ];
+  }
+
+  List<Widget> _backgroundPlaylistSection(
+    AppLocalizations l10n,
+    AppPreferences prefs,
+    TextStyle? mutedStyle,
+  ) {
+    final items = prefs.backgroundPlaylist;
+    final usable = usablePlaylistItems(prefs).length;
+    final interval = prefs.backgroundRotationSeconds.clamp(10, 1800);
+    return [
+      const Divider(height: 28),
+      Text(
+        l10n.settingsBackgroundPlaylistTitle,
+        style: Theme.of(context).textTheme.titleSmall,
+      ),
+      const SizedBox(height: 4),
+      Text(l10n.settingsBackgroundPlaylistDesc, style: mutedStyle),
+      const SizedBox(height: 8),
+      Align(
+        alignment: Alignment.centerLeft,
+        child: OutlinedButton.icon(
+          key: SettingsScreen.backgroundPlaylistAddKey,
+          onPressed: _backgroundPlaylistBusy
+              ? null
+              : () => unawaited(_addCurrentBackgroundToPlaylist()),
+          icon: const Icon(Icons.playlist_add, size: 18),
+          label: Text(l10n.settingsBackgroundPlaylistAdd),
+        ),
+      ),
+      if (items.isEmpty)
+        Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: Text(l10n.settingsBackgroundPlaylistEmpty, style: mutedStyle),
+        )
+      else
+        for (final item in items)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Row(
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(6),
+                  child: SizedBox(
+                    width: 56,
+                    height: 38,
+                    child: File(item.path).existsSync()
+                        ? Image.file(
+                            File(item.path),
+                            fit: BoxFit.cover,
+                            errorBuilder: (context, error, stackTrace) =>
+                                const _PlaylistThumbnailPlaceholder(),
+                          )
+                        : const _PlaylistThumbnailPlaceholder(),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        item.label,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      Text(
+                        _playlistSourceLabel(l10n, item.source),
+                        style: mutedStyle,
+                      ),
+                    ],
+                  ),
+                ),
+                IconButton(
+                  key: SettingsScreen.backgroundPlaylistRemoveKey(item.id),
+                  tooltip: l10n.settingsBackgroundPlaylistRemove,
+                  onPressed: () => unawaited(_removePlaylistItem(item.id)),
+                  icon: const Icon(Icons.close, size: 18),
+                ),
+              ],
+            ),
+          ),
+      SwitchListTile(
+        key: SettingsScreen.backgroundPlaylistRotateKey,
+        contentPadding: EdgeInsets.zero,
+        value: prefs.backgroundPlaylistEnabled,
+        title: Text(l10n.settingsBackgroundPlaylistRotate),
+        subtitle: Text(l10n.settingsBackgroundPlaylistRotateDesc),
+        onChanged: (value) => unawaited(_setPlaylistRotation(value)),
+      ),
+      Text(_rotationIntervalLabel(l10n, interval)),
+      Slider(
+        key: SettingsScreen.backgroundRotationIntervalKey,
+        min: 10,
+        max: 1800,
+        divisions: 179,
+        value: interval.toDouble(),
+        onChanged: (value) => unawaited(_setRotationSeconds(value.round())),
+      ),
+      if (prefs.backgroundPlaylistEnabled && usable < 2)
+        Text(l10n.settingsBackgroundPlaylistNeedTwo, style: mutedStyle),
+    ];
+  }
+
+  List<Widget> _backgroundAniListSection(
+    AppLocalizations l10n,
+    TextStyle? mutedStyle,
+  ) {
+    return [
+      const Divider(height: 28),
+      Text(
+        l10n.settingsBackgroundAniListTitle,
+        style: Theme.of(context).textTheme.titleSmall,
+      ),
+      const SizedBox(height: 4),
+      Text(l10n.settingsBackgroundAniListDesc, style: mutedStyle),
+      const SizedBox(height: 8),
+      Row(
+        children: [
+          Expanded(
+            child: TextField(
+              key: SettingsScreen.backgroundAniListQueryKey,
+              controller: _backgroundAniListController,
+              decoration: InputDecoration(
+                labelText: l10n.settingsBackgroundAniListQuery,
+                border: const OutlineInputBorder(),
+                isDense: true,
+              ),
+              onSubmitted: (_) => unawaited(_searchAniList()),
+            ),
+          ),
+          const SizedBox(width: 8),
+          FilledButton.icon(
+            key: SettingsScreen.backgroundAniListSearchKey,
+            onPressed: _backgroundAniListSearching
+                ? null
+                : () => unawaited(_searchAniList()),
+            icon: _backgroundAniListSearching
+                ? const SizedBox(
+                    width: 16,
+                    height: 16,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : const Icon(Icons.search, size: 18),
+            label: Text(l10n.settingsBackgroundAniListSearch),
+          ),
+        ],
+      ),
+      if (_backgroundAniListFailed)
+        Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: Text(
+            l10n.settingsBackgroundAniListFailed,
+            style: mutedStyle?.copyWith(
+              color: Theme.of(context).colorScheme.error,
+            ),
+          ),
+        )
+      else if (_backgroundAniListSearched &&
+          !_backgroundAniListSearching &&
+          _backgroundAniListResults.isEmpty)
+        Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: Text(l10n.settingsBackgroundAniListEmpty, style: mutedStyle),
+        ),
+      for (final media in _backgroundAniListResults)
+        _backgroundAniListResult(l10n, media, mutedStyle),
+    ];
+  }
+
+  Widget _backgroundAniListResult(
+    AppLocalizations l10n,
+    AniListMedia media,
+    TextStyle? mutedStyle,
+  ) {
+    final thumbnail = media.bannerUrl ?? media.coverUrl;
+    final busy = _backgroundAniListBusyId == media.id;
+    return Card(
+      margin: const EdgeInsets.only(top: 10),
+      child: Padding(
+        padding: const EdgeInsets.all(10),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(6),
+                  child: SizedBox(
+                    width: 96,
+                    height: 54,
+                    child: thumbnail == null
+                        ? const _PlaylistThumbnailPlaceholder()
+                        : Image.network(
+                            thumbnail,
+                            fit: BoxFit.cover,
+                            errorBuilder: (context, error, stackTrace) =>
+                                const _PlaylistThumbnailPlaceholder(),
+                          ),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        media.title,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      if (media.subtitle.isNotEmpty)
+                        Text(media.subtitle, style: mutedStyle),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                FilledButton.tonalIcon(
+                  key: SettingsScreen.backgroundAniListSetKey(media.id),
+                  onPressed: _backgroundAniListBusyId != -1
+                      ? null
+                      : () => unawaited(_setAniListBackground(media)),
+                  icon: busy
+                      ? const SizedBox(
+                          width: 16,
+                          height: 16,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const Icon(Icons.wallpaper, size: 18),
+                  label: Text(l10n.settingsBackgroundAniListSet),
+                ),
+                OutlinedButton.icon(
+                  key: SettingsScreen.backgroundAniListAddKey(media.id),
+                  onPressed: _backgroundAniListBusyId != -1
+                      ? null
+                      : () => unawaited(_addAniListToPlaylist(media)),
+                  icon: const Icon(Icons.playlist_add, size: 18),
+                  label: Text(l10n.settingsBackgroundAniListAdd),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   Widget _backgroundLibraryPicker(AppLocalizations l10n, AppPreferences prefs) {
@@ -1834,6 +2401,22 @@ class _LinkTile extends StatelessWidget {
       title: Text(title),
       trailing: const Icon(Icons.chevron_right),
       onTap: onTap,
+    );
+  }
+}
+
+class _PlaylistThumbnailPlaceholder extends StatelessWidget {
+  const _PlaylistThumbnailPlaceholder();
+
+  @override
+  Widget build(BuildContext context) {
+    return ColoredBox(
+      color: context.andillo.surface,
+      child: Icon(
+        Icons.image_not_supported_outlined,
+        size: 20,
+        color: context.andillo.textFaint,
+      ),
     );
   }
 }

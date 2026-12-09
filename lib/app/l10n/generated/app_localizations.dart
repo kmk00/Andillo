@@ -5392,6 +5392,198 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Preview'**
   String get settingsBackgroundPreview;
+
+  /// Toggle that mirrors single images into flipped rows
+  ///
+  /// In en, this message translates to:
+  /// **'Mirror effect'**
+  String get settingsBackgroundMirror;
+
+  /// Explanation of the mirrored row effect
+  ///
+  /// In en, this message translates to:
+  /// **'Flip alternating rows vertically, like the banner collage.'**
+  String get settingsBackgroundMirrorDesc;
+
+  /// Title of the timed background playlist section
+  ///
+  /// In en, this message translates to:
+  /// **'Background playlist'**
+  String get settingsBackgroundPlaylistTitle;
+
+  /// Explanation of the background playlist
+  ///
+  /// In en, this message translates to:
+  /// **'Rotate several saved backgrounds automatically while the app is open.'**
+  String get settingsBackgroundPlaylistDesc;
+
+  /// Button that adds the selected background to the playlist
+  ///
+  /// In en, this message translates to:
+  /// **'Add current background'**
+  String get settingsBackgroundPlaylistAdd;
+
+  /// Shown when the playlist has no items
+  ///
+  /// In en, this message translates to:
+  /// **'No backgrounds in the playlist yet.'**
+  String get settingsBackgroundPlaylistEmpty;
+
+  /// Tooltip for removing a playlist item
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from playlist'**
+  String get settingsBackgroundPlaylistRemove;
+
+  /// Shown when adding a duplicate playlist item
+  ///
+  /// In en, this message translates to:
+  /// **'This background is already in the playlist.'**
+  String get settingsBackgroundPlaylistDuplicate;
+
+  /// Playlist item added confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'Added to the background playlist.'**
+  String get settingsBackgroundPlaylistAdded;
+
+  /// Playlist item removed confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'Removed from the background playlist.'**
+  String get settingsBackgroundPlaylistRemoved;
+
+  /// Playlist update failed
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update the background playlist.'**
+  String get settingsBackgroundPlaylistUpdateFailed;
+
+  /// Playlist add button requires a selected single image
+  ///
+  /// In en, this message translates to:
+  /// **'Set a single background image first.'**
+  String get settingsBackgroundPlaylistNeedImage;
+
+  /// Playlist item source: local file
+  ///
+  /// In en, this message translates to:
+  /// **'Local file'**
+  String get settingsBackgroundPlaylistSourceCustom;
+
+  /// Playlist item source: downloaded URL
+  ///
+  /// In en, this message translates to:
+  /// **'Image URL'**
+  String get settingsBackgroundPlaylistSourceUrl;
+
+  /// Playlist item source: library show
+  ///
+  /// In en, this message translates to:
+  /// **'Library'**
+  String get settingsBackgroundPlaylistSourceLibrary;
+
+  /// Playlist item source: AniList search
+  ///
+  /// In en, this message translates to:
+  /// **'AniList'**
+  String get settingsBackgroundPlaylistSourceAniList;
+
+  /// Toggle automatic background rotation
+  ///
+  /// In en, this message translates to:
+  /// **'Rotate automatically'**
+  String get settingsBackgroundPlaylistRotate;
+
+  /// Explanation of automatic background rotation
+  ///
+  /// In en, this message translates to:
+  /// **'Changes the background at the interval below.'**
+  String get settingsBackgroundPlaylistRotateDesc;
+
+  /// Rotation needs at least two usable playlist items
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least two available backgrounds to rotate.'**
+  String get settingsBackgroundPlaylistNeedTwo;
+
+  /// Rotation interval label
+  ///
+  /// In en, this message translates to:
+  /// **'Change every {interval}'**
+  String settingsBackgroundRotationEvery(String interval);
+
+  /// Title of the AniList banner search section
+  ///
+  /// In en, this message translates to:
+  /// **'Search AniList banners'**
+  String get settingsBackgroundAniListTitle;
+
+  /// Explanation of AniList banner search
+  ///
+  /// In en, this message translates to:
+  /// **'Find an anime banner by title, then set it or add it to the playlist.'**
+  String get settingsBackgroundAniListDesc;
+
+  /// AniList search field label
+  ///
+  /// In en, this message translates to:
+  /// **'Anime title'**
+  String get settingsBackgroundAniListQuery;
+
+  /// AniList search button
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get settingsBackgroundAniListSearch;
+
+  /// AniList search returned no results
+  ///
+  /// In en, this message translates to:
+  /// **'No banners found.'**
+  String get settingsBackgroundAniListEmpty;
+
+  /// AniList search network error
+  ///
+  /// In en, this message translates to:
+  /// **'AniList search failed. Check your connection and try again.'**
+  String get settingsBackgroundAniListFailed;
+
+  /// AniList result without a banner
+  ///
+  /// In en, this message translates to:
+  /// **'This result has no banner image.'**
+  String get settingsBackgroundAniListNoBanner;
+
+  /// Apply an AniList banner as the app background
+  ///
+  /// In en, this message translates to:
+  /// **'Set as background'**
+  String get settingsBackgroundAniListSet;
+
+  /// Add an AniList banner to the background playlist
+  ///
+  /// In en, this message translates to:
+  /// **'Add to playlist'**
+  String get settingsBackgroundAniListAdd;
+
+  /// AniList banner applied confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'AniList banner set as the background.'**
+  String get settingsBackgroundAniListSetDone;
+
+  /// AniList banner added to playlist confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'AniList banner added to the playlist.'**
+  String get settingsBackgroundAniListAdded;
+
+  /// AniList banner download failed
+  ///
+  /// In en, this message translates to:
+  /// **'Could not download the AniList banner.'**
+  String get settingsBackgroundAniListDownloadFailed;
 }
 
 class _AppLocalizationsDelegate

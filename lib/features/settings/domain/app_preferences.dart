@@ -1,3 +1,5 @@
+import 'package:andillo/features/settings/domain/background_playlist_item.dart';
+
 /// How the app window background is sourced.
 enum BackgroundSourceMode {
   /// The default rotating, mirrored collage built from library banners.
@@ -46,6 +48,10 @@ class AppPreferences {
     this.backgroundOffsetY = 0,
     this.backgroundDim = 0.70,
     this.backgroundBlur = 3.8,
+    this.backgroundMirror = false,
+    this.backgroundPlaylist = const [],
+    this.backgroundPlaylistEnabled = false,
+    this.backgroundRotationSeconds = 30,
     this.userFontPath,
     this.userFontFamily,
     this.asrWhisperExecutable,
@@ -77,6 +83,10 @@ class AppPreferences {
   final double backgroundOffsetY;
   final double backgroundDim;
   final double backgroundBlur;
+  final bool backgroundMirror;
+  final List<BackgroundPlaylistItem> backgroundPlaylist;
+  final bool backgroundPlaylistEnabled;
+  final int backgroundRotationSeconds;
   final String? userFontPath;
   final String? userFontFamily;
   final String? asrWhisperExecutable;

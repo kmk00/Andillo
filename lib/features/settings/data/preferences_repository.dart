@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:andillo/core/settings/settings_repository.dart';
 import 'package:andillo/features/settings/domain/app_preferences.dart';
+import 'package:andillo/features/settings/domain/background_playlist_item.dart';
 import 'package:andillo/features/settings/domain/shortcuts.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -55,6 +56,14 @@ class PreferencesRepository {
   static const _backgroundOffsetYKey = 'background.offsetY';
   static const _backgroundDimKey = 'background.dim';
   static const _backgroundBlurKey = 'background.blur';
+  static const _backgroundMirrorKey = 'background.mirror';
+  static const _backgroundPlaylistKey = 'background.playlist';
+  static const _backgroundPlaylistEnabledKey = 'background.playlistEnabled';
+  static const _backgroundRotationSecondsKey = 'background.rotationSeconds';
+
+  static const int minBackgroundRotationSeconds = 10;
+  static const int maxBackgroundRotationSeconds = 1800;
+  static const int defaultBackgroundRotationSeconds = 30;
 
   Future<AppPreferences> load() async {
     return AppPreferences(
@@ -96,6 +105,17 @@ class PreferencesRepository {
       backgroundOffsetY: await _settings.getDouble(_backgroundOffsetYKey) ?? 0,
       backgroundDim: await _settings.getDouble(_backgroundDimKey) ?? 0.70,
       backgroundBlur: await _settings.getDouble(_backgroundBlurKey) ?? 3.8,
+      backgroundMirror: await _settings.getBool(_backgroundMirrorKey),
+      backgroundPlaylist: _parsePlaylist(
+        await _settings.getString(_backgroundPlaylistKey),
+      ),
+      backgroundPlaylistEnabled: await _settings.getBool(
+        _backgroundPlaylistEnabledKey,
+      ),
+      backgroundRotationSeconds: clampBackgroundRotationSeconds(
+        await _settings.getInt(_backgroundRotationSecondsKey) ??
+            defaultBackgroundRotationSeconds,
+      ),
       userFontPath: await _settings.getString(_userFontPathKey),
       userFontFamily: await _settings.getString(_userFontFamilyKey),
       asrWhisperExecutable: await _settings.getString(_asrExecutableKey),
@@ -200,6 +220,38 @@ class PreferencesRepository {
   Future<void> setBackgroundBlur(double value) =>
       _settings.setDouble(_backgroundBlurKey, value: value);
 
+  Future<void> setBackgroundMirror(bool value) =>
+      _settings.setBool(_backgroundMirrorKey, value: value);
+
+  Future<void> setBackgroundPlaylist(List<BackgroundPlaylistItem> items) =>
+      _settings.setString(
+        _backgroundPlaylistKey,
+        jsonEncode(BackgroundPlaylistItem.toJsonList(items)),
+      );
+
+  Future<void> setBackgroundPlaylistEnabled(bool value) =>
+      _settings.setBool(_backgroundPlaylistEnabledKey, value: value);
+
+  Future<void> setBackgroundRotationSeconds(int seconds) => _settings.setInt(
+    _backgroundRotationSecondsKey,
+    value: clampBackgroundRotationSeconds(seconds),
+  );
+
+  /// Keeps rotation intervals in the supported 10 s – 30 min range.
+  static int clampBackgroundRotationSeconds(int seconds) =>
+      seconds.clamp(minBackgroundRotationSeconds, maxBackgroundRotationSeconds);
+
+  static List<BackgroundPlaylistItem> _parsePlaylist(String? raw) {
+    if (raw == null || raw.isEmpty) {
+      return const [];
+    }
+    try {
+      return BackgroundPlaylistItem.listFromJson(jsonDecode(raw));
+    } on FormatException {
+      return const [];
+    }
+  }
+
   /// Stores [path] as the custom local background and selects that mode.
   Future<void> setCustomBackground(String path) async {
     await setBackgroundPath(path);
@@ -232,6 +284,10 @@ class PreferencesRepository {
       _backgroundOffsetYKey,
       _backgroundDimKey,
       _backgroundBlurKey,
+      _backgroundMirrorKey,
+      _backgroundPlaylistKey,
+      _backgroundPlaylistEnabledKey,
+      _backgroundRotationSecondsKey,
     ]) {
       await _settings.remove(key);
     }

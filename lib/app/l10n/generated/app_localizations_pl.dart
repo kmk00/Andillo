@@ -3000,4 +3000,115 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get settingsBackgroundPreview => 'Podgląd';
+
+  @override
+  String get settingsBackgroundMirror => 'Efekt lustra';
+
+  @override
+  String get settingsBackgroundMirrorDesc =>
+      'Odwraca co drugi rząd pionowo, jak w kolażu banerów.';
+
+  @override
+  String get settingsBackgroundPlaylistTitle => 'Playlista tła';
+
+  @override
+  String get settingsBackgroundPlaylistDesc =>
+      'Automatycznie zmieniaj kilka zapisanych teł, gdy aplikacja jest otwarta.';
+
+  @override
+  String get settingsBackgroundPlaylistAdd => 'Dodaj bieżące tło';
+
+  @override
+  String get settingsBackgroundPlaylistEmpty =>
+      'Playlista tła jest jeszcze pusta.';
+
+  @override
+  String get settingsBackgroundPlaylistRemove => 'Usuń z playlisty';
+
+  @override
+  String get settingsBackgroundPlaylistDuplicate =>
+      'To tło jest już w playliście.';
+
+  @override
+  String get settingsBackgroundPlaylistAdded => 'Dodano do playlisty tła.';
+
+  @override
+  String get settingsBackgroundPlaylistRemoved => 'Usunięto z playlisty tła.';
+
+  @override
+  String get settingsBackgroundPlaylistUpdateFailed =>
+      'Nie udało się zaktualizować playlisty tła.';
+
+  @override
+  String get settingsBackgroundPlaylistNeedImage =>
+      'Najpierw ustaw pojedynczy obraz tła.';
+
+  @override
+  String get settingsBackgroundPlaylistSourceCustom => 'Plik lokalny';
+
+  @override
+  String get settingsBackgroundPlaylistSourceUrl => 'URL obrazu';
+
+  @override
+  String get settingsBackgroundPlaylistSourceLibrary => 'Biblioteka';
+
+  @override
+  String get settingsBackgroundPlaylistSourceAniList => 'AniList';
+
+  @override
+  String get settingsBackgroundPlaylistRotate => 'Zmieniaj automatycznie';
+
+  @override
+  String get settingsBackgroundPlaylistRotateDesc =>
+      'Zmienia tło w wybranym odstępie czasu.';
+
+  @override
+  String get settingsBackgroundPlaylistNeedTwo =>
+      'Dodaj co najmniej dwa dostępne tła, aby włączyć zmianę.';
+
+  @override
+  String settingsBackgroundRotationEvery(String interval) {
+    return 'Zmień co $interval';
+  }
+
+  @override
+  String get settingsBackgroundAniListTitle => 'Szukaj banera w AniList';
+
+  @override
+  String get settingsBackgroundAniListDesc =>
+      'Znajdź baner anime po tytule, a potem ustaw go jako tło lub dodaj do playlisty.';
+
+  @override
+  String get settingsBackgroundAniListQuery => 'Tytuł anime';
+
+  @override
+  String get settingsBackgroundAniListSearch => 'Szukaj';
+
+  @override
+  String get settingsBackgroundAniListEmpty => 'Nie znaleziono banerów.';
+
+  @override
+  String get settingsBackgroundAniListFailed =>
+      'Wyszukiwanie w AniList nie powiodło się. Sprawdź połączenie i spróbuj ponownie.';
+
+  @override
+  String get settingsBackgroundAniListNoBanner => 'Ten wynik nie ma banera.';
+
+  @override
+  String get settingsBackgroundAniListSet => 'Ustaw jako tło';
+
+  @override
+  String get settingsBackgroundAniListAdd => 'Dodaj do playlisty';
+
+  @override
+  String get settingsBackgroundAniListSetDone =>
+      'Ustawiono baner AniList jako tło.';
+
+  @override
+  String get settingsBackgroundAniListAdded =>
+      'Dodano baner AniList do playlisty.';
+
+  @override
+  String get settingsBackgroundAniListDownloadFailed =>
+      'Nie udało się pobrać banera z AniList.';
 }

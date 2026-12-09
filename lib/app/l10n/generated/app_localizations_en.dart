@@ -2975,4 +2975,118 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsBackgroundPreview => 'Preview';
+
+  @override
+  String get settingsBackgroundMirror => 'Mirror effect';
+
+  @override
+  String get settingsBackgroundMirrorDesc =>
+      'Flip alternating rows vertically, like the banner collage.';
+
+  @override
+  String get settingsBackgroundPlaylistTitle => 'Background playlist';
+
+  @override
+  String get settingsBackgroundPlaylistDesc =>
+      'Rotate several saved backgrounds automatically while the app is open.';
+
+  @override
+  String get settingsBackgroundPlaylistAdd => 'Add current background';
+
+  @override
+  String get settingsBackgroundPlaylistEmpty =>
+      'No backgrounds in the playlist yet.';
+
+  @override
+  String get settingsBackgroundPlaylistRemove => 'Remove from playlist';
+
+  @override
+  String get settingsBackgroundPlaylistDuplicate =>
+      'This background is already in the playlist.';
+
+  @override
+  String get settingsBackgroundPlaylistAdded =>
+      'Added to the background playlist.';
+
+  @override
+  String get settingsBackgroundPlaylistRemoved =>
+      'Removed from the background playlist.';
+
+  @override
+  String get settingsBackgroundPlaylistUpdateFailed =>
+      'Could not update the background playlist.';
+
+  @override
+  String get settingsBackgroundPlaylistNeedImage =>
+      'Set a single background image first.';
+
+  @override
+  String get settingsBackgroundPlaylistSourceCustom => 'Local file';
+
+  @override
+  String get settingsBackgroundPlaylistSourceUrl => 'Image URL';
+
+  @override
+  String get settingsBackgroundPlaylistSourceLibrary => 'Library';
+
+  @override
+  String get settingsBackgroundPlaylistSourceAniList => 'AniList';
+
+  @override
+  String get settingsBackgroundPlaylistRotate => 'Rotate automatically';
+
+  @override
+  String get settingsBackgroundPlaylistRotateDesc =>
+      'Changes the background at the interval below.';
+
+  @override
+  String get settingsBackgroundPlaylistNeedTwo =>
+      'Add at least two available backgrounds to rotate.';
+
+  @override
+  String settingsBackgroundRotationEvery(String interval) {
+    return 'Change every $interval';
+  }
+
+  @override
+  String get settingsBackgroundAniListTitle => 'Search AniList banners';
+
+  @override
+  String get settingsBackgroundAniListDesc =>
+      'Find an anime banner by title, then set it or add it to the playlist.';
+
+  @override
+  String get settingsBackgroundAniListQuery => 'Anime title';
+
+  @override
+  String get settingsBackgroundAniListSearch => 'Search';
+
+  @override
+  String get settingsBackgroundAniListEmpty => 'No banners found.';
+
+  @override
+  String get settingsBackgroundAniListFailed =>
+      'AniList search failed. Check your connection and try again.';
+
+  @override
+  String get settingsBackgroundAniListNoBanner =>
+      'This result has no banner image.';
+
+  @override
+  String get settingsBackgroundAniListSet => 'Set as background';
+
+  @override
+  String get settingsBackgroundAniListAdd => 'Add to playlist';
+
+  @override
+  String get settingsBackgroundAniListSetDone =>
+      'AniList banner set as the background.';
+
+  @override
+  String get settingsBackgroundAniListAdded =>
+      'AniList banner added to the playlist.';
+
+  @override
+  String get settingsBackgroundAniListDownloadFailed =>
+      'Could not download the AniList banner.';
 }
