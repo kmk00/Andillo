@@ -191,10 +191,14 @@ class _DictionaryHoverTextState extends ConsumerState<DictionaryHoverText> {
     AnnotatedToken token,
     BuildContext tokenContext,
   ) {
+    final hadHover = _hoveredIndex == index;
     _hoveredIndex = index;
     _hoveredContext = tokenContext;
     if (token.match == null || !widget.hoverEnabled) {
       return;
+    }
+    if (widget.requireShift && !hadHover) {
+      setState(() {});
     }
     if (widget.requireShift && !HardwareKeyboard.instance.isShiftPressed) {
       return;
@@ -210,6 +214,9 @@ class _DictionaryHoverTextState extends ConsumerState<DictionaryHoverText> {
     if (_hoveredIndex == index) {
       _hoveredIndex = null;
       _hoveredContext = null;
+      if (widget.requireShift) {
+        setState(() {});
+      }
     }
     if (_pinned || _activeMatch != token.match) {
       return;
@@ -465,10 +472,17 @@ class _DictionaryHoverTextState extends ConsumerState<DictionaryHoverText> {
       );
 
       final hasFurigana = _shouldShowFurigana(token);
+      final showHoverHighlight =
+          widget.requireShift &&
+          _hoveredIndex == index &&
+          (_activeMatch == match || HardwareKeyboard.instance.isShiftPressed);
       final child = Builder(
         key: key,
         builder: (tokenContext) {
           final text = Text(token.text, style: tokenStyle);
+          final content = hasFurigana
+              ? _withFurigana(token, text, tokenStyle)
+              : text;
           return MouseRegion(
             cursor: widget.hoverEnabled
                 ? SystemMouseCursors.click
@@ -479,9 +493,28 @@ class _DictionaryHoverTextState extends ConsumerState<DictionaryHoverText> {
               behavior: HitTestBehavior.opaque,
               onTap: () => _onTokenTap(token, tokenContext),
               onSecondaryTap: () => _onTokenSecondaryTap(token),
-              child: hasFurigana
-                  ? _withFurigana(token, text, tokenStyle)
-                  : text,
+              child: showHoverHighlight
+                  ? Stack(
+                      clipBehavior: Clip.none,
+                      alignment: Alignment.center,
+                      children: [
+                        Positioned.fill(
+                          left: -2,
+                          top: -1,
+                          right: -2,
+                          bottom: -1,
+                          child: DecoratedBox(
+                            key: ValueKey('dictionary-token-highlight-$index'),
+                            decoration: BoxDecoration(
+                              color: colors.primary.withValues(alpha: 0.14),
+                              borderRadius: BorderRadius.circular(4),
+                            ),
+                          ),
+                        ),
+                        content,
+                      ],
+                    )
+                  : content,
             ),
           );
         },

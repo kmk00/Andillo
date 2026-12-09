@@ -381,6 +381,51 @@ void main() {
     expect(find.text('Mini Test Dictionary'), findsWidgets);
   });
 
+  testWidgets('Shift hover highlights the targeted subtitle token', (
+    tester,
+  ) async {
+    useDesktopSurface(tester);
+    final service = (await tester.runAsync(importAndLoad))!;
+
+    await tester.pumpWidget(
+      wrap(
+        const Scaffold(
+          body: Center(
+            child: DictionaryHoverText(
+              text: '映画',
+              style: TextStyle(fontSize: 28),
+              requireShift: true,
+            ),
+          ),
+        ),
+        service: service,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final gesture = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    await gesture.addPointer(location: Offset.zero);
+    addTearDown(gesture.removePointer);
+    final center = tester.getCenter(find.text('映画'));
+
+    await gesture.moveTo(center);
+    await tester.pump(const Duration(milliseconds: 250));
+    expect(
+      find.byKey(const ValueKey('dictionary-token-highlight-0')),
+      findsNothing,
+    );
+
+    await simulateKeyDownEvent(LogicalKeyboardKey.shiftLeft);
+    addTearDown(() => simulateKeyUpEvent(LogicalKeyboardKey.shiftLeft));
+    await tester.pump(const Duration(milliseconds: 250));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.byKey(const ValueKey('dictionary-token-highlight-0')),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('known words are reflected after marking from annotator', (
     tester,
   ) async {

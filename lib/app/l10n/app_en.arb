@@ -3513,6 +3513,59 @@
   "@wordNotesLocalHint": {
     "description": "Word notes privacy hint"
   },
+  "wordNotesGenerateAi": "Generate AI note",
+  "@wordNotesGenerateAi": {
+    "description": "Button that opens the AI note generator"
+  },
+  "wordNotesGenerateAiTitle": "Generate an AI note",
+  "@wordNotesGenerateAiTitle": {
+    "description": "Title of the AI note generator dialog"
+  },
+  "wordNotesAiCategory": "Category",
+  "@wordNotesAiCategory": {
+    "description": "Label for the AI action chips in the note generator"
+  },
+  "wordNotesAiCustomPrompt": "Custom prompt (optional)",
+  "@wordNotesAiCustomPrompt": {
+    "description": "Label for the custom prompt field in the note generator"
+  },
+  "wordNotesAiCustomPromptHint": "For example: add a mnemonic or a pitch accent tip.",
+  "@wordNotesAiCustomPromptHint": {
+    "description": "Hint for the custom prompt field in the note generator"
+  },
+  "wordNotesAiGenerate": "Generate",
+  "@wordNotesAiGenerate": {
+    "description": "Start AI note generation"
+  },
+  "wordNotesAiInsert": "Insert into note",
+  "@wordNotesAiInsert": {
+    "description": "Insert the generated Markdown into the note body"
+  },
+  "wordNotesAiNoProfile": "No AI profile is configured. Add one in AI settings to generate notes.",
+  "@wordNotesAiNoProfile": {
+    "description": "Shown when the AI note generator has no active profile"
+  },
+  "wordNotesAiOpenSettings": "Open AI settings",
+  "@wordNotesAiOpenSettings": {
+    "description": "Link to AI settings from the note generator"
+  },
+  "wordNotesAiEmptyAnswer": "The AI returned an empty answer. Try again or adjust the prompt.",
+  "@wordNotesAiEmptyAnswer": {
+    "description": "Error shown when AI note generation returns nothing"
+  },
+  "wordNotesAiFailed": "Could not generate the note: {message}",
+  "@wordNotesAiFailed": {
+    "description": "AI note generation failure",
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "wordNotesMarkdownHint": "Markdown: Ctrl+B bold · Ctrl+I italic · Ctrl+Shift+X strikethrough · Ctrl+K link · Ctrl+E code · Ctrl+Shift+1/2/3 heading · Ctrl+Shift+U bullet",
+  "@wordNotesMarkdownHint": {
+    "description": "Keyboard shortcut hint for the Markdown note body"
+  },
   "wordNotesSaveFromAi": "Save to word notes",
   "@wordNotesSaveFromAi": {
     "description": "Save the current AI answer as a word note"
@@ -3565,6 +3618,10 @@
   "aiShiftRightClickHint": "Shift + right-click a word to run the current AI action.",
   "@aiShiftRightClickHint": {
     "description": "Hint for running the current AI action on a subtitle word"
+  },
+  "aiShiftRightClickDirectHint": "Tip: Shift + right-click (RMB) on a subtitle word runs the currently selected AI action directly.",
+  "@aiShiftRightClickDirectHint": {
+    "description": "Second hint in the AI panel empty state about Shift + right-click"
   },
   "playerShortcutAiWord": "Run current AI action for a word (Shift + right-click)",
   "@playerShortcutAiWord": {

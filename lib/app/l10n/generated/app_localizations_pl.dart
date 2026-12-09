@@ -2650,6 +2650,48 @@ class AppLocalizationsPl extends AppLocalizations {
       'Notatki do słów są przechowywane lokalnie i trafiają do kopii zapasowych.';
 
   @override
+  String get wordNotesGenerateAi => 'Wygeneruj notatkę AI';
+
+  @override
+  String get wordNotesGenerateAiTitle => 'Wygeneruj notatkę AI';
+
+  @override
+  String get wordNotesAiCategory => 'Kategoria';
+
+  @override
+  String get wordNotesAiCustomPrompt => 'Własne polecenie (opcjonalne)';
+
+  @override
+  String get wordNotesAiCustomPromptHint =>
+      'Na przykład: dodaj skojarzenie lub wskazówkę dotyczącą akcentu.';
+
+  @override
+  String get wordNotesAiGenerate => 'Generuj';
+
+  @override
+  String get wordNotesAiInsert => 'Wstaw do notatki';
+
+  @override
+  String get wordNotesAiNoProfile =>
+      'Nie skonfigurowano profilu AI. Dodaj profil w ustawieniach AI, aby generować notatki.';
+
+  @override
+  String get wordNotesAiOpenSettings => 'Otwórz ustawienia AI';
+
+  @override
+  String get wordNotesAiEmptyAnswer =>
+      'AI zwróciło pustą odpowiedź. Spróbuj ponownie lub zmień polecenie.';
+
+  @override
+  String wordNotesAiFailed(String message) {
+    return 'Nie udało się wygenerować notatki: $message';
+  }
+
+  @override
+  String get wordNotesMarkdownHint =>
+      'Markdown: Ctrl+B pogrubienie · Ctrl+I kursywa · Ctrl+Shift+X przekreślenie · Ctrl+K link · Ctrl+E kod · Ctrl+Shift+1/2/3 nagłówek · Ctrl+Shift+U lista';
+
+  @override
   String get wordNotesSaveFromAi => 'Zapisz w notatkach do słowa';
 
   @override
@@ -2688,6 +2730,10 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get aiShiftRightClickHint =>
       'Shift + prawy przycisk myszy na słowie uruchamia bieżącą akcję AI.';
+
+  @override
+  String get aiShiftRightClickDirectHint =>
+      'Wskazówka: Shift + prawy przycisk myszy (PPM) na słowie w napisach uruchamia bezpośrednio aktualnie wybraną akcję AI.';
 
   @override
   String get playerShortcutAiWord =>

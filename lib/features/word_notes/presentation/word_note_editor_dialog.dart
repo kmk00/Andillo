@@ -4,8 +4,10 @@ import 'package:andillo/app/l10n/generated/app_localizations.dart';
 import 'package:andillo/app/theme/theme_extensions.dart';
 import 'package:andillo/features/word_notes/data/word_note_repository.dart';
 import 'package:andillo/features/word_notes/domain/word_note_models.dart';
+import 'package:andillo/features/word_notes/presentation/word_note_ai_dialog.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:markdown_widget/markdown_widget.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -64,6 +66,216 @@ class _WordNoteEditorDialogState extends ConsumerState<WordNoteEditorDialog> {
     _title.dispose();
     _body.dispose();
     super.dispose();
+  }
+
+  Map<ShortcutActivator, VoidCallback> get _markdownShortcuts => {
+    const SingleActivator(LogicalKeyboardKey.keyB, control: true): () =>
+        _applyInline('**', '**'),
+    const SingleActivator(LogicalKeyboardKey.keyI, control: true): () =>
+        _applyInline('*', '*'),
+    const SingleActivator(
+      LogicalKeyboardKey.keyX,
+      control: true,
+      shift: true,
+    ): () =>
+        _applyInline('~~', '~~'),
+    const SingleActivator(LogicalKeyboardKey.keyK, control: true): _applyLink,
+    const SingleActivator(LogicalKeyboardKey.keyE, control: true): () =>
+        _applyInline('`', '`'),
+    const SingleActivator(
+      LogicalKeyboardKey.digit1,
+      control: true,
+      shift: true,
+    ): () =>
+        _applyHeading(1),
+    const SingleActivator(
+      LogicalKeyboardKey.digit2,
+      control: true,
+      shift: true,
+    ): () =>
+        _applyHeading(2),
+    const SingleActivator(
+      LogicalKeyboardKey.digit3,
+      control: true,
+      shift: true,
+    ): () =>
+        _applyHeading(3),
+    const SingleActivator(LogicalKeyboardKey.keyU, control: true, shift: true):
+        _toggleBullet,
+  };
+
+  void _setBodyValue(String text, TextSelection selection) {
+    _body.value = TextEditingValue(text: text, selection: selection);
+    setState(() {});
+  }
+
+  void _applyInline(String prefix, String suffix) {
+    final value = _body.value;
+    final text = value.text;
+    final selection = value.selection.isValid
+        ? value.selection
+        : TextSelection.collapsed(offset: text.length);
+    final start = selection.start.clamp(0, text.length);
+    final end = selection.end.clamp(0, text.length);
+    if (start == end) {
+      final inserted = '$prefix$suffix';
+      final newText = text.replaceRange(start, end, inserted);
+      _setBodyValue(
+        newText,
+        TextSelection.collapsed(offset: start + prefix.length),
+      );
+      return;
+    }
+    final selected = text.substring(start, end);
+    final newText = text.replaceRange(start, end, '$prefix$selected$suffix');
+    _setBodyValue(
+      newText,
+      TextSelection(
+        baseOffset: start + prefix.length,
+        extentOffset: start + prefix.length + selected.length,
+      ),
+    );
+  }
+
+  void _applyLink() {
+    final value = _body.value;
+    final text = value.text;
+    final selection = value.selection.isValid
+        ? value.selection
+        : TextSelection.collapsed(offset: text.length);
+    final start = selection.start.clamp(0, text.length);
+    final end = selection.end.clamp(0, text.length);
+    final selected = start == end ? '' : text.substring(start, end);
+    final newText = text.replaceRange(start, end, '[$selected](url)');
+    final urlStart = start + selected.length + 3;
+    _setBodyValue(
+      newText,
+      TextSelection(baseOffset: urlStart, extentOffset: urlStart + 3),
+    );
+  }
+
+  void _applyHeading(int level) {
+    _toggleLinePrefix(
+      RegExp(r'^#{1,6}\s+'),
+      '${List.filled(level, '#').join()} ',
+    );
+  }
+
+  void _toggleBullet() {
+    _toggleLinePrefix(RegExp(r'^[-*]\s+'), '- ');
+  }
+
+  void _toggleLinePrefix(RegExp pattern, String prefix) {
+    final value = _body.value;
+    final text = value.text;
+    final selection = value.selection.isValid
+        ? value.selection
+        : TextSelection.collapsed(offset: text.length);
+    final caret = selection.start.clamp(0, text.length);
+    final lineStart = text.lastIndexOf('\n', caret > 0 ? caret - 1 : 0) + 1;
+    final nextNewline = text.indexOf('\n', caret);
+    final lineEnd = nextNewline == -1 ? text.length : nextNewline;
+    final line = text.substring(lineStart, lineEnd);
+    final match = pattern.firstMatch(line);
+    final current = match?.group(0) ?? '';
+    final newLine = current == prefix
+        ? line.replaceFirst(pattern, '')
+        : '$prefix${line.replaceFirst(pattern, '')}';
+    final newText = text.replaceRange(lineStart, lineEnd, newLine);
+    final delta = newLine.length - line.length;
+    int adjust(int offset) {
+      if (offset < lineStart) {
+        return offset;
+      }
+      if (offset <= lineEnd) {
+        return lineStart +
+            (offset - lineStart + delta).clamp(0, newLine.length);
+      }
+      return offset + delta;
+    }
+
+    _setBodyValue(
+      newText,
+      TextSelection(
+        baseOffset: adjust(selection.start),
+        extentOffset: adjust(selection.end),
+      ),
+    );
+  }
+
+  Future<String> _existingNotesContext() async {
+    final chunks = <String>[];
+    final current = _body.text.trim();
+    if (current.isNotEmpty) {
+      chunks.add('Current draft:\n$current');
+    }
+    try {
+      final notes = await ref
+          .read(wordNoteRepositoryProvider)
+          .listForExpression(widget.expression);
+      for (final note in notes) {
+        if (note.id == widget.note?.id) {
+          continue;
+        }
+        final title = note.title?.trim();
+        final label = title == null || title.isEmpty ? 'Note' : title;
+        chunks.add('$label\n${note.body.trim()}');
+      }
+    } on Object {
+      // The generator still works without extra note context.
+    }
+    return chunks.join('\n\n---\n\n');
+  }
+
+  Future<void> _openAiGenerator() async {
+    final contextNotes = await _existingNotesContext();
+    if (!mounted) {
+      return;
+    }
+    final generated = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) => WordNoteAiDialog(
+        expression: widget.expression,
+        reading: widget.note?.reading ?? widget.reading,
+        existingNotes: contextNotes,
+        onOpenSettings: () {
+          Navigator.of(dialogContext).pop();
+          unawaited(context.push('/settings/ai'));
+        },
+      ),
+    );
+    if (!mounted || generated == null || generated.trim().isEmpty) {
+      return;
+    }
+    _insertGeneratedNote(generated.trim());
+  }
+
+  void _insertGeneratedNote(String markdown) {
+    final value = _body.value;
+    final text = value.text;
+    final selection = value.selection.isValid
+        ? value.selection
+        : TextSelection.collapsed(offset: text.length);
+    final start = selection.start.clamp(0, text.length);
+    final end = selection.end.clamp(0, text.length);
+    final before = text.substring(0, start);
+    final after = text.substring(end);
+    final leading = before.isEmpty
+        ? ''
+        : before.endsWith('\n\n')
+        ? ''
+        : before.endsWith('\n')
+        ? '\n'
+        : '\n\n';
+    final trailing = after.isEmpty || after.startsWith('\n') ? '' : '\n';
+    final inserted = '$leading$markdown$trailing';
+    _body.value = TextEditingValue(
+      text: '$before$inserted$after',
+      selection: TextSelection.collapsed(
+        offset: before.length + inserted.length,
+      ),
+    );
+    setState(() => _preview = false);
   }
 
   Future<void> _save() async {
@@ -230,18 +442,42 @@ class _WordNoteEditorDialogState extends ConsumerState<WordNoteEditorDialog> {
                             ),
                     )
                   else
-                    TextField(
-                      controller: _body,
-                      minLines: 8,
-                      maxLines: 16,
-                      keyboardType: TextInputType.multiline,
-                      onChanged: (_) => setState(() {}),
-                      decoration: const InputDecoration(
-                        hintText: '# mnemonic\n\n- pitch accent\n- example',
-                        border: OutlineInputBorder(),
-                        alignLabelWithHint: true,
+                    CallbackShortcuts(
+                      bindings: _markdownShortcuts,
+                      child: TextField(
+                        controller: _body,
+                        minLines: 8,
+                        maxLines: 16,
+                        keyboardType: TextInputType.multiline,
+                        onChanged: (_) => setState(() {}),
+                        decoration: const InputDecoration(
+                          hintText: '# mnemonic\n\n- pitch accent\n- example',
+                          border: OutlineInputBorder(),
+                          alignLabelWithHint: true,
+                        ),
                       ),
                     ),
+                  const SizedBox(height: 6),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: Text(
+                          l10n.wordNotesMarkdownHint,
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            color: colors.textFaint,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      TextButton.icon(
+                        onPressed: _saving ? null : _openAiGenerator,
+                        icon: const Icon(Icons.auto_awesome, size: 16),
+                        label: Text(l10n.wordNotesGenerateAi),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
                   if (_error != null) ...[
                     const SizedBox(height: 8),
                     Text(_error!, style: TextStyle(color: colors.coral)),
