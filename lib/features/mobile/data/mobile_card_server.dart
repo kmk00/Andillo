@@ -447,7 +447,7 @@ class MobileCardServer {
 
   String _serviceWorker() {
     return '''
-const CACHE = 'andillo-$_token-v1';
+const CACHE = 'andillo-$_token-v2';
 const SHELL = ['./', 'manifest.webmanifest'];
 self.addEventListener('install', (event) => {
   event.waitUntil(

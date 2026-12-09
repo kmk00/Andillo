@@ -143,44 +143,83 @@ class MobileCardExportService {
 ${pwa ? '<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon" href="icon-512.png">' : ''}
 <title>Andillo cards</title>
 <style>
-:root { color-scheme: dark; --bg:#07120c; --panel:#10251a; --line:#24402e;
-  --text:#e8f4ea; --muted:#9bb7a3; --accent:#72e0a0; }
-* { box-sizing: border-box; }
-body { margin:0; background:linear-gradient(160deg,#07120c,#0c1b12 55%,#13251a);
+:root { color-scheme:dark; --bg:#07120c; --panel:#10251a; --line:#24402e;
+  --text:#e8f4ea; --muted:#9bb7a3; --accent:#72e0a0;
+  --safe-top:env(safe-area-inset-top); --safe-bottom:env(safe-area-inset-bottom);
+  --safe-left:env(safe-area-inset-left); --safe-right:env(safe-area-inset-right); }
+* { box-sizing:border-box; }
+html { min-height:100%; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+body { margin:0; min-height:100%; min-height:100dvh; overflow-y:auto;
+  -webkit-overflow-scrolling:touch; overscroll-behavior-y:contain;
+  background:linear-gradient(160deg,#07120c,#0c1b12 55%,#13251a);
   color:var(--text); font:15px/1.5 system-ui,-apple-system,"Noto Sans JP",sans-serif; }
-header { position:sticky; top:0; z-index:2; padding:14px 16px 10px;
-  background:rgba(7,18,12,.88); backdrop-filter:blur(14px);
+body.modal-open { overflow:hidden; }
+header { position:sticky; top:0; z-index:2;
+  padding:calc(14px + var(--safe-top)) calc(16px + var(--safe-right)) 10px calc(16px + var(--safe-left));
+  background:rgba(7,18,12,.88); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
   border-bottom:1px solid var(--line); }
-h1 { margin:0 0 10px; font-size:20px; }
-.search { width:100%; padding:11px 12px; border-radius:12px; border:1px solid var(--line);
-  background:var(--panel); color:var(--text); font-size:16px; }
-main { max-width:760px; margin:0 auto; padding:12px 12px 48px; }
-.card { display:flex; gap:10px; width:100%; text-align:left; padding:10px;
-  margin:0 0 8px; border:1px solid var(--line); border-radius:14px;
-  background:var(--panel); color:var(--text); }
+h1 { margin:0 0 10px; font-size:clamp(18px,5vw,20px); overflow-wrap:anywhere; word-break:break-word; }
+.search { display:block; width:100%; min-width:0; padding:11px 12px; border-radius:12px;
+  border:1px solid var(--line); background:var(--panel); color:var(--text);
+  font:inherit; font-size:16px; }
+main { max-width:760px; margin:0 auto;
+  padding:12px calc(12px + var(--safe-right)) calc(48px + var(--safe-bottom)) calc(12px + var(--safe-left)); }
+.card { appearance:none; -webkit-appearance:none; font:inherit; cursor:pointer;
+  display:flex; gap:10px; width:100%; min-width:0; text-align:left; padding:10px; margin:0 0 8px;
+  border:1px solid var(--line); border-radius:14px; background:var(--panel); color:var(--text);
+  -webkit-tap-highlight-color:transparent; }
 .card:active { border-color:var(--accent); }
-.thumb { width:72px; height:44px; flex:0 0 72px; border-radius:8px; object-fit:cover;
-  background:#1a3324; }
+.card:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.thumb { width:72px; height:44px; flex:0 0 72px; border-radius:8px; object-fit:cover; background:#1a3324; }
 .card-body { min-width:0; flex:1; }
-.expression { font-size:17px; font-weight:700; color:var(--accent); }
-.meta { color:var(--muted); font-size:12px; margin-top:2px; }
-.sentence { margin-top:4px; color:var(--muted); overflow:hidden;
-  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
-dialog { width:min(680px,92vw); max-height:86vh; padding:0; border:1px solid var(--line);
-  border-radius:18px; background:var(--panel); color:var(--text); }
-.detail { padding:18px; overflow:auto; max-height:86vh; }
+.expression { font-size:17px; font-weight:700; color:var(--accent);
+  overflow-wrap:anywhere; word-break:break-word; }
+.meta { color:var(--muted); font-size:12px; margin-top:2px;
+  overflow-wrap:anywhere; word-break:break-word; }
+.sentence { margin-top:4px; color:var(--muted); overflow:hidden; display:-webkit-box;
+  -webkit-line-clamp:2; -webkit-box-orient:vertical;
+  overflow-wrap:anywhere; word-break:break-word; }
+dialog { width:min(680px,92vw); max-width:680px; max-height:86vh; max-height:86dvh;
+  margin:auto; padding:0; border:1px solid var(--line); border-radius:18px;
+  background:var(--panel); color:var(--text); overflow:hidden; }
+dialog:not([open]) { display:none; }
+dialog[open] { display:flex; flex-direction:column; }
+dialog::backdrop { background:rgba(2,8,4,.72); backdrop-filter:blur(2px);
+  -webkit-backdrop-filter:blur(2px); }
+.detail { flex:1; min-height:0; max-height:none; padding:18px; overflow-y:auto;
+  -webkit-overflow-scrolling:touch; overscroll-behavior:contain;
+  overflow-wrap:anywhere; word-break:break-word; }
+.detail img { max-width:100%; height:auto; }
 .detail h2 { margin:0 0 4px; color:var(--accent); font-size:24px; }
 .pill { display:inline-block; padding:2px 8px; margin:0 4px 4px 0; border-radius:999px;
   background:#1a3324; color:var(--muted); font-size:12px; }
 .jp { font-size:20px; line-height:1.7; margin:12px 0; }
 .source { color:var(--muted); font-size:12px; margin-top:14px; }
-.defs { margin:12px 0 0; padding:12px; border-radius:12px; background:#0b1c12;
-  border:1px solid var(--line); }
+.defs { margin:12px 0 0; padding:12px; border-radius:12px; background:#0b1c12; border:1px solid var(--line); }
 .defs h3 { margin:0 0 6px; color:var(--muted); font-size:12px; text-transform:uppercase; }
 .defs p { margin:0 0 8px; white-space:pre-wrap; }
-.close { position:sticky; bottom:0; width:100%; padding:14px; border:0;
-  background:#173322; color:var(--accent); font-size:16px; font-weight:700; }
+.close { position:sticky; bottom:0; width:100%; padding:14px;
+  padding-bottom:calc(14px + var(--safe-bottom)); border:0; border-top:1px solid var(--line);
+  background:#173322; color:var(--accent); font:inherit; font-size:16px; font-weight:700;
+  cursor:pointer; -webkit-tap-highlight-color:transparent; }
 .empty { color:var(--muted); text-align:center; padding:40px 12px; }
+@media (max-width: 640px) {
+  header { padding:calc(10px + var(--safe-top)) calc(12px + var(--safe-right)) 8px calc(12px + var(--safe-left)); }
+  h1 { margin-bottom:8px; }
+  main { padding:10px calc(10px + var(--safe-right)) calc(28px + var(--safe-bottom)) calc(10px + var(--safe-left)); }
+  .card { gap:9px; padding:9px; }
+  .thumb { width:56px; height:40px; flex-basis:56px; }
+  .expression { font-size:16px; }
+  dialog { position:fixed; inset:0; width:100%; max-width:100%; height:100dvh;
+    max-height:100dvh; margin:0; border:0; border-radius:0; }
+  dialog[open] { display:flex; flex-direction:column; }
+  .detail { padding:calc(16px + var(--safe-top)) calc(16px + var(--safe-right)) 16px calc(16px + var(--safe-left)); }
+  .close { padding-bottom:calc(14px + var(--safe-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important;
+    transition-duration:.01ms !important; scroll-behavior:auto !important; }
+}
 </style>
 </head>
 <body>
@@ -220,7 +259,7 @@ function render(cards) {
 function openCard(card) {
   detail.innerHTML = '<h2>' + esc(card.expression) + '</h2>' +
     (card.reading ? '<div class="meta">' + esc(card.reading) + '</div>' : '') +
-    (card.image ? '<img src="' + card.image + '" style="width:100%;border-radius:12px;margin:10px 0" alt="">' : '') +
+    (card.image ? '<img src="' + card.image + '" style="border-radius:12px;margin:10px 0" alt="">' : '') +
     '<div class="jp">' + esc(card.sentence) + '</div>' +
     (card.translation ? '<div class="sentence">' + esc(card.translation) + '</div>' : '') +
     '<div>' + (card.tags || []).map(tag => '<span class="pill">' + esc(tag) + '</span>').join('') + '</div>' +
@@ -228,9 +267,14 @@ function openCard(card) {
       card.definitions.map(def => '<h3>' + esc(def.source) + '</h3><p>' + esc(def.text) + '</p>').join('') + '</div>' : '') +
     (card.notes ? '<div class="defs"><h3>Notes</h3><p>' + esc(card.notes) + '</p></div>' : '') +
     (card.source ? '<div class="source">Source: ' + esc(card.source) + '</div>' : '');
+  document.body.classList.add('modal-open');
   dialog.showModal();
 }
 document.getElementById('close').onclick = () => dialog.close();
+dialog.addEventListener('close', () => document.body.classList.remove('modal-open'));
+dialog.addEventListener('click', (event) => {
+  if (event.target === dialog) dialog.close();
+});
 const search = document.getElementById('search');
 search.addEventListener('input', () => {
   const q = search.value.trim().toLowerCase();
