@@ -2381,6 +2381,100 @@
       }
     }
   },
+  "mobileServerInterface": "Network interface",
+  "@mobileServerInterface": {
+    "description": "Label for the LAN interface selector"
+  },
+  "mobileServerInterfaceHint": "Pick the Wi-Fi or Ethernet address your phone can reach, or listen on all interfaces.",
+  "@mobileServerInterfaceHint": {
+    "description": "Helper text under the interface selector"
+  },
+  "mobileServerInterfaceAny": "All interfaces",
+  "@mobileServerInterfaceAny": {
+    "description": "Interface selector option that listens on every address"
+  },
+  "mobileServerRecommended": "Recommended",
+  "@mobileServerRecommended": {
+    "description": "Badge on the recommended phone link"
+  },
+  "mobileServerDiagnostics": "Server diagnostics",
+  "@mobileServerDiagnostics": {
+    "description": "Heading for server diagnostics"
+  },
+  "mobileServerBindAddress": "Listening on {address}:{port}",
+  "@mobileServerBindAddress": {
+    "description": "Bound address and port",
+    "placeholders": {
+      "address": {
+        "type": "String"
+      },
+      "port": {
+        "type": "int"
+      }
+    }
+  },
+  "mobileServerPhoneCheck": "Phone check",
+  "@mobileServerPhoneCheck": {
+    "description": "Heading for the reachability check"
+  },
+  "mobileServerPhoneCheckHint": "Open this address in the phone browser to confirm it reaches the computer:",
+  "@mobileServerPhoneCheckHint": {
+    "description": "Explains the public health check URL"
+  },
+  "mobileServerRequestCount": "Requests received: {count}",
+  "@mobileServerRequestCount": {
+    "description": "Number of requests the server has served",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mobileServerLastRequest": "Last request: {time} · {ip}",
+  "@mobileServerLastRequest": {
+    "description": "Time and IP of the last request",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "ip": {
+        "type": "String"
+      }
+    }
+  },
+  "mobileServerNoRequests": "No request from the phone yet. If the link does not open, check the troubleshooting list.",
+  "@mobileServerNoRequests": {
+    "description": "Shown before the phone has contacted the server"
+  },
+  "mobileServerRefreshDiagnostics": "Refresh diagnostics",
+  "@mobileServerRefreshDiagnostics": {
+    "description": "Refreshes request counters"
+  },
+  "mobileServerTroubleshooting": "Phone cannot open the link?",
+  "@mobileServerTroubleshooting": {
+    "description": "Troubleshooting section heading"
+  },
+  "mobileServerTipSameNetwork": "Use the 192.168.x or 10.x link — never 127.0.0.1 or a 172.x Docker address.",
+  "@mobileServerTipSameNetwork": {
+    "description": "Troubleshooting tip about choosing the right address"
+  },
+  "mobileServerTipSameWifi": "Phone and computer must be on the same Wi-Fi/VLAN; guest networks are often isolated.",
+  "@mobileServerTipSameWifi": {
+    "description": "Troubleshooting tip about network isolation"
+  },
+  "mobileServerTipFirewall": "Allow TCP port {port} in the computer firewall.",
+  "@mobileServerTipFirewall": {
+    "description": "Troubleshooting tip about the firewall",
+    "placeholders": {
+      "port": {
+        "type": "int"
+      }
+    }
+  },
+  "mobileServerTipVpn": "Turn off VPN or AP isolation, then try the link again.",
+  "@mobileServerTipVpn": {
+    "description": "Troubleshooting tip about VPN/AP isolation"
+  },
   "onboardingTitle": "Set up Andillo",
   "onboardingSkipSetup": "Skip setup",
   "onboardingBack": "Back",

@@ -8,7 +8,9 @@ import 'package:andillo/core/media/media_store.dart';
 import 'package:andillo/core/settings/settings_repository.dart';
 import 'package:andillo/features/mining/data/mining_repository.dart';
 import 'package:andillo/features/mining/domain/mining_models.dart';
+import 'package:andillo/features/mobile/data/lan_interfaces.dart';
 import 'package:andillo/features/mobile/data/mobile_card_server.dart';
+import 'package:andillo/features/mobile/data/mobile_card_server_controller.dart';
 import 'package:andillo/features/mobile/presentation/mobile_server_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -55,6 +57,12 @@ void main() {
 
     expect(find.text('Phone access'), findsWidgets);
     expect(find.text('Start phone server'), findsOneWidget);
+    expect(find.text('Network interface'), findsOneWidget);
+    expect(find.text('Phone cannot open the link?'), findsOneWidget);
+    expect(
+      find.textContaining('Allow TCP port 8642 in the computer firewall.'),
+      findsOneWidget,
+    );
 
     await tester.tap(find.text('Start phone server'));
     await tester.pumpAndSettle();
@@ -62,8 +70,12 @@ void main() {
     expect(find.textContaining('Server running on port'), findsOneWidget);
     expect(
       find.textContaining('http://192.168.1.42:', findRichText: true),
-      findsOneWidget,
+      findsNWidgets(2),
     );
+    expect(find.text('Wi-Fi · 192.168.1.42'), findsOneWidget);
+    expect(find.text('Recommended'), findsOneWidget);
+    expect(find.text('Server diagnostics'), findsOneWidget);
+    expect(find.text('Requests received: 0'), findsOneWidget);
 
     await tester.tap(find.text('Stop server'));
     await tester.pumpAndSettle();
@@ -90,6 +102,16 @@ Widget _wrap(AppDatabase database, MediaStore store) {
       appDatabaseProvider.overrideWithValue(database),
       mediaStoreProvider.overrideWithValue(store),
       mobileCardServerFactoryProvider.overrideWithValue(_testFactory),
+      lanInterfaceDiscoveryProvider.overrideWithValue(
+        () async => const [
+          LanAddress(
+            interfaceName: 'wlp2s0',
+            address: '192.168.1.42',
+            kind: LanInterfaceKind.wifi,
+            isRecommended: true,
+          ),
+        ],
+      ),
     ],
     child: MaterialApp(
       locale: const Locale('en'),
@@ -106,12 +128,22 @@ MobileCardServer _testFactory({
   required int port,
   InternetAddress? bindAddress,
   String? token,
+  Future<List<LanAddress>> Function()? lanInterfaces,
 }) {
   return MobileCardServer(
     html: html,
     port: 0,
     bindAddress: InternetAddress.loopbackIPv4,
     token: token ?? 'widget-token',
-    interfaces: () async => [InternetAddress('192.168.1.42')],
+    lanInterfaces:
+        lanInterfaces ??
+        () async => const [
+          LanAddress(
+            interfaceName: 'wlp2s0',
+            address: '192.168.1.42',
+            kind: LanInterfaceKind.wifi,
+            isRecommended: true,
+          ),
+        ],
   );
 }

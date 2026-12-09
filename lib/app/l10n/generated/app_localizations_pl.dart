@@ -1803,6 +1803,71 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
+  String get mobileServerInterface => 'Interfejs sieciowy';
+
+  @override
+  String get mobileServerInterfaceHint =>
+      'Wybierz adres Wi-Fi lub Ethernet, który telefon może osiągnąć, albo nasłuchuj na wszystkich interfejsach.';
+
+  @override
+  String get mobileServerInterfaceAny => 'Wszystkie interfejsy';
+
+  @override
+  String get mobileServerRecommended => 'Zalecany';
+
+  @override
+  String get mobileServerDiagnostics => 'Diagnostyka serwera';
+
+  @override
+  String mobileServerBindAddress(String address, int port) {
+    return 'Nasłuchiwanie na $address:$port';
+  }
+
+  @override
+  String get mobileServerPhoneCheck => 'Test z telefonu';
+
+  @override
+  String get mobileServerPhoneCheckHint =>
+      'Otwórz ten adres w przeglądarce telefonu, aby sprawdzić, czy dociera do komputera:';
+
+  @override
+  String mobileServerRequestCount(int count) {
+    return 'Otrzymane żądania: $count';
+  }
+
+  @override
+  String mobileServerLastRequest(String time, String ip) {
+    return 'Ostatnie żądanie: $time · $ip';
+  }
+
+  @override
+  String get mobileServerNoRequests =>
+      'Telefon nie połączył się jeszcze z serwerem. Jeśli link się nie otwiera, sprawdź listę poniżej.';
+
+  @override
+  String get mobileServerRefreshDiagnostics => 'Odśwież diagnostykę';
+
+  @override
+  String get mobileServerTroubleshooting => 'Telefon nie otwiera linku?';
+
+  @override
+  String get mobileServerTipSameNetwork =>
+      'Użyj linku 192.168.x lub 10.x — nigdy 127.0.0.1 ani adresu Dockera 172.x.';
+
+  @override
+  String get mobileServerTipSameWifi =>
+      'Telefon i komputer muszą być w tej samej sieci Wi-Fi/VLAN; sieci gości są często odizolowane.';
+
+  @override
+  String mobileServerTipFirewall(int port) {
+    return 'Zezwól na port TCP $port w zaporze ogniowej komputera.';
+  }
+
+  @override
+  String get mobileServerTipVpn =>
+      'Wyłącz VPN lub izolację AP i spróbuj ponownie otworzyć link.';
+
+  @override
   String get onboardingTitle => 'Skonfiguruj Andillo';
 
   @override

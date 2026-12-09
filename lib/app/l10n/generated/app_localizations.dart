@@ -3419,6 +3419,108 @@ abstract class AppLocalizations {
   /// **'Could not start the phone server: {error}'**
   String mobileServerError(String error);
 
+  /// Label for the LAN interface selector
+  ///
+  /// In en, this message translates to:
+  /// **'Network interface'**
+  String get mobileServerInterface;
+
+  /// Helper text under the interface selector
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the Wi-Fi or Ethernet address your phone can reach, or listen on all interfaces.'**
+  String get mobileServerInterfaceHint;
+
+  /// Interface selector option that listens on every address
+  ///
+  /// In en, this message translates to:
+  /// **'All interfaces'**
+  String get mobileServerInterfaceAny;
+
+  /// Badge on the recommended phone link
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended'**
+  String get mobileServerRecommended;
+
+  /// Heading for server diagnostics
+  ///
+  /// In en, this message translates to:
+  /// **'Server diagnostics'**
+  String get mobileServerDiagnostics;
+
+  /// Bound address and port
+  ///
+  /// In en, this message translates to:
+  /// **'Listening on {address}:{port}'**
+  String mobileServerBindAddress(String address, int port);
+
+  /// Heading for the reachability check
+  ///
+  /// In en, this message translates to:
+  /// **'Phone check'**
+  String get mobileServerPhoneCheck;
+
+  /// Explains the public health check URL
+  ///
+  /// In en, this message translates to:
+  /// **'Open this address in the phone browser to confirm it reaches the computer:'**
+  String get mobileServerPhoneCheckHint;
+
+  /// Number of requests the server has served
+  ///
+  /// In en, this message translates to:
+  /// **'Requests received: {count}'**
+  String mobileServerRequestCount(int count);
+
+  /// Time and IP of the last request
+  ///
+  /// In en, this message translates to:
+  /// **'Last request: {time} · {ip}'**
+  String mobileServerLastRequest(String time, String ip);
+
+  /// Shown before the phone has contacted the server
+  ///
+  /// In en, this message translates to:
+  /// **'No request from the phone yet. If the link does not open, check the troubleshooting list.'**
+  String get mobileServerNoRequests;
+
+  /// Refreshes request counters
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh diagnostics'**
+  String get mobileServerRefreshDiagnostics;
+
+  /// Troubleshooting section heading
+  ///
+  /// In en, this message translates to:
+  /// **'Phone cannot open the link?'**
+  String get mobileServerTroubleshooting;
+
+  /// Troubleshooting tip about choosing the right address
+  ///
+  /// In en, this message translates to:
+  /// **'Use the 192.168.x or 10.x link — never 127.0.0.1 or a 172.x Docker address.'**
+  String get mobileServerTipSameNetwork;
+
+  /// Troubleshooting tip about network isolation
+  ///
+  /// In en, this message translates to:
+  /// **'Phone and computer must be on the same Wi-Fi/VLAN; guest networks are often isolated.'**
+  String get mobileServerTipSameWifi;
+
+  /// Troubleshooting tip about the firewall
+  ///
+  /// In en, this message translates to:
+  /// **'Allow TCP port {port} in the computer firewall.'**
+  String mobileServerTipFirewall(int port);
+
+  /// Troubleshooting tip about VPN/AP isolation
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off VPN or AP isolation, then try the link again.'**
+  String get mobileServerTipVpn;
+
   /// onboardingTitle
   ///
   /// In en, this message translates to:

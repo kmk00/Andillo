@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:andillo/features/mobile/data/lan_interfaces.dart';
 import 'package:andillo/features/mobile/data/mobile_card_server.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -16,11 +17,18 @@ void main() {
       port: 0,
       bindAddress: InternetAddress.loopbackIPv4,
       token: 'test-token',
-      interfaces: () async => [
-        InternetAddress('10.0.0.5'),
-        InternetAddress('192.168.1.42'),
-        InternetAddress('192.168.1.42'),
-        InternetAddress('127.0.0.1'),
+      lanInterfaces: () async => const [
+        LanAddress(
+          interfaceName: 'wlp2s0',
+          address: '192.168.1.42',
+          kind: LanInterfaceKind.wifi,
+          isRecommended: true,
+        ),
+        LanAddress(
+          interfaceName: 'enp3s0',
+          address: '10.0.0.5',
+          kind: LanInterfaceKind.ethernet,
+        ),
       ],
       iconLoader: () async => Uint8List.fromList(const [137, 80, 78, 71]),
     );
@@ -31,6 +39,9 @@ void main() {
     expect(info.port, greaterThan(0));
     expect(info.token, 'test-token');
     expect(info.lanUrls, hasLength(2));
+    expect(info.lanLinks.first.label, 'Wi-Fi · 192.168.1.42');
+    expect(info.lanLinks.first.isRecommended, isTrue);
+    expect(info.primaryLabel, 'Wi-Fi · 192.168.1.42');
     expect(
       info.lanUrls.first.toString(),
       'http://192.168.1.42:${info.port}/test-token/',
@@ -42,6 +53,10 @@ void main() {
     expect(
       info.localUrl.toString(),
       'http://127.0.0.1:${info.port}/test-token/',
+    );
+    expect(
+      info.healthUrl.toString(),
+      'http://192.168.1.42:${info.port}/health',
     );
 
     final home = await _request(info.localUrl);
@@ -91,6 +106,83 @@ void main() {
     expect(server.isRunning, isFalse);
   });
 
+  test('public health endpoint works without a token', () async {
+    final server = MobileCardServer(
+      html: () async => 'ok',
+      port: 0,
+      bindAddress: InternetAddress.loopbackIPv4,
+      token: 'health-token',
+      lanInterfaces: () async => const [],
+    );
+    addTearDown(server.stop);
+    final info = await server.start();
+
+    final health = await _request(
+      Uri.parse('http://127.0.0.1:${info.port}/health'),
+    );
+    expect(health.statusCode, 200);
+    expect(health.headers['content-type'], contains('application/json'));
+    final payload = jsonDecode(health.body) as Map<String, Object?>;
+    expect(payload['status'], 'ok');
+    expect(payload['app'], 'andillo');
+    expect(payload.containsKey('requestCount'), isFalse);
+
+    final post = await _request(
+      Uri.parse('http://127.0.0.1:${info.port}/health'),
+      method: 'POST',
+    );
+    expect(post.statusCode, 405);
+  });
+
+  test('token-gated health reports diagnostics and request counters', () async {
+    final server = MobileCardServer(
+      html: () async => 'ok',
+      port: 0,
+      bindAddress: InternetAddress.loopbackIPv4,
+      token: 'diag-token',
+      lanInterfaces: () async => const [
+        LanAddress(
+          interfaceName: 'wlp2s0',
+          address: '192.168.1.42',
+          kind: LanInterfaceKind.wifi,
+          isRecommended: true,
+        ),
+      ],
+    );
+    addTearDown(server.stop);
+    final info = await server.start();
+
+    expect(server.stats.requestCount, 0);
+    await _request(info.localUrl);
+    await _request(Uri.parse('http://127.0.0.1:${info.port}/health'));
+    expect(server.stats.requestCount, 2);
+    expect(server.stats.lastRequestIp, isNotNull);
+
+    final diagnostics = await _request(info.localUrl.resolve('health'));
+    expect(diagnostics.statusCode, 200);
+    final payload = jsonDecode(diagnostics.body) as Map<String, Object?>;
+    expect(payload['status'], 'ok');
+    expect(payload['port'], info.port);
+    expect(payload['bindAddress'], '127.0.0.1');
+    expect(payload['recommendedInterface'], 'Wi-Fi · 192.168.1.42');
+    expect(payload['requestCount'], 3);
+    expect(payload['lastRequestIp'], '127.0.0.1');
+  });
+
+  test('binds to a specific LAN address when requested', () async {
+    final server = MobileCardServer(
+      html: () async => 'ok',
+      port: 0,
+      bindAddress: InternetAddress.loopbackIPv4,
+      token: 'bound-token',
+      lanInterfaces: () async => const [],
+    );
+    addTearDown(server.stop);
+    final info = await server.start();
+    expect(info.bindAddress, '127.0.0.1');
+    expect(info.localUrl.host, '127.0.0.1');
+  });
+
   test('rejects startup when the port is already in use', () async {
     final first = MobileCardServer(
       html: () async => 'ok',
@@ -133,6 +225,63 @@ void main() {
       ).toString(),
       'http://192.168.0.10:9000/abc/',
     );
+  });
+
+  group('LanInterfaceDiscovery', () {
+    test('keeps physical Wi-Fi and Ethernet addresses only', () {
+      final interfaces = LanInterfaceDiscovery.candidates(const [
+        LanInterfaceCandidate(name: 'lo', address: '127.0.0.1'),
+        LanInterfaceCandidate(name: 'docker0', address: '172.17.0.1'),
+        LanInterfaceCandidate(name: 'br-1a2b3c', address: '172.20.0.1'),
+        LanInterfaceCandidate(name: 'veth9f', address: '172.19.0.1'),
+        LanInterfaceCandidate(name: 'wlp2s0', address: '192.168.1.110'),
+        LanInterfaceCandidate(name: 'enp3s0', address: '192.168.1.109'),
+        LanInterfaceCandidate(name: 'tailscale0', address: '100.101.1.2'),
+        LanInterfaceCandidate(name: 'enp3s0', address: '169.254.10.20'),
+      ]);
+
+      expect(interfaces.map((interface) => interface.address), [
+        '192.168.1.110',
+        '192.168.1.109',
+      ]);
+      expect(interfaces.first.kind, LanInterfaceKind.wifi);
+      expect(interfaces.first.isRecommended, isTrue);
+      expect(interfaces.first.label, 'Wi-Fi · 192.168.1.110');
+      expect(interfaces.last.label, 'Ethernet · 192.168.1.109');
+      expect(interfaces.last.isRecommended, isFalse);
+    });
+
+    test('deduplicates addresses and ranks 192.168 before 10.x', () {
+      final interfaces = LanInterfaceDiscovery.candidates(const [
+        LanInterfaceCandidate(name: 'enp3s0', address: '10.0.0.5'),
+        LanInterfaceCandidate(name: 'wlp2s0', address: '192.168.0.20'),
+        LanInterfaceCandidate(name: 'wlp2s0', address: '192.168.0.20'),
+      ]);
+      expect(interfaces, hasLength(2));
+      expect(interfaces.first.address, '192.168.0.20');
+      expect(interfaces.last.isRecommended, isFalse);
+    });
+
+    test('handles Windows-style interface names', () {
+      final interfaces = LanInterfaceDiscovery.candidates(const [
+        LanInterfaceCandidate(name: 'Wi-Fi', address: '192.168.1.50'),
+        LanInterfaceCandidate(name: 'Ethernet 2', address: '192.168.1.51'),
+        LanInterfaceCandidate(
+          name: 'Loopback Pseudo-Interface 1',
+          address: '127.0.0.1',
+        ),
+      ]);
+      expect(interfaces, hasLength(2));
+      expect(interfaces.first.kind, LanInterfaceKind.wifi);
+      expect(interfaces.last.kind, LanInterfaceKind.ethernet);
+    });
+
+    test('returns an empty list when discovery fails', () async {
+      final interfaces = await LanInterfaceDiscovery.discover(
+        list: () async => throw const SocketException('no network'),
+      );
+      expect(interfaces, isEmpty);
+    });
   });
 }
 

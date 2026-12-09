@@ -1793,6 +1793,71 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get mobileServerInterface => 'Network interface';
+
+  @override
+  String get mobileServerInterfaceHint =>
+      'Pick the Wi-Fi or Ethernet address your phone can reach, or listen on all interfaces.';
+
+  @override
+  String get mobileServerInterfaceAny => 'All interfaces';
+
+  @override
+  String get mobileServerRecommended => 'Recommended';
+
+  @override
+  String get mobileServerDiagnostics => 'Server diagnostics';
+
+  @override
+  String mobileServerBindAddress(String address, int port) {
+    return 'Listening on $address:$port';
+  }
+
+  @override
+  String get mobileServerPhoneCheck => 'Phone check';
+
+  @override
+  String get mobileServerPhoneCheckHint =>
+      'Open this address in the phone browser to confirm it reaches the computer:';
+
+  @override
+  String mobileServerRequestCount(int count) {
+    return 'Requests received: $count';
+  }
+
+  @override
+  String mobileServerLastRequest(String time, String ip) {
+    return 'Last request: $time · $ip';
+  }
+
+  @override
+  String get mobileServerNoRequests =>
+      'No request from the phone yet. If the link does not open, check the troubleshooting list.';
+
+  @override
+  String get mobileServerRefreshDiagnostics => 'Refresh diagnostics';
+
+  @override
+  String get mobileServerTroubleshooting => 'Phone cannot open the link?';
+
+  @override
+  String get mobileServerTipSameNetwork =>
+      'Use the 192.168.x or 10.x link — never 127.0.0.1 or a 172.x Docker address.';
+
+  @override
+  String get mobileServerTipSameWifi =>
+      'Phone and computer must be on the same Wi-Fi/VLAN; guest networks are often isolated.';
+
+  @override
+  String mobileServerTipFirewall(int port) {
+    return 'Allow TCP port $port in the computer firewall.';
+  }
+
+  @override
+  String get mobileServerTipVpn =>
+      'Turn off VPN or AP isolation, then try the link again.';
+
+  @override
   String get onboardingTitle => 'Set up Andillo';
 
   @override

@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 
+import 'package:andillo/features/mobile/data/lan_interfaces.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -18,17 +19,19 @@ typedef MobileCardServerFactory = MobileCardServer Function({
   required int port,
   InternetAddress? bindAddress,
   String? token,
+  Future<List<LanAddress>> Function()? lanInterfaces,
 });
 
 final Provider<MobileCardServerFactory> mobileCardServerFactoryProvider =
     Provider<MobileCardServerFactory>(
       (ref) =>
-          ({required html, required port, bindAddress, token}) =>
+          ({required html, required port, bindAddress, token, lanInterfaces}) =>
               MobileCardServer(
                 html: html,
                 port: port,
                 bindAddress: bindAddress,
                 token: token,
+                lanInterfaces: lanInterfaces,
               ),
     );
 
@@ -41,21 +44,81 @@ class MobileCardServerException implements Exception {
   String toString() => message;
 }
 
+/// One phone-reachable link with its interface label.
+class MobileServerUrl {
+  const MobileServerUrl({
+    required this.uri,
+    required this.label,
+    required this.address,
+    this.isRecommended = false,
+  });
+
+  final Uri uri;
+  final String label;
+  final String address;
+  final bool isRecommended;
+}
+
+/// Live request counters so the desktop can confirm the phone reached it.
+class MobileCardServerStats {
+  const MobileCardServerStats({
+    this.requestCount = 0,
+    this.lastRequestAt,
+    this.lastRequestIp,
+    this.lastRequestPath,
+  });
+
+  final int requestCount;
+  final DateTime? lastRequestAt;
+  final String? lastRequestIp;
+  final String? lastRequestPath;
+
+  bool get hasRequest => requestCount > 0;
+
+  MobileCardServerStats record({
+    required DateTime at,
+    required String? ip,
+    required String path,
+  }) {
+    return MobileCardServerStats(
+      requestCount: requestCount + 1,
+      lastRequestAt: at,
+      lastRequestIp: ip,
+      lastRequestPath: path,
+    );
+  }
+}
+
 class MobileCardServerInfo {
   const MobileCardServerInfo({
     required this.port,
     required this.token,
-    required this.lanUrls,
+    required this.lanLinks,
     required this.localUrl,
+    required this.bindAddress,
   });
 
   final int port;
   final String token;
-  final List<Uri> lanUrls;
+  final List<MobileServerUrl> lanLinks;
   final Uri localUrl;
 
+  /// Address the server is bound to (`0.0.0.0` means every interface).
+  final String bindAddress;
+
+  List<Uri> get lanUrls => [for (final link in lanLinks) link.uri];
+
   /// Best URL to show first: a LAN address when one exists, otherwise loopback.
-  Uri get primaryUrl => lanUrls.isEmpty ? localUrl : lanUrls.first;
+  Uri get primaryUrl => lanLinks.isEmpty ? localUrl : lanLinks.first.uri;
+
+  /// Best interface label, e.g. `Wi-Fi · 192.168.1.110`.
+  String? get primaryLabel => lanLinks.isEmpty ? null : lanLinks.first.label;
+
+  /// Token-free endpoint for a quick "can the phone reach me?" check.
+  Uri get healthUrl {
+    final host = lanLinks.isEmpty ? localUrl.host : lanLinks.first.address;
+    return Uri(scheme: 'http', host: host, port: port, path: '/health');
+  }
 }
 
 /// Minimal read-only HTTP server for the phone card browser.
@@ -69,27 +132,30 @@ class MobileCardServer {
     this.port = defaultMobileCardServerPort,
     InternetAddress? bindAddress,
     String? token,
-    Future<List<InternetAddress>> Function()? interfaces,
+    Future<List<LanAddress>> Function()? lanInterfaces,
     Future<Uint8List> Function()? iconLoader,
   }) : _bindAddress = bindAddress ?? InternetAddress.anyIPv4,
        _token = token ?? generateToken(),
-       _interfaces = interfaces ?? _defaultInterfaces,
+       _lanInterfaces = lanInterfaces ?? LanInterfaceDiscovery.discover,
        _iconLoader = iconLoader ?? _loadBundledIcon;
 
   final CardHtmlBuilder html;
   final int port;
   final InternetAddress _bindAddress;
   final String _token;
-  final Future<List<InternetAddress>> Function() _interfaces;
+  final Future<List<LanAddress>> Function() _lanInterfaces;
   final Future<Uint8List> Function() _iconLoader;
 
   HttpServer? _server;
   MobileCardServerInfo? _info;
   Uint8List? _iconCache;
+  MobileCardServerStats _stats = const MobileCardServerStats();
 
   bool get isRunning => _server != null;
 
   MobileCardServerInfo? get info => _info;
+
+  MobileCardServerStats get stats => _stats;
 
   String get token => _token;
 
@@ -102,19 +168,34 @@ class MobileCardServer {
       final server = await HttpServer.bind(_bindAddress, port);
       try {
         server.autoCompress = true;
-        final addresses = await _interfaces();
+        final interfaces = await _lanInterfaces();
+        final bindAddress = _bindAddress.address;
         final info = MobileCardServerInfo(
           port: server.port,
           token: _token,
-          lanUrls: _lanUrls(addresses, server.port, _token),
+          bindAddress: bindAddress,
+          lanLinks: [
+            for (final interface in interfaces)
+              MobileServerUrl(
+                uri: urlFor(
+                  host: interface.address,
+                  port: server.port,
+                  token: _token,
+                ),
+                label: interface.label,
+                address: interface.address,
+                isRecommended: interface.isRecommended,
+              ),
+          ],
           localUrl: urlFor(
-            host: InternetAddress.loopbackIPv4.address,
+            host: _localHost(bindAddress),
             port: server.port,
             token: _token,
           ),
         );
         _server = server;
         _info = info;
+        _stats = const MobileCardServerStats();
         server.listen(
           (request) => unawaited(_handle(request)),
           onError: (Object error, StackTrace stackTrace) {
@@ -144,9 +225,18 @@ class MobileCardServer {
 
   Future<void> _handle(HttpRequest request) async {
     final response = request.response;
+    _stats = _stats.record(
+      at: DateTime.now(),
+      ip: request.connectionInfo?.remoteAddress.address,
+      path: request.uri.path,
+    );
     try {
       _securityHeaders(response);
       final segments = request.uri.pathSegments;
+      if (segments.length == 1 && segments.first == 'health') {
+        await _servePublicHealth(request, response);
+        return;
+      }
       final candidate = segments.isEmpty ? null : segments.first;
       if (!_tokenMatches(candidate)) {
         await _notFound(response);
@@ -168,6 +258,8 @@ class MobileCardServer {
       switch (rest) {
         case '':
           await _serveHtml(request, response);
+        case 'health':
+          await _serveHealth(request, response);
         case 'manifest.webmanifest':
           await _serveText(
             request,
@@ -209,6 +301,56 @@ class MobileCardServer {
     response.headers.contentType = ContentType.html;
     response.headers.set(HttpHeaders.cacheControlHeader, 'no-cache');
     await _write(request, response, utf8.encode(body));
+  }
+
+  /// Token-free reachability probe: `http://<lan-ip>:<port>/health`.
+  Future<void> _servePublicHealth(
+    HttpRequest request,
+    HttpResponse response,
+  ) async {
+    if (request.method != 'GET' && request.method != 'HEAD') {
+      response.statusCode = HttpStatus.methodNotAllowed;
+      response.headers.set(HttpHeaders.allowHeader, 'GET, HEAD');
+      await response.close();
+      return;
+    }
+    await _serveJson(request, response, {
+      'status': 'ok',
+      'app': 'andillo',
+      'message': 'Andillo is reachable from this device.',
+    });
+  }
+
+  /// Token-gated diagnostics for the desktop UI.
+  Future<void> _serveHealth(HttpRequest request, HttpResponse response) async {
+    final info = _info;
+    final stats = _stats;
+    await _serveJson(request, response, {
+      'status': 'ok',
+      'app': 'andillo',
+      'port': info?.port ?? port,
+      'bindAddress': info?.bindAddress ?? _bindAddress.address,
+      'recommendedUrl': info?.primaryUrl.toString(),
+      'recommendedInterface': info?.primaryLabel,
+      'requestCount': stats.requestCount,
+      'lastRequestAt': stats.lastRequestAt?.toIso8601String(),
+      'lastRequestIp': stats.lastRequestIp,
+      'lastRequestPath': stats.lastRequestPath,
+    });
+  }
+
+  Future<void> _serveJson(
+    HttpRequest request,
+    HttpResponse response,
+    Map<String, Object?> payload,
+  ) async {
+    response.headers.contentType = ContentType(
+      'application',
+      'json',
+      charset: 'utf-8',
+    );
+    response.headers.set(HttpHeaders.cacheControlHeader, 'no-cache');
+    await _write(request, response, utf8.encode(jsonEncode(payload)));
   }
 
   Future<void> _serveText(
@@ -358,65 +500,14 @@ self.addEventListener('fetch', (event) => {
     return Uri(scheme: 'http', host: host, port: port, path: '/$token/');
   }
 
-  static Future<List<InternetAddress>> _defaultInterfaces() async {
-    try {
-      final interfaces = await NetworkInterface.list(
-        type: InternetAddressType.IPv4,
-      );
-      return [
-        for (final interface in interfaces)
-          ...interface.addresses.where(
-            (address) =>
-                address.type == InternetAddressType.IPv4 &&
-                !address.isLoopback &&
-                !address.address.startsWith('169.254.'),
-          ),
-      ];
-    } on Object {
-      return const [];
+  /// When bound to a specific LAN address, "this computer" is that address;
+  /// otherwise loopback still reaches an `anyIPv4` listener.
+  static String _localHost(String bindAddress) {
+    if (bindAddress == InternetAddress.anyIPv4.address ||
+        bindAddress == InternetAddress.loopbackIPv4.address) {
+      return InternetAddress.loopbackIPv4.address;
     }
-  }
-
-  static List<Uri> _lanUrls(
-    List<InternetAddress> addresses,
-    int port,
-    String token,
-  ) {
-    final seen = <String>{};
-    final usable =
-        addresses
-            .where(
-              (address) =>
-                  address.type == InternetAddressType.IPv4 &&
-                  !address.isLoopback &&
-                  !address.address.startsWith('169.254.'),
-            )
-            .toList()
-          ..sort((left, right) => _rank(left).compareTo(_rank(right)));
-    return [
-      for (final address in usable)
-        if (seen.add(address.address))
-          urlFor(host: address.address, port: port, token: token),
-    ];
-  }
-
-  /// Prefer common home/office LAN ranges over VPN/docker interfaces.
-  static int _rank(InternetAddress address) {
-    final value = address.address;
-    if (value.startsWith('192.168.')) {
-      return 0;
-    }
-    if (value.startsWith('10.')) {
-      return 1;
-    }
-    if (value.startsWith('172.')) {
-      final parts = value.split('.');
-      final second = parts.length > 1 ? int.tryParse(parts[1]) : null;
-      if (second != null && second >= 16 && second <= 31) {
-        return 2;
-      }
-    }
-    return 3;
+    return bindAddress;
   }
 
   static Future<Uint8List> _loadBundledIcon() async {
