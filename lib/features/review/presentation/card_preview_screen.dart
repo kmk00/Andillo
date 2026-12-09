@@ -37,10 +37,12 @@ class _CardPreviewScreenState extends ConsumerState<CardPreviewScreen> {
   var _loading = true;
   var _leechThreshold = 8;
   String? _error;
+  late final ActiveDeckBackground _deckBackground;
 
   @override
   void initState() {
     super.initState();
+    _deckBackground = ref.read(activeDeckBackgroundProvider.notifier);
     WidgetsBinding.instance.addPostFrameCallback((_) => unawaited(_load()));
   }
 
@@ -48,6 +50,16 @@ class _CardPreviewScreenState extends ConsumerState<CardPreviewScreen> {
   void dispose() {
     _focusNode.dispose();
     _listController.dispose();
+    final controller = _deckBackground;
+    unawaited(
+      Future.microtask(() {
+        try {
+          controller.path = null;
+        } on Object {
+          // The provider container may already be disposed with the app.
+        }
+      }),
+    );
     super.dispose();
   }
 
@@ -58,14 +70,17 @@ class _CardPreviewScreenState extends ConsumerState<CardPreviewScreen> {
       final threshold = await repository.leechThresholdFor(widget.deckId);
       final store = ref.read(mediaStoreProvider);
       String? deckName;
+      String? backgroundPath;
       final deckId = widget.deckId;
       if (deckId != null) {
         final deck = await ref.read(miningRepositoryProvider).getDeck(deckId);
         deckName = deck?.displayPath;
+        backgroundPath = deck?.backgroundPath;
       }
       if (!mounted) {
         return;
       }
+      ref.read(activeDeckBackgroundProvider.notifier).path = backgroundPath;
       setState(() {
         _items = items;
         _store = store;

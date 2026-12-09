@@ -123,6 +123,26 @@ class PlaylistRotation extends Notifier<int> {
   }
 }
 
+/// Background image of the deck currently being browsed or studied.
+///
+/// When set to an existing file, [BannerBackdrop] prefers it over the global
+/// background and playlist. `null` restores the global behaviour.
+final NotifierProvider<ActiveDeckBackground, String?>
+activeDeckBackgroundProvider = NotifierProvider<ActiveDeckBackground, String?>(
+  ActiveDeckBackground.new,
+);
+
+class ActiveDeckBackground extends Notifier<String?> {
+  @override
+  String? build() => null;
+
+  String? get path => state;
+
+  set path(String? value) {
+    state = value;
+  }
+}
+
 /// Full-window rotating banner collage with the gradient fallback.
 ///
 /// This is intentionally a single blurred layer: glass surfaces above it use
@@ -148,15 +168,26 @@ class BannerBackdrop extends ConsumerWidget {
     final reducedMotion = media?.disableAnimations ?? false;
     final prefs =
         ref.watch(appPreferencesProvider).value ?? const AppPreferences();
+    final deckImagePath = ref.watch(activeDeckBackgroundProvider);
+    final deckImage =
+        deckImagePath != null &&
+            deckImagePath.isNotEmpty &&
+            File(deckImagePath).existsSync()
+        ? deckImagePath
+        : null;
     final playlistItems = usablePlaylistItems(prefs);
     final usePlaylist =
-        prefs.backgroundPlaylistEnabled && playlistItems.isNotEmpty;
+        deckImage == null &&
+        prefs.backgroundPlaylistEnabled &&
+        playlistItems.isNotEmpty;
     final playlistIndex = usePlaylist
         ? ref.watch(backgroundPlaylistRotationProvider) % playlistItems.length
         : 0;
     final playlistItem = usePlaylist ? playlistItems[playlistIndex] : null;
     final useCollage =
-        !usePlaylist && prefs.backgroundMode == BackgroundSourceMode.mirror;
+        deckImage == null &&
+        !usePlaylist &&
+        prefs.backgroundMode == BackgroundSourceMode.mirror;
     final banners = useCollage
         ? (ref.watch(bannerListProvider).value ?? const <String>[])
         : const <String>[];
@@ -168,13 +199,24 @@ class BannerBackdrop extends ConsumerWidget {
     final dim = prefs.backgroundDim.clamp(0.0, 0.95);
     final imagePath = prefs.backgroundPath;
     final hasImage =
+        deckImage == null &&
         !usePlaylist &&
         prefs.backgroundMode != BackgroundSourceMode.mirror &&
         imagePath != null &&
         File(imagePath).existsSync();
 
     final Widget? artwork;
-    if (playlistItem != null) {
+    if (deckImage != null) {
+      artwork = prefs.backgroundMirror
+          ? _buildMirrorRows(
+              <String>[deckImage],
+              0,
+              transition,
+              prefs,
+              animate: false,
+            )
+          : _buildSingleImage(deckImage, prefs);
+    } else if (playlistItem != null) {
       artwork = prefs.backgroundMirror
           ? _buildMirrorRows(
               <String>[playlistItem.path],

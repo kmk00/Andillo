@@ -6332,6 +6332,17 @@ class $DecksTable extends Decks with TableInfo<$DecksTable, DeckRow> {
     requiredDuringInsert: false,
     defaultValue: const Constant(0),
   );
+  static const VerificationMeta _backgroundPathMeta = const VerificationMeta(
+    'backgroundPath',
+  );
+  @override
+  late final GeneratedColumn<String> backgroundPath = GeneratedColumn<String>(
+    'background_path',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _createdAtMeta = const VerificationMeta(
     'createdAt',
   );
@@ -6362,6 +6373,7 @@ class $DecksTable extends Decks with TableInfo<$DecksTable, DeckRow> {
     path,
     optionsId,
     sortOrder,
+    backgroundPath,
     createdAt,
     updatedAt,
   ];
@@ -6418,6 +6430,15 @@ class $DecksTable extends Decks with TableInfo<$DecksTable, DeckRow> {
         sortOrder.isAcceptableOrUnknown(data['sort_order']!, _sortOrderMeta),
       );
     }
+    if (data.containsKey('background_path')) {
+      context.handle(
+        _backgroundPathMeta,
+        backgroundPath.isAcceptableOrUnknown(
+          data['background_path']!,
+          _backgroundPathMeta,
+        ),
+      );
+    }
     if (data.containsKey('created_at')) {
       context.handle(
         _createdAtMeta,
@@ -6467,6 +6488,10 @@ class $DecksTable extends Decks with TableInfo<$DecksTable, DeckRow> {
         DriftSqlType.int,
         data['${effectivePrefix}sort_order'],
       )!,
+      backgroundPath: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}background_path'],
+      ),
       createdAt: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}created_at'],
@@ -6491,6 +6516,7 @@ class DeckRow extends DataClass implements Insertable<DeckRow> {
   final String path;
   final String optionsId;
   final int sortOrder;
+  final String? backgroundPath;
   final int createdAt;
   final int updatedAt;
   const DeckRow({
@@ -6500,6 +6526,7 @@ class DeckRow extends DataClass implements Insertable<DeckRow> {
     required this.path,
     required this.optionsId,
     required this.sortOrder,
+    this.backgroundPath,
     required this.createdAt,
     required this.updatedAt,
   });
@@ -6514,6 +6541,9 @@ class DeckRow extends DataClass implements Insertable<DeckRow> {
     map['path'] = Variable<String>(path);
     map['options_id'] = Variable<String>(optionsId);
     map['sort_order'] = Variable<int>(sortOrder);
+    if (!nullToAbsent || backgroundPath != null) {
+      map['background_path'] = Variable<String>(backgroundPath);
+    }
     map['created_at'] = Variable<int>(createdAt);
     map['updated_at'] = Variable<int>(updatedAt);
     return map;
@@ -6529,6 +6559,9 @@ class DeckRow extends DataClass implements Insertable<DeckRow> {
       path: Value(path),
       optionsId: Value(optionsId),
       sortOrder: Value(sortOrder),
+      backgroundPath: backgroundPath == null && nullToAbsent
+          ? const Value.absent()
+          : Value(backgroundPath),
       createdAt: Value(createdAt),
       updatedAt: Value(updatedAt),
     );
@@ -6546,6 +6579,7 @@ class DeckRow extends DataClass implements Insertable<DeckRow> {
       path: serializer.fromJson<String>(json['path']),
       optionsId: serializer.fromJson<String>(json['optionsId']),
       sortOrder: serializer.fromJson<int>(json['sortOrder']),
+      backgroundPath: serializer.fromJson<String?>(json['backgroundPath']),
       createdAt: serializer.fromJson<int>(json['createdAt']),
       updatedAt: serializer.fromJson<int>(json['updatedAt']),
     );
@@ -6560,6 +6594,7 @@ class DeckRow extends DataClass implements Insertable<DeckRow> {
       'path': serializer.toJson<String>(path),
       'optionsId': serializer.toJson<String>(optionsId),
       'sortOrder': serializer.toJson<int>(sortOrder),
+      'backgroundPath': serializer.toJson<String?>(backgroundPath),
       'createdAt': serializer.toJson<int>(createdAt),
       'updatedAt': serializer.toJson<int>(updatedAt),
     };
@@ -6572,6 +6607,7 @@ class DeckRow extends DataClass implements Insertable<DeckRow> {
     String? path,
     String? optionsId,
     int? sortOrder,
+    Value<String?> backgroundPath = const Value.absent(),
     int? createdAt,
     int? updatedAt,
   }) => DeckRow(
@@ -6581,6 +6617,9 @@ class DeckRow extends DataClass implements Insertable<DeckRow> {
     path: path ?? this.path,
     optionsId: optionsId ?? this.optionsId,
     sortOrder: sortOrder ?? this.sortOrder,
+    backgroundPath: backgroundPath.present
+        ? backgroundPath.value
+        : this.backgroundPath,
     createdAt: createdAt ?? this.createdAt,
     updatedAt: updatedAt ?? this.updatedAt,
   );
@@ -6592,6 +6631,9 @@ class DeckRow extends DataClass implements Insertable<DeckRow> {
       path: data.path.present ? data.path.value : this.path,
       optionsId: data.optionsId.present ? data.optionsId.value : this.optionsId,
       sortOrder: data.sortOrder.present ? data.sortOrder.value : this.sortOrder,
+      backgroundPath: data.backgroundPath.present
+          ? data.backgroundPath.value
+          : this.backgroundPath,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
     );
@@ -6606,6 +6648,7 @@ class DeckRow extends DataClass implements Insertable<DeckRow> {
           ..write('path: $path, ')
           ..write('optionsId: $optionsId, ')
           ..write('sortOrder: $sortOrder, ')
+          ..write('backgroundPath: $backgroundPath, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt')
           ..write(')'))
@@ -6620,6 +6663,7 @@ class DeckRow extends DataClass implements Insertable<DeckRow> {
     path,
     optionsId,
     sortOrder,
+    backgroundPath,
     createdAt,
     updatedAt,
   );
@@ -6633,6 +6677,7 @@ class DeckRow extends DataClass implements Insertable<DeckRow> {
           other.path == this.path &&
           other.optionsId == this.optionsId &&
           other.sortOrder == this.sortOrder &&
+          other.backgroundPath == this.backgroundPath &&
           other.createdAt == this.createdAt &&
           other.updatedAt == this.updatedAt);
 }
@@ -6644,6 +6689,7 @@ class DecksCompanion extends UpdateCompanion<DeckRow> {
   final Value<String> path;
   final Value<String> optionsId;
   final Value<int> sortOrder;
+  final Value<String?> backgroundPath;
   final Value<int> createdAt;
   final Value<int> updatedAt;
   final Value<int> rowid;
@@ -6654,6 +6700,7 @@ class DecksCompanion extends UpdateCompanion<DeckRow> {
     this.path = const Value.absent(),
     this.optionsId = const Value.absent(),
     this.sortOrder = const Value.absent(),
+    this.backgroundPath = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -6665,6 +6712,7 @@ class DecksCompanion extends UpdateCompanion<DeckRow> {
     required String path,
     required String optionsId,
     this.sortOrder = const Value.absent(),
+    this.backgroundPath = const Value.absent(),
     required int createdAt,
     required int updatedAt,
     this.rowid = const Value.absent(),
@@ -6681,6 +6729,7 @@ class DecksCompanion extends UpdateCompanion<DeckRow> {
     Expression<String>? path,
     Expression<String>? optionsId,
     Expression<int>? sortOrder,
+    Expression<String>? backgroundPath,
     Expression<int>? createdAt,
     Expression<int>? updatedAt,
     Expression<int>? rowid,
@@ -6692,6 +6741,7 @@ class DecksCompanion extends UpdateCompanion<DeckRow> {
       if (path != null) 'path': path,
       if (optionsId != null) 'options_id': optionsId,
       if (sortOrder != null) 'sort_order': sortOrder,
+      if (backgroundPath != null) 'background_path': backgroundPath,
       if (createdAt != null) 'created_at': createdAt,
       if (updatedAt != null) 'updated_at': updatedAt,
       if (rowid != null) 'rowid': rowid,
@@ -6705,6 +6755,7 @@ class DecksCompanion extends UpdateCompanion<DeckRow> {
     Value<String>? path,
     Value<String>? optionsId,
     Value<int>? sortOrder,
+    Value<String?>? backgroundPath,
     Value<int>? createdAt,
     Value<int>? updatedAt,
     Value<int>? rowid,
@@ -6716,6 +6767,7 @@ class DecksCompanion extends UpdateCompanion<DeckRow> {
       path: path ?? this.path,
       optionsId: optionsId ?? this.optionsId,
       sortOrder: sortOrder ?? this.sortOrder,
+      backgroundPath: backgroundPath ?? this.backgroundPath,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
       rowid: rowid ?? this.rowid,
@@ -6743,6 +6795,9 @@ class DecksCompanion extends UpdateCompanion<DeckRow> {
     if (sortOrder.present) {
       map['sort_order'] = Variable<int>(sortOrder.value);
     }
+    if (backgroundPath.present) {
+      map['background_path'] = Variable<String>(backgroundPath.value);
+    }
     if (createdAt.present) {
       map['created_at'] = Variable<int>(createdAt.value);
     }
@@ -6764,6 +6819,7 @@ class DecksCompanion extends UpdateCompanion<DeckRow> {
           ..write('path: $path, ')
           ..write('optionsId: $optionsId, ')
           ..write('sortOrder: $sortOrder, ')
+          ..write('backgroundPath: $backgroundPath, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('rowid: $rowid')
@@ -19622,6 +19678,7 @@ typedef $$DecksTableCreateCompanionBuilder = DecksCompanion Function({
   required String path,
   required String optionsId,
   Value<int> sortOrder,
+  Value<String?> backgroundPath,
   required int createdAt,
   required int updatedAt,
   Value<int> rowid,
@@ -19633,6 +19690,7 @@ typedef $$DecksTableUpdateCompanionBuilder = DecksCompanion Function({
   Value<String> path,
   Value<String> optionsId,
   Value<int> sortOrder,
+  Value<String?> backgroundPath,
   Value<int> createdAt,
   Value<int> updatedAt,
   Value<int> rowid,
@@ -19721,6 +19779,11 @@ class $$DecksTableFilterComposer extends Composer<_$AppDatabase, $DecksTable> {
 
   ColumnFilters<int> get sortOrder => $composableBuilder(
     column: $table.sortOrder,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get backgroundPath => $composableBuilder(
+    column: $table.backgroundPath,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -19835,6 +19898,11 @@ class $$DecksTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get backgroundPath => $composableBuilder(
+    column: $table.backgroundPath,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<int> get createdAt => $composableBuilder(
     column: $table.createdAt,
     builder: (column) => ColumnOrderings(column),
@@ -19912,6 +19980,11 @@ class $$DecksTableAnnotationComposer
 
   GeneratedColumn<int> get sortOrder =>
       $composableBuilder(column: $table.sortOrder, builder: (column) => column);
+
+  GeneratedColumn<String> get backgroundPath => $composableBuilder(
+    column: $table.backgroundPath,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<int> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
@@ -20029,6 +20102,7 @@ class $$DecksTableTableManager
                 Value<String> path = const Value.absent(),
                 Value<String> optionsId = const Value.absent(),
                 Value<int> sortOrder = const Value.absent(),
+                Value<String?> backgroundPath = const Value.absent(),
                 Value<int> createdAt = const Value.absent(),
                 Value<int> updatedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
@@ -20039,6 +20113,7 @@ class $$DecksTableTableManager
                 path: path,
                 optionsId: optionsId,
                 sortOrder: sortOrder,
+                backgroundPath: backgroundPath,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
                 rowid: rowid,
@@ -20051,6 +20126,7 @@ class $$DecksTableTableManager
                 required String path,
                 required String optionsId,
                 Value<int> sortOrder = const Value.absent(),
+                Value<String?> backgroundPath = const Value.absent(),
                 required int createdAt,
                 required int updatedAt,
                 Value<int> rowid = const Value.absent(),
@@ -20061,6 +20137,7 @@ class $$DecksTableTableManager
                 path: path,
                 optionsId: optionsId,
                 sortOrder: sortOrder,
+                backgroundPath: backgroundPath,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
                 rowid: rowid,

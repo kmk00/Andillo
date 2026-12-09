@@ -34,6 +34,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
   String? _deckName;
   var _loading = true;
   String? _error;
+  late final ActiveDeckBackground _deckBackground;
 
   String? get _deckId {
     if (widget.scope.startsWith('deck-')) {
@@ -45,7 +46,23 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
   @override
   void initState() {
     super.initState();
+    _deckBackground = ref.read(activeDeckBackgroundProvider.notifier);
     WidgetsBinding.instance.addPostFrameCallback((_) => _load());
+  }
+
+  @override
+  void dispose() {
+    final controller = _deckBackground;
+    unawaited(
+      Future.microtask(() {
+        try {
+          controller.path = null;
+        } on Object {
+          // The provider container may already be disposed with the app.
+        }
+      }),
+    );
+    super.dispose();
   }
 
   Future<void> _load() async {
@@ -54,13 +71,16 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
       final queue = await repository.buildQueue(deckId: _deckId);
       final deckId = _deckId;
       String? deckName;
+      String? backgroundPath;
       if (deckId != null) {
         final deck = await ref.read(miningRepositoryProvider).getDeck(deckId);
         deckName = deck?.displayPath;
+        backgroundPath = deck?.backgroundPath;
       }
       if (!mounted) {
         return;
       }
+      ref.read(activeDeckBackgroundProvider.notifier).path = backgroundPath;
       setState(() {
         _session = ReviewSession(repository: repository, queue: queue);
         _deckName = deckName;
@@ -152,7 +172,14 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
         final deckId = item.note.deckId;
         await showDialog<bool>(
           context: context,
-          builder: (context) => DeckOptionsDialog(deckId: deckId),
+          builder: (context) => DeckOptionsDialog(
+            deckId: deckId,
+            onBackgroundChanged: (path) {
+              if (_deckId == deckId) {
+                ref.read(activeDeckBackgroundProvider.notifier).path = path;
+              }
+            },
+          ),
         );
         return;
     }

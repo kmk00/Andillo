@@ -225,6 +225,53 @@ void main() {
     expect(resolved.path, endsWith(p.join('covers', 'banner_42.png')));
     expect(File(resolved.path).existsSync(), isTrue);
   });
+
+  test('deck import stores one prefixed file and can be cleared', () async {
+    final source = writeImage('k-on.png');
+
+    final result = await store.importDeckBackground(source, 'deck-1');
+
+    expect(result.ok, isTrue);
+    expect(result.path, endsWith('deck_deck-1.png'));
+    expect(p.dirname(result.path!), backgrounds.path);
+    expect(File(result.path!).existsSync(), isTrue);
+
+    // A replacement with a different extension removes the old file.
+    final replacement = File(p.join(temp.path, 'k-on.jpg'))
+      ..writeAsBytesSync(base64Decode(_pngBase64));
+    final replaced = await store.importDeckBackground(replacement, 'deck-1');
+    expect(replaced.path, endsWith('deck_deck-1.png'));
+    expect(replaced.path, result.path);
+
+    await store.removeDeckBackground('deck-1');
+    expect(File(result.path!).existsSync(), isFalse);
+  });
+
+  test(
+    'deck import rejects missing, unsupported and unreadable files',
+    () async {
+      expect(
+        (await store.importDeckBackground(
+          File(p.join(temp.path, 'missing.png')),
+          'deck-1',
+        )).failure,
+        BackgroundFailure.missingFile,
+      );
+
+      final gif = writeImage('k-on.gif');
+      expect(
+        (await store.importDeckBackground(gif, 'deck-1')).failure,
+        BackgroundFailure.unsupportedFormat,
+      );
+
+      final broken = File(p.join(temp.path, 'broken.png'))
+        ..writeAsBytesSync(const [1, 2, 3, 4]);
+      expect(
+        (await store.importDeckBackground(broken, 'deck-1')).failure,
+        BackgroundFailure.unreadableImage,
+      );
+    },
+  );
 }
 
 const _pngBase64 =

@@ -30,6 +30,7 @@ class DeckNode {
     required this.newCount,
     required this.dueCount,
     this.parentId,
+    this.backgroundPath,
   });
 
   final String id;
@@ -40,6 +41,7 @@ class DeckNode {
   final int noteCount;
   final int newCount;
   final int dueCount;
+  final String? backgroundPath;
 
   int get depth => '::'.allMatches(path).length;
   String get displayPath => path.replaceAll('::', ' › ');

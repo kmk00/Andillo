@@ -97,6 +97,7 @@ ORDER BY d.path
             noteCount: row.read<int>('note_count'),
             newCount: row.read<int>('new_count'),
             dueCount: row.read<int>('due_count'),
+            backgroundPath: row.read<String?>('background_path'),
           );
         })
         .toList(growable: false);
@@ -246,6 +247,20 @@ ORDER BY d.path
   Future<void> deleteDeck(String id) async {
     await (_db.delete(_db.decks)..where((table) => table.id.equals(id))).go();
     await _reconcileMediaRefCounts();
+  }
+
+  Future<void> setDeckBackground(String deckId, String? path) async {
+    final trimmed = path?.trim();
+    await (_db.update(
+      _db.decks,
+    )..where((table) => table.id.equals(deckId))).write(
+      DecksCompanion(
+        backgroundPath: Value(
+          trimmed == null || trimmed.isEmpty ? null : trimmed,
+        ),
+        updatedAt: Value(DateTime.now().millisecondsSinceEpoch),
+      ),
+    );
   }
 
   Future<int> _nextSortOrder(String? parentId) async {

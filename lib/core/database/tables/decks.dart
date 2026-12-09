@@ -18,6 +18,8 @@ class Decks extends Table {
 
   IntColumn get sortOrder => integer().withDefault(const Constant(0))();
 
+  TextColumn get backgroundPath => text().nullable()();
+
   IntColumn get createdAt => integer()();
 
   IntColumn get updatedAt => integer()();

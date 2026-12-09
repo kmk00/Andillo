@@ -105,7 +105,7 @@ UI code depends on repositories/services through Riverpod providers.
 Under the application support directory:
 
 ```text
-andillo.sqlite     # drift schema v8
+andillo.sqlite     # drift schema v9
 media/             # generated audio, image and video clips
 covers/            # AniList covers
 backgrounds/       # user-selected custom/URL app backgrounds
@@ -143,6 +143,16 @@ in `backgrounds/` or `covers/`, both of which are included in ZIP backups and
 staged restores. Imported Anki packages are read from a temporary SQLite file;
 exported packages are built the same way and never touch the live database
 directly.
+
+Decks can also carry their own background. `decks.background_path` (schema v9)
+points at an imported file stored as `backgrounds/deck_<deckId>.<ext>`; the deck
+options dialog validates and imports it through `BackgroundStore`. While a deck
+is selected in the deck browser, open in card preview, or being reviewed,
+`activeDeckBackgroundProvider` exposes its path and `BannerBackdrop` prefers it
+over the global image/playlist/collage. The global zoom, offset, dim, blur and
+mirror preferences still apply, and a missing file falls back to the normal
+global background. Deck options are edited in the same dialog as the FSRS
+settings.
 
 Subtitle tracks carry optional JSON metadata (`meta_json`, schema v7). ASR tracks
 set `origin=asr`, provider, model, language and segment count so the UI can
