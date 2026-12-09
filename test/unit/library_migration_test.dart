@@ -55,7 +55,8 @@ WHERE type = 'table'
     'ai_profiles',
     'ai_threads',
     'ai_messages',
-    'ai_cache'
+    'ai_cache',
+    'word_notes'
   )
 ORDER BY name
 ''').get();
@@ -84,6 +85,7 @@ ORDER BY name
       'subtitle_lines',
       'subtitle_tracks',
       'tags',
+      'word_notes',
     ]);
   });
 }

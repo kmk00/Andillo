@@ -4540,6 +4540,258 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Close'**
   String get commonClose;
+
+  /// Word notes section title
+  ///
+  /// In en, this message translates to:
+  /// **'Word notes'**
+  String get wordNotesTitle;
+
+  /// Word note count
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No notes} =1{1 note} other{{count} notes}}'**
+  String wordNotesCount(int count);
+
+  /// Add a word note
+  ///
+  /// In en, this message translates to:
+  /// **'Add note'**
+  String get wordNotesAdd;
+
+  /// Edit a word note
+  ///
+  /// In en, this message translates to:
+  /// **'Edit note'**
+  String get wordNotesEdit;
+
+  /// Delete a word note
+  ///
+  /// In en, this message translates to:
+  /// **'Delete note'**
+  String get wordNotesDelete;
+
+  /// Confirm word note deletion
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this word note?'**
+  String get wordNotesDeleteConfirm;
+
+  /// Empty word notes state
+  ///
+  /// In en, this message translates to:
+  /// **'No notes for this word yet.'**
+  String get wordNotesEmpty;
+
+  /// Word note title field
+  ///
+  /// In en, this message translates to:
+  /// **'Title (optional)'**
+  String get wordNotesTitleField;
+
+  /// Word note body field
+  ///
+  /// In en, this message translates to:
+  /// **'Note (Markdown)'**
+  String get wordNotesBody;
+
+  /// Show rendered Markdown
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get wordNotesPreview;
+
+  /// Show Markdown editor
+  ///
+  /// In en, this message translates to:
+  /// **'Write'**
+  String get wordNotesWrite;
+
+  /// Save word note
+  ///
+  /// In en, this message translates to:
+  /// **'Save note'**
+  String get wordNotesSave;
+
+  /// Word note saved confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'Word note saved.'**
+  String get wordNotesSaved;
+
+  /// Word note deleted confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'Word note deleted.'**
+  String get wordNotesDeleted;
+
+  /// Word note validation error
+  ///
+  /// In en, this message translates to:
+  /// **'Note text is required.'**
+  String get wordNotesBodyRequired;
+
+  /// Manual word note badge
+  ///
+  /// In en, this message translates to:
+  /// **'Manual'**
+  String get wordNotesManual;
+
+  /// AI word note badge
+  ///
+  /// In en, this message translates to:
+  /// **'AI'**
+  String get wordNotesAi;
+
+  /// Expand a long word note
+  ///
+  /// In en, this message translates to:
+  /// **'Show more'**
+  String get wordNotesShowMore;
+
+  /// Collapse a long word note
+  ///
+  /// In en, this message translates to:
+  /// **'Show less'**
+  String get wordNotesShowLess;
+
+  /// Word notes privacy hint
+  ///
+  /// In en, this message translates to:
+  /// **'Word notes are stored locally and included in backups.'**
+  String get wordNotesLocalHint;
+
+  /// Save the current AI answer as a word note
+  ///
+  /// In en, this message translates to:
+  /// **'Save to word notes'**
+  String get wordNotesSaveFromAi;
+
+  /// Dialog title for saving an AI answer
+  ///
+  /// In en, this message translates to:
+  /// **'Save AI answer'**
+  String get wordNotesSaveAiTitle;
+
+  /// Shown when no word is selected
+  ///
+  /// In en, this message translates to:
+  /// **'Select a word before saving to word notes.'**
+  String get wordNotesNeedWord;
+
+  /// Duplicate AI word note title
+  ///
+  /// In en, this message translates to:
+  /// **'A note already exists'**
+  String get wordNotesDuplicateTitle;
+
+  /// Duplicate AI word note explanation
+  ///
+  /// In en, this message translates to:
+  /// **'An AI note for this word and action already exists. Replace it, append the new answer, or cancel.'**
+  String get wordNotesDuplicateBody;
+
+  /// Replace an existing word note
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get wordNotesReplace;
+
+  /// Append to an existing word note
+  ///
+  /// In en, this message translates to:
+  /// **'Append'**
+  String get wordNotesAppend;
+
+  /// AI answer saved confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to word notes.'**
+  String get wordNotesAiSaved;
+
+  /// AI answer appended confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'Appended to word notes.'**
+  String get wordNotesAiAppended;
+
+  /// AI word note replaced confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'Word note replaced.'**
+  String get wordNotesAiReplaced;
+
+  /// AI word note metadata
+  ///
+  /// In en, this message translates to:
+  /// **'AI action: {action}'**
+  String wordNotesAiContext(String action);
+
+  /// Hint for running the current AI action on a subtitle word
+  ///
+  /// In en, this message translates to:
+  /// **'Shift + right-click a word to run the current AI action.'**
+  String get aiShiftRightClickHint;
+
+  /// Keyboard/mouse shortcut help row
+  ///
+  /// In en, this message translates to:
+  /// **'Run current AI action for a word (Shift + right-click)'**
+  String get playerShortcutAiWord;
+
+  /// AI draft media section title
+  ///
+  /// In en, this message translates to:
+  /// **'Media'**
+  String get aiDraftMedia;
+
+  /// Generate an audio clip
+  ///
+  /// In en, this message translates to:
+  /// **'Audio clip'**
+  String get aiDraftMediaAudio;
+
+  /// Generate a still image
+  ///
+  /// In en, this message translates to:
+  /// **'Image'**
+  String get aiDraftMediaImage;
+
+  /// Generate a video clip
+  ///
+  /// In en, this message translates to:
+  /// **'Video clip'**
+  String get aiDraftMediaVideo;
+
+  /// Explains why AI draft media is disabled
+  ///
+  /// In en, this message translates to:
+  /// **'Media generation needs an active playback source. This draft will be saved as text only.'**
+  String get aiDraftMediaUnavailable;
+
+  /// Summary of generated media
+  ///
+  /// In en, this message translates to:
+  /// **'Will generate: {items}'**
+  String aiDraftMediaSummary(String items);
+
+  /// No media will be generated
+  ///
+  /// In en, this message translates to:
+  /// **'Text only — no media will be generated.'**
+  String get aiDraftMediaNone;
+
+  /// AI draft playback source
+  ///
+  /// In en, this message translates to:
+  /// **'Source: {source}'**
+  String aiDraftSource(String source);
+
+  /// AI draft saved with media jobs
+  ///
+  /// In en, this message translates to:
+  /// **'Card saved; media generation queued.'**
+  String get aiDraftMediaQueued;
 }
 
 class _AppLocalizationsDelegate

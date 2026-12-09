@@ -7,6 +7,8 @@ import 'package:andillo/core/media/media_store.dart';
 import 'package:andillo/features/mining/data/mining_repository.dart';
 import 'package:andillo/features/mining/domain/mining_models.dart';
 import 'package:andillo/features/settings/data/backup_service.dart';
+import 'package:andillo/features/word_notes/data/word_note_repository.dart';
+import 'package:andillo/features/word_notes/domain/word_note_models.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 
@@ -28,6 +30,16 @@ void main() {
       NoteInput(
         deckId: deckId,
         draft: const MiningDraft(expression: '映画', sentence: '映画を見ました。'),
+      ),
+    );
+    await WordNoteRepository(database).create(
+      const WordNoteInput(
+        expression: '映画',
+        reading: 'えいが',
+        title: 'Mnemonic',
+        body: 'A **moving** picture.',
+        origin: WordNoteOrigin.ai,
+        aiAction: 'explain_word',
       ),
     );
     final source = File(p.join(support.path, 'clip.m4a'))
@@ -65,6 +77,11 @@ void main() {
     addTearDown(restored.close);
     final notes = await MiningRepository(restored).getNotes();
     expect(notes.single.expression, '映画');
+    final wordNotes = await WordNoteRepository(restored)
+        .listForExpression('映画');
+    expect(wordNotes, hasLength(1));
+    expect(wordNotes.single.title, 'Mnemonic');
+    expect(wordNotes.single.isAi, isTrue);
   });
 
   test('staged restore is applied on next start', () async {

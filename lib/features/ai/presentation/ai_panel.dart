@@ -12,6 +12,10 @@ import 'package:andillo/features/ai/domain/prompt_builder.dart';
 import 'package:andillo/features/ai/presentation/ai_card_draft_dialog.dart';
 import 'package:andillo/features/ai/presentation/ai_mascot.dart';
 import 'package:andillo/features/settings/data/preferences_repository.dart';
+import 'package:andillo/features/word_notes/data/word_note_repository.dart';
+import 'package:andillo/features/word_notes/domain/word_note_models.dart';
+import 'package:andillo/features/word_notes/presentation/word_note_editor_dialog.dart';
+import 'package:andillo/features/word_notes/presentation/word_notes_section.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:markdown_widget/markdown_widget.dart';
@@ -30,6 +34,8 @@ class AiPanel extends ConsumerStatefulWidget {
     this.initialAction = AiAction.explainLine,
     this.autoRun = false,
     this.runRequest = 0,
+    this.playbackContext,
+    this.onActionChanged,
     super.key,
   });
 
@@ -42,8 +48,17 @@ class AiPanel extends ConsumerStatefulWidget {
   final AiAction initialAction;
   final bool autoRun;
   final int runRequest;
+  final AiPlaybackContext? playbackContext;
+  final ValueChanged<AiAction>? onActionChanged;
   final VoidCallback onClose;
   final VoidCallback onConfigure;
+
+  static bool isWordAction(AiAction action) {
+    return action == AiAction.explainWord ||
+        action == AiAction.kanjiBreakdown ||
+        action == AiAction.examples ||
+        action == AiAction.quiz;
+  }
 
   @override
   ConsumerState<AiPanel> createState() => _AiPanelState();
@@ -91,11 +106,25 @@ class _AiPanelState extends ConsumerState<AiPanel> {
         oldWidget.selectedWord?.expression != widget.selectedWord?.expression ||
         oldWidget.currentLine.text != widget.currentLine.text;
     if (wordChanged && widget.autoRun && widget.selectedWord != null) {
-      _action = AiAction.explainWord;
+      // Keep Examples/Kanji/Quiz/Word when a new word arrives from the
+      // dictionary. Only fall back to Explain word for line-only actions.
+      final action = AiPanel.isWordAction(_action)
+          ? _action
+          : AiAction.explainWord;
+      _action = action;
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        unawaited(_run(AiAction.explainWord));
+        widget.onActionChanged?.call(action);
+        unawaited(_run(action));
       });
     }
+  }
+
+  void _setAction(AiAction action) {
+    if (_action == action) {
+      return;
+    }
+    setState(() => _action = action);
+    widget.onActionChanged?.call(action);
   }
 
   @override
@@ -132,12 +161,7 @@ class _AiPanelState extends ConsumerState<AiPanel> {
     }
   }
 
-  bool _usesSelectedWord(AiAction action) {
-    return action == AiAction.explainWord ||
-        action == AiAction.kanjiBreakdown ||
-        action == AiAction.examples ||
-        action == AiAction.quiz;
-  }
+  bool _usesSelectedWord(AiAction action) => AiPanel.isWordAction(action);
 
   bool get _needsSelectedWord => _needsWordFor(_action);
 
@@ -168,6 +192,7 @@ class _AiPanelState extends ConsumerState<AiPanel> {
     bool regenerate = false,
     String? question,
   }) async {
+    _setAction(action);
     final profile = _profile;
     final l10n = AppLocalizations.of(context);
     if (profile == null) {
@@ -386,6 +411,92 @@ class _AiPanelState extends ConsumerState<AiPanel> {
     }
   }
 
+  Future<void> _saveToWordNotes() async {
+    final l10n = AppLocalizations.of(context);
+    final word = widget.selectedWord;
+    final body = _answer.trim();
+    if (body.isEmpty) {
+      return;
+    }
+    if (word == null) {
+      _showNoteMessage(l10n.wordNotesNeedWord);
+      return;
+    }
+    final repository = ref.read(wordNoteRepositoryProvider);
+    final action = _action;
+    final existing = await repository.findAiDuplicate(
+      expression: word.expression,
+      aiAction: action.value,
+    );
+    if (!mounted) {
+      return;
+    }
+    if (existing != null) {
+      final choice = await showDialog<String>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: Text(l10n.wordNotesDuplicateTitle),
+          content: Text(l10n.wordNotesDuplicateBody),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: Text(l10n.commonCancel),
+            ),
+            TextButton(
+              onPressed: () => Navigator.of(context).pop('append'),
+              child: Text(l10n.wordNotesAppend),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.of(context).pop('replace'),
+              child: Text(l10n.wordNotesReplace),
+            ),
+          ],
+        ),
+      );
+      if (!mounted || choice == null) {
+        return;
+      }
+      if (choice == 'replace') {
+        await repository.replaceBody(existing.id, body);
+        if (mounted) {
+          _showNoteMessage(l10n.wordNotesAiReplaced);
+        }
+      } else if (choice == 'append') {
+        await repository.appendBody(existing.id, body);
+        if (mounted) {
+          _showNoteMessage(l10n.wordNotesAiAppended);
+        }
+      }
+      return;
+    }
+    final dictionarySource = word.definitions.isEmpty
+        ? null
+        : word.definitions.first.source;
+    final noteId = await showDialog<String>(
+      context: context,
+      builder: (context) => WordNoteEditorDialog(
+        expression: word.expression,
+        reading: word.reading,
+        dictionarySource: dictionarySource,
+        initialTitle: '${_actionLabel(l10n, action)} · ${word.expression}',
+        initialBody: body,
+        origin: WordNoteOrigin.ai,
+        aiAction: action.value,
+        aiProfileId: _profile?.id,
+        aiContext: widget.currentLine.text,
+      ),
+    );
+    if (noteId != null && mounted) {
+      _showNoteMessage(l10n.wordNotesAiSaved);
+    }
+  }
+
+  void _showNoteMessage(String message) {
+    ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+      SnackBar(content: Text(message), duration: const Duration(seconds: 1)),
+    );
+  }
+
   Future<void> _openDraft() async {
     final draft = _draft;
     if (draft == null) {
@@ -398,6 +509,7 @@ class _AiPanelState extends ConsumerState<AiPanel> {
         draft: draft,
         sourceTitle: widget.showTitle,
         sourceEpisodeLabel: widget.episodeLabel,
+        playbackContext: widget.playbackContext,
       ),
     );
     if (noteId != null && mounted) {
@@ -551,6 +663,15 @@ class _AiPanelState extends ConsumerState<AiPanel> {
                 ],
               ),
             ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 4, 12, 0),
+              child: Text(
+                l10n.aiShiftRightClickHint,
+                style: theme.textTheme.labelSmall?.copyWith(
+                  color: colors.textFaint,
+                ),
+              ),
+            ),
             if (_presets.isNotEmpty)
               Padding(
                 padding: const EdgeInsets.fromLTRB(12, 6, 12, 0),
@@ -595,7 +716,7 @@ class _AiPanelState extends ConsumerState<AiPanel> {
                   ],
                 ),
               ),
-            if (_usesSelectedWord(_action) && widget.selectedWord != null)
+            if (_usesSelectedWord(_action) && widget.selectedWord != null) ...[
               Padding(
                 padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
                 child: Align(
@@ -619,6 +740,19 @@ class _AiPanelState extends ConsumerState<AiPanel> {
                   ),
                 ),
               ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(12, 6, 12, 0),
+                child: WordNotesSection(
+                  expression: widget.selectedWord!.expression,
+                  reading: widget.selectedWord!.reading,
+                  dictionarySource: widget.selectedWord!.definitions.isEmpty
+                      ? null
+                      : widget.selectedWord!.definitions.first.source,
+                  compact: true,
+                  showEmpty: false,
+                ),
+              ),
+            ],
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(12, 10, 12, 0),
@@ -670,6 +804,16 @@ class _AiPanelState extends ConsumerState<AiPanel> {
                             onPressed: _copy,
                             tooltip: l10n.aiCopy,
                             icon: const Icon(Icons.copy_all_outlined, size: 18),
+                            visualDensity: VisualDensity.compact,
+                          ),
+                        if (_answer.isNotEmpty)
+                          IconButton(
+                            onPressed: _streaming ? null : _saveToWordNotes,
+                            tooltip: l10n.wordNotesSaveFromAi,
+                            icon: const Icon(
+                              Icons.sticky_note_2_outlined,
+                              size: 18,
+                            ),
                             visualDensity: VisualDensity.compact,
                           ),
                         IconButton(

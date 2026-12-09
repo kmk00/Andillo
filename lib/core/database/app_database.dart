@@ -24,6 +24,7 @@ import 'package:andillo/core/database/tables/saved_filters.dart';
 import 'package:andillo/core/database/tables/subtitle_lines.dart';
 import 'package:andillo/core/database/tables/subtitle_tracks.dart';
 import 'package:andillo/core/database/tables/tags.dart';
+import 'package:andillo/core/database/tables/word_notes.dart';
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 
@@ -55,6 +56,7 @@ part 'app_database.g.dart';
     AiThreads,
     AiMessages,
     AiCache,
+    WordNotes,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -69,7 +71,7 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 7;
+  int get schemaVersion => 8;
 
   @override
   MigrationStrategy get migration {
@@ -145,6 +147,12 @@ class AppDatabase extends _$AppDatabase {
             );
           }
         }
+        if (from < 8) {
+          await migrator.createTable(wordNotes);
+          for (final statement in _v8Indexes) {
+            await customStatement(statement);
+          }
+        }
       },
       beforeOpen: (details) async {
         await customStatement('PRAGMA foreign_keys = ON');
@@ -195,5 +203,10 @@ class AppDatabase extends _$AppDatabase {
     'CREATE INDEX IF NOT EXISTS idx_ai_threads_line ON ai_threads (line_id)',
     'CREATE INDEX IF NOT EXISTS idx_ai_messages_thread ON ai_messages (thread_id, created_at)',
     'CREATE INDEX IF NOT EXISTS idx_ai_cache_expires ON ai_cache (expires_at)',
+  ];
+
+  static const _v8Indexes = <String>[
+    'CREATE INDEX IF NOT EXISTS idx_word_notes_expression ON word_notes (expression)',
+    'CREATE INDEX IF NOT EXISTS idx_word_notes_lookup ON word_notes (expression, reading)',
   ];
 }

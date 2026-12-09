@@ -2498,4 +2498,152 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get commonClose => 'Zamknij';
+
+  @override
+  String get wordNotesTitle => 'Notatki do słowa';
+
+  @override
+  String wordNotesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count notatki',
+      one: '1 notatka',
+      zero: 'Brak notatek',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wordNotesAdd => 'Dodaj notatkę';
+
+  @override
+  String get wordNotesEdit => 'Edytuj notatkę';
+
+  @override
+  String get wordNotesDelete => 'Usuń notatkę';
+
+  @override
+  String get wordNotesDeleteConfirm => 'Usunąć tę notatkę do słowa?';
+
+  @override
+  String get wordNotesEmpty => 'Nie ma jeszcze notatek do tego słowa.';
+
+  @override
+  String get wordNotesTitleField => 'Tytuł (opcjonalnie)';
+
+  @override
+  String get wordNotesBody => 'Notatka (Markdown)';
+
+  @override
+  String get wordNotesPreview => 'Podgląd';
+
+  @override
+  String get wordNotesWrite => 'Pisz';
+
+  @override
+  String get wordNotesSave => 'Zapisz notatkę';
+
+  @override
+  String get wordNotesSaved => 'Notatka zapisana.';
+
+  @override
+  String get wordNotesDeleted => 'Notatka usunięta.';
+
+  @override
+  String get wordNotesBodyRequired => 'Treść notatki jest wymagana.';
+
+  @override
+  String get wordNotesManual => 'Ręczna';
+
+  @override
+  String get wordNotesAi => 'AI';
+
+  @override
+  String get wordNotesShowMore => 'Pokaż więcej';
+
+  @override
+  String get wordNotesShowLess => 'Pokaż mniej';
+
+  @override
+  String get wordNotesLocalHint =>
+      'Notatki do słów są przechowywane lokalnie i trafiają do kopii zapasowych.';
+
+  @override
+  String get wordNotesSaveFromAi => 'Zapisz w notatkach do słowa';
+
+  @override
+  String get wordNotesSaveAiTitle => 'Zapisz odpowiedź AI';
+
+  @override
+  String get wordNotesNeedWord => 'Wybierz słowo przed zapisaniem notatki.';
+
+  @override
+  String get wordNotesDuplicateTitle => 'Notatka już istnieje';
+
+  @override
+  String get wordNotesDuplicateBody =>
+      'Notatka AI dla tego słowa i akcji już istnieje. Zastąp ją, dopisz nową odpowiedź albo anuluj.';
+
+  @override
+  String get wordNotesReplace => 'Zastąp';
+
+  @override
+  String get wordNotesAppend => 'Dopisz';
+
+  @override
+  String get wordNotesAiSaved => 'Zapisano w notatkach do słowa.';
+
+  @override
+  String get wordNotesAiAppended => 'Dopisano do notatek do słowa.';
+
+  @override
+  String get wordNotesAiReplaced => 'Notatka do słowa zastąpiona.';
+
+  @override
+  String wordNotesAiContext(String action) {
+    return 'Akcja AI: $action';
+  }
+
+  @override
+  String get aiShiftRightClickHint =>
+      'Shift + prawy przycisk myszy na słowie uruchamia bieżącą akcję AI.';
+
+  @override
+  String get playerShortcutAiWord =>
+      'Uruchom bieżącą akcję AI dla słowa (Shift + prawy przycisk)';
+
+  @override
+  String get aiDraftMedia => 'Media';
+
+  @override
+  String get aiDraftMediaAudio => 'Klip audio';
+
+  @override
+  String get aiDraftMediaImage => 'Obraz';
+
+  @override
+  String get aiDraftMediaVideo => 'Klip wideo';
+
+  @override
+  String get aiDraftMediaUnavailable =>
+      'Generowanie mediów wymaga aktywnego źródła odtwarzania. Szkic zostanie zapisany tylko jako tekst.';
+
+  @override
+  String aiDraftMediaSummary(String items) {
+    return 'Zostanie wygenerowane: $items';
+  }
+
+  @override
+  String get aiDraftMediaNone =>
+      'Tylko tekst — media nie zostaną wygenerowane.';
+
+  @override
+  String aiDraftSource(String source) {
+    return 'Źródło: $source';
+  }
+
+  @override
+  String get aiDraftMediaQueued =>
+      'Karta zapisana; generowanie mediów w kolejce.';
 }

@@ -105,7 +105,7 @@ UI code depends on repositories/services through Riverpod providers.
 Under the application support directory:
 
 ```text
-andillo.sqlite     # drift schema v7
+andillo.sqlite     # drift schema v8
 media/             # generated audio, image and video clips
 covers/            # AniList covers
 thumbnails/        # episode thumbnails
@@ -115,7 +115,7 @@ backups/           # ZIP backups created by the app
 ```
 
 The database stores library, dictionary, notes, cards, reviews, media metadata,
-AI threads/cache and settings. AI keys are stored separately in the system
+word notes, AI threads/cache and settings. AI keys are stored separately in the system
 keychain. Imported Anki packages are read from a temporary SQLite file; exported
 packages are built the same way and never touch the live database directly.
 

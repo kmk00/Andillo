@@ -13916,6 +13916,722 @@ class AiCacheCompanion extends UpdateCompanion<AiCacheRow> {
   }
 }
 
+class $WordNotesTable extends WordNotes
+    with TableInfo<$WordNotesTable, WordNoteRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $WordNotesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _expressionMeta = const VerificationMeta(
+    'expression',
+  );
+  @override
+  late final GeneratedColumn<String> expression = GeneratedColumn<String>(
+    'expression',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _readingMeta = const VerificationMeta(
+    'reading',
+  );
+  @override
+  late final GeneratedColumn<String> reading = GeneratedColumn<String>(
+    'reading',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _dictionarySourceMeta = const VerificationMeta(
+    'dictionarySource',
+  );
+  @override
+  late final GeneratedColumn<String> dictionarySource = GeneratedColumn<String>(
+    'dictionary_source',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _bodyMeta = const VerificationMeta('body');
+  @override
+  late final GeneratedColumn<String> body = GeneratedColumn<String>(
+    'body',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _originMeta = const VerificationMeta('origin');
+  @override
+  late final GeneratedColumn<String> origin = GeneratedColumn<String>(
+    'origin',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('manual'),
+  );
+  static const VerificationMeta _aiActionMeta = const VerificationMeta(
+    'aiAction',
+  );
+  @override
+  late final GeneratedColumn<String> aiAction = GeneratedColumn<String>(
+    'ai_action',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _aiProfileIdMeta = const VerificationMeta(
+    'aiProfileId',
+  );
+  @override
+  late final GeneratedColumn<String> aiProfileId = GeneratedColumn<String>(
+    'ai_profile_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _aiContextMeta = const VerificationMeta(
+    'aiContext',
+  );
+  @override
+  late final GeneratedColumn<String> aiContext = GeneratedColumn<String>(
+    'ai_context',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    expression,
+    reading,
+    dictionarySource,
+    title,
+    body,
+    origin,
+    aiAction,
+    aiProfileId,
+    aiContext,
+    createdAt,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'word_notes';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<WordNoteRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('expression')) {
+      context.handle(
+        _expressionMeta,
+        expression.isAcceptableOrUnknown(data['expression']!, _expressionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_expressionMeta);
+    }
+    if (data.containsKey('reading')) {
+      context.handle(
+        _readingMeta,
+        reading.isAcceptableOrUnknown(data['reading']!, _readingMeta),
+      );
+    }
+    if (data.containsKey('dictionary_source')) {
+      context.handle(
+        _dictionarySourceMeta,
+        dictionarySource.isAcceptableOrUnknown(
+          data['dictionary_source']!,
+          _dictionarySourceMeta,
+        ),
+      );
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    }
+    if (data.containsKey('body')) {
+      context.handle(
+        _bodyMeta,
+        body.isAcceptableOrUnknown(data['body']!, _bodyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_bodyMeta);
+    }
+    if (data.containsKey('origin')) {
+      context.handle(
+        _originMeta,
+        origin.isAcceptableOrUnknown(data['origin']!, _originMeta),
+      );
+    }
+    if (data.containsKey('ai_action')) {
+      context.handle(
+        _aiActionMeta,
+        aiAction.isAcceptableOrUnknown(data['ai_action']!, _aiActionMeta),
+      );
+    }
+    if (data.containsKey('ai_profile_id')) {
+      context.handle(
+        _aiProfileIdMeta,
+        aiProfileId.isAcceptableOrUnknown(
+          data['ai_profile_id']!,
+          _aiProfileIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('ai_context')) {
+      context.handle(
+        _aiContextMeta,
+        aiContext.isAcceptableOrUnknown(data['ai_context']!, _aiContextMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  WordNoteRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return WordNoteRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      expression: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}expression'],
+      )!,
+      reading: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reading'],
+      ),
+      dictionarySource: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}dictionary_source'],
+      ),
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      ),
+      body: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}body'],
+      )!,
+      origin: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}origin'],
+      )!,
+      aiAction: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}ai_action'],
+      ),
+      aiProfileId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}ai_profile_id'],
+      ),
+      aiContext: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}ai_context'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $WordNotesTable createAlias(String alias) {
+    return $WordNotesTable(attachedDatabase, alias);
+  }
+}
+
+class WordNoteRow extends DataClass implements Insertable<WordNoteRow> {
+  final String id;
+  final String expression;
+  final String? reading;
+  final String? dictionarySource;
+  final String? title;
+  final String body;
+  final String origin;
+  final String? aiAction;
+  final String? aiProfileId;
+  final String? aiContext;
+  final int createdAt;
+  final int updatedAt;
+  const WordNoteRow({
+    required this.id,
+    required this.expression,
+    this.reading,
+    this.dictionarySource,
+    this.title,
+    required this.body,
+    required this.origin,
+    this.aiAction,
+    this.aiProfileId,
+    this.aiContext,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['expression'] = Variable<String>(expression);
+    if (!nullToAbsent || reading != null) {
+      map['reading'] = Variable<String>(reading);
+    }
+    if (!nullToAbsent || dictionarySource != null) {
+      map['dictionary_source'] = Variable<String>(dictionarySource);
+    }
+    if (!nullToAbsent || title != null) {
+      map['title'] = Variable<String>(title);
+    }
+    map['body'] = Variable<String>(body);
+    map['origin'] = Variable<String>(origin);
+    if (!nullToAbsent || aiAction != null) {
+      map['ai_action'] = Variable<String>(aiAction);
+    }
+    if (!nullToAbsent || aiProfileId != null) {
+      map['ai_profile_id'] = Variable<String>(aiProfileId);
+    }
+    if (!nullToAbsent || aiContext != null) {
+      map['ai_context'] = Variable<String>(aiContext);
+    }
+    map['created_at'] = Variable<int>(createdAt);
+    map['updated_at'] = Variable<int>(updatedAt);
+    return map;
+  }
+
+  WordNotesCompanion toCompanion(bool nullToAbsent) {
+    return WordNotesCompanion(
+      id: Value(id),
+      expression: Value(expression),
+      reading: reading == null && nullToAbsent
+          ? const Value.absent()
+          : Value(reading),
+      dictionarySource: dictionarySource == null && nullToAbsent
+          ? const Value.absent()
+          : Value(dictionarySource),
+      title: title == null && nullToAbsent
+          ? const Value.absent()
+          : Value(title),
+      body: Value(body),
+      origin: Value(origin),
+      aiAction: aiAction == null && nullToAbsent
+          ? const Value.absent()
+          : Value(aiAction),
+      aiProfileId: aiProfileId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(aiProfileId),
+      aiContext: aiContext == null && nullToAbsent
+          ? const Value.absent()
+          : Value(aiContext),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory WordNoteRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return WordNoteRow(
+      id: serializer.fromJson<String>(json['id']),
+      expression: serializer.fromJson<String>(json['expression']),
+      reading: serializer.fromJson<String?>(json['reading']),
+      dictionarySource: serializer.fromJson<String?>(json['dictionarySource']),
+      title: serializer.fromJson<String?>(json['title']),
+      body: serializer.fromJson<String>(json['body']),
+      origin: serializer.fromJson<String>(json['origin']),
+      aiAction: serializer.fromJson<String?>(json['aiAction']),
+      aiProfileId: serializer.fromJson<String?>(json['aiProfileId']),
+      aiContext: serializer.fromJson<String?>(json['aiContext']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'expression': serializer.toJson<String>(expression),
+      'reading': serializer.toJson<String?>(reading),
+      'dictionarySource': serializer.toJson<String?>(dictionarySource),
+      'title': serializer.toJson<String?>(title),
+      'body': serializer.toJson<String>(body),
+      'origin': serializer.toJson<String>(origin),
+      'aiAction': serializer.toJson<String?>(aiAction),
+      'aiProfileId': serializer.toJson<String?>(aiProfileId),
+      'aiContext': serializer.toJson<String?>(aiContext),
+      'createdAt': serializer.toJson<int>(createdAt),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+    };
+  }
+
+  WordNoteRow copyWith({
+    String? id,
+    String? expression,
+    Value<String?> reading = const Value.absent(),
+    Value<String?> dictionarySource = const Value.absent(),
+    Value<String?> title = const Value.absent(),
+    String? body,
+    String? origin,
+    Value<String?> aiAction = const Value.absent(),
+    Value<String?> aiProfileId = const Value.absent(),
+    Value<String?> aiContext = const Value.absent(),
+    int? createdAt,
+    int? updatedAt,
+  }) => WordNoteRow(
+    id: id ?? this.id,
+    expression: expression ?? this.expression,
+    reading: reading.present ? reading.value : this.reading,
+    dictionarySource: dictionarySource.present
+        ? dictionarySource.value
+        : this.dictionarySource,
+    title: title.present ? title.value : this.title,
+    body: body ?? this.body,
+    origin: origin ?? this.origin,
+    aiAction: aiAction.present ? aiAction.value : this.aiAction,
+    aiProfileId: aiProfileId.present ? aiProfileId.value : this.aiProfileId,
+    aiContext: aiContext.present ? aiContext.value : this.aiContext,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  WordNoteRow copyWithCompanion(WordNotesCompanion data) {
+    return WordNoteRow(
+      id: data.id.present ? data.id.value : this.id,
+      expression: data.expression.present
+          ? data.expression.value
+          : this.expression,
+      reading: data.reading.present ? data.reading.value : this.reading,
+      dictionarySource: data.dictionarySource.present
+          ? data.dictionarySource.value
+          : this.dictionarySource,
+      title: data.title.present ? data.title.value : this.title,
+      body: data.body.present ? data.body.value : this.body,
+      origin: data.origin.present ? data.origin.value : this.origin,
+      aiAction: data.aiAction.present ? data.aiAction.value : this.aiAction,
+      aiProfileId: data.aiProfileId.present
+          ? data.aiProfileId.value
+          : this.aiProfileId,
+      aiContext: data.aiContext.present ? data.aiContext.value : this.aiContext,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WordNoteRow(')
+          ..write('id: $id, ')
+          ..write('expression: $expression, ')
+          ..write('reading: $reading, ')
+          ..write('dictionarySource: $dictionarySource, ')
+          ..write('title: $title, ')
+          ..write('body: $body, ')
+          ..write('origin: $origin, ')
+          ..write('aiAction: $aiAction, ')
+          ..write('aiProfileId: $aiProfileId, ')
+          ..write('aiContext: $aiContext, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    expression,
+    reading,
+    dictionarySource,
+    title,
+    body,
+    origin,
+    aiAction,
+    aiProfileId,
+    aiContext,
+    createdAt,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is WordNoteRow &&
+          other.id == this.id &&
+          other.expression == this.expression &&
+          other.reading == this.reading &&
+          other.dictionarySource == this.dictionarySource &&
+          other.title == this.title &&
+          other.body == this.body &&
+          other.origin == this.origin &&
+          other.aiAction == this.aiAction &&
+          other.aiProfileId == this.aiProfileId &&
+          other.aiContext == this.aiContext &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class WordNotesCompanion extends UpdateCompanion<WordNoteRow> {
+  final Value<String> id;
+  final Value<String> expression;
+  final Value<String?> reading;
+  final Value<String?> dictionarySource;
+  final Value<String?> title;
+  final Value<String> body;
+  final Value<String> origin;
+  final Value<String?> aiAction;
+  final Value<String?> aiProfileId;
+  final Value<String?> aiContext;
+  final Value<int> createdAt;
+  final Value<int> updatedAt;
+  final Value<int> rowid;
+  const WordNotesCompanion({
+    this.id = const Value.absent(),
+    this.expression = const Value.absent(),
+    this.reading = const Value.absent(),
+    this.dictionarySource = const Value.absent(),
+    this.title = const Value.absent(),
+    this.body = const Value.absent(),
+    this.origin = const Value.absent(),
+    this.aiAction = const Value.absent(),
+    this.aiProfileId = const Value.absent(),
+    this.aiContext = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  WordNotesCompanion.insert({
+    required String id,
+    required String expression,
+    this.reading = const Value.absent(),
+    this.dictionarySource = const Value.absent(),
+    this.title = const Value.absent(),
+    required String body,
+    this.origin = const Value.absent(),
+    this.aiAction = const Value.absent(),
+    this.aiProfileId = const Value.absent(),
+    this.aiContext = const Value.absent(),
+    required int createdAt,
+    required int updatedAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       expression = Value(expression),
+       body = Value(body),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<WordNoteRow> custom({
+    Expression<String>? id,
+    Expression<String>? expression,
+    Expression<String>? reading,
+    Expression<String>? dictionarySource,
+    Expression<String>? title,
+    Expression<String>? body,
+    Expression<String>? origin,
+    Expression<String>? aiAction,
+    Expression<String>? aiProfileId,
+    Expression<String>? aiContext,
+    Expression<int>? createdAt,
+    Expression<int>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (expression != null) 'expression': expression,
+      if (reading != null) 'reading': reading,
+      if (dictionarySource != null) 'dictionary_source': dictionarySource,
+      if (title != null) 'title': title,
+      if (body != null) 'body': body,
+      if (origin != null) 'origin': origin,
+      if (aiAction != null) 'ai_action': aiAction,
+      if (aiProfileId != null) 'ai_profile_id': aiProfileId,
+      if (aiContext != null) 'ai_context': aiContext,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  WordNotesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? expression,
+    Value<String?>? reading,
+    Value<String?>? dictionarySource,
+    Value<String?>? title,
+    Value<String>? body,
+    Value<String>? origin,
+    Value<String?>? aiAction,
+    Value<String?>? aiProfileId,
+    Value<String?>? aiContext,
+    Value<int>? createdAt,
+    Value<int>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return WordNotesCompanion(
+      id: id ?? this.id,
+      expression: expression ?? this.expression,
+      reading: reading ?? this.reading,
+      dictionarySource: dictionarySource ?? this.dictionarySource,
+      title: title ?? this.title,
+      body: body ?? this.body,
+      origin: origin ?? this.origin,
+      aiAction: aiAction ?? this.aiAction,
+      aiProfileId: aiProfileId ?? this.aiProfileId,
+      aiContext: aiContext ?? this.aiContext,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (expression.present) {
+      map['expression'] = Variable<String>(expression.value);
+    }
+    if (reading.present) {
+      map['reading'] = Variable<String>(reading.value);
+    }
+    if (dictionarySource.present) {
+      map['dictionary_source'] = Variable<String>(dictionarySource.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (body.present) {
+      map['body'] = Variable<String>(body.value);
+    }
+    if (origin.present) {
+      map['origin'] = Variable<String>(origin.value);
+    }
+    if (aiAction.present) {
+      map['ai_action'] = Variable<String>(aiAction.value);
+    }
+    if (aiProfileId.present) {
+      map['ai_profile_id'] = Variable<String>(aiProfileId.value);
+    }
+    if (aiContext.present) {
+      map['ai_context'] = Variable<String>(aiContext.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WordNotesCompanion(')
+          ..write('id: $id, ')
+          ..write('expression: $expression, ')
+          ..write('reading: $reading, ')
+          ..write('dictionarySource: $dictionarySource, ')
+          ..write('title: $title, ')
+          ..write('body: $body, ')
+          ..write('origin: $origin, ')
+          ..write('aiAction: $aiAction, ')
+          ..write('aiProfileId: $aiProfileId, ')
+          ..write('aiContext: $aiContext, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -13946,6 +14662,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $AiThreadsTable aiThreads = $AiThreadsTable(this);
   late final $AiMessagesTable aiMessages = $AiMessagesTable(this);
   late final $AiCacheTable aiCache = $AiCacheTable(this);
+  late final $WordNotesTable wordNotes = $WordNotesTable(this);
   late final Index idxLibraryShowsAnilist = Index(
     'idx_library_shows_anilist',
     'CREATE UNIQUE INDEX idx_library_shows_anilist ON library_shows (anilist_id)',
@@ -14074,6 +14791,14 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     'idx_ai_cache_expires',
     'CREATE INDEX idx_ai_cache_expires ON ai_cache (expires_at)',
   );
+  late final Index idxWordNotesExpression = Index(
+    'idx_word_notes_expression',
+    'CREATE INDEX idx_word_notes_expression ON word_notes (expression)',
+  );
+  late final Index idxWordNotesLookup = Index(
+    'idx_word_notes_lookup',
+    'CREATE INDEX idx_word_notes_lookup ON word_notes (expression, reading)',
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -14103,6 +14828,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     aiThreads,
     aiMessages,
     aiCache,
+    wordNotes,
     idxLibraryShowsAnilist,
     idxLibraryEpisodesShow,
     idxLibraryEpisodesShowNumber,
@@ -14135,6 +14861,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     idxAiThreadsLine,
     idxAiMessagesThread,
     idxAiCacheExpires,
+    idxWordNotesExpression,
+    idxWordNotesLookup,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -25094,6 +25822,352 @@ typedef $$AiCacheTableProcessedTableManager =
       AiCacheRow,
       PrefetchHooks Function()
     >;
+typedef $$WordNotesTableCreateCompanionBuilder = WordNotesCompanion Function({
+  required String id,
+  required String expression,
+  Value<String?> reading,
+  Value<String?> dictionarySource,
+  Value<String?> title,
+  required String body,
+  Value<String> origin,
+  Value<String?> aiAction,
+  Value<String?> aiProfileId,
+  Value<String?> aiContext,
+  required int createdAt,
+  required int updatedAt,
+  Value<int> rowid,
+});
+typedef $$WordNotesTableUpdateCompanionBuilder = WordNotesCompanion Function({
+  Value<String> id,
+  Value<String> expression,
+  Value<String?> reading,
+  Value<String?> dictionarySource,
+  Value<String?> title,
+  Value<String> body,
+  Value<String> origin,
+  Value<String?> aiAction,
+  Value<String?> aiProfileId,
+  Value<String?> aiContext,
+  Value<int> createdAt,
+  Value<int> updatedAt,
+  Value<int> rowid,
+});
+
+class $$WordNotesTableFilterComposer
+    extends Composer<_$AppDatabase, $WordNotesTable> {
+  $$WordNotesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get expression => $composableBuilder(
+    column: $table.expression,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get reading => $composableBuilder(
+    column: $table.reading,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get dictionarySource => $composableBuilder(
+    column: $table.dictionarySource,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get body => $composableBuilder(
+    column: $table.body,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get origin => $composableBuilder(
+    column: $table.origin,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get aiAction => $composableBuilder(
+    column: $table.aiAction,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get aiProfileId => $composableBuilder(
+    column: $table.aiProfileId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get aiContext => $composableBuilder(
+    column: $table.aiContext,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$WordNotesTableOrderingComposer
+    extends Composer<_$AppDatabase, $WordNotesTable> {
+  $$WordNotesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get expression => $composableBuilder(
+    column: $table.expression,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get reading => $composableBuilder(
+    column: $table.reading,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get dictionarySource => $composableBuilder(
+    column: $table.dictionarySource,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get body => $composableBuilder(
+    column: $table.body,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get origin => $composableBuilder(
+    column: $table.origin,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get aiAction => $composableBuilder(
+    column: $table.aiAction,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get aiProfileId => $composableBuilder(
+    column: $table.aiProfileId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get aiContext => $composableBuilder(
+    column: $table.aiContext,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$WordNotesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $WordNotesTable> {
+  $$WordNotesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get expression => $composableBuilder(
+    column: $table.expression,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get reading =>
+      $composableBuilder(column: $table.reading, builder: (column) => column);
+
+  GeneratedColumn<String> get dictionarySource => $composableBuilder(
+    column: $table.dictionarySource,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<String> get body =>
+      $composableBuilder(column: $table.body, builder: (column) => column);
+
+  GeneratedColumn<String> get origin =>
+      $composableBuilder(column: $table.origin, builder: (column) => column);
+
+  GeneratedColumn<String> get aiAction =>
+      $composableBuilder(column: $table.aiAction, builder: (column) => column);
+
+  GeneratedColumn<String> get aiProfileId => $composableBuilder(
+    column: $table.aiProfileId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get aiContext =>
+      $composableBuilder(column: $table.aiContext, builder: (column) => column);
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<int> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$WordNotesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $WordNotesTable,
+          WordNoteRow,
+          $$WordNotesTableFilterComposer,
+          $$WordNotesTableOrderingComposer,
+          $$WordNotesTableAnnotationComposer,
+          $$WordNotesTableCreateCompanionBuilder,
+          $$WordNotesTableUpdateCompanionBuilder,
+          (
+            WordNoteRow,
+            BaseReferences<_$AppDatabase, $WordNotesTable, WordNoteRow>,
+          ),
+          WordNoteRow,
+          PrefetchHooks Function()
+        > {
+  $$WordNotesTableTableManager(_$AppDatabase db, $WordNotesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$WordNotesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$WordNotesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$WordNotesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> expression = const Value.absent(),
+                Value<String?> reading = const Value.absent(),
+                Value<String?> dictionarySource = const Value.absent(),
+                Value<String?> title = const Value.absent(),
+                Value<String> body = const Value.absent(),
+                Value<String> origin = const Value.absent(),
+                Value<String?> aiAction = const Value.absent(),
+                Value<String?> aiProfileId = const Value.absent(),
+                Value<String?> aiContext = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => WordNotesCompanion(
+                id: id,
+                expression: expression,
+                reading: reading,
+                dictionarySource: dictionarySource,
+                title: title,
+                body: body,
+                origin: origin,
+                aiAction: aiAction,
+                aiProfileId: aiProfileId,
+                aiContext: aiContext,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String expression,
+                Value<String?> reading = const Value.absent(),
+                Value<String?> dictionarySource = const Value.absent(),
+                Value<String?> title = const Value.absent(),
+                required String body,
+                Value<String> origin = const Value.absent(),
+                Value<String?> aiAction = const Value.absent(),
+                Value<String?> aiProfileId = const Value.absent(),
+                Value<String?> aiContext = const Value.absent(),
+                required int createdAt,
+                required int updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => WordNotesCompanion.insert(
+                id: id,
+                expression: expression,
+                reading: reading,
+                dictionarySource: dictionarySource,
+                title: title,
+                body: body,
+                origin: origin,
+                aiAction: aiAction,
+                aiProfileId: aiProfileId,
+                aiContext: aiContext,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$WordNotesTable, WordNoteRow>(table),
+                  BaseReferences<_$AppDatabase, $WordNotesTable, WordNoteRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$WordNotesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $WordNotesTable,
+      WordNoteRow,
+      $$WordNotesTableFilterComposer,
+      $$WordNotesTableOrderingComposer,
+      $$WordNotesTableAnnotationComposer,
+      $$WordNotesTableCreateCompanionBuilder,
+      $$WordNotesTableUpdateCompanionBuilder,
+      (
+        WordNoteRow,
+        BaseReferences<_$AppDatabase, $WordNotesTable, WordNoteRow>,
+      ),
+      WordNoteRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -25145,4 +26219,6 @@ class $AppDatabaseManager {
       $$AiMessagesTableTableManager(_db, _db.aiMessages);
   $$AiCacheTableTableManager get aiCache =>
       $$AiCacheTableTableManager(_db, _db.aiCache);
+  $$WordNotesTableTableManager get wordNotes =>
+      $$WordNotesTableTableManager(_db, _db.wordNotes);
 }

@@ -57,6 +57,31 @@ LIMIT ?
 
     final seen = <String>{};
     final notes = <AiRelatedNote>[];
+    for (final row in await _wordNoteRows(terms, limit)) {
+      final expression = row.read<String>('expression');
+      final body = row.read<String>('body');
+      final title = row.read<String?>('title');
+      final key = 'word-note\u0000$expression\u0000$body';
+      if (!seen.add(key)) {
+        continue;
+      }
+      notes.add(
+        AiRelatedNote(
+          expression: expression,
+          reading: row.read<String?>('reading'),
+          sentence: _truncate(
+            title == null || title.trim().isEmpty ? body : '$title\n$body',
+            280,
+          ),
+          tags: const ['word_note'],
+          sourceTitle: 'Word note',
+          state: 'word_note',
+        ),
+      );
+      if (notes.length >= limit) {
+        return notes;
+      }
+    }
     for (final row in rows) {
       final id = row.read<String>('id');
       if (!seen.add(id)) {
@@ -87,6 +112,26 @@ LIMIT ?
       }
     }
     return notes;
+  }
+
+  Future<List<QueryRow>> _wordNoteRows(List<String> terms, int limit) {
+    final where = <String>[];
+    final variables = <Variable<Object>>[];
+    for (final term in terms) {
+      where.add('(w.expression LIKE ? OR w.reading LIKE ? OR w.body LIKE ?)');
+      variables
+        ..add(Variable.withString('%$term%'))
+        ..add(Variable.withString('%$term%'))
+        ..add(Variable.withString('%$term%'));
+    }
+    variables.add(Variable.withInt(limit * 4));
+    return _db
+        .customSelect(
+          'SELECT w.expression, w.reading, w.title, w.body FROM word_notes w '
+          'WHERE ${where.join(' OR ')} ORDER BY w.updated_at DESC LIMIT ?',
+          variables: variables,
+        )
+        .get();
   }
 
   List<String> _searchTerms(AiContext context) {

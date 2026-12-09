@@ -8,7 +8,9 @@ import 'package:andillo/core/dictionary/deinflector.dart';
 import 'package:andillo/core/dictionary/dictionary_repository.dart';
 import 'package:andillo/core/dictionary/dictionary_service.dart';
 import 'package:andillo/core/dictionary/yomitan_importer.dart';
+import 'package:andillo/core/settings/settings_repository.dart';
 import 'package:andillo/features/dictionary/presentation/dictionary_popup.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -43,18 +45,21 @@ void main() {
     var tapped = false;
 
     await tester.pumpWidget(
-      MaterialApp(
-        locale: const Locale('en'),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        theme: AndilloTheme.dark(),
-        home: Scaffold(
-          body: Center(
-            child: DictionaryPopup(
-              match: line.tokens.first.match!,
-              service: service,
-              onClose: () {},
-              onAddToDeck: () => tapped = true,
+      ProviderScope(
+        overrides: [appDatabaseProvider.overrideWithValue(database)],
+        child: MaterialApp(
+          locale: const Locale('en'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          theme: AndilloTheme.dark(),
+          home: Scaffold(
+            body: Center(
+              child: DictionaryPopup(
+                match: line.tokens.first.match!,
+                service: service,
+                onClose: () {},
+                onAddToDeck: () => tapped = true,
+              ),
             ),
           ),
         ),

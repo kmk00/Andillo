@@ -374,6 +374,55 @@ class AiProfile {
   }
 }
 
+/// Playback context for AI draft cards created from the player.
+///
+/// Mirrors the source metadata a normal mining draft receives so AI cards can
+/// reuse the existing media pipeline.
+class AiPlaybackContext {
+  const AiPlaybackContext({
+    required this.sourcePath,
+    required this.sentenceStartMs,
+    required this.sentenceEndMs,
+    this.audioTrack = 0,
+    this.sourceTitle,
+    this.sourceEpisodeLabel,
+    this.videoHeight = 540,
+    this.paddingMs = 150,
+    this.includeVideo = true,
+  });
+
+  final String sourcePath;
+  final int sentenceStartMs;
+  final int sentenceEndMs;
+  final int audioTrack;
+  final String? sourceTitle;
+  final String? sourceEpisodeLabel;
+  final int videoHeight;
+  final int paddingMs;
+  final bool includeVideo;
+
+  bool get canGenerateMedia =>
+      sourcePath.trim().isNotEmpty && sentenceEndMs > sentenceStartMs;
+
+  String get sourceLabel {
+    final title = sourceTitle?.trim();
+    final episode = sourceEpisodeLabel?.trim();
+    if (title != null &&
+        title.isNotEmpty &&
+        episode != null &&
+        episode.isNotEmpty) {
+      return '$title · $episode';
+    }
+    if (title != null && title.isNotEmpty) {
+      return title;
+    }
+    if (episode != null && episode.isNotEmpty) {
+      return episode;
+    }
+    return sourcePath;
+  }
+}
+
 class AiLine {
   const AiLine({required this.text, this.translation});
 
