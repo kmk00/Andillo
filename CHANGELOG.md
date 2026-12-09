@@ -1,11 +1,12 @@
 # Changelog
 
-## Unreleased
+## 1.3.1 — 2026-12-09
 
 ### AI tutor
 - Show the completed-answer reaction sticker as a large bottom-right anchor
   above the AI panel composer, with the mascot's short status message directly
-  underneath, instead of a small badge next to the speech bubble.
+  above it as a speech bubble pointing at the mascot, instead of a small badge
+  next to the header bubble.
 
 ## 1.3.0 — 2026-12-09
 
