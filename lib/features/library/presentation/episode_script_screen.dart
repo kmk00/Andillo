@@ -192,7 +192,7 @@ class _EpisodeScriptScreenState extends ConsumerState<EpisodeScriptScreen> {
       return;
     }
     setState(() => _loadingLines = true);
-    final lines = await _library.getLines(track.id);
+    final lines = await _library.ensureLines(track);
     if (!mounted || _track?.id != track.id) {
       return;
     }

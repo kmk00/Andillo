@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:andillo/core/database/app_database.dart';
 import 'package:andillo/core/settings/settings_repository.dart';
 import 'package:andillo/core/subtitles/models.dart';
+import 'package:andillo/core/subtitles/subtitle_loader.dart';
 import 'package:andillo/features/library/domain/library_models.dart';
 import 'package:drift/drift.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -266,7 +267,18 @@ LIMIT ?
               )
               ..limit(1))
             .getSingleOrNull();
-    return row == null ? null : _trackFromRow(row);
+    if (row != null) {
+      return _trackFromRow(row);
+    }
+    // Older imports (and some YouTube captions) created tracks without the
+    // primary flag. Fall back to the first track so they remain usable.
+    final first =
+        await (_db.select(_db.subtitleTracks)
+              ..where((table) => table.episodeId.equals(episodeId))
+              ..orderBy([(table) => OrderingTerm.asc(table.createdAt)])
+              ..limit(1))
+            .getSingleOrNull();
+    return first == null ? null : _trackFromRow(first);
   }
 
   Future<void> upsertTrack(SubtitleTrack track) async {
@@ -303,6 +315,29 @@ LIMIT ?
               ..orderBy([(table) => OrderingTerm.asc(table.lineIndex)]))
             .get();
     return rows.map(_lineFromRow).toList(growable: false);
+  }
+
+  /// Returns cached subtitle lines, parsing and persisting the subtitle file
+  /// on first use. Older imports only stored the track path, which made the
+  /// script view and JLPT analysis report "no subtitles".
+  Future<List<SubtitleLine>> ensureLines(SubtitleTrack track) async {
+    final existing = await getLines(track.id);
+    if (existing.isNotEmpty) {
+      return existing;
+    }
+    final file = File(track.path);
+    if (!file.existsSync()) {
+      return const [];
+    }
+    try {
+      final document = await SubtitleLoader.load(track.path);
+      if (document.lines.isNotEmpty) {
+        await replaceLines(track.id, document.lines);
+      }
+      return document.lines;
+    } on Object {
+      return const [];
+    }
   }
 
   Future<void> replaceLines(String trackId, List<SubtitleLine> lines) async {

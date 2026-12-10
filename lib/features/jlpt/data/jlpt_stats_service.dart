@@ -80,7 +80,7 @@ class JlptStatsService {
     if (track == null) {
       throw const JlptNoSubtitlesException();
     }
-    final lines = await _library.getLines(track.id);
+    final lines = await _library.ensureLines(track);
     if (lines.isEmpty) {
       throw const JlptNoSubtitlesException();
     }

@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.4.2 — 2026-12-10
+
+### Subtitles, JLPT and script view
+- External subtitle files added with "Add episode" or folder import are now
+  parsed and cached in `subtitle_lines` on first use. Previously only the file
+  path was stored, so the player worked but JLPT analysis and the script view
+  incorrectly reported that there were no subtitles.
+- `getPrimaryTrack` falls back to the first subtitle track when an older import
+  or YouTube caption was stored without the primary flag.
+- YouTube caption tracks are now marked as primary on import.
+- Subtitle loading auto-detects UTF-8, Shift-JIS and EUC-JP, including a UTF-8
+  BOM, so legacy external subtitles show correctly.
+
 ## 1.4.1 — 2026-12-10
 
 ### Player and mining

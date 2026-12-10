@@ -458,6 +458,7 @@ class YoutubeService {
           _ => SubtitleFormat.ass,
         },
         path: subtitle.path,
+        isPrimary: true,
         createdAt: now,
         metadata: {
           'origin': 'youtube',

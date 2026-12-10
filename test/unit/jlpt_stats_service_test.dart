@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:andillo/core/database/app_database.dart';
 import 'package:andillo/core/dictionary/dictionary_repository.dart';
 import 'package:andillo/core/dictionary/models.dart';
@@ -8,6 +10,7 @@ import 'package:andillo/features/jlpt/domain/jlpt_models.dart';
 import 'package:andillo/features/library/data/library_repository.dart';
 import 'package:andillo/features/library/domain/library_models.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:path/path.dart' as p;
 
 void main() {
   late AppDatabase database;
@@ -127,6 +130,50 @@ void main() {
     final words = await jlpt.getShowWords('show-1');
     expect(words, hasLength(5));
     expect(words.firstWhere((word) => word.expression == '猫').occurrences, 2);
+  });
+
+  test('parses an external subtitle file before analysis', () async {
+    final directory = await Directory.systemTemp.createTemp('andillo-jlpt-');
+    addTearDown(() async {
+      if (directory.existsSync()) {
+        await directory.delete(recursive: true);
+      }
+    });
+    final subtitle = File(p.join(directory.path, 'ep3.srt'));
+    await subtitle.writeAsString(
+      '1\n'
+      '00:00:01,000 --> 00:00:03,000\n'
+      '猫と映画。\n'
+      '\n'
+      '2\n'
+      '00:00:04,000 --> 00:00:06,000\n'
+      '日本語を勉強する。\n',
+    );
+    await library.upsertEpisode(
+      Episode(
+        id: 'ep-3',
+        showId: 'show-1',
+        number: 3,
+        videoPath: '/tmp/ep3.mkv',
+        addedAt: now,
+        updatedAt: now,
+      ),
+    );
+    await library.upsertTrack(
+      SubtitleTrack(
+        id: 'track-3',
+        episodeId: 'ep-3',
+        format: SubtitleFormat.srt,
+        path: subtitle.path,
+        isPrimary: true,
+        createdAt: now,
+      ),
+    );
+
+    expect(await library.getLines('track-3'), isEmpty);
+    final stats = await service.analyzeEpisode('ep-3');
+    expect(stats.totalUnique, greaterThan(0));
+    expect(await library.getLines('track-3'), isNotEmpty);
   });
 
   test('reports missing subtitles explicitly', () async {
