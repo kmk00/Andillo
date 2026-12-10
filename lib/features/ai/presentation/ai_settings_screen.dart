@@ -281,6 +281,7 @@ class _AiProfileDialogState extends ConsumerState<AiProfileDialog> {
   late final TextEditingController _customInstruction;
   late final TextEditingController _promptCost;
   late final TextEditingController _completionCost;
+  late final TextEditingController _requestTimeout;
   late AiProvider _provider;
   var _temperature = 0.3;
   var _reasoningEffort = '';
@@ -314,6 +315,9 @@ class _AiProfileDialogState extends ConsumerState<AiProfileDialog> {
     _completionCost = TextEditingController(
       text: profile?.completionCostPer1k?.toString() ?? '',
     );
+    _requestTimeout = TextEditingController(
+      text: profile?.requestTimeoutSeconds?.toString() ?? '',
+    );
   }
 
   @override
@@ -326,15 +330,19 @@ class _AiProfileDialogState extends ConsumerState<AiProfileDialog> {
     _customInstruction.dispose();
     _promptCost.dispose();
     _completionCost.dispose();
+    _requestTimeout.dispose();
     super.dispose();
   }
 
   Map<String, dynamic> _params() {
+    final requestTimeout = int.tryParse(_requestTimeout.text.trim());
     return {
       'temperature': _temperature,
       'max_tokens': _maxTokens,
       'preset': _preset.value,
       if (_reasoningEffort.isNotEmpty) 'reasoning_effort': _reasoningEffort,
+      if (requestTimeout != null && requestTimeout > 0)
+        'request_timeout_seconds': requestTimeout,
       if (_customInstruction.text.trim().isNotEmpty)
         'custom_instruction': _customInstruction.text.trim(),
       if (double.tryParse(_promptCost.text.trim()) != null)
@@ -354,20 +362,23 @@ class _AiProfileDialogState extends ConsumerState<AiProfileDialog> {
       return;
     }
     setState(() => _error = null);
-    final repository = ref.read(aiProfileRepositoryProvider);
+    final key = _key.text.trim();
     try {
-      final profile = await repository.save(
-        id: widget.profile?.id,
+      // Fetching models must never persist anything: build a transient profile
+      // so cancelling the dialog (or the model picker) cannot leave an orphan.
+      // The profile is only written by [_save].
+      final profile = AiProfile(
+        id: widget.profile?.id ?? 'draft',
         name: name,
         provider: _provider,
         baseUrl: base,
-        model: model.isEmpty ? 'placeholder' : model,
+        model: model.isEmpty ? '(not selected)' : model,
+        keyRef: widget.profile?.keyRef,
         params: _params(),
+        enabled: widget.profile?.enabled ?? true,
+        createdAt: widget.profile?.createdAt ?? DateTime.now(),
+        updatedAt: DateTime.now(),
       );
-      final key = _key.text.trim();
-      if (key.isNotEmpty) {
-        await repository.saveKey(profile, key);
-      }
       final models = await ref
           .read(aiClientProvider)
           .fetchModels(profile, keyOverride: key.isEmpty ? null : key);
@@ -393,14 +404,6 @@ class _AiProfileDialogState extends ConsumerState<AiProfileDialog> {
       );
       if (selected != null) {
         setState(() => _model.text = selected);
-        await repository.save(
-          id: profile.id,
-          name: name,
-          provider: _provider,
-          baseUrl: base,
-          model: selected,
-          params: _params(),
-        );
       }
     } on AiFailure catch (error) {
       if (mounted) {
@@ -625,16 +628,35 @@ class _AiProfileDialogState extends ConsumerState<AiProfileDialog> {
                     setState(() => _reasoningEffort = value ?? ''),
               ),
               const SizedBox(height: 8),
-              TextField(
-                controller: _maxTokensController,
-                keyboardType: TextInputType.number,
-                decoration: InputDecoration(
-                  labelText: l10n.aiMaxTokens,
-                  helperText: l10n.aiMaxTokensHint,
-                  border: const OutlineInputBorder(),
-                ),
-                onChanged: (value) =>
-                    _maxTokens = int.tryParse(value) ?? _maxTokens,
+              Row(
+                children: [
+                  Expanded(
+                    child: TextField(
+                      controller: _maxTokensController,
+                      keyboardType: TextInputType.number,
+                      decoration: InputDecoration(
+                        labelText: l10n.aiMaxTokens,
+                        helperText: l10n.aiMaxTokensHint,
+                        border: const OutlineInputBorder(),
+                      ),
+                      onChanged: (value) =>
+                          _maxTokens = int.tryParse(value) ?? _maxTokens,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: TextField(
+                      controller: _requestTimeout,
+                      keyboardType: TextInputType.number,
+                      decoration: InputDecoration(
+                        labelText: l10n.aiRequestTimeout,
+                        helperText: l10n.aiRequestTimeoutHint,
+                        helperMaxLines: 2,
+                        border: const OutlineInputBorder(),
+                      ),
+                    ),
+                  ),
+                ],
               ),
               const SizedBox(height: 10),
               TextField(

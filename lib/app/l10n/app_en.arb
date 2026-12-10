@@ -1513,6 +1513,14 @@
   "@aiMaxTokensHint": {
     "description": "aiMaxTokensHint"
   },
+  "aiRequestTimeout": "Request timeout (seconds)",
+  "@aiRequestTimeout": {
+    "description": "Label for the optional AI request timeout field"
+  },
+  "aiRequestTimeoutHint": "Blank: 120 s local, 30 s remote. Raise it for slow models.",
+  "@aiRequestTimeoutHint": {
+    "description": "Helper text explaining the AI request timeout"
+  },
   "aiLocalHint": "Ollama and LM Studio run locally.",
   "@aiLocalHint": {
     "description": "aiLocalHint"
