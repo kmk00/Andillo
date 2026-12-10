@@ -7,6 +7,7 @@ import 'package:andillo/features/debug/presentation/hover_spike_screen.dart';
 import 'package:andillo/features/dictionary/presentation/dictionary_screen.dart';
 import 'package:andillo/features/home/presentation/home_screen.dart';
 import 'package:andillo/features/library/domain/library_models.dart';
+import 'package:andillo/features/library/presentation/episode_script_screen.dart';
 import 'package:andillo/features/library/presentation/library_screen.dart';
 import 'package:andillo/features/library/presentation/show_detail_screen.dart';
 import 'package:andillo/features/mining/domain/mining_models.dart';
@@ -60,6 +61,13 @@ GoRouter createAppRouter({Future<bool> Function()? shouldShowOnboarding}) {
         path: '/library/:showId',
         builder: (context, state) =>
             ShowDetailScreen(showId: state.pathParameters['showId'] ?? ''),
+      ),
+      GoRoute(
+        path: '/library/:showId/episode/:episodeId/script',
+        builder: (context, state) => EpisodeScriptScreen(
+          showId: state.pathParameters['showId'] ?? '',
+          episodeId: state.pathParameters['episodeId'] ?? '',
+        ),
       ),
       GoRoute(path: '/decks', builder: (context, state) => const DecksScreen()),
       GoRoute(

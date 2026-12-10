@@ -4119,5 +4119,101 @@
   "settingsBackgroundAniListDownloadFailed": "Could not download the AniList banner.",
   "@settingsBackgroundAniListDownloadFailed": {
     "description": "AniList banner download failed"
+  },
+  "libraryScript": "Script",
+  "@libraryScript": {
+    "description": "Open the episode script view"
+  },
+  "scriptTitle": "Script",
+  "@scriptTitle": {
+    "description": "Episode script screen title"
+  },
+  "scriptNoSubtitlesTitle": "No subtitles for this episode",
+  "@scriptNoSubtitlesTitle": {
+    "description": "Empty state title when the episode has no subtitle lines"
+  },
+  "scriptNoSubtitlesBody": "Generate subtitles in the player, then come back here to read the script, mark words and mine cards.",
+  "@scriptNoSubtitlesBody": {
+    "description": "Empty state body explaining how to generate subtitles"
+  },
+  "scriptGenerateSubtitles": "Generate subtitles in the player",
+  "@scriptGenerateSubtitles": {
+    "description": "Button that opens the player to generate subtitles"
+  },
+  "scriptOpenPlayer": "Open player",
+  "@scriptOpenPlayer": {
+    "description": "Placeholder label for the script mini player"
+  },
+  "scriptAllLines": "All lines",
+  "@scriptAllLines": {
+    "description": "Script filter showing every subtitle line"
+  },
+  "scriptUnknownOnly": "Unknown words",
+  "@scriptUnknownOnly": {
+    "description": "Script filter showing lines with unknown words"
+  },
+  "scriptNotMined": "Not mined",
+  "@scriptNotMined": {
+    "description": "Script filter showing lines with words that have no note yet"
+  },
+  "scriptAnalyzing": "Analyzing words…",
+  "@scriptAnalyzing": {
+    "description": "Progress label while dictionary annotations are computed"
+  },
+  "scriptEmptyFilter": "No lines match this filter.",
+  "@scriptEmptyFilter": {
+    "description": "Empty state when the active script filter hides every line"
+  },
+  "scriptAutoScroll": "Auto-scroll",
+  "@scriptAutoScroll": {
+    "description": "Toggle that keeps the active script line in view"
+  },
+  "scriptMarkKnown": "Mark words known",
+  "@scriptMarkKnown": {
+    "description": "Mark all unknown words on a script line as known"
+  },
+  "scriptMarkedKnown": "Marked words as known",
+  "@scriptMarkedKnown": {
+    "description": "Confirmation after marking a line's words as known"
+  },
+  "scriptMineWord": "Mine word",
+  "@scriptMineWord": {
+    "description": "Add a word from the script line to a deck"
+  },
+  "scriptCopyLine": "Copy line",
+  "@scriptCopyLine": {
+    "description": "Copy the subtitle line text"
+  },
+  "scriptCopied": "Line copied",
+  "@scriptCopied": {
+    "description": "Confirmation after copying a script line"
+  },
+  "scriptPreviousEpisode": "Previous episode",
+  "@scriptPreviousEpisode": {
+    "description": "Navigate to the previous episode script"
+  },
+  "scriptNextEpisode": "Next episode",
+  "@scriptNextEpisode": {
+    "description": "Navigate to the next episode script"
+  },
+  "scriptTrack": "Track",
+  "@scriptTrack": {
+    "description": "Subtitle track selector label in the script view"
+  },
+  "scriptVideoMissing": "Video file not found",
+  "@scriptVideoMissing": {
+    "description": "Placeholder when the episode video file is missing"
+  },
+  "scriptAudioOnly": "Audio only",
+  "@scriptAudioOnly": {
+    "description": "Placeholder when the episode has no video stream"
+  },
+  "scriptKeyboardHint": "Space: play/pause · ↑/↓: previous/next line",
+  "@scriptKeyboardHint": {
+    "description": "Keyboard shortcut hint under the script player"
+  },
+  "scriptMined": "Mined",
+  "@scriptMined": {
+    "description": "Indicator that a word on the line already has a note"
   }
 }
