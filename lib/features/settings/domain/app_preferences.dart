@@ -39,6 +39,7 @@ class AppPreferences {
     this.highContrast = false,
     this.uiTextScale = 1,
     this.dailyGoal = 50,
+    this.enforceDailyGoal = false,
     this.backgroundMode = BackgroundSourceMode.mirror,
     this.backgroundPath,
     this.backgroundUrl,
@@ -74,6 +75,7 @@ class AppPreferences {
   final bool highContrast;
   final double uiTextScale;
   final int dailyGoal;
+  final bool enforceDailyGoal;
   final BackgroundSourceMode backgroundMode;
   final String? backgroundPath;
   final String? backgroundUrl;

@@ -22,6 +22,8 @@ void main() {
     expect(prefs.highContrast, isFalse);
     expect(prefs.uiTextScale, 1);
     expect(prefs.autoPauseOnLookup, isTrue);
+    expect(prefs.dailyGoal, 50);
+    expect(prefs.enforceDailyGoal, isFalse);
     expect(prefs.mobileServerPort, 8642);
     expect(prefs.backgroundMode, BackgroundSourceMode.mirror);
     expect(prefs.backgroundPath, isNull);
@@ -45,6 +47,8 @@ void main() {
     await repository.setHighContrast(true);
     await repository.setUiTextScale(1.2);
     await repository.setAutoPauseOnLookup(false);
+    await repository.setDailyGoal(120);
+    await repository.setEnforceDailyGoal(true);
     await repository.setMobileServerPort(9001);
     await repository.setCustomBackground('/tmp/custom.png');
     await repository.setBackgroundScale(1.8);
@@ -75,6 +79,8 @@ void main() {
     expect(prefs.highContrast, isTrue);
     expect(prefs.uiTextScale, 1.2);
     expect(prefs.autoPauseOnLookup, isFalse);
+    expect(prefs.dailyGoal, 120);
+    expect(prefs.enforceDailyGoal, isTrue);
     expect(prefs.mobileServerPort, 9001);
     expect(prefs.backgroundMode, BackgroundSourceMode.custom);
     expect(prefs.backgroundPath, '/tmp/custom.png');
@@ -172,6 +178,25 @@ void main() {
       expect(parsed.single.label, 'a.png');
     },
   );
+
+  test('daily goal supports no goal and clamps custom values', () async {
+    final database = AppDatabase.memory();
+    addTearDown(database.close);
+    final repository = PreferencesRepository(SettingsRepository(database));
+
+    await repository.setDailyGoal(0);
+    final prefs = await repository.load();
+    expect(prefs.dailyGoal, 0);
+    expect(prefs.enforceDailyGoal, isFalse);
+
+    await repository.setDailyGoal(-20);
+    expect((await repository.load()).dailyGoal, 0);
+    await repository.setDailyGoal(999999);
+    expect(
+      (await repository.load()).dailyGoal,
+      PreferencesRepository.maxDailyGoal,
+    );
+  });
 
   test('shortcut activators map common keys', () {
     final activator = ShortcutMap.activatorFor('ctrl+z');

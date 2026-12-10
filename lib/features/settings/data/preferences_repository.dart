@@ -41,6 +41,7 @@ class PreferencesRepository {
   static const _highContrastKey = 'ui.highContrast';
   static const _uiTextScaleKey = 'ui.textScale';
   static const _dailyGoalKey = 'study.dailyGoal';
+  static const _enforceDailyGoalKey = 'study.enforceDailyGoal';
   static const _userFontPathKey = 'fonts.userPath';
   static const _userFontFamilyKey = 'fonts.userFamily';
   static const _shortcutsKey = 'shortcuts.review';
@@ -64,6 +65,9 @@ class PreferencesRepository {
   static const int minBackgroundRotationSeconds = 10;
   static const int maxBackgroundRotationSeconds = 1800;
   static const int defaultBackgroundRotationSeconds = 30;
+
+  /// Zero means “no daily goal”; positive values are capped to keep queues sane.
+  static const int maxDailyGoal = 10000;
 
   Future<AppPreferences> load() async {
     return AppPreferences(
@@ -91,7 +95,11 @@ class PreferencesRepository {
       reducedMotion: await _settings.getBool(_reducedMotionKey),
       highContrast: await _settings.getBool(_highContrastKey),
       uiTextScale: await _settings.getDouble(_uiTextScaleKey) ?? 1,
-      dailyGoal: await _settings.getInt(_dailyGoalKey) ?? 50,
+      dailyGoal: (await _settings.getInt(_dailyGoalKey) ?? 50).clamp(
+        0,
+        maxDailyGoal,
+      ),
+      enforceDailyGoal: await _settings.getBool(_enforceDailyGoalKey),
       backgroundMode: BackgroundSourceMode.fromName(
         await _settings.getString(_backgroundModeKey),
       ),
@@ -167,7 +175,10 @@ class PreferencesRepository {
       _settings.setDouble(_uiTextScaleKey, value: value);
 
   Future<void> setDailyGoal(int value) =>
-      _settings.setInt(_dailyGoalKey, value: value);
+      _settings.setInt(_dailyGoalKey, value: value.clamp(0, maxDailyGoal));
+
+  Future<void> setEnforceDailyGoal(bool value) =>
+      _settings.setBool(_enforceDailyGoalKey, value: value);
 
   Future<void> setAsrWhisperExecutable(String? path) {
     return path == null || path.isEmpty

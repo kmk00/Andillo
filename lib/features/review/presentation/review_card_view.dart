@@ -7,6 +7,7 @@ import 'package:andillo/features/dictionary/presentation/dictionary_hover_text.d
 import 'package:andillo/features/mining/domain/mining_models.dart';
 import 'package:andillo/features/mining/presentation/mining_labels.dart';
 import 'package:andillo/features/review/data/review_repository.dart';
+import 'package:andillo/features/review/presentation/card_metadata_header.dart';
 import 'package:andillo/features/word_notes/presentation/word_notes_section.dart';
 import 'package:andillo/shared/widgets/card_definitions_view.dart';
 import 'package:andillo/shared/widgets/glass_surface.dart';
@@ -20,12 +21,16 @@ class ReviewCardView extends StatelessWidget {
     required this.item,
     required this.revealed,
     required this.store,
+    this.autoPlayAudio = true,
     super.key,
   });
 
   final ReviewItem item;
   final bool revealed;
   final MediaStore store;
+
+  /// Whether a listening card may start playing its prompt automatically.
+  final bool autoPlayAudio;
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +54,7 @@ class ReviewCardView extends StatelessWidget {
         revealed ||
         (cardType != CardType.listening &&
             cardType != CardType.wordRecognition);
-    final showMedia = cardType != CardType.listening || revealed;
+    final isListening = cardType == CardType.listening;
     final isCloze = cardType == CardType.cloze && !revealed;
 
     return ConstrainedBox(
@@ -62,53 +67,37 @@ class ReviewCardView extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Row(
-                children: [
-                  _Pill(
-                    label: cardTypeLabel(l10n, cardType),
-                    color: colors.primary,
-                  ),
-                  const SizedBox(width: 8),
-                  if (item.card.state != 'new')
-                    _Pill(label: item.card.state, color: colors.textMuted),
-                  const Spacer(),
-                  if (item.tags.isNotEmpty)
-                    Flexible(
-                      child: Wrap(
-                        spacing: 4,
-                        runSpacing: 4,
-                        alignment: WrapAlignment.end,
-                        children: [
-                          for (final tag in item.tags.take(4))
-                            _Pill(label: tag, color: colors.sky),
-                        ],
-                      ),
-                    ),
-                ],
+              CardMetadataHeader(
+                cardType: cardType,
+                typeLabel: cardTypeLabel(l10n, cardType),
+                state: item.card.state,
+                tags: item.tags,
               ),
               const SizedBox(height: 14),
-              if (showMedia)
-                ReviewMedia(
-                  item: item,
-                  store: store,
-                  showVideo: cardType != CardType.listening,
-                )
-              else
-                Container(
-                  padding: const EdgeInsets.all(20),
-                  decoration: BoxDecoration(
-                    color: colors.surfaceAlt.withValues(alpha: 0.6),
-                    borderRadius: BorderRadius.circular(AndilloRadii.lg),
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(Icons.headphones, color: colors.primary),
-                      const SizedBox(width: 10),
-                      Text(l10n.reviewListeningHint),
-                    ],
-                  ),
+              ReviewMedia(
+                item: item,
+                store: store,
+                showVideo: !isListening,
+                audioOnly: isListening,
+                autoPlay: autoPlayAudio,
+                pauseOnReveal: isListening && revealed,
+              ),
+              if (isListening && !revealed) ...[
+                const SizedBox(height: 10),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(Icons.headphones, size: 16, color: colors.textMuted),
+                    const SizedBox(width: 8),
+                    Text(
+                      l10n.reviewListeningHint,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: colors.textMuted,
+                      ),
+                    ),
+                  ],
                 ),
+              ],
               const SizedBox(height: 18),
               if (cardType == CardType.wordRecognition && !revealed)
                 Center(
@@ -273,12 +262,24 @@ class ReviewMedia extends StatefulWidget {
     required this.item,
     required this.store,
     required this.showVideo,
+    this.autoPlay = true,
+    this.audioOnly = false,
+    this.pauseOnReveal = false,
     super.key,
   });
 
   final ReviewItem item;
   final MediaStore store;
   final bool showVideo;
+
+  /// Starts playback as soon as the asset is ready.
+  final bool autoPlay;
+
+  /// Hides the video surface and presents a compact listening player.
+  final bool audioOnly;
+
+  /// Pauses (but keeps replayable) when the answer is revealed.
+  final bool pauseOnReveal;
 
   @override
   State<ReviewMedia> createState() => _ReviewMediaState();
@@ -288,8 +289,11 @@ class _ReviewMediaState extends State<ReviewMedia> {
   Player? _player;
   VideoController? _controller;
   StreamSubscription<bool>? _playingSubscription;
+  StreamSubscription<bool>? _completedSubscription;
   var _playing = false;
   var _ready = false;
+  var _loading = true;
+  var _missing = false;
   String? _source;
 
   @override
@@ -301,12 +305,16 @@ class _ReviewMediaState extends State<ReviewMedia> {
   Future<void> _open() async {
     final video = widget.item.media['video'];
     final audio = widget.item.media['sentence_audio'];
-    final asset = widget.showVideo ? (video ?? audio) : audio;
+    // Listening cards may not have a dedicated sentence audio asset; fall back
+    // to the audio track of the video clip instead of showing a dead button.
+    final asset = widget.showVideo ? (video ?? audio) : (audio ?? video);
     if (asset == null) {
+      _markMissing();
       return;
     }
     final file = widget.store.fileFor(asset);
     if (!file.existsSync()) {
+      _markMissing();
       return;
     }
     final player = Player();
@@ -319,14 +327,33 @@ class _ReviewMediaState extends State<ReviewMedia> {
         setState(() => _playing = playing);
       }
     });
-    await player.open(Media(Uri.file(file.path).toString()));
-    await player.play();
+    _completedSubscription = player.stream.completed.listen((completed) {
+      if (completed) {
+        // Make replay start from the beginning after a clip ends.
+        unawaited(player.seek(Duration.zero));
+      }
+    });
+    await player.open(
+      Media(Uri.file(file.path).toString()),
+      play: widget.autoPlay,
+    );
     if (mounted) {
       setState(() {
+        _loading = false;
         _ready = true;
         _source = asset.relativePath;
       });
     }
+  }
+
+  void _markMissing() {
+    if (!mounted) {
+      return;
+    }
+    setState(() {
+      _loading = false;
+      _missing = true;
+    });
   }
 
   @override
@@ -334,19 +361,28 @@ class _ReviewMediaState extends State<ReviewMedia> {
     super.didUpdateWidget(oldWidget);
     final oldId = oldWidget.item.card.id;
     if (oldId != widget.item.card.id) {
+      _loading = true;
+      _missing = false;
       unawaited(_disposePlayer());
       unawaited(_open());
+      return;
+    }
+    if (widget.pauseOnReveal && !oldWidget.pauseOnReveal) {
+      unawaited(_player?.pause());
     }
   }
 
   Future<void> _disposePlayer() async {
-    await _playingSubscription?.cancel();
-    _playingSubscription = null;
-    await _player?.dispose();
+    final player = _player;
     _player = null;
     _controller = null;
     _ready = false;
     _source = null;
+    unawaited(_playingSubscription?.cancel());
+    _playingSubscription = null;
+    unawaited(_completedSubscription?.cancel());
+    _completedSubscription = null;
+    await player?.dispose();
   }
 
   Future<void> _toggle() async {
@@ -367,18 +403,41 @@ class _ReviewMediaState extends State<ReviewMedia> {
   Widget build(BuildContext context) {
     final colors = context.andillo;
     final l10n = AppLocalizations.of(context);
-    if (widget.item.media.isEmpty || _source == null) {
+    if (_loading) {
       return Container(
         padding: const EdgeInsets.all(18),
         decoration: BoxDecoration(
           color: colors.surfaceAlt.withValues(alpha: 0.5),
           borderRadius: BorderRadius.circular(AndilloRadii.lg),
         ),
-        child: Center(
-          child: Text(
-            l10n.reviewNoMedia,
-            style: TextStyle(color: colors.textMuted),
+        child: const Center(
+          child: SizedBox(
+            width: 22,
+            height: 22,
+            child: CircularProgressIndicator(strokeWidth: 2.4),
           ),
+        ),
+      );
+    }
+    if (_missing || _source == null) {
+      return Container(
+        padding: const EdgeInsets.all(18),
+        decoration: BoxDecoration(
+          color: colors.surfaceAlt.withValues(alpha: 0.5),
+          borderRadius: BorderRadius.circular(AndilloRadii.lg),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(Icons.volume_off, color: colors.textMuted),
+            const SizedBox(width: 10),
+            Flexible(
+              child: Text(
+                widget.audioOnly ? l10n.reviewNoAudio : l10n.reviewNoMedia,
+                style: TextStyle(color: colors.textMuted),
+              ),
+            ),
+          ],
         ),
       );
     }
@@ -408,44 +467,43 @@ class _ReviewMediaState extends State<ReviewMedia> {
         ],
       );
     }
-    return Row(
-      children: [
-        IconButton.filledTonal(
-          tooltip: _playing ? l10n.playerPause : l10n.playerPlay,
-          onPressed: _ready ? _toggle : null,
-          icon: Icon(_playing ? Icons.pause : Icons.play_arrow),
-        ),
-        const SizedBox(width: 10),
-        Icon(Icons.graphic_eq, color: colors.primary),
-        const SizedBox(width: 8),
-        Text(
-          _ready ? l10n.miningAudio : l10n.reviewNoMedia,
-          style: TextStyle(color: colors.textMuted),
-        ),
-      ],
-    );
-  }
-}
-
-class _Pill extends StatelessWidget {
-  const _Pill({required this.label, required this.color});
-
-  final String label;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(AndilloRadii.pill),
-        border: Border.all(color: color.withValues(alpha: 0.3)),
+        color: colors.surfaceAlt.withValues(
+          alpha: widget.audioOnly ? 0.6 : 0.4,
+        ),
+        borderRadius: BorderRadius.circular(AndilloRadii.lg),
       ),
-      child: Text(
-        label,
-        style: Theme.of(context).textTheme.labelSmall
-            ?.copyWith(color: color, fontWeight: FontWeight.w600),
+      child: Row(
+        children: [
+          IconButton.filled(
+            tooltip: _playing ? l10n.playerPause : l10n.playerPlay,
+            onPressed: _ready ? _toggle : null,
+            icon: Icon(_playing ? Icons.pause : Icons.play_arrow),
+            iconSize: widget.audioOnly ? 28 : 22,
+          ),
+          const SizedBox(width: 10),
+          Icon(
+            Icons.graphic_eq,
+            color: _playing ? colors.primary : colors.textMuted,
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              _ready
+                  ? (_playing ? l10n.reviewAudioPlaying : l10n.miningAudio)
+                  : l10n.reviewNoMedia,
+              style: TextStyle(color: colors.textMuted),
+            ),
+          ),
+          if (widget.audioOnly)
+            TextButton.icon(
+              onPressed: _ready ? _toggle : null,
+              icon: const Icon(Icons.replay, size: 16),
+              label: Text(l10n.playerPlay),
+            ),
+        ],
       ),
     );
   }

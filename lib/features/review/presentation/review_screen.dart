@@ -34,6 +34,10 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
   String? _deckName;
   var _loading = true;
   String? _error;
+  var _dailyGoal = 0;
+  var _reviewedToday = 0;
+  var _enforceDailyGoal = false;
+  var _autoPlayAudio = true;
   late final ActiveDeckBackground _deckBackground;
 
   String? get _deckId {
@@ -68,7 +72,16 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
   Future<void> _load() async {
     try {
       final repository = ref.read(reviewRepositoryProvider);
-      final queue = await repository.buildQueue(deckId: _deckId);
+      final preferences = await ref.read(appPreferencesProvider.future);
+      final goal = preferences.dailyGoal;
+      final reviewedToday = await repository.reviewedToday(deckId: _deckId);
+      final remainingGoal = goal > 0
+          ? (goal - reviewedToday).clamp(0, goal)
+          : null;
+      final queue = await repository.buildQueue(
+        deckId: _deckId,
+        limit: preferences.enforceDailyGoal ? remainingGoal : null,
+      );
       final deckId = _deckId;
       String? deckName;
       String? backgroundPath;
@@ -85,6 +98,10 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
         _session = ReviewSession(repository: repository, queue: queue);
         _deckName = deckName;
         _store = ref.read(mediaStoreProvider);
+        _dailyGoal = goal;
+        _reviewedToday = reviewedToday;
+        _enforceDailyGoal = preferences.enforceDailyGoal;
+        _autoPlayAudio = preferences.autoPlayAudio;
         _loading = false;
         _error = null;
       });
@@ -130,8 +147,18 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
       return;
     }
     ref.invalidate(reviewStatsProvider);
+    await _refreshDailyProgress();
     setState(() {});
     await _loadPreviews();
+  }
+
+  Future<void> _refreshDailyProgress() async {
+    final reviewed = await ref
+        .read(reviewRepositoryProvider)
+        .reviewedToday(deckId: _deckId);
+    if (mounted) {
+      setState(() => _reviewedToday = reviewed);
+    }
   }
 
   Future<void> _undo() async {
@@ -142,6 +169,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
     final undone = await session.undo();
     if (undone && mounted) {
       ref.invalidate(reviewStatsProvider);
+      await _refreshDailyProgress();
       setState(() {});
       await _loadPreviews();
     }
@@ -240,21 +268,28 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
     final colors = context.andillo;
     final theme = Theme.of(context);
     if (session.queue.items.isEmpty) {
+      final goalReached = _dailyGoal > 0 && _reviewedToday >= _dailyGoal;
       return Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 480),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.task_alt, size: 56, color: colors.primary),
+              Icon(
+                goalReached ? Icons.flag_circle_outlined : Icons.task_alt,
+                size: 56,
+                color: colors.primary,
+              ),
               const SizedBox(height: 14),
               Text(
-                l10n.reviewAllCaughtUp,
+                goalReached ? l10n.studyPlanDone : l10n.reviewAllCaughtUp,
                 style: theme.textTheme.headlineSmall,
               ),
               const SizedBox(height: 6),
               Text(
-                l10n.reviewAllCaughtUpBody,
+                goalReached
+                    ? l10n.reviewGoalReachedBody(_reviewedToday, _dailyGoal)
+                    : l10n.reviewAllCaughtUpBody,
                 textAlign: TextAlign.center,
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: colors.textMuted,
@@ -318,13 +353,55 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
                   const SizedBox(height: 6),
                   Row(
                     children: [
-                      Text(
-                        l10n.reviewProgress(current, total),
-                        style: theme.textTheme.labelMedium?.copyWith(
-                          color: colors.textMuted,
+                      Expanded(
+                        child: Wrap(
+                          spacing: 10,
+                          runSpacing: 4,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: [
+                            Text(
+                              l10n.reviewProgress(current, total),
+                              style: theme.textTheme.labelMedium?.copyWith(
+                                color: colors.textMuted,
+                              ),
+                            ),
+                            if (_dailyGoal > 0)
+                              Text(
+                                l10n.studyPlanProgress(
+                                  _reviewedToday,
+                                  _dailyGoal,
+                                ),
+                                style: theme.textTheme.labelMedium?.copyWith(
+                                  color: _reviewedToday >= _dailyGoal
+                                      ? colors.primary
+                                      : colors.textMuted,
+                                ),
+                              ),
+                            if (_dailyGoal > 0)
+                              Text(
+                                l10n.reviewDailyGoalRemaining(
+                                  (_dailyGoal - _reviewedToday).clamp(
+                                    0,
+                                    _dailyGoal,
+                                  ),
+                                ),
+                                style: theme.textTheme.labelSmall?.copyWith(
+                                  color: colors.textFaint,
+                                ),
+                              ),
+                            if (_enforceDailyGoal)
+                              Tooltip(
+                                message: l10n.settingsEnforceDailyGoal,
+                                child: Icon(
+                                  Icons.flag_outlined,
+                                  size: 14,
+                                  color: colors.textFaint,
+                                ),
+                              ),
+                          ],
                         ),
                       ),
-                      const Spacer(),
+                      const SizedBox(width: 8),
                       _PreviewPill(
                         label:
                             '${l10n.statsNewCards}: ${session.queue.newAvailable}',
@@ -350,6 +427,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
                     item: item,
                     revealed: session.revealed,
                     store: store,
+                    autoPlayAudio: _autoPlayAudio,
                   ),
                 ),
               ),

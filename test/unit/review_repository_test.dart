@@ -146,6 +146,85 @@ void main() {
     expect(queue.items, isEmpty);
   });
 
+  test(
+    'queue limit caps the session at the smaller deck or goal limit',
+    () async {
+      final deckId = await createDeckWithNote(
+        cardTypes: const [
+          CardType.sentenceRecognition,
+          CardType.listening,
+          CardType.wordRecognition,
+        ],
+      );
+      await reviews.saveOptions(
+        deckId,
+        const SrsOptions(newPerDay: 10, reviewsPerDay: 100),
+      );
+
+      var queue = await reviews.buildQueue(deckId: deckId, now: now, limit: 2);
+      expect(queue.items, hasLength(2));
+
+      queue = await reviews.buildQueue(deckId: deckId, now: now, limit: 0);
+      expect(queue.items, isEmpty);
+
+      queue = await reviews.buildQueue(deckId: deckId, now: now, limit: 50);
+      expect(queue.items, hasLength(3));
+
+      await reviews.saveOptions(
+        deckId,
+        const SrsOptions(newPerDay: 2, reviewsPerDay: 100),
+      );
+      queue = await reviews.buildQueue(deckId: deckId, now: now, limit: 50);
+      expect(queue.items, hasLength(2));
+    },
+  );
+
+  test(
+    'daily goal remaining counts new and review answers with cutover',
+    () async {
+      final deckId = await createDeckWithNote(
+        cardTypes: const [
+          CardType.sentenceRecognition,
+          CardType.listening,
+          CardType.wordRecognition,
+        ],
+      );
+      await reviews.saveOptions(
+        deckId,
+        const SrsOptions(newPerDay: 10, reviewsPerDay: 100),
+      );
+
+      expect(await reviews.reviewedToday(deckId: deckId, now: now), 0);
+      var plan = await reviews.studyPlan(deckId: deckId, goal: 2, now: now);
+      expect(plan.reviewed, 0);
+      expect(plan.remainingGoal, 2);
+      expect(plan.remainingNew, 3);
+
+      final session = ReviewSession(
+        repository: reviews,
+        queue: await reviews.buildQueue(
+          deckId: deckId,
+          now: now,
+          limit: plan.remainingGoal,
+        ),
+        clock: () => now,
+      );
+      expect(session.queue.items, hasLength(2));
+      await session.revealAndAnswer(SrsRating.good);
+
+      plan = await reviews.studyPlan(deckId: deckId, goal: 2, now: now);
+      expect(plan.reviewed, 1);
+      expect(plan.remainingGoal, 1);
+      // The backlog itself is not reduced by the session cap.
+      expect(plan.remainingNew, 2);
+
+      final noGoal = await reviews.studyPlan(deckId: deckId, goal: 0, now: now);
+      expect(noGoal.hasGoal, isFalse);
+      expect(noGoal.progress, 0);
+      expect(noGoal.remainingGoal, 0);
+    },
+  );
+
   test('day cutover is 04:00 local time', () {
     expect(dayStart(DateTime(2026, 1, 2, 2)), DateTime(2026, 1, 1, 4));
     expect(dayStart(DateTime(2026, 1, 2, 5)), DateTime(2026, 1, 2, 4));

@@ -47,7 +47,7 @@ class _DailyStudyPlanCardState extends ConsumerState<DailyStudyPlanCard> {
         if (plan == null) {
           return const SizedBox.shrink();
         }
-        final reviewed = plan.reviewed.clamp(0, plan.goal);
+        final reviewed = plan.hasGoal ? plan.reviewed.clamp(0, plan.goal) : 0;
         return Container(
           padding: EdgeInsets.all(widget.compact ? 12 : 16),
           decoration: BoxDecoration(
@@ -66,7 +66,9 @@ class _DailyStudyPlanCardState extends ConsumerState<DailyStudyPlanCard> {
                   Icon(Icons.today_outlined, size: 18, color: colors.primary),
                   Text(l10n.studyPlanTitle, style: theme.textTheme.titleSmall),
                   Text(
-                    l10n.studyPlanProgress(reviewed, plan.goal),
+                    plan.hasGoal
+                        ? l10n.studyPlanProgress(reviewed, plan.goal)
+                        : l10n.settingsDailyGoalNone,
                     style: theme.textTheme.labelMedium?.copyWith(
                       color: plan.goalReached
                           ? colors.primary
@@ -75,16 +77,18 @@ class _DailyStudyPlanCardState extends ConsumerState<DailyStudyPlanCard> {
                   ),
                 ],
               ),
-              const SizedBox(height: 8),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(AndilloRadii.pill),
-                child: LinearProgressIndicator(
-                  value: plan.progress,
-                  minHeight: 6,
-                  backgroundColor: colors.surfaceAlt,
-                  color: plan.goalReached ? colors.primary : colors.secondary,
+              if (plan.hasGoal) ...[
+                const SizedBox(height: 8),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(AndilloRadii.pill),
+                  child: LinearProgressIndicator(
+                    value: plan.progress,
+                    minHeight: 6,
+                    backgroundColor: colors.surfaceAlt,
+                    color: plan.goalReached ? colors.primary : colors.secondary,
+                  ),
                 ),
-              ),
+              ],
               const SizedBox(height: 8),
               Wrap(
                 spacing: 8,
