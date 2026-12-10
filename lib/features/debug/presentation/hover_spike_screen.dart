@@ -294,6 +294,14 @@ class _HoverSpikeScreenState extends State<HoverSpikeScreen> {
                 color: colors.textFaint,
               ),
             ),
+            const SizedBox(height: AndilloSpacing.md),
+            _TokenDebugPanel(
+              token: _hovered,
+              range: _hovered == null
+                  ? null
+                  : _ranges[_tokens.indexOf(_hovered!)],
+              variant: _variant,
+            ),
             const Spacer(),
             _StatsPanel(
               l10n: l10n,
@@ -553,6 +561,45 @@ class _DictionaryPopup extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _TokenDebugPanel extends StatelessWidget {
+  const _TokenDebugPanel({
+    required this.token,
+    required this.range,
+    required this.variant,
+  });
+
+  final _SpikeToken? token;
+  final _TokenRange? range;
+  final HoverVariant variant;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.andillo;
+    final theme = Theme.of(context);
+    final token = this.token;
+    final range = this.range;
+    final details = token == null || range == null
+        ? 'Hover a token to inspect its bounds and match.'
+        : 'surface: ${token.text}  ·  start: ${range.start}  ·  '
+              'end: ${range.end}  ·  matched form: ${token.text}  ·  '
+              'headword: ${token.text}  ·  widget: '
+              '${variant == HoverVariant.widgetSpan ? 'WidgetSpan' : 'RichText'}';
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(AndilloSpacing.md),
+      decoration: BoxDecoration(
+        color: colors.surfaceAlt,
+        borderRadius: BorderRadius.circular(AndilloRadii.lg),
+        border: Border.all(color: colors.border),
+      ),
+      child: Text(
+        details,
+        style: theme.textTheme.bodySmall?.copyWith(color: colors.textMuted),
       ),
     );
   }

@@ -238,6 +238,8 @@
   "miningTagSuggestions": "Istniejące tagi",
   "miningNoDefinitions": "Brak dołączonej definicji słownikowej.",
   "miningMediaUnavailable": "Otwórz odtwarzacz, aby wygenerować audio, obrazek i wideo.",
+  "miningReusingDefaults": "Ponownie używamy ostatniej talii i tagów z tej sesji oglądania.",
+  "miningDefaultsDeckMissing": "Zapamiętana talia już nie istnieje. Używamy domyślnej talii.",
   "cardSentenceRecognition": "Rozpoznawanie zdania",
   "cardListening": "Słuchanie",
   "cardWordRecognition": "Rozpoznawanie słowa",
@@ -259,6 +261,8 @@
   "decksPreviewNext": "Następna karta",
   "decksDeleteConfirm": "Usunąć {name} i wszystkie jej notatki?",
   "commonCancel": "Anuluj",
+  "commonClear": "Wyczyść",
+  "commonUndo": "Cofnij",
   "commonCreate": "Utwórz",
   "commonDelete": "Usuń",
   "commonSave": "Zapisz",
@@ -815,6 +819,23 @@
     }
   },
   "decksBulkTags": "Tagi",
+  "decksBulkMove": "Przenieś do talii…",
+  "decksMoveTitle": "Przenieś do talii",
+  "decksMoveAction": "Przenieś do talii",
+  "decksMoveCurrent": "Bieżąca talia",
+  "decksMoved": "Przeniesiono notatki: {count} do {deck}",
+  "@decksMoved": {
+    "description": "decksMoved",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "deck": {
+        "type": "String"
+      }
+    }
+  },
+  "decksMoveUndone": "Przenoszenie cofnięte",
   "decksBulkSuspend": "Wstrzymaj",
   "decksBulkReset": "Resetuj",
   "decksBulkDelete": "Usuń",

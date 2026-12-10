@@ -83,6 +83,7 @@ class DictionaryService {
 
     while (offset < text.length) {
       _RawToken? best;
+      _RawToken? fallback;
       final maxLength = math.min(24, text.length - offset);
       for (var length = maxLength; length >= 1; length--) {
         final prefix = text.substring(offset, offset + length);
@@ -96,14 +97,21 @@ class DictionaryService {
           continue;
         }
         final sorted = [...forms]..sort((a, b) => a.depth.compareTo(b.depth));
-        best = _RawToken(
+        final candidate = _RawToken(
           start: offset,
           end: offset + length,
           surface: prefix,
           form: sorted.first,
         );
-        break;
+        if (_hasPlausibleBoundary(candidate)) {
+          best = candidate;
+          break;
+        }
+        // Keep the longest candidate as a fallback so unusual dictionary
+        // entries still resolve instead of degrading into single characters.
+        fallback ??= candidate;
       }
+      best ??= fallback;
 
       if (best == null) {
         rawTokens.add(
@@ -157,6 +165,77 @@ class DictionaryService {
     final annotated = AnnotatedLine(text: text, tokens: tokens);
     _annotationCache[text] = annotated;
     return annotated;
+  }
+
+  /// Sentence punctuation that should never be swallowed by a lookup token.
+  static const _boundaryPunctuation =
+      '、。，．！？!?;；:：…‥・「」『』（）()［］[]｛｝{}〈〉《》【】〔〕〜～　 \t\r\n';
+
+  /// Particles and common auxiliary tails that usually belong to the next
+  /// token rather than to the matched dictionary entry.
+  static const _boundaryTails = {
+    'は',
+    'が',
+    'を',
+    'に',
+    'で',
+    'と',
+    'も',
+    'の',
+    'へ',
+    'や',
+    'か',
+    'ね',
+    'よ',
+    'わ',
+    'ぞ',
+    'ぜ',
+    'さ',
+    'な',
+    'から',
+    'まで',
+    'より',
+    'ので',
+    'のに',
+    'けど',
+    'けれど',
+    'ながら',
+    'たり',
+    'たら',
+    'って',
+    'です',
+    'でした',
+    'だ',
+    'だった',
+    'ます',
+    'ました',
+    'ません',
+    'ませんでした',
+  };
+
+  /// Whether a greedy prefix ends on a plausible word boundary.
+  ///
+  /// This is deliberately a lightweight rule set, not a full morphological
+  /// lattice: a match may not end with sentence punctuation, and when the
+  /// deinflected form is only a prefix of the matched surface the leftover
+  /// must not be a bare particle/auxiliary (for example `静かな` should surface
+  /// as `静か` + `な`, not as a single lookup token).
+  bool _hasPlausibleBoundary(_RawToken token) {
+    final form = token.form;
+    if (form == null || token.surface.isEmpty) {
+      return form != null;
+    }
+    final surface = token.surface;
+    if (_boundaryPunctuation.contains(surface[surface.length - 1])) {
+      return false;
+    }
+    if (form.text != surface && surface.startsWith(form.text)) {
+      final tail = surface.substring(form.text.length);
+      if (_boundaryTails.contains(tail)) {
+        return false;
+      }
+    }
+    return true;
   }
 
   Future<List<DictionaryKanji>> getKanji(String expression) async {

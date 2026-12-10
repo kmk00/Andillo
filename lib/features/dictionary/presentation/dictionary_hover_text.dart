@@ -76,6 +76,9 @@ class _DictionaryHoverTextState extends ConsumerState<DictionaryHoverText> {
   var _lastMatchedIndex = -1;
   int? _hoveredIndex;
   BuildContext? _hoveredContext;
+  Timer? _popupHoverTimer;
+  bool _popupHovered = false;
+  int _entryGeneration = 0;
 
   @override
   void initState() {
@@ -90,9 +93,7 @@ class _DictionaryHoverTextState extends ConsumerState<DictionaryHoverText> {
   void didUpdateWidget(covariant DictionaryHoverText oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.text != widget.text) {
-      _annotation = null;
-      _hoveredIndex = null;
-      _hoveredContext = null;
+      _invalidateAnnotation();
       _closePopup(refresh: false);
     }
     if (oldWidget.hoverEnabled && !widget.hoverEnabled) {
@@ -105,11 +106,27 @@ class _DictionaryHoverTextState extends ConsumerState<DictionaryHoverText> {
   @override
   void dispose() {
     HardwareKeyboard.instance.removeHandler(_onHardwareKey);
+    _popupHoverTimer?.cancel();
     for (final timer in _hideTimers) {
       timer.cancel();
     }
     _removeEntry();
     super.dispose();
+  }
+
+  /// Drops the annotation and every token key.
+  ///
+  /// Token keys are positional, so a changed line must never reuse a
+  /// [BuildContext] from the previous line: that context can point at a
+  /// different token (or be unmounted) and anchor the popup to the wrong word.
+  void _invalidateAnnotation() {
+    _annotation = null;
+    _tokenKeys.clear();
+    _lastLine = null;
+    _lastMatchedIndex = -1;
+    _hoveredIndex = null;
+    _hoveredContext = null;
+    _cancelHide();
   }
 
   Future<AnnotatedLine> _annotate(DictionaryService service) {
@@ -267,27 +284,50 @@ class _DictionaryHoverTextState extends ConsumerState<DictionaryHoverText> {
     final position = box.localToGlobal(Offset.zero);
     final maxHeight = math.min<double>(560, screen.height - 24);
     const width = 390.0;
-    final left = (position.dx + box.size.width / 2 - width / 2)
-        .clamp(8.0, math.max(8.0, screen.width - width - 8))
-        .toDouble();
-    final spaceAbove = position.dy - 20;
-    final spaceBelow = screen.height - (position.dy + box.size.height) - 20;
-    final showAbove = spaceAbove >= spaceBelow || spaceBelow < 220;
-    final available = math.max<double>(
-      220,
-      showAbove ? spaceAbove : spaceBelow,
-    );
-    final popupHeight = math.min(maxHeight, available);
-    final top = showAbove
-        ? position.dy - popupHeight - 10
-        : position.dy + box.size.height + 10;
-    final clampedTop = top
+    const gap = 14.0;
+    final tokenRight = position.dx + box.size.width;
+    final tokenCenterY = position.dy + box.size.height / 2;
+    final spaceRight = screen.width - tokenRight - gap - 8;
+    final spaceLeft = position.dx - gap - 8;
+
+    double left;
+    double top;
+    double popupHeight;
+    if (spaceRight >= width) {
+      // Side placement keeps the card off the pointer path and away from the
+      // neighbouring tokens that the cursor has to cross.
+      popupHeight = math.min(maxHeight, screen.height - 16);
+      left = tokenRight + gap;
+      top = tokenCenterY - popupHeight / 2;
+    } else if (spaceLeft >= width) {
+      popupHeight = math.min(maxHeight, screen.height - 16);
+      left = position.dx - width - gap;
+      top = tokenCenterY - popupHeight / 2;
+    } else {
+      left = (position.dx + box.size.width / 2 - width / 2)
+          .clamp(8.0, math.max(8.0, screen.width - width - 8))
+          .toDouble();
+      final spaceAbove = position.dy - 20;
+      final spaceBelow = screen.height - (position.dy + box.size.height) - 20;
+      final showAbove = spaceAbove >= spaceBelow || spaceBelow < 220;
+      final available = math.max<double>(
+        220,
+        showAbove ? spaceAbove : spaceBelow,
+      );
+      popupHeight = math.min(maxHeight, available);
+      top = showAbove
+          ? position.dy - popupHeight - gap
+          : position.dy + box.size.height + gap;
+    }
+    left = left.clamp(8.0, math.max(8.0, screen.width - width - 8)).toDouble();
+    top = top
         .clamp(8.0, math.max(8.0, screen.height - popupHeight - 8))
         .toDouble();
 
     _removeEntry();
     _activeMatch = match;
     _pinned = pinned;
+    final generation = ++_entryGeneration;
     _entry = OverlayEntry(
       builder: (overlayContext) {
         final service = _service;
@@ -298,7 +338,7 @@ class _DictionaryHoverTextState extends ConsumerState<DictionaryHoverText> {
           children: [
             Positioned(
               left: left,
-              top: clampedTop,
+              top: top,
               width: width,
               child: Focus(
                 autofocus: true,
@@ -311,8 +351,8 @@ class _DictionaryHoverTextState extends ConsumerState<DictionaryHoverText> {
                   return KeyEventResult.ignored;
                 },
                 child: MouseRegion(
-                  onEnter: (_) => _cancelHide(),
-                  onExit: (_) => _scheduleHide(),
+                  onEnter: (_) => _onPopupEnter(generation),
+                  onExit: (_) => _onPopupExit(generation),
                   child: DictionaryPopup(
                     match: match,
                     service: service,
@@ -352,6 +392,31 @@ class _DictionaryHoverTextState extends ConsumerState<DictionaryHoverText> {
     setState(() {});
   }
 
+  void _onPopupEnter(int generation) {
+    if (generation != _entryGeneration) {
+      return;
+    }
+    _popupHovered = true;
+    _popupHoverTimer?.cancel();
+    // Do not cancel a pending hide immediately: a pointer that merely grazes
+    // the popup on its way to the next token must not keep the old word alive.
+    _popupHoverTimer = Timer(const Duration(milliseconds: 120), () {
+      if (mounted && _popupHovered && generation == _entryGeneration) {
+        _cancelHide();
+      }
+    });
+  }
+
+  void _onPopupExit(int generation) {
+    if (generation != _entryGeneration) {
+      return;
+    }
+    _popupHovered = false;
+    _popupHoverTimer?.cancel();
+    _popupHoverTimer = null;
+    _scheduleHide();
+  }
+
   void _scheduleHide() {
     if (_pinned) {
       return;
@@ -380,7 +445,7 @@ class _DictionaryHoverTextState extends ConsumerState<DictionaryHoverText> {
     _pinned = false;
     if (refresh && _refreshAfterClose) {
       _refreshAfterClose = false;
-      _annotation = null;
+      _invalidateAnnotation();
     }
     if (mounted) {
       setState(() {});
@@ -388,6 +453,10 @@ class _DictionaryHoverTextState extends ConsumerState<DictionaryHoverText> {
   }
 
   void _removeEntry() {
+    _entryGeneration++;
+    _popupHoverTimer?.cancel();
+    _popupHoverTimer = null;
+    _popupHovered = false;
     _entry?.remove();
     _entry = null;
   }
@@ -405,7 +474,7 @@ class _DictionaryHoverTextState extends ConsumerState<DictionaryHoverText> {
     }
     if (_service != service) {
       _service = service;
-      _annotation = null;
+      _invalidateAnnotation();
       _demoShown = false;
     }
 
@@ -531,10 +600,19 @@ class _DictionaryHoverTextState extends ConsumerState<DictionaryHoverText> {
       );
     }
 
-    return Text.rich(
-      TextSpan(style: widget.style, children: spans),
-      textAlign: widget.textAlign,
-      softWrap: true,
+    return NotificationListener<ScrollNotification>(
+      onNotification: (_) {
+        _closePopup(refresh: false);
+        return false;
+      },
+      child: MouseRegion(
+        onExit: (_) => _scheduleHide(),
+        child: Text.rich(
+          TextSpan(style: widget.style, children: spans),
+          textAlign: widget.textAlign,
+          softWrap: true,
+        ),
+      ),
     );
   }
 

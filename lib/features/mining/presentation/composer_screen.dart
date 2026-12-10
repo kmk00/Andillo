@@ -3,6 +3,7 @@ import 'package:andillo/app/theme/theme_extensions.dart';
 import 'package:andillo/core/media/media_job_service.dart';
 import 'package:andillo/core/media/media_models.dart';
 import 'package:andillo/features/dictionary/presentation/dictionary_hover_text.dart';
+import 'package:andillo/features/mining/application/composer_defaults.dart';
 import 'package:andillo/features/mining/data/mining_repository.dart';
 import 'package:andillo/features/mining/domain/mining_models.dart';
 import 'package:andillo/features/mining/presentation/mining_labels.dart';
@@ -33,13 +34,14 @@ class _ComposerScreenState extends ConsumerState<ComposerScreen> {
   List<String> _existingTags = const [];
   String? _deckId;
   final _tags = <String>{};
-  final _cardTypes = <CardType>{CardType.sentenceRecognition};
+  late final Set<CardType> _cardTypes;
   var _includeAudio = true;
   var _includeImage = true;
   var _includeVideo = true;
   var _videoHeight = 540;
   var _loading = true;
   var _saving = false;
+  var _reusingDefaults = false;
 
   @override
   void initState() {
@@ -49,6 +51,7 @@ class _ComposerScreenState extends ConsumerState<ComposerScreen> {
     _sentence = TextEditingController(text: widget.draft.sentence);
     _translation = TextEditingController(text: widget.draft.translation);
     _notes = TextEditingController();
+    _cardTypes = {...widget.draft.preferredCardTypes};
     final canGenerate = widget.draft.canGenerateAudio;
     _includeAudio = canGenerate;
     _includeImage = canGenerate;
@@ -61,17 +64,45 @@ class _ComposerScreenState extends ConsumerState<ComposerScreen> {
     final fallback = await repository.ensureDefaultDeck();
     final decks = await repository.getDecks();
     final tags = await repository.getTags();
+    final defaults = widget.draft.origin == MiningOrigin.player
+        ? ref
+              .read(composerDefaultsProvider.notifier)
+              .forScope(widget.draft.sourceTitle)
+        : ComposerDefaultsState.empty;
     if (!mounted) {
       return;
     }
+    final rememberedDeck = defaults.deckId;
+    final rememberedDeckExists =
+        rememberedDeck != null &&
+        decks.any((deck) => deck.id == rememberedDeck);
+    final resolvedDeck = rememberedDeckExists
+        ? rememberedDeck
+        : decks.any((deck) => deck.id == fallback)
+        ? fallback
+        : (decks.isEmpty ? null : decks.first.id);
+    final deckMissing =
+        rememberedDeck != null && !rememberedDeckExists && decks.isNotEmpty;
     setState(() {
       _decks = decks;
       _existingTags = tags;
-      _deckId = decks.any((deck) => deck.id == fallback)
-          ? fallback
-          : (decks.isEmpty ? null : decks.first.id);
+      _deckId = resolvedDeck;
+      if (defaults.tags.isNotEmpty) {
+        _tags
+          ..clear()
+          ..addAll(defaults.tags);
+      }
+      _reusingDefaults = !defaults.isEmpty;
       _loading = false;
     });
+    if (deckMissing) {
+      _showMessage(AppLocalizations.of(context).miningDefaultsDeckMissing);
+    }
+  }
+
+  void _clearRememberedDefaults() {
+    ref.read(composerDefaultsProvider.notifier).clear();
+    setState(() => _reusingDefaults = false);
   }
 
   @override
@@ -126,6 +157,11 @@ class _ComposerScreenState extends ConsumerState<ComposerScreen> {
         ),
       );
       final draft = widget.draft;
+      if (draft.origin == MiningOrigin.player) {
+        ref
+            .read(composerDefaultsProvider.notifier)
+            .remember(scope: draft.sourceTitle, deckId: _deckId!, tags: _tags);
+      }
       final hasMedia =
           (_includeAudio || _includeImage || _includeVideo) &&
           draft.canGenerateAudio;
@@ -219,6 +255,14 @@ class _ComposerScreenState extends ConsumerState<ComposerScreen> {
                           sentence: _sentence.text,
                           l10n: l10n,
                         ),
+                        if (_reusingDefaults) ...[
+                          const SizedBox(height: 10),
+                          _ReuseHint(
+                            message: l10n.miningReusingDefaults,
+                            clearLabel: l10n.commonClear,
+                            onClear: _clearRememberedDefaults,
+                          ),
+                        ],
                         const SizedBox(height: 14),
                         _Panel(
                           title: l10n.miningComposeHint,
@@ -509,6 +553,45 @@ class _ComposerScreenState extends ConsumerState<ComposerScreen> {
                 ),
               ],
             ),
+    );
+  }
+}
+
+class _ReuseHint extends StatelessWidget {
+  const _ReuseHint({
+    required this.message,
+    required this.clearLabel,
+    required this.onClear,
+  });
+
+  final String message;
+  final String clearLabel;
+  final VoidCallback onClear;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.andillo;
+    final theme = Theme.of(context);
+    return Container(
+      padding: const EdgeInsets.only(left: 12, right: 4, top: 2, bottom: 2),
+      decoration: BoxDecoration(
+        color: colors.primary.withValues(alpha: 0.10),
+        borderRadius: BorderRadius.circular(AndilloRadii.md),
+        border: Border.all(color: colors.primary.withValues(alpha: 0.32)),
+      ),
+      child: Row(
+        children: [
+          Icon(Icons.history, size: 16, color: colors.primary),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              message,
+              style: theme.textTheme.bodySmall?.copyWith(color: colors.primary),
+            ),
+          ),
+          TextButton(onPressed: onClear, child: Text(clearLabel)),
+        ],
+      ),
     );
   }
 }

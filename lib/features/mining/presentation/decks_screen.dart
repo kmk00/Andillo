@@ -464,6 +464,175 @@ class _DecksScreenState extends ConsumerState<DecksScreen> {
     await _afterBulk(l10n.decksBulkDone(count));
   }
 
+  Future<void> _bulkMove() async {
+    final l10n = AppLocalizations.of(context);
+    final ids = _selectedNoteIds.toSet();
+    if (ids.isEmpty) {
+      return;
+    }
+    final selectedNotes = _notes
+        .where((note) => ids.contains(note.id))
+        .toList();
+    final originalByDeck = <String, List<String>>{};
+    for (final note in selectedNotes) {
+      originalByDeck.putIfAbsent(note.deckId, () => []).add(note.id);
+    }
+    final target = await _pickMoveTarget(
+      title: l10n.decksMoveTitle,
+      disabledDeckIds: originalByDeck.keys.toSet(),
+    );
+    if (target == null || !mounted) {
+      return;
+    }
+    await _moveNotes(
+      ids: ids,
+      targetDeckId: target,
+      originalByDeck: originalByDeck,
+    );
+  }
+
+  Future<void> _moveNote(NoteSummary note) async {
+    final l10n = AppLocalizations.of(context);
+    final target = await _pickMoveTarget(
+      title: l10n.decksMoveTitle,
+      disabledDeckIds: {note.deckId},
+    );
+    if (target == null || !mounted) {
+      return;
+    }
+    await _moveNotes(
+      ids: {note.id},
+      targetDeckId: target,
+      originalByDeck: {
+        note.deckId: [note.id],
+      },
+    );
+  }
+
+  Future<void> _moveNotes({
+    required Set<String> ids,
+    required String targetDeckId,
+    required Map<String, List<String>> originalByDeck,
+  }) async {
+    final l10n = AppLocalizations.of(context);
+    final targetDeck = _decks
+        .where((deck) => deck.id == targetDeckId)
+        .firstOrNull;
+    try {
+      final moved = await ref
+          .read(miningRepositoryProvider)
+          .moveNotes(ids, targetDeckId);
+      if (!mounted) {
+        return;
+      }
+      setState(_selectedNoteIds.clear);
+      await _loadAll();
+      if (!mounted) {
+        return;
+      }
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+        SnackBar(
+          content: Text(
+            l10n.decksMoved(
+              moved,
+              targetDeck?.displayPath ?? l10n.decksMoveTitle,
+            ),
+          ),
+          action: SnackBarAction(
+            label: l10n.commonUndo,
+            onPressed: () => unawaited(_undoMove(originalByDeck)),
+          ),
+        ),
+      );
+    } on Object catch (error) {
+      if (mounted) {
+        _snack('$error');
+      }
+    }
+  }
+
+  Future<void> _undoMove(Map<String, List<String>> originalByDeck) async {
+    final l10n = AppLocalizations.of(context);
+    final repository = ref.read(miningRepositoryProvider);
+    try {
+      for (final entry in originalByDeck.entries) {
+        await repository.moveNotes(entry.value, entry.key);
+      }
+      if (!mounted) {
+        return;
+      }
+      await _loadAll();
+      if (mounted) {
+        _snack(l10n.decksMoveUndone);
+      }
+    } on Object catch (error) {
+      if (mounted) {
+        _snack('$error');
+      }
+    }
+  }
+
+  Future<String?> _pickMoveTarget({
+    required String title,
+    required Set<String> disabledDeckIds,
+  }) {
+    final l10n = AppLocalizations.of(context);
+    final colors = context.andillo;
+    return showDialog<String>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(title),
+        content: SizedBox(
+          width: 440,
+          height: 420,
+          child: _decks.isEmpty
+              ? Center(
+                  child: Text(
+                    l10n.decksNoDecks,
+                    style: TextStyle(color: colors.textMuted),
+                  ),
+                )
+              : ListView.builder(
+                  itemCount: _decks.length,
+                  itemBuilder: (context, index) {
+                    final deck = _decks[index];
+                    final disabled = disabledDeckIds.contains(deck.id);
+                    return Padding(
+                      padding: EdgeInsets.only(left: deck.depth * 14.0),
+                      child: ListTile(
+                        dense: true,
+                        enabled: !disabled,
+                        leading: Icon(
+                          disabled
+                              ? Icons.folder_off_outlined
+                              : Icons.folder_outlined,
+                          color: disabled ? colors.textFaint : colors.primary,
+                        ),
+                        title: Text(deck.displayPath),
+                        subtitle: Text(
+                          disabled
+                              ? l10n.decksMoveCurrent
+                              : l10n.decksCardsCount(deck.noteCount),
+                          style: TextStyle(color: colors.textFaint),
+                        ),
+                        onTap: disabled
+                            ? null
+                            : () => Navigator.of(context).pop(deck.id),
+                      ),
+                    );
+                  },
+                ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: Text(l10n.commonCancel),
+          ),
+        ],
+      ),
+    );
+  }
+
   Future<void> _afterBulk(String message) async {
     if (!mounted) {
       return;
@@ -1072,6 +1241,10 @@ class _DecksScreenState extends ConsumerState<DecksScreen> {
                   child: Text(l10n.decksBulkTags),
                 ),
                 TextButton(
+                  onPressed: _bulkMove,
+                  child: Text(l10n.decksBulkMove),
+                ),
+                TextButton(
                   onPressed: _bulkSuspend,
                   child: Text(l10n.decksBulkSuspend),
                 ),
@@ -1158,6 +1331,7 @@ class _DecksScreenState extends ConsumerState<DecksScreen> {
                       isLeech: _leechNoteIds.contains(note.id),
                       onSelected: (value) => _toggleNote(note, value),
                       onDelete: () => _deleteNote(note),
+                      onMove: () => _moveNote(note),
                       onOpen: () => _openNote(note),
                     );
                   },
@@ -1608,6 +1782,7 @@ class _NoteCard extends StatelessWidget {
     required this.isLeech,
     required this.onSelected,
     required this.onDelete,
+    required this.onMove,
     required this.onOpen,
   });
 
@@ -1617,6 +1792,7 @@ class _NoteCard extends StatelessWidget {
   final bool isLeech;
   final ValueChanged<bool> onSelected;
   final VoidCallback onDelete;
+  final VoidCallback onMove;
   final VoidCallback onOpen;
 
   @override
@@ -1717,6 +1893,12 @@ class _NoteCard extends StatelessWidget {
                       ],
                     ],
                   ),
+                ),
+                IconButton(
+                  tooltip: l10n.decksMoveAction,
+                  onPressed: onMove,
+                  icon: const Icon(Icons.drive_file_move_outline, size: 18),
+                  visualDensity: VisualDensity.compact,
                 ),
                 IconButton(
                   tooltip: l10n.decksDeleteNote,
