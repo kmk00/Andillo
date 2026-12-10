@@ -55,6 +55,17 @@ class WordNoteRepository {
     return row.read<int>('note_count');
   }
 
+  /// Expressions that already have at least one note.
+  ///
+  /// Used by the script view to mark mined words and filter unmined lines.
+  Future<Set<String>> expressionsWithNotes() async {
+    final rows = await _db.select(_db.wordNotes).get();
+    return {
+      for (final row in rows)
+        if (row.expression.trim().isNotEmpty) row.expression.trim(),
+    };
+  }
+
   Future<WordNote?> getById(String id) async {
     final row = await (_db.select(
       _db.wordNotes,

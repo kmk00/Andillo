@@ -259,6 +259,15 @@ class _ShowDetailScreenState extends ConsumerState<ShowDetailScreen> {
     await _load();
   }
 
+  Future<void> _openScript(Episode episode) async {
+    await context.push(
+      '/library/${episode.showId}/episode/${episode.id}/script',
+    );
+    if (mounted) {
+      await _load();
+    }
+  }
+
   Future<void> _play(Episode episode) async {
     final tracks = _tracks[episode.id] ?? const [];
     final primary =
@@ -810,6 +819,7 @@ class _ShowDetailScreenState extends ConsumerState<ShowDetailScreen> {
                         tracks: _tracks[episode.id] ?? const [],
                         l10n: l10n,
                         onPlay: () => _play(episode),
+                        onScript: () => _openScript(episode),
                         onRelink: () => _relink(episode),
                         onRemove: () => _removeEpisode(episode),
                         onReset: () => _resetProgress(episode),
@@ -843,6 +853,7 @@ class _EpisodeRow extends StatelessWidget {
     required this.tracks,
     required this.l10n,
     required this.onPlay,
+    required this.onScript,
     required this.onRelink,
     required this.onRemove,
     required this.onReset,
@@ -854,6 +865,7 @@ class _EpisodeRow extends StatelessWidget {
   final List<SubtitleTrack> tracks;
   final AppLocalizations l10n;
   final VoidCallback onPlay;
+  final VoidCallback onScript;
   final VoidCallback onRelink;
   final VoidCallback onRemove;
   final VoidCallback onReset;
@@ -948,6 +960,12 @@ class _EpisodeRow extends StatelessWidget {
             ),
           const SizedBox(width: 8),
           IconButton(
+            onPressed: onScript,
+            tooltip: l10n.libraryScript,
+            icon: const Icon(Icons.article_outlined),
+            color: colors.primarySoft,
+          ),
+          IconButton(
             onPressed: missing ? onRelink : onPlay,
             tooltip: missing ? l10n.libraryRelink : l10n.libraryPlay,
             icon: Icon(missing ? Icons.folder_open : Icons.play_arrow),
@@ -957,6 +975,8 @@ class _EpisodeRow extends StatelessWidget {
             tooltip: l10n.commonMoreActions,
             onSelected: (value) {
               switch (value) {
+                case 'script':
+                  onScript();
                 case 'relink':
                   onRelink();
                 case 'reset':
@@ -970,6 +990,7 @@ class _EpisodeRow extends StatelessWidget {
               }
             },
             itemBuilder: (context) => [
+              PopupMenuItem(value: 'script', child: Text(l10n.libraryScript)),
               PopupMenuItem(value: 'relink', child: Text(l10n.libraryRelink)),
               PopupMenuItem(
                 value: 'reset',
