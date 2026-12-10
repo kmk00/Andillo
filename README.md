@@ -251,6 +251,8 @@ receives text context.
   saved as word notes.
 - 44-expression crocodile reaction sticker set for the AI tutor, grouped by
   mood and rotated by tutor state (idle, thinking, answer, quiz feedback, error).
+- Animated WebP reactions replace the static tutor stickers when motion is
+  allowed; the PNG set remains as the reduced-motion fallback.
 - `Ctrl+T` toggles the tutor panel; `Shift+T` opens it and explains the current
   subtitle line.
 

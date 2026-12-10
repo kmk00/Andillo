@@ -11,17 +11,24 @@ class AiMascotLook {
   const AiMascotLook({
     required this.assets,
     required this.accent,
+    this.animations = const <String>[],
     this.pulse = false,
   });
 
-  /// Sticker variants for this state, in the order they are rotated.
+  /// Static sticker variants for this state, used as the reduced-motion
+  /// fallback and kept in the order they are rotated.
   final List<String> assets;
+
+  /// Animated WebP variants for this state. Empty when the state has none,
+  /// in which case [assets] is used for both modes.
+  final List<String> animations;
   final Color accent;
   final bool pulse;
 
-  String assetFor(int variant) {
-    assert(assets.isNotEmpty, 'Every mascot state needs at least one sticker.');
-    return assets[variant.abs() % assets.length];
+  String assetFor(int variant, {bool animated = false}) {
+    final list = animated && animations.isNotEmpty ? animations : assets;
+    assert(list.isNotEmpty, 'Every mascot state needs at least one sticker.');
+    return list[variant.abs() % list.length];
   }
 }
 
@@ -106,6 +113,47 @@ const _sleepyAssets = <String>[
   'assets/images/stickers/10_sleepy/34.png',
 ];
 
+// Animated WebP reactions live in assets/images/stickers/anim/ and follow the
+// same expression groups as the static PNGs. The stills above stay in the
+// bundle as the reduced-motion fallback.
+const _happyAnimations = <String>[
+  'assets/images/stickers/anim/answer_idea.webp',
+];
+
+const _loveAnimations = <String>[
+  'assets/images/stickers/anim/love_touched.webp',
+];
+
+const _approvalAnimations = <String>[
+  'assets/images/stickers/anim/approval_sunglasses.webp',
+  'assets/images/stickers/anim/approval_phone.webp',
+  'assets/images/stickers/anim/approval_hood.webp',
+];
+
+const _thinkingAnimations = <String>[
+  'assets/images/stickers/anim/thinking_curious.webp',
+  'assets/images/stickers/anim/thinking_ponder.webp',
+];
+
+const _shyAnimations = <String>[
+  'assets/images/stickers/anim/shy_peek.webp',
+  'assets/images/stickers/anim/shy_facepalm.webp',
+  'assets/images/stickers/anim/shy_nervous.webp',
+  'assets/images/stickers/anim/shy_overwhelmed.webp',
+];
+
+const _sadAnimations = <String>['assets/images/stickers/anim/sad_pout.webp'];
+
+const _annoyedAnimations = <String>[
+  'assets/images/stickers/anim/annoyed_hmph.webp',
+  'assets/images/stickers/anim/annoyed_angry.webp',
+];
+
+const _sleepyAnimations = <String>[
+  'assets/images/stickers/anim/sleepy_yawn.webp',
+  'assets/images/stickers/anim/sleepy_bored.webp',
+];
+
 const _idleAssets = <String>[..._neutralAssets, ..._sleepyAssets];
 
 const _answerAssets = <String>[
@@ -124,6 +172,22 @@ const _incorrectAssets = <String>[..._annoyedAssets, ..._sadAssets];
 
 const _errorAssets = <String>[..._shockedAssets, ..._shyAssets, ..._sadAssets];
 
+// Neutral and shocked have no animated clips yet, so those states fall back to
+// their static artwork in animation mode too.
+const _idleAnimations = <String>[..._sleepyAnimations];
+
+const _answerAnimations = <String>[..._happyAnimations, ..._approvalAnimations];
+
+const _correctAnimations = <String>[
+  ..._happyAnimations,
+  ..._loveAnimations,
+  ..._approvalAnimations,
+];
+
+const _incorrectAnimations = <String>[..._annoyedAnimations, ..._sadAnimations];
+
+const _errorAnimations = <String>[..._shyAnimations, ..._sadAnimations];
+
 /// All sticker variants for a tutor state.
 List<String> aiMascotAssetsFor(AiMascotState state) {
   return switch (state) {
@@ -133,6 +197,18 @@ List<String> aiMascotAssetsFor(AiMascotState state) {
     AiMascotState.quizCorrect => _correctAssets,
     AiMascotState.quizIncorrect => _incorrectAssets,
     AiMascotState.error => _errorAssets,
+  };
+}
+
+/// All animated variants for a tutor state.
+List<String> aiMascotAnimationsFor(AiMascotState state) {
+  return switch (state) {
+    AiMascotState.idle => _idleAnimations,
+    AiMascotState.thinking => _thinkingAnimations,
+    AiMascotState.answer => _answerAnimations,
+    AiMascotState.quizCorrect => _correctAnimations,
+    AiMascotState.quizIncorrect => _incorrectAnimations,
+    AiMascotState.error => _errorAnimations,
   };
 }
 
@@ -184,27 +260,33 @@ AiMascotLook aiMascotLook(AiMascotState state, AndilloColors colors) {
   return switch (state) {
     AiMascotState.idle => AiMascotLook(
       assets: _idleAssets,
+      animations: _idleAnimations,
       accent: colors.primary,
     ),
     AiMascotState.thinking => AiMascotLook(
       assets: _thinkingAssets,
+      animations: _thinkingAnimations,
       accent: colors.sky,
       pulse: true,
     ),
     AiMascotState.answer => AiMascotLook(
       assets: _answerAssets,
+      animations: _answerAnimations,
       accent: colors.secondary,
     ),
     AiMascotState.quizCorrect => AiMascotLook(
       assets: _correctAssets,
+      animations: _correctAnimations,
       accent: colors.primary,
     ),
     AiMascotState.quizIncorrect => AiMascotLook(
       assets: _incorrectAssets,
+      animations: _incorrectAnimations,
       accent: colors.coral,
     ),
     AiMascotState.error => AiMascotLook(
       assets: _errorAssets,
+      animations: _errorAnimations,
       accent: colors.coral,
     ),
   };
@@ -233,6 +315,7 @@ class AiMascot extends StatelessWidget {
     final look = aiMascotLook(state, colors);
     final l10n = AppLocalizations.of(context);
     final message = aiMascotMessage(l10n, state);
+    final animated = animate && !context.andilloReducedMotion;
 
     Widget avatar = Container(
       width: size,
@@ -247,11 +330,15 @@ class AiMascot extends StatelessWidget {
         ],
       ),
       child: ClipOval(
-        child: Image.asset(look.assetFor(variant), fit: BoxFit.cover),
+        child: Image.asset(
+          look.assetFor(variant, animated: animated),
+          fit: BoxFit.cover,
+          gaplessPlayback: true,
+        ),
       ),
     );
 
-    if (look.pulse && animate) {
+    if (look.pulse && animated) {
       avatar = TweenAnimationBuilder<double>(
         tween: Tween(begin: 0.9, end: 1),
         duration: const Duration(milliseconds: 420),
@@ -276,6 +363,7 @@ class AiMascotSticker extends StatelessWidget {
     required this.state,
     this.size = 64,
     this.variant = 0,
+    this.animate = true,
     super.key,
   });
 
@@ -283,10 +371,14 @@ class AiMascotSticker extends StatelessWidget {
   final double size;
   final int variant;
 
+  /// Plays the animated WebP reaction unless reduced motion is requested.
+  final bool animate;
+
   @override
   Widget build(BuildContext context) {
     final look = aiMascotLook(state, context.andillo);
     final message = aiMascotMessage(AppLocalizations.of(context), state);
+    final animated = animate && !context.andilloReducedMotion;
 
     return Semantics(
       image: true,
@@ -294,9 +386,10 @@ class AiMascotSticker extends StatelessWidget {
       child: Tooltip(
         message: message,
         child: Image.asset(
-          look.assetFor(variant),
+          look.assetFor(variant, animated: animated),
           height: size,
           fit: BoxFit.contain,
+          gaplessPlayback: true,
         ),
       ),
     );

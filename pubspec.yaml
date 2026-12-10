@@ -81,6 +81,7 @@ flutter:
     - assets/images/stickers/08_annoyed/
     - assets/images/stickers/09_shocked/
     - assets/images/stickers/10_sleepy/
+    - assets/images/stickers/anim/
     - assets/dictionary/
   fonts:
     - family: KomikaDisplay

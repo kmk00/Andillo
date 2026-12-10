@@ -787,6 +787,7 @@ class _AiPanelState extends ConsumerState<AiPanel> {
                       state: mascotState,
                       size: 112,
                       variant: _reactionVariant,
+                      animate: !reducedMotion,
                     ),
                   ],
                 ),

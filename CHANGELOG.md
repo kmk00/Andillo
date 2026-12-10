@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### AI tutor
+- The tutor's reaction stickers are now animated WebP clips (16 clips grouped
+  by expression: happy, love, approval, thinking, shy, sad, annoyed and sleepy)
+  instead of static PNGs. Both the header avatar and the large reaction sticker
+  animate; the PNG set is used automatically when reduced motion is enabled.
+  The main-menu mascot is unchanged.
+
 ## 1.3.1 — 2026-12-09
 
 ### AI tutor

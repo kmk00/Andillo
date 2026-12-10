@@ -2,6 +2,9 @@
   "source": "/home/lukasz/Pulpit/Anidillo",
   "note": "44 reaction stickers for the Andillo AI tutor. Each file keeps its original number from the source folder; use manifest.json to map it back.",
   "total": 44,
+  "animated_total": 16,
+  "animated_source": "/home/lukasz/Pobrane/animacje",
+  "animated_note": "16 animated WebP reactions (341x341, 5 fps, 8-bit alpha, infinite loop) used by the AI tutor. Static PNGs above remain in the bundle as the reduced-motion fallback. 01_neutral and 09_shocked have no animated variants yet.",
   "extra_preserved": "assets/images/croc_buddy.png (source: krokodyl)",
   "groups": [
     {
@@ -38,7 +41,8 @@
           "source": "44.png",
           "description_pl": "spokojna, przymknięte oczy"
         }
-      ]
+      ],
+      "animations": []
     },
     {
       "id": "02_happy",
@@ -84,6 +88,15 @@
           "source": "33.png",
           "description_pl": "celebruje, ręce w górze"
         }
+      ],
+      "animations": [
+        {
+          "file": "anim/answer_idea.webp",
+          "source": "Gemini_Generated_Image_73ui4473ui4473ui-ezgif.com-webp-maker.webp",
+          "frames": 9,
+          "duration_ms": 1800,
+          "description_pl": "pewny siebie gest palcem w górę, iskierki"
+        }
       ]
     },
     {
@@ -115,6 +128,15 @@
           "source": "41.png",
           "description_pl": "przytula pluszaka, serca"
         }
+      ],
+      "animations": [
+        {
+          "file": "anim/love_touched.webp",
+          "source": "Gemini_Generated_Image_hw0hv2hw0hv2hw0h-ezgif.com-webp-maker.webp",
+          "frames": 9,
+          "duration_ms": 1800,
+          "description_pl": "wzruszenie, łzy i serce, dłonie złożone"
+        }
       ]
     },
     {
@@ -140,6 +162,29 @@
           "file": "04_approval/40.png",
           "source": "40.png",
           "description_pl": "okulary, kciuk w górę, iskierka"
+        }
+      ],
+      "animations": [
+        {
+          "file": "anim/approval_sunglasses.webp",
+          "source": "Gemini_Generated_Image2-ezgif.com-webp-maker.webp",
+          "frames": 9,
+          "duration_ms": 1800,
+          "description_pl": "okulary, kciuk w górę, iskierka"
+        },
+        {
+          "file": "anim/approval_phone.webp",
+          "source": "Gemini_Generated_Image_2s5buh2s5buh2s5b-ezgif.com-webp-maker.webp",
+          "frames": 9,
+          "duration_ms": 1800,
+          "description_pl": "telefon, mrugnięcie, peace, iskierka"
+        },
+        {
+          "file": "anim/approval_hood.webp",
+          "source": "Gemini_Generated_Image_7lxb8p7lxb8p7lxb-ezgif.com-webp-maker.webp",
+          "frames": 9,
+          "duration_ms": 1800,
+          "description_pl": "kaptur zasłania oczy, iskierka, pewny siebie"
         }
       ]
     },
@@ -171,6 +216,22 @@
           "file": "05_thinking/39.png",
           "source": "39.png",
           "description_pl": "myśli, „?”, palec przy brodzie"
+        }
+      ],
+      "animations": [
+        {
+          "file": "anim/thinking_curious.webp",
+          "source": "Gemini_Generated_Image-ezgif.com-webp-maker.webp",
+          "frames": 9,
+          "duration_ms": 1800,
+          "description_pl": "dłoń na brodzie, rozgląda się, „?”"
+        },
+        {
+          "file": "anim/thinking_ponder.webp",
+          "source": "Gemini_Generated_Image_tpahkgtpahkgtpah1-ezgif.com-webp-maker.webp",
+          "frames": 11,
+          "duration_ms": 2200,
+          "description_pl": "dłoń na brodzie, duży „?”, zastanowienie"
         }
       ]
     },
@@ -218,6 +279,36 @@
           "source": "37.png",
           "description_pl": "zasłania twarz, „...”"
         }
+      ],
+      "animations": [
+        {
+          "file": "anim/shy_peek.webp",
+          "source": "Gemini_Generated_Image_5b0rlp5b0rlp5b0r-ezgif.com-webp-maker.webp",
+          "frames": 10,
+          "duration_ms": 2000,
+          "description_pl": "wystaje z kaptura, „!!”, nieśmiała"
+        },
+        {
+          "file": "anim/shy_facepalm.webp",
+          "source": "Gemini_Generated_Image_c8txltc8txltc8tx-ezgif.com-webp-maker.webp",
+          "frames": 17,
+          "duration_ms": 3450,
+          "description_pl": "zasłania twarz dłońmi, gryzmoli, zawstydzenie"
+        },
+        {
+          "file": "anim/shy_nervous.webp",
+          "source": "Gemini_Generated_Image_e9z695e9z695e9z6-ezgif.com-webp-maker.webp",
+          "frames": 9,
+          "duration_ms": 1800,
+          "description_pl": "spocone dłonie, nerwowy uśmiech"
+        },
+        {
+          "file": "anim/shy_overwhelmed.webp",
+          "source": "Gemini_Generated_Image_gux836gux836gux8-ezgif.com-webp-maker.webp",
+          "frames": 9,
+          "duration_ms": 1800,
+          "description_pl": "chowa się w kapturze, zawroty, przytłoczenie"
+        }
       ]
     },
     {
@@ -243,6 +334,15 @@
           "file": "07_sad/27.png",
           "source": "27.png",
           "description_pl": "płacze, zasłania twarz"
+        }
+      ],
+      "animations": [
+        {
+          "file": "anim/sad_pout.webp",
+          "source": "Gemini_Generated_Image_tqv7t4tqv7t4tqv7-ezgif.com-webp-maker.webp",
+          "frames": 9,
+          "duration_ms": 1800,
+          "description_pl": "nadąsana, smutna, szeroko otwarte oczy"
         }
       ]
     },
@@ -280,6 +380,22 @@
           "source": "36.png",
           "description_pl": "zła mina, „!!”"
         }
+      ],
+      "animations": [
+        {
+          "file": "anim/annoyed_hmph.webp",
+          "source": "Gemini_Generated_Image3-ezgif.com-webp-maker.webp",
+          "frames": 8,
+          "duration_ms": 1600,
+          "description_pl": "odwraca się z westchnieniem, nadąsana"
+        },
+        {
+          "file": "anim/annoyed_angry.webp",
+          "source": "Gemini_Generated_Image_lejucxlejucxleju-ezgif.com-webp-maker.webp",
+          "frames": 9,
+          "duration_ms": 1800,
+          "description_pl": "złość, krzyk, czerwona ikona"
+        }
       ]
     },
     {
@@ -306,7 +422,8 @@
           "source": "43.png",
           "description_pl": "szok, szeroko otwarte oczy, „!!”"
         }
-      ]
+      ],
+      "animations": []
     },
     {
       "id": "10_sleepy",
@@ -331,6 +448,22 @@
           "file": "10_sleepy/34.png",
           "source": "34.png",
           "description_pl": "przymknięte oczy, „...”"
+        }
+      ],
+      "animations": [
+        {
+          "file": "anim/sleepy_yawn.webp",
+          "source": "Gemini_Generated_Image1-ezgif.com-webp-maker.webp",
+          "frames": 8,
+          "duration_ms": 1600,
+          "description_pl": "ziewa, przymknięte oczy, nuda"
+        },
+        {
+          "file": "anim/sleepy_bored.webp",
+          "source": "Gemini_Generated_Image_817lmo817lmo817l-ezgif.com-webp-maker.webp",
+          "frames": 9,
+          "duration_ms": 1800,
+          "description_pl": "znudzona, myśli „...”, dłoń na brodzie"
         }
       ]
     }
