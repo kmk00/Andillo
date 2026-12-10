@@ -4,10 +4,12 @@ import 'package:andillo/app/l10n/generated/app_localizations.dart';
 import 'package:andillo/app/theme/theme_extensions.dart';
 import 'package:andillo/features/library/data/library_import.dart';
 import 'package:andillo/features/library/data/library_repository.dart';
+import 'package:andillo/features/library/data/youtube_service.dart';
 import 'package:andillo/features/library/domain/library_models.dart';
 import 'package:andillo/features/library/presentation/add_show_dialog.dart';
 import 'package:andillo/features/library/presentation/import_folder_dialog.dart';
 import 'package:andillo/features/library/presentation/show_cover.dart';
+import 'package:andillo/features/library/presentation/youtube_import_dialog.dart';
 import 'package:andillo/shared/background/banner_backdrop.dart';
 import 'package:andillo/shared/widgets/home_button.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -100,6 +102,26 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     }
   }
 
+  Future<void> _importYoutube() async {
+    final result = await showDialog<YoutubeImportResult>(
+      context: context,
+      builder: (context) => const YoutubeImportDialog(),
+    );
+    if (result != null) {
+      await _load();
+      if (mounted) {
+        final l10n = AppLocalizations.of(context);
+        ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+          SnackBar(
+            content: Text(
+              '${l10n.youtubeImportedTitle} · ${result.show.title}',
+            ),
+          ),
+        );
+      }
+    }
+  }
+
   List<LibraryShowSummary> get _visible {
     final query = _search.text.trim().toLowerCase();
     final filtered =
@@ -138,7 +160,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final visible = _visible;
-    final compactActions = MediaQuery.sizeOf(context).width < 760;
+    final compactActions = MediaQuery.sizeOf(context).width < 1000;
 
     return BannerScaffold(
       appBar: AppBar(
@@ -146,6 +168,11 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
         actions: [
           const HomeButton(),
           if (compactActions) ...[
+            IconButton(
+              onPressed: _importYoutube,
+              tooltip: l10n.youtubeSearchTitle,
+              icon: const Icon(Icons.smart_display_outlined),
+            ),
             IconButton(
               onPressed: _importFolder,
               tooltip: l10n.libraryImportFolder,
@@ -158,6 +185,12 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
             ),
             const SizedBox(width: 8),
           ] else ...[
+            TextButton.icon(
+              onPressed: _importYoutube,
+              icon: const Icon(Icons.smart_display_outlined, size: 18),
+              label: Text(l10n.youtubeSearchTitle),
+            ),
+            const SizedBox(width: 8),
             TextButton.icon(
               onPressed: _importFolder,
               icon: const Icon(Icons.folder_open_outlined, size: 18),
@@ -281,6 +314,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                                 : null,
                             onAdd: _addShow,
                             onImport: _importFolder,
+                            onYoutube: _importYoutube,
                             l10n: l10n,
                           )
                         else
@@ -408,6 +442,7 @@ class _EmptyLibrary extends StatelessWidget {
     required this.title,
     required this.onAdd,
     required this.onImport,
+    required this.onYoutube,
     required this.l10n,
     this.body,
   });
@@ -416,6 +451,7 @@ class _EmptyLibrary extends StatelessWidget {
   final String? body;
   final VoidCallback onAdd;
   final VoidCallback onImport;
+  final VoidCallback onYoutube;
   final AppLocalizations l10n;
 
   @override
@@ -459,6 +495,11 @@ class _EmptyLibrary extends StatelessWidget {
                 onPressed: onImport,
                 icon: const Icon(Icons.folder_open),
                 label: Text(l10n.libraryImportFolder),
+              ),
+              OutlinedButton.icon(
+                onPressed: onYoutube,
+                icon: const Icon(Icons.smart_display_outlined),
+                label: Text(l10n.youtubeSearchTitle),
               ),
               if (body != null)
                 TextButton.icon(

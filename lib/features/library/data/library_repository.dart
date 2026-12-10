@@ -211,6 +211,9 @@ LIMIT ?
             lastPositionMs: Value(episode.lastPosition.inMilliseconds),
             watchedMs: Value(episode.watched.inMilliseconds),
             finished: Value(episode.finished),
+            metadataJson: Value(
+              episode.metadata.isEmpty ? null : jsonEncode(episode.metadata),
+            ),
             addedAt: _ms(episode.addedAt),
             updatedAt: _ms(episode.updatedAt),
           ),
@@ -368,6 +371,7 @@ LIMIT ?
       lastPosition: Duration(milliseconds: row.lastPositionMs),
       watched: Duration(milliseconds: row.watchedMs),
       finished: row.finished,
+      metadata: _jsonMap(row.metadataJson),
       addedAt: _date(row.addedAt),
       updatedAt: _date(row.updatedAt),
     );

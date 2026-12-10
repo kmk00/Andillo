@@ -71,7 +71,7 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 9;
+  int get schemaVersion => 10;
 
   @override
   MigrationStrategy get migration {
@@ -162,6 +162,19 @@ class AppDatabase extends _$AppDatabase {
           if (columns.isNotEmpty && !hasBackground) {
             await customStatement(
               'ALTER TABLE decks ADD COLUMN background_path TEXT',
+            );
+          }
+        }
+        if (from < 10) {
+          final columns = await customSelect(
+            'PRAGMA table_info(library_episodes)',
+          ).get();
+          final hasMetadata = columns.any(
+            (row) => row.read<String>('name') == 'metadata_json',
+          );
+          if (columns.isNotEmpty && !hasMetadata) {
+            await customStatement(
+              'ALTER TABLE library_episodes ADD COLUMN metadata_json TEXT',
             );
           }
         }

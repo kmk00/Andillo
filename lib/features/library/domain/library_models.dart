@@ -116,7 +116,8 @@ class Episode {
     this.lastPosition = Duration.zero,
     this.watched = Duration.zero,
     this.finished = false,
-  }) {
+    Map<String, dynamic> metadata = const {},
+  }) : metadata = Map.unmodifiable(metadata) {
     if (id.trim().isEmpty) {
       throw ArgumentError.value(id, 'id', 'must not be empty');
     }
@@ -145,6 +146,7 @@ class Episode {
   final Duration lastPosition;
   final Duration watched;
   final bool finished;
+  final Map<String, dynamic> metadata;
   final DateTime addedAt;
   final DateTime updatedAt;
 
@@ -158,6 +160,7 @@ class Episode {
     Duration? lastPosition,
     Duration? watched,
     bool? finished,
+    Map<String, dynamic>? metadata,
     DateTime? updatedAt,
   }) {
     return Episode(
@@ -172,6 +175,7 @@ class Episode {
       lastPosition: lastPosition ?? this.lastPosition,
       watched: watched ?? this.watched,
       finished: finished ?? this.finished,
+      metadata: metadata ?? this.metadata,
       addedAt: addedAt,
       updatedAt: updatedAt ?? DateTime.now(),
     );

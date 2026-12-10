@@ -1347,6 +1347,17 @@ class $LibraryEpisodesTable extends LibraryEpisodes
     type: DriftSqlType.int,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _metadataJsonMeta = const VerificationMeta(
+    'metadataJson',
+  );
+  @override
+  late final GeneratedColumn<String> metadataJson = GeneratedColumn<String>(
+    'metadata_json',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -1362,6 +1373,7 @@ class $LibraryEpisodesTable extends LibraryEpisodes
     finished,
     addedAt,
     updatedAt,
+    metadataJson,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -1466,6 +1478,15 @@ class $LibraryEpisodesTable extends LibraryEpisodes
     } else if (isInserting) {
       context.missing(_updatedAtMeta);
     }
+    if (data.containsKey('metadata_json')) {
+      context.handle(
+        _metadataJsonMeta,
+        metadataJson.isAcceptableOrUnknown(
+          data['metadata_json']!,
+          _metadataJsonMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -1527,6 +1548,10 @@ class $LibraryEpisodesTable extends LibraryEpisodes
         DriftSqlType.int,
         data['${effectivePrefix}updated_at'],
       )!,
+      metadataJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}metadata_json'],
+      ),
     );
   }
 
@@ -1551,6 +1576,7 @@ class LibraryEpisodeRow extends DataClass
   final bool finished;
   final int addedAt;
   final int updatedAt;
+  final String? metadataJson;
   const LibraryEpisodeRow({
     required this.id,
     required this.showId,
@@ -1565,6 +1591,7 @@ class LibraryEpisodeRow extends DataClass
     required this.finished,
     required this.addedAt,
     required this.updatedAt,
+    this.metadataJson,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -1592,6 +1619,9 @@ class LibraryEpisodeRow extends DataClass
     map['finished'] = Variable<bool>(finished);
     map['added_at'] = Variable<int>(addedAt);
     map['updated_at'] = Variable<int>(updatedAt);
+    if (!nullToAbsent || metadataJson != null) {
+      map['metadata_json'] = Variable<String>(metadataJson);
+    }
     return map;
   }
 
@@ -1620,6 +1650,9 @@ class LibraryEpisodeRow extends DataClass
       finished: Value(finished),
       addedAt: Value(addedAt),
       updatedAt: Value(updatedAt),
+      metadataJson: metadataJson == null && nullToAbsent
+          ? const Value.absent()
+          : Value(metadataJson),
     );
   }
 
@@ -1642,6 +1675,7 @@ class LibraryEpisodeRow extends DataClass
       finished: serializer.fromJson<bool>(json['finished']),
       addedAt: serializer.fromJson<int>(json['addedAt']),
       updatedAt: serializer.fromJson<int>(json['updatedAt']),
+      metadataJson: serializer.fromJson<String?>(json['metadataJson']),
     );
   }
   @override
@@ -1661,6 +1695,7 @@ class LibraryEpisodeRow extends DataClass
       'finished': serializer.toJson<bool>(finished),
       'addedAt': serializer.toJson<int>(addedAt),
       'updatedAt': serializer.toJson<int>(updatedAt),
+      'metadataJson': serializer.toJson<String?>(metadataJson),
     };
   }
 
@@ -1678,6 +1713,7 @@ class LibraryEpisodeRow extends DataClass
     bool? finished,
     int? addedAt,
     int? updatedAt,
+    Value<String?> metadataJson = const Value.absent(),
   }) => LibraryEpisodeRow(
     id: id ?? this.id,
     showId: showId ?? this.showId,
@@ -1694,6 +1730,7 @@ class LibraryEpisodeRow extends DataClass
     finished: finished ?? this.finished,
     addedAt: addedAt ?? this.addedAt,
     updatedAt: updatedAt ?? this.updatedAt,
+    metadataJson: metadataJson.present ? metadataJson.value : this.metadataJson,
   );
   LibraryEpisodeRow copyWithCompanion(LibraryEpisodesCompanion data) {
     return LibraryEpisodeRow(
@@ -1716,6 +1753,9 @@ class LibraryEpisodeRow extends DataClass
       finished: data.finished.present ? data.finished.value : this.finished,
       addedAt: data.addedAt.present ? data.addedAt.value : this.addedAt,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      metadataJson: data.metadataJson.present
+          ? data.metadataJson.value
+          : this.metadataJson,
     );
   }
 
@@ -1734,7 +1774,8 @@ class LibraryEpisodeRow extends DataClass
           ..write('watchedMs: $watchedMs, ')
           ..write('finished: $finished, ')
           ..write('addedAt: $addedAt, ')
-          ..write('updatedAt: $updatedAt')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('metadataJson: $metadataJson')
           ..write(')'))
         .toString();
   }
@@ -1754,6 +1795,7 @@ class LibraryEpisodeRow extends DataClass
     finished,
     addedAt,
     updatedAt,
+    metadataJson,
   );
   @override
   bool operator ==(Object other) =>
@@ -1771,7 +1813,8 @@ class LibraryEpisodeRow extends DataClass
           other.watchedMs == this.watchedMs &&
           other.finished == this.finished &&
           other.addedAt == this.addedAt &&
-          other.updatedAt == this.updatedAt);
+          other.updatedAt == this.updatedAt &&
+          other.metadataJson == this.metadataJson);
 }
 
 class LibraryEpisodesCompanion extends UpdateCompanion<LibraryEpisodeRow> {
@@ -1788,6 +1831,7 @@ class LibraryEpisodesCompanion extends UpdateCompanion<LibraryEpisodeRow> {
   final Value<bool> finished;
   final Value<int> addedAt;
   final Value<int> updatedAt;
+  final Value<String?> metadataJson;
   final Value<int> rowid;
   const LibraryEpisodesCompanion({
     this.id = const Value.absent(),
@@ -1803,6 +1847,7 @@ class LibraryEpisodesCompanion extends UpdateCompanion<LibraryEpisodeRow> {
     this.finished = const Value.absent(),
     this.addedAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
+    this.metadataJson = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   LibraryEpisodesCompanion.insert({
@@ -1819,6 +1864,7 @@ class LibraryEpisodesCompanion extends UpdateCompanion<LibraryEpisodeRow> {
     this.finished = const Value.absent(),
     required int addedAt,
     required int updatedAt,
+    this.metadataJson = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        showId = Value(showId),
@@ -1839,6 +1885,7 @@ class LibraryEpisodesCompanion extends UpdateCompanion<LibraryEpisodeRow> {
     Expression<bool>? finished,
     Expression<int>? addedAt,
     Expression<int>? updatedAt,
+    Expression<String>? metadataJson,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -1855,6 +1902,7 @@ class LibraryEpisodesCompanion extends UpdateCompanion<LibraryEpisodeRow> {
       if (finished != null) 'finished': finished,
       if (addedAt != null) 'added_at': addedAt,
       if (updatedAt != null) 'updated_at': updatedAt,
+      if (metadataJson != null) 'metadata_json': metadataJson,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -1873,6 +1921,7 @@ class LibraryEpisodesCompanion extends UpdateCompanion<LibraryEpisodeRow> {
     Value<bool>? finished,
     Value<int>? addedAt,
     Value<int>? updatedAt,
+    Value<String?>? metadataJson,
     Value<int>? rowid,
   }) {
     return LibraryEpisodesCompanion(
@@ -1889,6 +1938,7 @@ class LibraryEpisodesCompanion extends UpdateCompanion<LibraryEpisodeRow> {
       finished: finished ?? this.finished,
       addedAt: addedAt ?? this.addedAt,
       updatedAt: updatedAt ?? this.updatedAt,
+      metadataJson: metadataJson ?? this.metadataJson,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -1935,6 +1985,9 @@ class LibraryEpisodesCompanion extends UpdateCompanion<LibraryEpisodeRow> {
     if (updatedAt.present) {
       map['updated_at'] = Variable<int>(updatedAt.value);
     }
+    if (metadataJson.present) {
+      map['metadata_json'] = Variable<String>(metadataJson.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -1957,6 +2010,7 @@ class LibraryEpisodesCompanion extends UpdateCompanion<LibraryEpisodeRow> {
           ..write('finished: $finished, ')
           ..write('addedAt: $addedAt, ')
           ..write('updatedAt: $updatedAt, ')
+          ..write('metadataJson: $metadataJson, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -15859,6 +15913,7 @@ typedef $$LibraryEpisodesTableCreateCompanionBuilder =
       Value<bool> finished,
       required int addedAt,
       required int updatedAt,
+      Value<String?> metadataJson,
       Value<int> rowid,
     });
 typedef $$LibraryEpisodesTableUpdateCompanionBuilder =
@@ -15876,6 +15931,7 @@ typedef $$LibraryEpisodesTableUpdateCompanionBuilder =
       Value<bool> finished,
       Value<int> addedAt,
       Value<int> updatedAt,
+      Value<String?> metadataJson,
       Value<int> rowid,
     });
 
@@ -16030,6 +16086,11 @@ class $$LibraryEpisodesTableFilterComposer
 
   ColumnFilters<int> get updatedAt => $composableBuilder(
     column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get metadataJson => $composableBuilder(
+    column: $table.metadataJson,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -16201,6 +16262,11 @@ class $$LibraryEpisodesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get metadataJson => $composableBuilder(
+    column: $table.metadataJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   $$LibraryShowsTableOrderingComposer get showId {
     final $$LibraryShowsTableOrderingComposer composer = $composerBuilder(
       composer: this,
@@ -16275,6 +16341,11 @@ class $$LibraryEpisodesTableAnnotationComposer
 
   GeneratedColumn<int> get updatedAt =>
       $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get metadataJson => $composableBuilder(
+    column: $table.metadataJson,
+    builder: (column) => column,
+  );
 
   $$LibraryShowsTableAnnotationComposer get showId {
     final $$LibraryShowsTableAnnotationComposer composer = $composerBuilder(
@@ -16423,6 +16494,7 @@ class $$LibraryEpisodesTableTableManager
                 Value<bool> finished = const Value.absent(),
                 Value<int> addedAt = const Value.absent(),
                 Value<int> updatedAt = const Value.absent(),
+                Value<String?> metadataJson = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => LibraryEpisodesCompanion(
                 id: id,
@@ -16438,6 +16510,7 @@ class $$LibraryEpisodesTableTableManager
                 finished: finished,
                 addedAt: addedAt,
                 updatedAt: updatedAt,
+                metadataJson: metadataJson,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -16455,6 +16528,7 @@ class $$LibraryEpisodesTableTableManager
                 Value<bool> finished = const Value.absent(),
                 required int addedAt,
                 required int updatedAt,
+                Value<String?> metadataJson = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => LibraryEpisodesCompanion.insert(
                 id: id,
@@ -16470,6 +16544,7 @@ class $$LibraryEpisodesTableTableManager
                 finished: finished,
                 addedAt: addedAt,
                 updatedAt: updatedAt,
+                metadataJson: metadataJson,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
