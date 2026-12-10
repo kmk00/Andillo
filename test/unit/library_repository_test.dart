@@ -45,6 +45,7 @@ void main() {
       videoPath: '/tmp/frieren-01.mkv',
       duration: const Duration(minutes: 24),
       lastPosition: const Duration(minutes: 3),
+      metadata: {'source': 'youtube', 'sourceId': 'abc123'},
       addedAt: now,
       updatedAt: now,
     );
@@ -87,6 +88,8 @@ void main() {
     expect(stored!.number, 1);
     expect(stored.videoPath, '/tmp/frieren-01.mkv');
     expect(stored.duration, const Duration(minutes: 24));
+    expect(stored.metadata['source'], 'youtube');
+    expect(stored.metadata['sourceId'], 'abc123');
     expect(stored.progress, closeTo(3 / 24, 0.0001));
 
     await repository.updateProgress(

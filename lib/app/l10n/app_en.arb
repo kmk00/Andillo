@@ -4372,5 +4372,177 @@
   "scriptMined": "Mined",
   "@scriptMined": {
     "description": "Indicator that a word on the line already has a note"
+  },
+  "youtubeImportTitle": "Import from YouTube",
+  "@youtubeImportTitle": {
+    "description": "Dialog title for the YouTube import flow"
+  },
+  "youtubeSearchTitle": "Search YouTube",
+  "@youtubeSearchTitle": {
+    "description": "Heading for the YouTube search section"
+  },
+  "youtubeBinaryPath": "yt-dlp executable",
+  "@youtubeBinaryPath": {
+    "description": "Label for the yt-dlp binary path field"
+  },
+  "youtubeBinaryHint": "Auto-detect (PATH or ANDILLO_YTDLP)",
+  "@youtubeBinaryHint": {
+    "description": "Placeholder for automatic yt-dlp detection"
+  },
+  "youtubeChooseBinary": "Choose…",
+  "@youtubeChooseBinary": {
+    "description": "Button to pick the yt-dlp executable"
+  },
+  "youtubeSearchHint": "Search Japanese videos…",
+  "@youtubeSearchHint": {
+    "description": "Placeholder for the YouTube search field"
+  },
+  "youtubeSearchAction": "Search",
+  "@youtubeSearchAction": {
+    "description": "Button that starts a YouTube search"
+  },
+  "youtubeJapaneseOnly": "Japanese only",
+  "@youtubeJapaneseOnly": {
+    "description": "Toggle that filters search results to Japanese videos"
+  },
+  "youtubeSearching": "Searching YouTube…",
+  "@youtubeSearching": {
+    "description": "Shown while a YouTube search is running"
+  },
+  "youtubeNoResults": "No videos found.",
+  "@youtubeNoResults": {
+    "description": "Empty search result state"
+  },
+  "youtubeNoJapaneseResults": "No Japanese videos matched. Turn off “Japanese only” to see all results.",
+  "@youtubeNoJapaneseResults": {
+    "description": "Empty search result state when the Japanese filter removed everything"
+  },
+  "youtubePasteUrl": "Paste a YouTube URL",
+  "@youtubePasteUrl": {
+    "description": "Label for the URL import fallback"
+  },
+  "youtubeUrlHint": "https://www.youtube.com/watch?v=…",
+  "@youtubeUrlHint": {
+    "description": "Placeholder for a YouTube URL"
+  },
+  "youtubeImportUrl": "Import URL",
+  "@youtubeImportUrl": {
+    "description": "Button that imports a pasted URL"
+  },
+  "youtubeImport": "Import",
+  "@youtubeImport": {
+    "description": "Button that imports a selected search result"
+  },
+  "youtubeImporting": "Importing…",
+  "@youtubeImporting": {
+    "description": "Shown while a video is downloading"
+  },
+  "youtubeJapaneseBadge": "Japanese",
+  "@youtubeJapaneseBadge": {
+    "description": "Badge on Japanese search results"
+  },
+  "youtubeUnknownChannel": "Unknown channel",
+  "@youtubeUnknownChannel": {
+    "description": "Fallback channel name"
+  },
+  "youtubeNotInstalledTitle": "yt-dlp not installed",
+  "@youtubeNotInstalledTitle": {
+    "description": "Title of the missing yt-dlp dialog"
+  },
+  "youtubeNotInstalledBody": "{reason}\n\nInstall yt-dlp to search and download YouTube videos.",
+  "@youtubeNotInstalledBody": {
+    "description": "Explains how to fix a missing yt-dlp binary",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "youtubeSearchFailed": "Search failed: {error}",
+  "@youtubeSearchFailed": {
+    "description": "YouTube search error message",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "youtubeImportFailed": "Import failed: {error}",
+  "@youtubeImportFailed": {
+    "description": "YouTube import error message",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "youtubeImportCancelled": "Import cancelled. No partial file was added.",
+  "@youtubeImportCancelled": {
+    "description": "Cancellation confirmation for a YouTube import"
+  },
+  "youtubeDownloading": "Downloading…",
+  "@youtubeDownloading": {
+    "description": "Download stage label"
+  },
+  "youtubeProcessing": "Processing download…",
+  "@youtubeProcessing": {
+    "description": "Post-download processing stage label"
+  },
+  "youtubeRegistering": "Adding to library…",
+  "@youtubeRegistering": {
+    "description": "Library registration stage label"
+  },
+  "youtubeDownloadPercent": "Downloading… {percent}%",
+  "@youtubeDownloadPercent": {
+    "description": "Download progress with a percentage",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "youtubeImportedTitle": "Video imported",
+  "@youtubeImportedTitle": {
+    "description": "Success title after importing a YouTube video"
+  },
+  "youtubeImportedBody": "Added to your library.",
+  "@youtubeImportedBody": {
+    "description": "Success body after importing a YouTube video"
+  },
+  "youtubeCaptionsImported": "Japanese captions from YouTube were imported.",
+  "@youtubeCaptionsImported": {
+    "description": "Shown when yt-dlp found Japanese captions"
+  },
+  "youtubeCaptionsMissing": "No Japanese captions were found. Generate them locally with Whisper.",
+  "@youtubeCaptionsMissing": {
+    "description": "Shown when the imported video has no Japanese captions"
+  },
+  "youtubeGenerateSubtitles": "Generate Japanese subtitles",
+  "@youtubeGenerateSubtitles": {
+    "description": "Button that starts local ASR for the imported video"
+  },
+  "youtubeNotNow": "Not now",
+  "@youtubeNotNow": {
+    "description": "Dismiss the subtitle generation prompt"
+  },
+  "youtubeDone": "Done",
+  "@youtubeDone": {
+    "description": "Close the import dialog"
+  },
+  "youtubeImportAnother": "Import another",
+  "@youtubeImportAnother": {
+    "description": "Reset the dialog to import another video"
+  },
+  "youtubeUrlLookup": "Looking up URL…",
+  "@youtubeUrlLookup": {
+    "description": "Shown while resolving a pasted YouTube URL"
+  },
+  "youtubeInvalidUrlTitle": "Invalid URL",
+  "@youtubeInvalidUrlTitle": {
+    "description": "Title for an invalid YouTube URL"
+  },
+  "youtubeSubtitlesReady": "Japanese subtitles are ready.",
+  "@youtubeSubtitlesReady": {
+    "description": "Confirmation after local subtitle generation"
   }
 }

@@ -1,0 +1,68 @@
+{
+  "_type": "playlist",
+  "id": "ytsearch20:japanese",
+  "title": "japanese",
+  "entries": [
+    {
+      "_type": "url",
+      "ie_key": "Youtube",
+      "id": "abc123DEF45",
+      "url": "https://www.youtube.com/watch?v=abc123DEF45",
+      "title": "【日本語】朝のニュースを聞いてみよう",
+      "description": "今日のニュースをゆっくり話します。",
+      "channel": "日本語ニュースチャンネル",
+      "channel_id": "UCja-channel",
+      "channel_url": "https://www.youtube.com/channel/UCja-channel",
+      "duration": 754.5,
+      "upload_date": "20240315",
+      "thumbnails": [
+        {
+          "url": "https://i.ytimg.com/vi/abc123DEF45/default.jpg",
+          "width": 120,
+          "height": 90
+        },
+        {
+          "url": "https://i.ytimg.com/vi/abc123DEF45/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      ]
+    },
+    {
+      "_type": "url",
+      "ie_key": "Youtube",
+      "id": "cook1234567",
+      "url": "https://www.youtube.com/watch?v=cook1234567",
+      "title": "Perfect pasta every time",
+      "description": "A quick weeknight cooking tutorial.",
+      "channel": "Food Network",
+      "channel_id": "UCfood",
+      "duration": 300,
+      "thumbnail": "https://i.ytimg.com/vi/cook1234567/hqdefault.jpg"
+    },
+    {
+      "_type": "url",
+      "ie_key": "Youtube",
+      "id": "nhk12345678",
+      "url": "https://www.youtube.com/watch?v=nhk12345678",
+      "title": "Evening headlines",
+      "description": "The latest stories from Japan.",
+      "channel": "NHK World",
+      "channel_id": "UCnhk",
+      "duration": 120,
+      "upload_date": "20240101"
+    },
+    {
+      "_type": "url",
+      "ie_key": "Youtube",
+      "id": "meta1234567",
+      "url": "https://www.youtube.com/watch?v=meta1234567",
+      "title": "Morning routine",
+      "description": "A quiet start to the day.",
+      "channel": "Studio Life",
+      "channel_id": "UCstudio",
+      "duration": 90,
+      "language": "ja"
+    }
+  ]
+}

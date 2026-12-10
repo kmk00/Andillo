@@ -36,6 +36,8 @@ class LibraryEpisodes extends Table {
 
   IntColumn get updatedAt => integer()();
 
+  TextColumn get metadataJson => text().nullable()();
+
   @override
   Set<Column<Object>> get primaryKey => {id};
 }
