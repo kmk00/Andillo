@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.4.1 — 2026-12-10
+
+### Player and mining
+- Media clips generated while mining from the player now respect the active
+  subtitle offset. Clip start/end use video time (subtitle time minus offset),
+  matching the subtitle overlay and line-seek logic, so the beginning/end of
+  the line is no longer cut off when subtitles are shifted.
+- AI draft cards created from the player use the same corrected range.
+- Cards mined before this fix may need their media regenerated.
+
 ## 1.4.0 — 2026-12-10
 
 ### JLPT

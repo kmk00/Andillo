@@ -17,6 +17,7 @@ import 'package:andillo/core/playback/playback_clock.dart';
 import 'package:andillo/core/playback/unknown_word_heatmap.dart';
 import 'package:andillo/core/subtitles/dual_subtitles.dart';
 import 'package:andillo/core/subtitles/models.dart';
+import 'package:andillo/core/subtitles/subtitle_clip.dart';
 import 'package:andillo/core/subtitles/subtitle_loader.dart';
 import 'package:andillo/core/subtitles/subtitle_navigation.dart';
 import 'package:andillo/core/subtitles/subtitle_timeline.dart';
@@ -1623,10 +1624,11 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
       (track) => track.id == _selectedAudioId,
     );
     final prefs = ref.read(appPreferencesProvider).value;
+    final clip = subtitleClipRange(line, offsetMs: _subtitleOffsetMs);
     return AiPlaybackContext(
       sourcePath: path,
-      sentenceStartMs: line.startMs,
-      sentenceEndMs: line.endMs,
+      sentenceStartMs: clip.startMs,
+      sentenceEndMs: clip.endMs,
       audioTrack: audioIndex < 0 ? 0 : audioIndex,
       sourceTitle: p.basename(path),
       sourceEpisodeLabel: _episodeLabel,
@@ -1682,6 +1684,7 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
     final audioIndex = _audioTracks.indexWhere(
       (track) => track.id == _selectedAudioId,
     );
+    final clip = subtitleClipRange(line, offsetMs: _subtitleOffsetMs);
     final definitions = [
       for (final entry in match.entries)
         MiningDefinition(
@@ -1699,8 +1702,8 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
       sentence: line.text,
       definitions: definitions,
       sourcePath: path,
-      sourceTimestampMs: line.startMs,
-      sentenceEndMs: line.endMs,
+      sourceTimestampMs: clip.startMs,
+      sentenceEndMs: clip.endMs,
       sourceTitle: p.basename(path),
       audioTrack: audioIndex < 0 ? 0 : audioIndex,
       origin: MiningOrigin.player,
