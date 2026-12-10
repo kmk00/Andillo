@@ -14688,6 +14688,2074 @@ class WordNotesCompanion extends UpdateCompanion<WordNoteRow> {
   }
 }
 
+class $AchievementsTable extends Achievements
+    with TableInfo<$AchievementsTable, AchievementRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AchievementsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _keyMeta = const VerificationMeta('key');
+  @override
+  late final GeneratedColumn<String> key = GeneratedColumn<String>(
+    'key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
+  );
+  static const VerificationMeta _titleKeyMeta = const VerificationMeta(
+    'titleKey',
+  );
+  @override
+  late final GeneratedColumn<String> titleKey = GeneratedColumn<String>(
+    'title_key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _descriptionKeyMeta = const VerificationMeta(
+    'descriptionKey',
+  );
+  @override
+  late final GeneratedColumn<String> descriptionKey = GeneratedColumn<String>(
+    'description_key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _categoryMeta = const VerificationMeta(
+    'category',
+  );
+  @override
+  late final GeneratedColumn<String> category = GeneratedColumn<String>(
+    'category',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _targetMeta = const VerificationMeta('target');
+  @override
+  late final GeneratedColumn<int> target = GeneratedColumn<int>(
+    'target',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _iconMeta = const VerificationMeta('icon');
+  @override
+  late final GeneratedColumn<String> icon = GeneratedColumn<String>(
+    'icon',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _coinRewardMeta = const VerificationMeta(
+    'coinReward',
+  );
+  @override
+  late final GeneratedColumn<int> coinReward = GeneratedColumn<int>(
+    'coin_reward',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _sortOrderMeta = const VerificationMeta(
+    'sortOrder',
+  );
+  @override
+  late final GeneratedColumn<int> sortOrder = GeneratedColumn<int>(
+    'sort_order',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    key,
+    titleKey,
+    descriptionKey,
+    category,
+    target,
+    icon,
+    coinReward,
+    sortOrder,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'achievements';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<AchievementRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('key')) {
+      context.handle(
+        _keyMeta,
+        key.isAcceptableOrUnknown(data['key']!, _keyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_keyMeta);
+    }
+    if (data.containsKey('title_key')) {
+      context.handle(
+        _titleKeyMeta,
+        titleKey.isAcceptableOrUnknown(data['title_key']!, _titleKeyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_titleKeyMeta);
+    }
+    if (data.containsKey('description_key')) {
+      context.handle(
+        _descriptionKeyMeta,
+        descriptionKey.isAcceptableOrUnknown(
+          data['description_key']!,
+          _descriptionKeyMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_descriptionKeyMeta);
+    }
+    if (data.containsKey('category')) {
+      context.handle(
+        _categoryMeta,
+        category.isAcceptableOrUnknown(data['category']!, _categoryMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_categoryMeta);
+    }
+    if (data.containsKey('target')) {
+      context.handle(
+        _targetMeta,
+        target.isAcceptableOrUnknown(data['target']!, _targetMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_targetMeta);
+    }
+    if (data.containsKey('icon')) {
+      context.handle(
+        _iconMeta,
+        icon.isAcceptableOrUnknown(data['icon']!, _iconMeta),
+      );
+    }
+    if (data.containsKey('coin_reward')) {
+      context.handle(
+        _coinRewardMeta,
+        coinReward.isAcceptableOrUnknown(data['coin_reward']!, _coinRewardMeta),
+      );
+    }
+    if (data.containsKey('sort_order')) {
+      context.handle(
+        _sortOrderMeta,
+        sortOrder.isAcceptableOrUnknown(data['sort_order']!, _sortOrderMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  AchievementRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AchievementRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      key: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}key'],
+      )!,
+      titleKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title_key'],
+      )!,
+      descriptionKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}description_key'],
+      )!,
+      category: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}category'],
+      )!,
+      target: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}target'],
+      )!,
+      icon: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}icon'],
+      ),
+      coinReward: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}coin_reward'],
+      )!,
+      sortOrder: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sort_order'],
+      )!,
+    );
+  }
+
+  @override
+  $AchievementsTable createAlias(String alias) {
+    return $AchievementsTable(attachedDatabase, alias);
+  }
+}
+
+class AchievementRow extends DataClass implements Insertable<AchievementRow> {
+  final String id;
+  final String key;
+  final String titleKey;
+  final String descriptionKey;
+  final String category;
+  final int target;
+  final String? icon;
+  final int coinReward;
+  final int sortOrder;
+  const AchievementRow({
+    required this.id,
+    required this.key,
+    required this.titleKey,
+    required this.descriptionKey,
+    required this.category,
+    required this.target,
+    this.icon,
+    required this.coinReward,
+    required this.sortOrder,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['key'] = Variable<String>(key);
+    map['title_key'] = Variable<String>(titleKey);
+    map['description_key'] = Variable<String>(descriptionKey);
+    map['category'] = Variable<String>(category);
+    map['target'] = Variable<int>(target);
+    if (!nullToAbsent || icon != null) {
+      map['icon'] = Variable<String>(icon);
+    }
+    map['coin_reward'] = Variable<int>(coinReward);
+    map['sort_order'] = Variable<int>(sortOrder);
+    return map;
+  }
+
+  AchievementsCompanion toCompanion(bool nullToAbsent) {
+    return AchievementsCompanion(
+      id: Value(id),
+      key: Value(key),
+      titleKey: Value(titleKey),
+      descriptionKey: Value(descriptionKey),
+      category: Value(category),
+      target: Value(target),
+      icon: icon == null && nullToAbsent ? const Value.absent() : Value(icon),
+      coinReward: Value(coinReward),
+      sortOrder: Value(sortOrder),
+    );
+  }
+
+  factory AchievementRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AchievementRow(
+      id: serializer.fromJson<String>(json['id']),
+      key: serializer.fromJson<String>(json['key']),
+      titleKey: serializer.fromJson<String>(json['titleKey']),
+      descriptionKey: serializer.fromJson<String>(json['descriptionKey']),
+      category: serializer.fromJson<String>(json['category']),
+      target: serializer.fromJson<int>(json['target']),
+      icon: serializer.fromJson<String?>(json['icon']),
+      coinReward: serializer.fromJson<int>(json['coinReward']),
+      sortOrder: serializer.fromJson<int>(json['sortOrder']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'key': serializer.toJson<String>(key),
+      'titleKey': serializer.toJson<String>(titleKey),
+      'descriptionKey': serializer.toJson<String>(descriptionKey),
+      'category': serializer.toJson<String>(category),
+      'target': serializer.toJson<int>(target),
+      'icon': serializer.toJson<String?>(icon),
+      'coinReward': serializer.toJson<int>(coinReward),
+      'sortOrder': serializer.toJson<int>(sortOrder),
+    };
+  }
+
+  AchievementRow copyWith({
+    String? id,
+    String? key,
+    String? titleKey,
+    String? descriptionKey,
+    String? category,
+    int? target,
+    Value<String?> icon = const Value.absent(),
+    int? coinReward,
+    int? sortOrder,
+  }) => AchievementRow(
+    id: id ?? this.id,
+    key: key ?? this.key,
+    titleKey: titleKey ?? this.titleKey,
+    descriptionKey: descriptionKey ?? this.descriptionKey,
+    category: category ?? this.category,
+    target: target ?? this.target,
+    icon: icon.present ? icon.value : this.icon,
+    coinReward: coinReward ?? this.coinReward,
+    sortOrder: sortOrder ?? this.sortOrder,
+  );
+  AchievementRow copyWithCompanion(AchievementsCompanion data) {
+    return AchievementRow(
+      id: data.id.present ? data.id.value : this.id,
+      key: data.key.present ? data.key.value : this.key,
+      titleKey: data.titleKey.present ? data.titleKey.value : this.titleKey,
+      descriptionKey: data.descriptionKey.present
+          ? data.descriptionKey.value
+          : this.descriptionKey,
+      category: data.category.present ? data.category.value : this.category,
+      target: data.target.present ? data.target.value : this.target,
+      icon: data.icon.present ? data.icon.value : this.icon,
+      coinReward: data.coinReward.present
+          ? data.coinReward.value
+          : this.coinReward,
+      sortOrder: data.sortOrder.present ? data.sortOrder.value : this.sortOrder,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AchievementRow(')
+          ..write('id: $id, ')
+          ..write('key: $key, ')
+          ..write('titleKey: $titleKey, ')
+          ..write('descriptionKey: $descriptionKey, ')
+          ..write('category: $category, ')
+          ..write('target: $target, ')
+          ..write('icon: $icon, ')
+          ..write('coinReward: $coinReward, ')
+          ..write('sortOrder: $sortOrder')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    key,
+    titleKey,
+    descriptionKey,
+    category,
+    target,
+    icon,
+    coinReward,
+    sortOrder,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AchievementRow &&
+          other.id == this.id &&
+          other.key == this.key &&
+          other.titleKey == this.titleKey &&
+          other.descriptionKey == this.descriptionKey &&
+          other.category == this.category &&
+          other.target == this.target &&
+          other.icon == this.icon &&
+          other.coinReward == this.coinReward &&
+          other.sortOrder == this.sortOrder);
+}
+
+class AchievementsCompanion extends UpdateCompanion<AchievementRow> {
+  final Value<String> id;
+  final Value<String> key;
+  final Value<String> titleKey;
+  final Value<String> descriptionKey;
+  final Value<String> category;
+  final Value<int> target;
+  final Value<String?> icon;
+  final Value<int> coinReward;
+  final Value<int> sortOrder;
+  final Value<int> rowid;
+  const AchievementsCompanion({
+    this.id = const Value.absent(),
+    this.key = const Value.absent(),
+    this.titleKey = const Value.absent(),
+    this.descriptionKey = const Value.absent(),
+    this.category = const Value.absent(),
+    this.target = const Value.absent(),
+    this.icon = const Value.absent(),
+    this.coinReward = const Value.absent(),
+    this.sortOrder = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  AchievementsCompanion.insert({
+    required String id,
+    required String key,
+    required String titleKey,
+    required String descriptionKey,
+    required String category,
+    required int target,
+    this.icon = const Value.absent(),
+    this.coinReward = const Value.absent(),
+    this.sortOrder = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       key = Value(key),
+       titleKey = Value(titleKey),
+       descriptionKey = Value(descriptionKey),
+       category = Value(category),
+       target = Value(target);
+  static Insertable<AchievementRow> custom({
+    Expression<String>? id,
+    Expression<String>? key,
+    Expression<String>? titleKey,
+    Expression<String>? descriptionKey,
+    Expression<String>? category,
+    Expression<int>? target,
+    Expression<String>? icon,
+    Expression<int>? coinReward,
+    Expression<int>? sortOrder,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (key != null) 'key': key,
+      if (titleKey != null) 'title_key': titleKey,
+      if (descriptionKey != null) 'description_key': descriptionKey,
+      if (category != null) 'category': category,
+      if (target != null) 'target': target,
+      if (icon != null) 'icon': icon,
+      if (coinReward != null) 'coin_reward': coinReward,
+      if (sortOrder != null) 'sort_order': sortOrder,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  AchievementsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? key,
+    Value<String>? titleKey,
+    Value<String>? descriptionKey,
+    Value<String>? category,
+    Value<int>? target,
+    Value<String?>? icon,
+    Value<int>? coinReward,
+    Value<int>? sortOrder,
+    Value<int>? rowid,
+  }) {
+    return AchievementsCompanion(
+      id: id ?? this.id,
+      key: key ?? this.key,
+      titleKey: titleKey ?? this.titleKey,
+      descriptionKey: descriptionKey ?? this.descriptionKey,
+      category: category ?? this.category,
+      target: target ?? this.target,
+      icon: icon ?? this.icon,
+      coinReward: coinReward ?? this.coinReward,
+      sortOrder: sortOrder ?? this.sortOrder,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (key.present) {
+      map['key'] = Variable<String>(key.value);
+    }
+    if (titleKey.present) {
+      map['title_key'] = Variable<String>(titleKey.value);
+    }
+    if (descriptionKey.present) {
+      map['description_key'] = Variable<String>(descriptionKey.value);
+    }
+    if (category.present) {
+      map['category'] = Variable<String>(category.value);
+    }
+    if (target.present) {
+      map['target'] = Variable<int>(target.value);
+    }
+    if (icon.present) {
+      map['icon'] = Variable<String>(icon.value);
+    }
+    if (coinReward.present) {
+      map['coin_reward'] = Variable<int>(coinReward.value);
+    }
+    if (sortOrder.present) {
+      map['sort_order'] = Variable<int>(sortOrder.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AchievementsCompanion(')
+          ..write('id: $id, ')
+          ..write('key: $key, ')
+          ..write('titleKey: $titleKey, ')
+          ..write('descriptionKey: $descriptionKey, ')
+          ..write('category: $category, ')
+          ..write('target: $target, ')
+          ..write('icon: $icon, ')
+          ..write('coinReward: $coinReward, ')
+          ..write('sortOrder: $sortOrder, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $UserAchievementsTable extends UserAchievements
+    with TableInfo<$UserAchievementsTable, UserAchievementRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $UserAchievementsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _achievementIdMeta = const VerificationMeta(
+    'achievementId',
+  );
+  @override
+  late final GeneratedColumn<String> achievementId = GeneratedColumn<String>(
+    'achievement_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES achievements (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _progressMeta = const VerificationMeta(
+    'progress',
+  );
+  @override
+  late final GeneratedColumn<int> progress = GeneratedColumn<int>(
+    'progress',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _unlockedAtMeta = const VerificationMeta(
+    'unlockedAt',
+  );
+  @override
+  late final GeneratedColumn<int> unlockedAt = GeneratedColumn<int>(
+    'unlocked_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _seenMeta = const VerificationMeta('seen');
+  @override
+  late final GeneratedColumn<bool> seen = GeneratedColumn<bool>(
+    'seen',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("seen" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    achievementId,
+    progress,
+    unlockedAt,
+    seen,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'user_achievements';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<UserAchievementRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('achievement_id')) {
+      context.handle(
+        _achievementIdMeta,
+        achievementId.isAcceptableOrUnknown(
+          data['achievement_id']!,
+          _achievementIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_achievementIdMeta);
+    }
+    if (data.containsKey('progress')) {
+      context.handle(
+        _progressMeta,
+        progress.isAcceptableOrUnknown(data['progress']!, _progressMeta),
+      );
+    }
+    if (data.containsKey('unlocked_at')) {
+      context.handle(
+        _unlockedAtMeta,
+        unlockedAt.isAcceptableOrUnknown(data['unlocked_at']!, _unlockedAtMeta),
+      );
+    }
+    if (data.containsKey('seen')) {
+      context.handle(
+        _seenMeta,
+        seen.isAcceptableOrUnknown(data['seen']!, _seenMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {achievementId};
+  @override
+  UserAchievementRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return UserAchievementRow(
+      achievementId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}achievement_id'],
+      )!,
+      progress: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}progress'],
+      )!,
+      unlockedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}unlocked_at'],
+      ),
+      seen: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}seen'],
+      )!,
+    );
+  }
+
+  @override
+  $UserAchievementsTable createAlias(String alias) {
+    return $UserAchievementsTable(attachedDatabase, alias);
+  }
+}
+
+class UserAchievementRow extends DataClass
+    implements Insertable<UserAchievementRow> {
+  final String achievementId;
+  final int progress;
+  final int? unlockedAt;
+  final bool seen;
+  const UserAchievementRow({
+    required this.achievementId,
+    required this.progress,
+    this.unlockedAt,
+    required this.seen,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['achievement_id'] = Variable<String>(achievementId);
+    map['progress'] = Variable<int>(progress);
+    if (!nullToAbsent || unlockedAt != null) {
+      map['unlocked_at'] = Variable<int>(unlockedAt);
+    }
+    map['seen'] = Variable<bool>(seen);
+    return map;
+  }
+
+  UserAchievementsCompanion toCompanion(bool nullToAbsent) {
+    return UserAchievementsCompanion(
+      achievementId: Value(achievementId),
+      progress: Value(progress),
+      unlockedAt: unlockedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(unlockedAt),
+      seen: Value(seen),
+    );
+  }
+
+  factory UserAchievementRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return UserAchievementRow(
+      achievementId: serializer.fromJson<String>(json['achievementId']),
+      progress: serializer.fromJson<int>(json['progress']),
+      unlockedAt: serializer.fromJson<int?>(json['unlockedAt']),
+      seen: serializer.fromJson<bool>(json['seen']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'achievementId': serializer.toJson<String>(achievementId),
+      'progress': serializer.toJson<int>(progress),
+      'unlockedAt': serializer.toJson<int?>(unlockedAt),
+      'seen': serializer.toJson<bool>(seen),
+    };
+  }
+
+  UserAchievementRow copyWith({
+    String? achievementId,
+    int? progress,
+    Value<int?> unlockedAt = const Value.absent(),
+    bool? seen,
+  }) => UserAchievementRow(
+    achievementId: achievementId ?? this.achievementId,
+    progress: progress ?? this.progress,
+    unlockedAt: unlockedAt.present ? unlockedAt.value : this.unlockedAt,
+    seen: seen ?? this.seen,
+  );
+  UserAchievementRow copyWithCompanion(UserAchievementsCompanion data) {
+    return UserAchievementRow(
+      achievementId: data.achievementId.present
+          ? data.achievementId.value
+          : this.achievementId,
+      progress: data.progress.present ? data.progress.value : this.progress,
+      unlockedAt: data.unlockedAt.present
+          ? data.unlockedAt.value
+          : this.unlockedAt,
+      seen: data.seen.present ? data.seen.value : this.seen,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('UserAchievementRow(')
+          ..write('achievementId: $achievementId, ')
+          ..write('progress: $progress, ')
+          ..write('unlockedAt: $unlockedAt, ')
+          ..write('seen: $seen')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(achievementId, progress, unlockedAt, seen);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is UserAchievementRow &&
+          other.achievementId == this.achievementId &&
+          other.progress == this.progress &&
+          other.unlockedAt == this.unlockedAt &&
+          other.seen == this.seen);
+}
+
+class UserAchievementsCompanion extends UpdateCompanion<UserAchievementRow> {
+  final Value<String> achievementId;
+  final Value<int> progress;
+  final Value<int?> unlockedAt;
+  final Value<bool> seen;
+  final Value<int> rowid;
+  const UserAchievementsCompanion({
+    this.achievementId = const Value.absent(),
+    this.progress = const Value.absent(),
+    this.unlockedAt = const Value.absent(),
+    this.seen = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  UserAchievementsCompanion.insert({
+    required String achievementId,
+    this.progress = const Value.absent(),
+    this.unlockedAt = const Value.absent(),
+    this.seen = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : achievementId = Value(achievementId);
+  static Insertable<UserAchievementRow> custom({
+    Expression<String>? achievementId,
+    Expression<int>? progress,
+    Expression<int>? unlockedAt,
+    Expression<bool>? seen,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (achievementId != null) 'achievement_id': achievementId,
+      if (progress != null) 'progress': progress,
+      if (unlockedAt != null) 'unlocked_at': unlockedAt,
+      if (seen != null) 'seen': seen,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  UserAchievementsCompanion copyWith({
+    Value<String>? achievementId,
+    Value<int>? progress,
+    Value<int?>? unlockedAt,
+    Value<bool>? seen,
+    Value<int>? rowid,
+  }) {
+    return UserAchievementsCompanion(
+      achievementId: achievementId ?? this.achievementId,
+      progress: progress ?? this.progress,
+      unlockedAt: unlockedAt ?? this.unlockedAt,
+      seen: seen ?? this.seen,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (achievementId.present) {
+      map['achievement_id'] = Variable<String>(achievementId.value);
+    }
+    if (progress.present) {
+      map['progress'] = Variable<int>(progress.value);
+    }
+    if (unlockedAt.present) {
+      map['unlocked_at'] = Variable<int>(unlockedAt.value);
+    }
+    if (seen.present) {
+      map['seen'] = Variable<bool>(seen.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('UserAchievementsCompanion(')
+          ..write('achievementId: $achievementId, ')
+          ..write('progress: $progress, ')
+          ..write('unlockedAt: $unlockedAt, ')
+          ..write('seen: $seen, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $CoinLedgerTable extends CoinLedger
+    with TableInfo<$CoinLedgerTable, CoinLedgerRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CoinLedgerTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _amountMeta = const VerificationMeta('amount');
+  @override
+  late final GeneratedColumn<int> amount = GeneratedColumn<int>(
+    'amount',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _reasonMeta = const VerificationMeta('reason');
+  @override
+  late final GeneratedColumn<String> reason = GeneratedColumn<String>(
+    'reason',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _refIdMeta = const VerificationMeta('refId');
+  @override
+  late final GeneratedColumn<String> refId = GeneratedColumn<String>(
+    'ref_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, amount, reason, refId, createdAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'coin_ledger';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CoinLedgerRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('amount')) {
+      context.handle(
+        _amountMeta,
+        amount.isAcceptableOrUnknown(data['amount']!, _amountMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_amountMeta);
+    }
+    if (data.containsKey('reason')) {
+      context.handle(
+        _reasonMeta,
+        reason.isAcceptableOrUnknown(data['reason']!, _reasonMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_reasonMeta);
+    }
+    if (data.containsKey('ref_id')) {
+      context.handle(
+        _refIdMeta,
+        refId.isAcceptableOrUnknown(data['ref_id']!, _refIdMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  CoinLedgerRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CoinLedgerRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      amount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}amount'],
+      )!,
+      reason: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reason'],
+      )!,
+      refId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}ref_id'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $CoinLedgerTable createAlias(String alias) {
+    return $CoinLedgerTable(attachedDatabase, alias);
+  }
+}
+
+class CoinLedgerRow extends DataClass implements Insertable<CoinLedgerRow> {
+  final String id;
+  final int amount;
+  final String reason;
+  final String? refId;
+  final int createdAt;
+  const CoinLedgerRow({
+    required this.id,
+    required this.amount,
+    required this.reason,
+    this.refId,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['amount'] = Variable<int>(amount);
+    map['reason'] = Variable<String>(reason);
+    if (!nullToAbsent || refId != null) {
+      map['ref_id'] = Variable<String>(refId);
+    }
+    map['created_at'] = Variable<int>(createdAt);
+    return map;
+  }
+
+  CoinLedgerCompanion toCompanion(bool nullToAbsent) {
+    return CoinLedgerCompanion(
+      id: Value(id),
+      amount: Value(amount),
+      reason: Value(reason),
+      refId: refId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(refId),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory CoinLedgerRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CoinLedgerRow(
+      id: serializer.fromJson<String>(json['id']),
+      amount: serializer.fromJson<int>(json['amount']),
+      reason: serializer.fromJson<String>(json['reason']),
+      refId: serializer.fromJson<String?>(json['refId']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'amount': serializer.toJson<int>(amount),
+      'reason': serializer.toJson<String>(reason),
+      'refId': serializer.toJson<String?>(refId),
+      'createdAt': serializer.toJson<int>(createdAt),
+    };
+  }
+
+  CoinLedgerRow copyWith({
+    String? id,
+    int? amount,
+    String? reason,
+    Value<String?> refId = const Value.absent(),
+    int? createdAt,
+  }) => CoinLedgerRow(
+    id: id ?? this.id,
+    amount: amount ?? this.amount,
+    reason: reason ?? this.reason,
+    refId: refId.present ? refId.value : this.refId,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  CoinLedgerRow copyWithCompanion(CoinLedgerCompanion data) {
+    return CoinLedgerRow(
+      id: data.id.present ? data.id.value : this.id,
+      amount: data.amount.present ? data.amount.value : this.amount,
+      reason: data.reason.present ? data.reason.value : this.reason,
+      refId: data.refId.present ? data.refId.value : this.refId,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CoinLedgerRow(')
+          ..write('id: $id, ')
+          ..write('amount: $amount, ')
+          ..write('reason: $reason, ')
+          ..write('refId: $refId, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, amount, reason, refId, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CoinLedgerRow &&
+          other.id == this.id &&
+          other.amount == this.amount &&
+          other.reason == this.reason &&
+          other.refId == this.refId &&
+          other.createdAt == this.createdAt);
+}
+
+class CoinLedgerCompanion extends UpdateCompanion<CoinLedgerRow> {
+  final Value<String> id;
+  final Value<int> amount;
+  final Value<String> reason;
+  final Value<String?> refId;
+  final Value<int> createdAt;
+  final Value<int> rowid;
+  const CoinLedgerCompanion({
+    this.id = const Value.absent(),
+    this.amount = const Value.absent(),
+    this.reason = const Value.absent(),
+    this.refId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  CoinLedgerCompanion.insert({
+    required String id,
+    required int amount,
+    required String reason,
+    this.refId = const Value.absent(),
+    required int createdAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       amount = Value(amount),
+       reason = Value(reason),
+       createdAt = Value(createdAt);
+  static Insertable<CoinLedgerRow> custom({
+    Expression<String>? id,
+    Expression<int>? amount,
+    Expression<String>? reason,
+    Expression<String>? refId,
+    Expression<int>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (amount != null) 'amount': amount,
+      if (reason != null) 'reason': reason,
+      if (refId != null) 'ref_id': refId,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  CoinLedgerCompanion copyWith({
+    Value<String>? id,
+    Value<int>? amount,
+    Value<String>? reason,
+    Value<String?>? refId,
+    Value<int>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return CoinLedgerCompanion(
+      id: id ?? this.id,
+      amount: amount ?? this.amount,
+      reason: reason ?? this.reason,
+      refId: refId ?? this.refId,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (amount.present) {
+      map['amount'] = Variable<int>(amount.value);
+    }
+    if (reason.present) {
+      map['reason'] = Variable<String>(reason.value);
+    }
+    if (refId.present) {
+      map['ref_id'] = Variable<String>(refId.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CoinLedgerCompanion(')
+          ..write('id: $id, ')
+          ..write('amount: $amount, ')
+          ..write('reason: $reason, ')
+          ..write('refId: $refId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ShopItemsTable extends ShopItems
+    with TableInfo<$ShopItemsTable, ShopItemRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ShopItemsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _keyMeta = const VerificationMeta('key');
+  @override
+  late final GeneratedColumn<String> key = GeneratedColumn<String>(
+    'key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
+  );
+  static const VerificationMeta _titleKeyMeta = const VerificationMeta(
+    'titleKey',
+  );
+  @override
+  late final GeneratedColumn<String> titleKey = GeneratedColumn<String>(
+    'title_key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _descriptionKeyMeta = const VerificationMeta(
+    'descriptionKey',
+  );
+  @override
+  late final GeneratedColumn<String> descriptionKey = GeneratedColumn<String>(
+    'description_key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _priceMeta = const VerificationMeta('price');
+  @override
+  late final GeneratedColumn<int> price = GeneratedColumn<int>(
+    'price',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _assetPathMeta = const VerificationMeta(
+    'assetPath',
+  );
+  @override
+  late final GeneratedColumn<String> assetPath = GeneratedColumn<String>(
+    'asset_path',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sortOrderMeta = const VerificationMeta(
+    'sortOrder',
+  );
+  @override
+  late final GeneratedColumn<int> sortOrder = GeneratedColumn<int>(
+    'sort_order',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _metadataJsonMeta = const VerificationMeta(
+    'metadataJson',
+  );
+  @override
+  late final GeneratedColumn<String> metadataJson = GeneratedColumn<String>(
+    'metadata_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('{}'),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    key,
+    titleKey,
+    descriptionKey,
+    kind,
+    price,
+    assetPath,
+    sortOrder,
+    metadataJson,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'shop_items';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ShopItemRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('key')) {
+      context.handle(
+        _keyMeta,
+        key.isAcceptableOrUnknown(data['key']!, _keyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_keyMeta);
+    }
+    if (data.containsKey('title_key')) {
+      context.handle(
+        _titleKeyMeta,
+        titleKey.isAcceptableOrUnknown(data['title_key']!, _titleKeyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_titleKeyMeta);
+    }
+    if (data.containsKey('description_key')) {
+      context.handle(
+        _descriptionKeyMeta,
+        descriptionKey.isAcceptableOrUnknown(
+          data['description_key']!,
+          _descriptionKeyMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_descriptionKeyMeta);
+    }
+    if (data.containsKey('kind')) {
+      context.handle(
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_kindMeta);
+    }
+    if (data.containsKey('price')) {
+      context.handle(
+        _priceMeta,
+        price.isAcceptableOrUnknown(data['price']!, _priceMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_priceMeta);
+    }
+    if (data.containsKey('asset_path')) {
+      context.handle(
+        _assetPathMeta,
+        assetPath.isAcceptableOrUnknown(data['asset_path']!, _assetPathMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_assetPathMeta);
+    }
+    if (data.containsKey('sort_order')) {
+      context.handle(
+        _sortOrderMeta,
+        sortOrder.isAcceptableOrUnknown(data['sort_order']!, _sortOrderMeta),
+      );
+    }
+    if (data.containsKey('metadata_json')) {
+      context.handle(
+        _metadataJsonMeta,
+        metadataJson.isAcceptableOrUnknown(
+          data['metadata_json']!,
+          _metadataJsonMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ShopItemRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ShopItemRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      key: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}key'],
+      )!,
+      titleKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title_key'],
+      )!,
+      descriptionKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}description_key'],
+      )!,
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      price: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}price'],
+      )!,
+      assetPath: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}asset_path'],
+      )!,
+      sortOrder: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sort_order'],
+      )!,
+      metadataJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}metadata_json'],
+      )!,
+    );
+  }
+
+  @override
+  $ShopItemsTable createAlias(String alias) {
+    return $ShopItemsTable(attachedDatabase, alias);
+  }
+}
+
+class ShopItemRow extends DataClass implements Insertable<ShopItemRow> {
+  final String id;
+  final String key;
+  final String titleKey;
+  final String descriptionKey;
+  final String kind;
+  final int price;
+  final String assetPath;
+  final int sortOrder;
+  final String metadataJson;
+  const ShopItemRow({
+    required this.id,
+    required this.key,
+    required this.titleKey,
+    required this.descriptionKey,
+    required this.kind,
+    required this.price,
+    required this.assetPath,
+    required this.sortOrder,
+    required this.metadataJson,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['key'] = Variable<String>(key);
+    map['title_key'] = Variable<String>(titleKey);
+    map['description_key'] = Variable<String>(descriptionKey);
+    map['kind'] = Variable<String>(kind);
+    map['price'] = Variable<int>(price);
+    map['asset_path'] = Variable<String>(assetPath);
+    map['sort_order'] = Variable<int>(sortOrder);
+    map['metadata_json'] = Variable<String>(metadataJson);
+    return map;
+  }
+
+  ShopItemsCompanion toCompanion(bool nullToAbsent) {
+    return ShopItemsCompanion(
+      id: Value(id),
+      key: Value(key),
+      titleKey: Value(titleKey),
+      descriptionKey: Value(descriptionKey),
+      kind: Value(kind),
+      price: Value(price),
+      assetPath: Value(assetPath),
+      sortOrder: Value(sortOrder),
+      metadataJson: Value(metadataJson),
+    );
+  }
+
+  factory ShopItemRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ShopItemRow(
+      id: serializer.fromJson<String>(json['id']),
+      key: serializer.fromJson<String>(json['key']),
+      titleKey: serializer.fromJson<String>(json['titleKey']),
+      descriptionKey: serializer.fromJson<String>(json['descriptionKey']),
+      kind: serializer.fromJson<String>(json['kind']),
+      price: serializer.fromJson<int>(json['price']),
+      assetPath: serializer.fromJson<String>(json['assetPath']),
+      sortOrder: serializer.fromJson<int>(json['sortOrder']),
+      metadataJson: serializer.fromJson<String>(json['metadataJson']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'key': serializer.toJson<String>(key),
+      'titleKey': serializer.toJson<String>(titleKey),
+      'descriptionKey': serializer.toJson<String>(descriptionKey),
+      'kind': serializer.toJson<String>(kind),
+      'price': serializer.toJson<int>(price),
+      'assetPath': serializer.toJson<String>(assetPath),
+      'sortOrder': serializer.toJson<int>(sortOrder),
+      'metadataJson': serializer.toJson<String>(metadataJson),
+    };
+  }
+
+  ShopItemRow copyWith({
+    String? id,
+    String? key,
+    String? titleKey,
+    String? descriptionKey,
+    String? kind,
+    int? price,
+    String? assetPath,
+    int? sortOrder,
+    String? metadataJson,
+  }) => ShopItemRow(
+    id: id ?? this.id,
+    key: key ?? this.key,
+    titleKey: titleKey ?? this.titleKey,
+    descriptionKey: descriptionKey ?? this.descriptionKey,
+    kind: kind ?? this.kind,
+    price: price ?? this.price,
+    assetPath: assetPath ?? this.assetPath,
+    sortOrder: sortOrder ?? this.sortOrder,
+    metadataJson: metadataJson ?? this.metadataJson,
+  );
+  ShopItemRow copyWithCompanion(ShopItemsCompanion data) {
+    return ShopItemRow(
+      id: data.id.present ? data.id.value : this.id,
+      key: data.key.present ? data.key.value : this.key,
+      titleKey: data.titleKey.present ? data.titleKey.value : this.titleKey,
+      descriptionKey: data.descriptionKey.present
+          ? data.descriptionKey.value
+          : this.descriptionKey,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      price: data.price.present ? data.price.value : this.price,
+      assetPath: data.assetPath.present ? data.assetPath.value : this.assetPath,
+      sortOrder: data.sortOrder.present ? data.sortOrder.value : this.sortOrder,
+      metadataJson: data.metadataJson.present
+          ? data.metadataJson.value
+          : this.metadataJson,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ShopItemRow(')
+          ..write('id: $id, ')
+          ..write('key: $key, ')
+          ..write('titleKey: $titleKey, ')
+          ..write('descriptionKey: $descriptionKey, ')
+          ..write('kind: $kind, ')
+          ..write('price: $price, ')
+          ..write('assetPath: $assetPath, ')
+          ..write('sortOrder: $sortOrder, ')
+          ..write('metadataJson: $metadataJson')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    key,
+    titleKey,
+    descriptionKey,
+    kind,
+    price,
+    assetPath,
+    sortOrder,
+    metadataJson,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ShopItemRow &&
+          other.id == this.id &&
+          other.key == this.key &&
+          other.titleKey == this.titleKey &&
+          other.descriptionKey == this.descriptionKey &&
+          other.kind == this.kind &&
+          other.price == this.price &&
+          other.assetPath == this.assetPath &&
+          other.sortOrder == this.sortOrder &&
+          other.metadataJson == this.metadataJson);
+}
+
+class ShopItemsCompanion extends UpdateCompanion<ShopItemRow> {
+  final Value<String> id;
+  final Value<String> key;
+  final Value<String> titleKey;
+  final Value<String> descriptionKey;
+  final Value<String> kind;
+  final Value<int> price;
+  final Value<String> assetPath;
+  final Value<int> sortOrder;
+  final Value<String> metadataJson;
+  final Value<int> rowid;
+  const ShopItemsCompanion({
+    this.id = const Value.absent(),
+    this.key = const Value.absent(),
+    this.titleKey = const Value.absent(),
+    this.descriptionKey = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.price = const Value.absent(),
+    this.assetPath = const Value.absent(),
+    this.sortOrder = const Value.absent(),
+    this.metadataJson = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ShopItemsCompanion.insert({
+    required String id,
+    required String key,
+    required String titleKey,
+    required String descriptionKey,
+    required String kind,
+    required int price,
+    required String assetPath,
+    this.sortOrder = const Value.absent(),
+    this.metadataJson = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       key = Value(key),
+       titleKey = Value(titleKey),
+       descriptionKey = Value(descriptionKey),
+       kind = Value(kind),
+       price = Value(price),
+       assetPath = Value(assetPath);
+  static Insertable<ShopItemRow> custom({
+    Expression<String>? id,
+    Expression<String>? key,
+    Expression<String>? titleKey,
+    Expression<String>? descriptionKey,
+    Expression<String>? kind,
+    Expression<int>? price,
+    Expression<String>? assetPath,
+    Expression<int>? sortOrder,
+    Expression<String>? metadataJson,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (key != null) 'key': key,
+      if (titleKey != null) 'title_key': titleKey,
+      if (descriptionKey != null) 'description_key': descriptionKey,
+      if (kind != null) 'kind': kind,
+      if (price != null) 'price': price,
+      if (assetPath != null) 'asset_path': assetPath,
+      if (sortOrder != null) 'sort_order': sortOrder,
+      if (metadataJson != null) 'metadata_json': metadataJson,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ShopItemsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? key,
+    Value<String>? titleKey,
+    Value<String>? descriptionKey,
+    Value<String>? kind,
+    Value<int>? price,
+    Value<String>? assetPath,
+    Value<int>? sortOrder,
+    Value<String>? metadataJson,
+    Value<int>? rowid,
+  }) {
+    return ShopItemsCompanion(
+      id: id ?? this.id,
+      key: key ?? this.key,
+      titleKey: titleKey ?? this.titleKey,
+      descriptionKey: descriptionKey ?? this.descriptionKey,
+      kind: kind ?? this.kind,
+      price: price ?? this.price,
+      assetPath: assetPath ?? this.assetPath,
+      sortOrder: sortOrder ?? this.sortOrder,
+      metadataJson: metadataJson ?? this.metadataJson,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (key.present) {
+      map['key'] = Variable<String>(key.value);
+    }
+    if (titleKey.present) {
+      map['title_key'] = Variable<String>(titleKey.value);
+    }
+    if (descriptionKey.present) {
+      map['description_key'] = Variable<String>(descriptionKey.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (price.present) {
+      map['price'] = Variable<int>(price.value);
+    }
+    if (assetPath.present) {
+      map['asset_path'] = Variable<String>(assetPath.value);
+    }
+    if (sortOrder.present) {
+      map['sort_order'] = Variable<int>(sortOrder.value);
+    }
+    if (metadataJson.present) {
+      map['metadata_json'] = Variable<String>(metadataJson.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ShopItemsCompanion(')
+          ..write('id: $id, ')
+          ..write('key: $key, ')
+          ..write('titleKey: $titleKey, ')
+          ..write('descriptionKey: $descriptionKey, ')
+          ..write('kind: $kind, ')
+          ..write('price: $price, ')
+          ..write('assetPath: $assetPath, ')
+          ..write('sortOrder: $sortOrder, ')
+          ..write('metadataJson: $metadataJson, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $InventoryTable extends Inventory
+    with TableInfo<$InventoryTable, InventoryRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $InventoryTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _itemIdMeta = const VerificationMeta('itemId');
+  @override
+  late final GeneratedColumn<String> itemId = GeneratedColumn<String>(
+    'item_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES shop_items (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _acquiredAtMeta = const VerificationMeta(
+    'acquiredAt',
+  );
+  @override
+  late final GeneratedColumn<int> acquiredAt = GeneratedColumn<int>(
+    'acquired_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _equippedMeta = const VerificationMeta(
+    'equipped',
+  );
+  @override
+  late final GeneratedColumn<bool> equipped = GeneratedColumn<bool>(
+    'equipped',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("equipped" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [itemId, acquiredAt, equipped];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'inventory';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<InventoryRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('item_id')) {
+      context.handle(
+        _itemIdMeta,
+        itemId.isAcceptableOrUnknown(data['item_id']!, _itemIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_itemIdMeta);
+    }
+    if (data.containsKey('acquired_at')) {
+      context.handle(
+        _acquiredAtMeta,
+        acquiredAt.isAcceptableOrUnknown(data['acquired_at']!, _acquiredAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_acquiredAtMeta);
+    }
+    if (data.containsKey('equipped')) {
+      context.handle(
+        _equippedMeta,
+        equipped.isAcceptableOrUnknown(data['equipped']!, _equippedMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {itemId};
+  @override
+  InventoryRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return InventoryRow(
+      itemId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}item_id'],
+      )!,
+      acquiredAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}acquired_at'],
+      )!,
+      equipped: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}equipped'],
+      )!,
+    );
+  }
+
+  @override
+  $InventoryTable createAlias(String alias) {
+    return $InventoryTable(attachedDatabase, alias);
+  }
+}
+
+class InventoryRow extends DataClass implements Insertable<InventoryRow> {
+  final String itemId;
+  final int acquiredAt;
+  final bool equipped;
+  const InventoryRow({
+    required this.itemId,
+    required this.acquiredAt,
+    required this.equipped,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['item_id'] = Variable<String>(itemId);
+    map['acquired_at'] = Variable<int>(acquiredAt);
+    map['equipped'] = Variable<bool>(equipped);
+    return map;
+  }
+
+  InventoryCompanion toCompanion(bool nullToAbsent) {
+    return InventoryCompanion(
+      itemId: Value(itemId),
+      acquiredAt: Value(acquiredAt),
+      equipped: Value(equipped),
+    );
+  }
+
+  factory InventoryRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return InventoryRow(
+      itemId: serializer.fromJson<String>(json['itemId']),
+      acquiredAt: serializer.fromJson<int>(json['acquiredAt']),
+      equipped: serializer.fromJson<bool>(json['equipped']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'itemId': serializer.toJson<String>(itemId),
+      'acquiredAt': serializer.toJson<int>(acquiredAt),
+      'equipped': serializer.toJson<bool>(equipped),
+    };
+  }
+
+  InventoryRow copyWith({String? itemId, int? acquiredAt, bool? equipped}) =>
+      InventoryRow(
+        itemId: itemId ?? this.itemId,
+        acquiredAt: acquiredAt ?? this.acquiredAt,
+        equipped: equipped ?? this.equipped,
+      );
+  InventoryRow copyWithCompanion(InventoryCompanion data) {
+    return InventoryRow(
+      itemId: data.itemId.present ? data.itemId.value : this.itemId,
+      acquiredAt: data.acquiredAt.present
+          ? data.acquiredAt.value
+          : this.acquiredAt,
+      equipped: data.equipped.present ? data.equipped.value : this.equipped,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('InventoryRow(')
+          ..write('itemId: $itemId, ')
+          ..write('acquiredAt: $acquiredAt, ')
+          ..write('equipped: $equipped')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(itemId, acquiredAt, equipped);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is InventoryRow &&
+          other.itemId == this.itemId &&
+          other.acquiredAt == this.acquiredAt &&
+          other.equipped == this.equipped);
+}
+
+class InventoryCompanion extends UpdateCompanion<InventoryRow> {
+  final Value<String> itemId;
+  final Value<int> acquiredAt;
+  final Value<bool> equipped;
+  final Value<int> rowid;
+  const InventoryCompanion({
+    this.itemId = const Value.absent(),
+    this.acquiredAt = const Value.absent(),
+    this.equipped = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  InventoryCompanion.insert({
+    required String itemId,
+    required int acquiredAt,
+    this.equipped = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : itemId = Value(itemId),
+       acquiredAt = Value(acquiredAt);
+  static Insertable<InventoryRow> custom({
+    Expression<String>? itemId,
+    Expression<int>? acquiredAt,
+    Expression<bool>? equipped,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (itemId != null) 'item_id': itemId,
+      if (acquiredAt != null) 'acquired_at': acquiredAt,
+      if (equipped != null) 'equipped': equipped,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  InventoryCompanion copyWith({
+    Value<String>? itemId,
+    Value<int>? acquiredAt,
+    Value<bool>? equipped,
+    Value<int>? rowid,
+  }) {
+    return InventoryCompanion(
+      itemId: itemId ?? this.itemId,
+      acquiredAt: acquiredAt ?? this.acquiredAt,
+      equipped: equipped ?? this.equipped,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (itemId.present) {
+      map['item_id'] = Variable<String>(itemId.value);
+    }
+    if (acquiredAt.present) {
+      map['acquired_at'] = Variable<int>(acquiredAt.value);
+    }
+    if (equipped.present) {
+      map['equipped'] = Variable<bool>(equipped.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('InventoryCompanion(')
+          ..write('itemId: $itemId, ')
+          ..write('acquiredAt: $acquiredAt, ')
+          ..write('equipped: $equipped, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -14719,6 +16787,13 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $AiMessagesTable aiMessages = $AiMessagesTable(this);
   late final $AiCacheTable aiCache = $AiCacheTable(this);
   late final $WordNotesTable wordNotes = $WordNotesTable(this);
+  late final $AchievementsTable achievements = $AchievementsTable(this);
+  late final $UserAchievementsTable userAchievements = $UserAchievementsTable(
+    this,
+  );
+  late final $CoinLedgerTable coinLedger = $CoinLedgerTable(this);
+  late final $ShopItemsTable shopItems = $ShopItemsTable(this);
+  late final $InventoryTable inventory = $InventoryTable(this);
   late final Index idxLibraryShowsAnilist = Index(
     'idx_library_shows_anilist',
     'CREATE UNIQUE INDEX idx_library_shows_anilist ON library_shows (anilist_id)',
@@ -14855,6 +16930,22 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     'idx_word_notes_lookup',
     'CREATE INDEX idx_word_notes_lookup ON word_notes (expression, reading)',
   );
+  late final Index idxUserAchievementsUnlocked = Index(
+    'idx_user_achievements_unlocked',
+    'CREATE INDEX idx_user_achievements_unlocked ON user_achievements (unlocked_at)',
+  );
+  late final Index idxCoinLedgerCreated = Index(
+    'idx_coin_ledger_created',
+    'CREATE INDEX idx_coin_ledger_created ON coin_ledger (created_at)',
+  );
+  late final Index idxCoinLedgerRef = Index(
+    'idx_coin_ledger_ref',
+    'CREATE UNIQUE INDEX idx_coin_ledger_ref ON coin_ledger (ref_id)',
+  );
+  late final Index idxInventoryEquipped = Index(
+    'idx_inventory_equipped',
+    'CREATE INDEX idx_inventory_equipped ON inventory (equipped)',
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -14885,6 +16976,11 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     aiMessages,
     aiCache,
     wordNotes,
+    achievements,
+    userAchievements,
+    coinLedger,
+    shopItems,
+    inventory,
     idxLibraryShowsAnilist,
     idxLibraryEpisodesShow,
     idxLibraryEpisodesShowNumber,
@@ -14919,6 +17015,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     idxAiCacheExpires,
     idxWordNotesExpression,
     idxWordNotesLookup,
+    idxUserAchievementsUnlocked,
+    idxCoinLedgerCreated,
+    idxCoinLedgerRef,
+    idxInventoryEquipped,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -15047,6 +17147,20 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('ai_messages', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'achievements',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('user_achievements', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'shop_items',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('inventory', kind: UpdateKind.delete)],
     ),
   ]);
 }
@@ -26245,6 +28359,1568 @@ typedef $$WordNotesTableProcessedTableManager =
       WordNoteRow,
       PrefetchHooks Function()
     >;
+typedef $$AchievementsTableCreateCompanionBuilder =
+    AchievementsCompanion Function({
+      required String id,
+      required String key,
+      required String titleKey,
+      required String descriptionKey,
+      required String category,
+      required int target,
+      Value<String?> icon,
+      Value<int> coinReward,
+      Value<int> sortOrder,
+      Value<int> rowid,
+    });
+typedef $$AchievementsTableUpdateCompanionBuilder =
+    AchievementsCompanion Function({
+      Value<String> id,
+      Value<String> key,
+      Value<String> titleKey,
+      Value<String> descriptionKey,
+      Value<String> category,
+      Value<int> target,
+      Value<String?> icon,
+      Value<int> coinReward,
+      Value<int> sortOrder,
+      Value<int> rowid,
+    });
+
+final class $$AchievementsTableReferences
+    extends BaseReferences<_$AppDatabase, $AchievementsTable, AchievementRow> {
+  $$AchievementsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static MultiTypedResultKey<$UserAchievementsTable, List<UserAchievementRow>>
+  _userAchievementsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.userAchievements,
+    aliasName: 'achievements__id__user_achievements__achievement_id',
+  );
+
+  $$UserAchievementsTableProcessedTableManager get userAchievementsRefs {
+    final manager = $$UserAchievementsTableTableManager(
+      $_db,
+      $_db.userAchievements,
+    ).filter((f) => f.achievementId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _userAchievementsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$AchievementsTableFilterComposer
+    extends Composer<_$AppDatabase, $AchievementsTable> {
+  $$AchievementsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get key => $composableBuilder(
+    column: $table.key,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get titleKey => $composableBuilder(
+    column: $table.titleKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get descriptionKey => $composableBuilder(
+    column: $table.descriptionKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get category => $composableBuilder(
+    column: $table.category,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get target => $composableBuilder(
+    column: $table.target,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get icon => $composableBuilder(
+    column: $table.icon,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get coinReward => $composableBuilder(
+    column: $table.coinReward,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get sortOrder => $composableBuilder(
+    column: $table.sortOrder,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  Expression<bool> userAchievementsRefs(
+    Expression<bool> Function($$UserAchievementsTableFilterComposer f) f,
+  ) {
+    final $$UserAchievementsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.userAchievements,
+      getReferencedColumn: (t) => t.achievementId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$UserAchievementsTableFilterComposer(
+            $db: $db,
+            $table: $db.userAchievements,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$AchievementsTableOrderingComposer
+    extends Composer<_$AppDatabase, $AchievementsTable> {
+  $$AchievementsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get key => $composableBuilder(
+    column: $table.key,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get titleKey => $composableBuilder(
+    column: $table.titleKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get descriptionKey => $composableBuilder(
+    column: $table.descriptionKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get category => $composableBuilder(
+    column: $table.category,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get target => $composableBuilder(
+    column: $table.target,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get icon => $composableBuilder(
+    column: $table.icon,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get coinReward => $composableBuilder(
+    column: $table.coinReward,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get sortOrder => $composableBuilder(
+    column: $table.sortOrder,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$AchievementsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $AchievementsTable> {
+  $$AchievementsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get key =>
+      $composableBuilder(column: $table.key, builder: (column) => column);
+
+  GeneratedColumn<String> get titleKey =>
+      $composableBuilder(column: $table.titleKey, builder: (column) => column);
+
+  GeneratedColumn<String> get descriptionKey => $composableBuilder(
+    column: $table.descriptionKey,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get category =>
+      $composableBuilder(column: $table.category, builder: (column) => column);
+
+  GeneratedColumn<int> get target =>
+      $composableBuilder(column: $table.target, builder: (column) => column);
+
+  GeneratedColumn<String> get icon =>
+      $composableBuilder(column: $table.icon, builder: (column) => column);
+
+  GeneratedColumn<int> get coinReward => $composableBuilder(
+    column: $table.coinReward,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get sortOrder =>
+      $composableBuilder(column: $table.sortOrder, builder: (column) => column);
+
+  Expression<T> userAchievementsRefs<T extends Object>(
+    Expression<T> Function($$UserAchievementsTableAnnotationComposer a) f,
+  ) {
+    final $$UserAchievementsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.userAchievements,
+      getReferencedColumn: (t) => t.achievementId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$UserAchievementsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.userAchievements,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$AchievementsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $AchievementsTable,
+          AchievementRow,
+          $$AchievementsTableFilterComposer,
+          $$AchievementsTableOrderingComposer,
+          $$AchievementsTableAnnotationComposer,
+          $$AchievementsTableCreateCompanionBuilder,
+          $$AchievementsTableUpdateCompanionBuilder,
+          (AchievementRow, $$AchievementsTableReferences),
+          AchievementRow,
+          PrefetchHooks Function({bool userAchievementsRefs})
+        > {
+  $$AchievementsTableTableManager(_$AppDatabase db, $AchievementsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$AchievementsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$AchievementsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$AchievementsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> key = const Value.absent(),
+                Value<String> titleKey = const Value.absent(),
+                Value<String> descriptionKey = const Value.absent(),
+                Value<String> category = const Value.absent(),
+                Value<int> target = const Value.absent(),
+                Value<String?> icon = const Value.absent(),
+                Value<int> coinReward = const Value.absent(),
+                Value<int> sortOrder = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => AchievementsCompanion(
+                id: id,
+                key: key,
+                titleKey: titleKey,
+                descriptionKey: descriptionKey,
+                category: category,
+                target: target,
+                icon: icon,
+                coinReward: coinReward,
+                sortOrder: sortOrder,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String key,
+                required String titleKey,
+                required String descriptionKey,
+                required String category,
+                required int target,
+                Value<String?> icon = const Value.absent(),
+                Value<int> coinReward = const Value.absent(),
+                Value<int> sortOrder = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => AchievementsCompanion.insert(
+                id: id,
+                key: key,
+                titleKey: titleKey,
+                descriptionKey: descriptionKey,
+                category: category,
+                target: target,
+                icon: icon,
+                coinReward: coinReward,
+                sortOrder: sortOrder,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$AchievementsTable, AchievementRow>(table),
+                  $$AchievementsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({userAchievementsRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [
+                if (userAchievementsRefs) db.userAchievements,
+              ],
+              addJoins: null,
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (userAchievementsRefs)
+                    await $_getPrefetchedDataByColumns<
+                      AchievementRow,
+                      $AchievementsTable,
+                      UserAchievementRow,
+                      $UserAchievementsTable
+                    >(
+                      currentTable: table,
+                      referencedTable: $$AchievementsTableReferences
+                          ._userAchievementsRefsTable(db),
+                      managerFromTypedResult: (p0) =>
+                          $$AchievementsTableReferences(
+                            db,
+                            table,
+                            p0,
+                          ).userAchievementsRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'achievement_id',
+                      typedResults: items,
+                    ),
+                ];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$AchievementsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $AchievementsTable,
+      AchievementRow,
+      $$AchievementsTableFilterComposer,
+      $$AchievementsTableOrderingComposer,
+      $$AchievementsTableAnnotationComposer,
+      $$AchievementsTableCreateCompanionBuilder,
+      $$AchievementsTableUpdateCompanionBuilder,
+      (AchievementRow, $$AchievementsTableReferences),
+      AchievementRow,
+      PrefetchHooks Function({bool userAchievementsRefs})
+    >;
+typedef $$UserAchievementsTableCreateCompanionBuilder =
+    UserAchievementsCompanion Function({
+      required String achievementId,
+      Value<int> progress,
+      Value<int?> unlockedAt,
+      Value<bool> seen,
+      Value<int> rowid,
+    });
+typedef $$UserAchievementsTableUpdateCompanionBuilder =
+    UserAchievementsCompanion Function({
+      Value<String> achievementId,
+      Value<int> progress,
+      Value<int?> unlockedAt,
+      Value<bool> seen,
+      Value<int> rowid,
+    });
+
+final class $$UserAchievementsTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $UserAchievementsTable,
+          UserAchievementRow
+        > {
+  $$UserAchievementsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $AchievementsTable _achievementIdTable(_$AppDatabase db) => db
+      .achievements
+      .createAlias('user_achievements__achievement_id__achievements__id');
+
+  $$AchievementsTableProcessedTableManager get achievementId {
+    final $_column = $_itemColumn<String>('achievement_id')!;
+
+    final manager = $$AchievementsTableTableManager(
+      $_db,
+      $_db.achievements,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_achievementIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$UserAchievementsTableFilterComposer
+    extends Composer<_$AppDatabase, $UserAchievementsTable> {
+  $$UserAchievementsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get progress => $composableBuilder(
+    column: $table.progress,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get unlockedAt => $composableBuilder(
+    column: $table.unlockedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get seen => $composableBuilder(
+    column: $table.seen,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$AchievementsTableFilterComposer get achievementId {
+    final $$AchievementsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.achievementId,
+      referencedTable: $db.achievements,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AchievementsTableFilterComposer(
+            $db: $db,
+            $table: $db.achievements,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$UserAchievementsTableOrderingComposer
+    extends Composer<_$AppDatabase, $UserAchievementsTable> {
+  $$UserAchievementsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get progress => $composableBuilder(
+    column: $table.progress,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get unlockedAt => $composableBuilder(
+    column: $table.unlockedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get seen => $composableBuilder(
+    column: $table.seen,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$AchievementsTableOrderingComposer get achievementId {
+    final $$AchievementsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.achievementId,
+      referencedTable: $db.achievements,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AchievementsTableOrderingComposer(
+            $db: $db,
+            $table: $db.achievements,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$UserAchievementsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $UserAchievementsTable> {
+  $$UserAchievementsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get progress =>
+      $composableBuilder(column: $table.progress, builder: (column) => column);
+
+  GeneratedColumn<int> get unlockedAt => $composableBuilder(
+    column: $table.unlockedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get seen =>
+      $composableBuilder(column: $table.seen, builder: (column) => column);
+
+  $$AchievementsTableAnnotationComposer get achievementId {
+    final $$AchievementsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.achievementId,
+      referencedTable: $db.achievements,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AchievementsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.achievements,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$UserAchievementsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $UserAchievementsTable,
+          UserAchievementRow,
+          $$UserAchievementsTableFilterComposer,
+          $$UserAchievementsTableOrderingComposer,
+          $$UserAchievementsTableAnnotationComposer,
+          $$UserAchievementsTableCreateCompanionBuilder,
+          $$UserAchievementsTableUpdateCompanionBuilder,
+          (UserAchievementRow, $$UserAchievementsTableReferences),
+          UserAchievementRow,
+          PrefetchHooks Function({bool achievementId})
+        > {
+  $$UserAchievementsTableTableManager(
+    _$AppDatabase db,
+    $UserAchievementsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$UserAchievementsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$UserAchievementsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$UserAchievementsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> achievementId = const Value.absent(),
+                Value<int> progress = const Value.absent(),
+                Value<int?> unlockedAt = const Value.absent(),
+                Value<bool> seen = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => UserAchievementsCompanion(
+                achievementId: achievementId,
+                progress: progress,
+                unlockedAt: unlockedAt,
+                seen: seen,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String achievementId,
+                Value<int> progress = const Value.absent(),
+                Value<int?> unlockedAt = const Value.absent(),
+                Value<bool> seen = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => UserAchievementsCompanion.insert(
+                achievementId: achievementId,
+                progress: progress,
+                unlockedAt: unlockedAt,
+                seen: seen,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$UserAchievementsTable, UserAchievementRow>(
+                    table,
+                  ),
+                  $$UserAchievementsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({achievementId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (achievementId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.achievementId,
+                        referencedTable: $$UserAchievementsTableReferences
+                            ._achievementIdTable(db),
+                        referencedColumn: $$UserAchievementsTableReferences
+                            ._achievementIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$UserAchievementsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $UserAchievementsTable,
+      UserAchievementRow,
+      $$UserAchievementsTableFilterComposer,
+      $$UserAchievementsTableOrderingComposer,
+      $$UserAchievementsTableAnnotationComposer,
+      $$UserAchievementsTableCreateCompanionBuilder,
+      $$UserAchievementsTableUpdateCompanionBuilder,
+      (UserAchievementRow, $$UserAchievementsTableReferences),
+      UserAchievementRow,
+      PrefetchHooks Function({bool achievementId})
+    >;
+typedef $$CoinLedgerTableCreateCompanionBuilder = CoinLedgerCompanion Function({
+  required String id,
+  required int amount,
+  required String reason,
+  Value<String?> refId,
+  required int createdAt,
+  Value<int> rowid,
+});
+typedef $$CoinLedgerTableUpdateCompanionBuilder = CoinLedgerCompanion Function({
+  Value<String> id,
+  Value<int> amount,
+  Value<String> reason,
+  Value<String?> refId,
+  Value<int> createdAt,
+  Value<int> rowid,
+});
+
+class $$CoinLedgerTableFilterComposer
+    extends Composer<_$AppDatabase, $CoinLedgerTable> {
+  $$CoinLedgerTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get amount => $composableBuilder(
+    column: $table.amount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get reason => $composableBuilder(
+    column: $table.reason,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get refId => $composableBuilder(
+    column: $table.refId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$CoinLedgerTableOrderingComposer
+    extends Composer<_$AppDatabase, $CoinLedgerTable> {
+  $$CoinLedgerTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get amount => $composableBuilder(
+    column: $table.amount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get reason => $composableBuilder(
+    column: $table.reason,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get refId => $composableBuilder(
+    column: $table.refId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$CoinLedgerTableAnnotationComposer
+    extends Composer<_$AppDatabase, $CoinLedgerTable> {
+  $$CoinLedgerTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get amount =>
+      $composableBuilder(column: $table.amount, builder: (column) => column);
+
+  GeneratedColumn<String> get reason =>
+      $composableBuilder(column: $table.reason, builder: (column) => column);
+
+  GeneratedColumn<String> get refId =>
+      $composableBuilder(column: $table.refId, builder: (column) => column);
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+}
+
+class $$CoinLedgerTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $CoinLedgerTable,
+          CoinLedgerRow,
+          $$CoinLedgerTableFilterComposer,
+          $$CoinLedgerTableOrderingComposer,
+          $$CoinLedgerTableAnnotationComposer,
+          $$CoinLedgerTableCreateCompanionBuilder,
+          $$CoinLedgerTableUpdateCompanionBuilder,
+          (
+            CoinLedgerRow,
+            BaseReferences<_$AppDatabase, $CoinLedgerTable, CoinLedgerRow>,
+          ),
+          CoinLedgerRow,
+          PrefetchHooks Function()
+        > {
+  $$CoinLedgerTableTableManager(_$AppDatabase db, $CoinLedgerTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CoinLedgerTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CoinLedgerTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CoinLedgerTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<int> amount = const Value.absent(),
+                Value<String> reason = const Value.absent(),
+                Value<String?> refId = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CoinLedgerCompanion(
+                id: id,
+                amount: amount,
+                reason: reason,
+                refId: refId,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required int amount,
+                required String reason,
+                Value<String?> refId = const Value.absent(),
+                required int createdAt,
+                Value<int> rowid = const Value.absent(),
+              }) => CoinLedgerCompanion.insert(
+                id: id,
+                amount: amount,
+                reason: reason,
+                refId: refId,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$CoinLedgerTable, CoinLedgerRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $CoinLedgerTable,
+                    CoinLedgerRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$CoinLedgerTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $CoinLedgerTable,
+      CoinLedgerRow,
+      $$CoinLedgerTableFilterComposer,
+      $$CoinLedgerTableOrderingComposer,
+      $$CoinLedgerTableAnnotationComposer,
+      $$CoinLedgerTableCreateCompanionBuilder,
+      $$CoinLedgerTableUpdateCompanionBuilder,
+      (
+        CoinLedgerRow,
+        BaseReferences<_$AppDatabase, $CoinLedgerTable, CoinLedgerRow>,
+      ),
+      CoinLedgerRow,
+      PrefetchHooks Function()
+    >;
+typedef $$ShopItemsTableCreateCompanionBuilder = ShopItemsCompanion Function({
+  required String id,
+  required String key,
+  required String titleKey,
+  required String descriptionKey,
+  required String kind,
+  required int price,
+  required String assetPath,
+  Value<int> sortOrder,
+  Value<String> metadataJson,
+  Value<int> rowid,
+});
+typedef $$ShopItemsTableUpdateCompanionBuilder = ShopItemsCompanion Function({
+  Value<String> id,
+  Value<String> key,
+  Value<String> titleKey,
+  Value<String> descriptionKey,
+  Value<String> kind,
+  Value<int> price,
+  Value<String> assetPath,
+  Value<int> sortOrder,
+  Value<String> metadataJson,
+  Value<int> rowid,
+});
+
+final class $$ShopItemsTableReferences
+    extends BaseReferences<_$AppDatabase, $ShopItemsTable, ShopItemRow> {
+  $$ShopItemsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static MultiTypedResultKey<$InventoryTable, List<InventoryRow>>
+  _inventoryRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.inventory,
+    aliasName: 'shop_items__id__inventory__item_id',
+  );
+
+  $$InventoryTableProcessedTableManager get inventoryRefs {
+    final manager = $$InventoryTableTableManager(
+      $_db,
+      $_db.inventory,
+    ).filter((f) => f.itemId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_inventoryRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$ShopItemsTableFilterComposer
+    extends Composer<_$AppDatabase, $ShopItemsTable> {
+  $$ShopItemsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get key => $composableBuilder(
+    column: $table.key,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get titleKey => $composableBuilder(
+    column: $table.titleKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get descriptionKey => $composableBuilder(
+    column: $table.descriptionKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get price => $composableBuilder(
+    column: $table.price,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get assetPath => $composableBuilder(
+    column: $table.assetPath,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get sortOrder => $composableBuilder(
+    column: $table.sortOrder,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get metadataJson => $composableBuilder(
+    column: $table.metadataJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  Expression<bool> inventoryRefs(
+    Expression<bool> Function($$InventoryTableFilterComposer f) f,
+  ) {
+    final $$InventoryTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.inventory,
+      getReferencedColumn: (t) => t.itemId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$InventoryTableFilterComposer(
+            $db: $db,
+            $table: $db.inventory,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$ShopItemsTableOrderingComposer
+    extends Composer<_$AppDatabase, $ShopItemsTable> {
+  $$ShopItemsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get key => $composableBuilder(
+    column: $table.key,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get titleKey => $composableBuilder(
+    column: $table.titleKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get descriptionKey => $composableBuilder(
+    column: $table.descriptionKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get price => $composableBuilder(
+    column: $table.price,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get assetPath => $composableBuilder(
+    column: $table.assetPath,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get sortOrder => $composableBuilder(
+    column: $table.sortOrder,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get metadataJson => $composableBuilder(
+    column: $table.metadataJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$ShopItemsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ShopItemsTable> {
+  $$ShopItemsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get key =>
+      $composableBuilder(column: $table.key, builder: (column) => column);
+
+  GeneratedColumn<String> get titleKey =>
+      $composableBuilder(column: $table.titleKey, builder: (column) => column);
+
+  GeneratedColumn<String> get descriptionKey => $composableBuilder(
+    column: $table.descriptionKey,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<int> get price =>
+      $composableBuilder(column: $table.price, builder: (column) => column);
+
+  GeneratedColumn<String> get assetPath =>
+      $composableBuilder(column: $table.assetPath, builder: (column) => column);
+
+  GeneratedColumn<int> get sortOrder =>
+      $composableBuilder(column: $table.sortOrder, builder: (column) => column);
+
+  GeneratedColumn<String> get metadataJson => $composableBuilder(
+    column: $table.metadataJson,
+    builder: (column) => column,
+  );
+
+  Expression<T> inventoryRefs<T extends Object>(
+    Expression<T> Function($$InventoryTableAnnotationComposer a) f,
+  ) {
+    final $$InventoryTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.inventory,
+      getReferencedColumn: (t) => t.itemId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$InventoryTableAnnotationComposer(
+            $db: $db,
+            $table: $db.inventory,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$ShopItemsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ShopItemsTable,
+          ShopItemRow,
+          $$ShopItemsTableFilterComposer,
+          $$ShopItemsTableOrderingComposer,
+          $$ShopItemsTableAnnotationComposer,
+          $$ShopItemsTableCreateCompanionBuilder,
+          $$ShopItemsTableUpdateCompanionBuilder,
+          (ShopItemRow, $$ShopItemsTableReferences),
+          ShopItemRow,
+          PrefetchHooks Function({bool inventoryRefs})
+        > {
+  $$ShopItemsTableTableManager(_$AppDatabase db, $ShopItemsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ShopItemsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ShopItemsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ShopItemsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> key = const Value.absent(),
+                Value<String> titleKey = const Value.absent(),
+                Value<String> descriptionKey = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<int> price = const Value.absent(),
+                Value<String> assetPath = const Value.absent(),
+                Value<int> sortOrder = const Value.absent(),
+                Value<String> metadataJson = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ShopItemsCompanion(
+                id: id,
+                key: key,
+                titleKey: titleKey,
+                descriptionKey: descriptionKey,
+                kind: kind,
+                price: price,
+                assetPath: assetPath,
+                sortOrder: sortOrder,
+                metadataJson: metadataJson,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String key,
+                required String titleKey,
+                required String descriptionKey,
+                required String kind,
+                required int price,
+                required String assetPath,
+                Value<int> sortOrder = const Value.absent(),
+                Value<String> metadataJson = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ShopItemsCompanion.insert(
+                id: id,
+                key: key,
+                titleKey: titleKey,
+                descriptionKey: descriptionKey,
+                kind: kind,
+                price: price,
+                assetPath: assetPath,
+                sortOrder: sortOrder,
+                metadataJson: metadataJson,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ShopItemsTable, ShopItemRow>(table),
+                  $$ShopItemsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({inventoryRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [if (inventoryRefs) db.inventory],
+              addJoins: null,
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (inventoryRefs)
+                    await $_getPrefetchedDataByColumns<
+                      ShopItemRow,
+                      $ShopItemsTable,
+                      InventoryRow,
+                      $InventoryTable
+                    >(
+                      currentTable: table,
+                      referencedTable: $$ShopItemsTableReferences
+                          ._inventoryRefsTable(db),
+                      managerFromTypedResult: (p0) =>
+                          $$ShopItemsTableReferences(
+                            db,
+                            table,
+                            p0,
+                          ).inventoryRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'item_id',
+                      typedResults: items,
+                    ),
+                ];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$ShopItemsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ShopItemsTable,
+      ShopItemRow,
+      $$ShopItemsTableFilterComposer,
+      $$ShopItemsTableOrderingComposer,
+      $$ShopItemsTableAnnotationComposer,
+      $$ShopItemsTableCreateCompanionBuilder,
+      $$ShopItemsTableUpdateCompanionBuilder,
+      (ShopItemRow, $$ShopItemsTableReferences),
+      ShopItemRow,
+      PrefetchHooks Function({bool inventoryRefs})
+    >;
+typedef $$InventoryTableCreateCompanionBuilder = InventoryCompanion Function({
+  required String itemId,
+  required int acquiredAt,
+  Value<bool> equipped,
+  Value<int> rowid,
+});
+typedef $$InventoryTableUpdateCompanionBuilder = InventoryCompanion Function({
+  Value<String> itemId,
+  Value<int> acquiredAt,
+  Value<bool> equipped,
+  Value<int> rowid,
+});
+
+final class $$InventoryTableReferences
+    extends BaseReferences<_$AppDatabase, $InventoryTable, InventoryRow> {
+  $$InventoryTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $ShopItemsTable _itemIdTable(_$AppDatabase db) =>
+      db.shopItems.createAlias('inventory__item_id__shop_items__id');
+
+  $$ShopItemsTableProcessedTableManager get itemId {
+    final $_column = $_itemColumn<String>('item_id')!;
+
+    final manager = $$ShopItemsTableTableManager(
+      $_db,
+      $_db.shopItems,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_itemIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$InventoryTableFilterComposer
+    extends Composer<_$AppDatabase, $InventoryTable> {
+  $$InventoryTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get acquiredAt => $composableBuilder(
+    column: $table.acquiredAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get equipped => $composableBuilder(
+    column: $table.equipped,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$ShopItemsTableFilterComposer get itemId {
+    final $$ShopItemsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.itemId,
+      referencedTable: $db.shopItems,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ShopItemsTableFilterComposer(
+            $db: $db,
+            $table: $db.shopItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$InventoryTableOrderingComposer
+    extends Composer<_$AppDatabase, $InventoryTable> {
+  $$InventoryTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get acquiredAt => $composableBuilder(
+    column: $table.acquiredAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get equipped => $composableBuilder(
+    column: $table.equipped,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$ShopItemsTableOrderingComposer get itemId {
+    final $$ShopItemsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.itemId,
+      referencedTable: $db.shopItems,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ShopItemsTableOrderingComposer(
+            $db: $db,
+            $table: $db.shopItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$InventoryTableAnnotationComposer
+    extends Composer<_$AppDatabase, $InventoryTable> {
+  $$InventoryTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get acquiredAt => $composableBuilder(
+    column: $table.acquiredAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get equipped =>
+      $composableBuilder(column: $table.equipped, builder: (column) => column);
+
+  $$ShopItemsTableAnnotationComposer get itemId {
+    final $$ShopItemsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.itemId,
+      referencedTable: $db.shopItems,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ShopItemsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.shopItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$InventoryTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $InventoryTable,
+          InventoryRow,
+          $$InventoryTableFilterComposer,
+          $$InventoryTableOrderingComposer,
+          $$InventoryTableAnnotationComposer,
+          $$InventoryTableCreateCompanionBuilder,
+          $$InventoryTableUpdateCompanionBuilder,
+          (InventoryRow, $$InventoryTableReferences),
+          InventoryRow,
+          PrefetchHooks Function({bool itemId})
+        > {
+  $$InventoryTableTableManager(_$AppDatabase db, $InventoryTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$InventoryTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$InventoryTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$InventoryTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> itemId = const Value.absent(),
+                Value<int> acquiredAt = const Value.absent(),
+                Value<bool> equipped = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => InventoryCompanion(
+                itemId: itemId,
+                acquiredAt: acquiredAt,
+                equipped: equipped,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String itemId,
+                required int acquiredAt,
+                Value<bool> equipped = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => InventoryCompanion.insert(
+                itemId: itemId,
+                acquiredAt: acquiredAt,
+                equipped: equipped,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$InventoryTable, InventoryRow>(table),
+                  $$InventoryTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({itemId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (itemId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.itemId,
+                        referencedTable: $$InventoryTableReferences
+                            ._itemIdTable(db),
+                        referencedColumn: $$InventoryTableReferences
+                            ._itemIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$InventoryTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $InventoryTable,
+      InventoryRow,
+      $$InventoryTableFilterComposer,
+      $$InventoryTableOrderingComposer,
+      $$InventoryTableAnnotationComposer,
+      $$InventoryTableCreateCompanionBuilder,
+      $$InventoryTableUpdateCompanionBuilder,
+      (InventoryRow, $$InventoryTableReferences),
+      InventoryRow,
+      PrefetchHooks Function({bool itemId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -26298,4 +29974,14 @@ class $AppDatabaseManager {
       $$AiCacheTableTableManager(_db, _db.aiCache);
   $$WordNotesTableTableManager get wordNotes =>
       $$WordNotesTableTableManager(_db, _db.wordNotes);
+  $$AchievementsTableTableManager get achievements =>
+      $$AchievementsTableTableManager(_db, _db.achievements);
+  $$UserAchievementsTableTableManager get userAchievements =>
+      $$UserAchievementsTableTableManager(_db, _db.userAchievements);
+  $$CoinLedgerTableTableManager get coinLedger =>
+      $$CoinLedgerTableTableManager(_db, _db.coinLedger);
+  $$ShopItemsTableTableManager get shopItems =>
+      $$ShopItemsTableTableManager(_db, _db.shopItems);
+  $$InventoryTableTableManager get inventory =>
+      $$InventoryTableTableManager(_db, _db.inventory);
 }

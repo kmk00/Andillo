@@ -1,16 +1,19 @@
 import 'dart:io';
 
+import 'package:andillo/core/database/tables/achievements.dart';
 import 'package:andillo/core/database/tables/ai_cache.dart';
 import 'package:andillo/core/database/tables/ai_messages.dart';
 import 'package:andillo/core/database/tables/ai_profiles.dart';
 import 'package:andillo/core/database/tables/ai_threads.dart';
 import 'package:andillo/core/database/tables/app_settings.dart';
 import 'package:andillo/core/database/tables/cards.dart';
+import 'package:andillo/core/database/tables/coin_ledger.dart';
 import 'package:andillo/core/database/tables/deck_options.dart';
 import 'package:andillo/core/database/tables/decks.dart';
 import 'package:andillo/core/database/tables/dict_kanji.dart';
 import 'package:andillo/core/database/tables/dict_terms.dart';
 import 'package:andillo/core/database/tables/dictionary_sources.dart';
+import 'package:andillo/core/database/tables/inventory.dart';
 import 'package:andillo/core/database/tables/known_words.dart';
 import 'package:andillo/core/database/tables/library_episodes.dart';
 import 'package:andillo/core/database/tables/library_shows.dart';
@@ -21,9 +24,11 @@ import 'package:andillo/core/database/tables/note_tags.dart';
 import 'package:andillo/core/database/tables/notes.dart';
 import 'package:andillo/core/database/tables/reviews.dart';
 import 'package:andillo/core/database/tables/saved_filters.dart';
+import 'package:andillo/core/database/tables/shop_items.dart';
 import 'package:andillo/core/database/tables/subtitle_lines.dart';
 import 'package:andillo/core/database/tables/subtitle_tracks.dart';
 import 'package:andillo/core/database/tables/tags.dart';
+import 'package:andillo/core/database/tables/user_achievements.dart';
 import 'package:andillo/core/database/tables/word_notes.dart';
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
@@ -57,6 +62,11 @@ part 'app_database.g.dart';
     AiMessages,
     AiCache,
     WordNotes,
+    Achievements,
+    UserAchievements,
+    CoinLedger,
+    ShopItems,
+    Inventory,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -71,7 +81,7 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 9;
+  int get schemaVersion => 10;
 
   @override
   MigrationStrategy get migration {
@@ -165,6 +175,16 @@ class AppDatabase extends _$AppDatabase {
             );
           }
         }
+        if (from < 10) {
+          await migrator.createTable(achievements);
+          await migrator.createTable(userAchievements);
+          await migrator.createTable(coinLedger);
+          await migrator.createTable(shopItems);
+          await migrator.createTable(inventory);
+          for (final statement in _v10Indexes) {
+            await customStatement(statement);
+          }
+        }
       },
       beforeOpen: (details) async {
         await customStatement('PRAGMA foreign_keys = ON');
@@ -220,5 +240,12 @@ class AppDatabase extends _$AppDatabase {
   static const _v8Indexes = <String>[
     'CREATE INDEX IF NOT EXISTS idx_word_notes_expression ON word_notes (expression)',
     'CREATE INDEX IF NOT EXISTS idx_word_notes_lookup ON word_notes (expression, reading)',
+  ];
+
+  static const _v10Indexes = <String>[
+    'CREATE INDEX IF NOT EXISTS idx_user_achievements_unlocked ON user_achievements (unlocked_at)',
+    'CREATE INDEX IF NOT EXISTS idx_coin_ledger_created ON coin_ledger (created_at)',
+    'CREATE UNIQUE INDEX IF NOT EXISTS idx_coin_ledger_ref ON coin_ledger (ref_id)',
+    'CREATE INDEX IF NOT EXISTS idx_inventory_equipped ON inventory (equipped)',
   ];
 }
