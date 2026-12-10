@@ -5,6 +5,7 @@ import 'package:andillo/core/settings/settings_repository.dart';
 import 'package:andillo/features/ai/presentation/ai_settings_screen.dart';
 import 'package:andillo/features/debug/presentation/hover_spike_screen.dart';
 import 'package:andillo/features/dictionary/presentation/dictionary_screen.dart';
+import 'package:andillo/features/gamification/presentation/progress_screen.dart';
 import 'package:andillo/features/home/presentation/home_screen.dart';
 import 'package:andillo/features/library/domain/library_models.dart';
 import 'package:andillo/features/library/presentation/episode_script_screen.dart';
@@ -142,6 +143,10 @@ GoRouter createAppRouter({Future<bool> Function()? shouldShowOnboarding}) {
             ReviewScreen(scope: state.pathParameters['scope'] ?? 'all'),
       ),
       GoRoute(path: '/stats', builder: (context, state) => const StatsScreen()),
+      GoRoute(
+        path: '/progress',
+        builder: (context, state) => const ProgressScreen(),
+      ),
       GoRoute(
         path: '/settings/ai',
         builder: (context, state) => const AiSettingsScreen(),

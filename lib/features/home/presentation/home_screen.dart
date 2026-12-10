@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:andillo/app/l10n/generated/app_localizations.dart';
 import 'package:andillo/app/locale_provider.dart';
 import 'package:andillo/app/theme/theme_extensions.dart';
+import 'package:andillo/features/gamification/presentation/equipped_mascot.dart';
 import 'package:andillo/features/library/data/library_repository.dart';
 import 'package:andillo/features/library/domain/library_models.dart';
 import 'package:andillo/features/library/presentation/show_cover.dart';
@@ -331,6 +332,16 @@ class _HomeFooter extends StatelessWidget {
             visualDensity: VisualDensity.compact,
           ),
         ),
+        TextButton.icon(
+          onPressed: () => context.push('/progress'),
+          icon: const Icon(Icons.emoji_events_outlined, size: 16),
+          label: Text(l10n.navProgress),
+          style: TextButton.styleFrom(
+            foregroundColor: colors.primary,
+            textStyle: theme.textTheme.bodySmall,
+            visualDensity: VisualDensity.compact,
+          ),
+        ),
       ],
     );
   }
@@ -452,12 +463,17 @@ class _JapaneseBadge extends StatelessWidget {
   }
 }
 
-class _MascotCompanion extends StatelessWidget {
+class _MascotCompanion extends ConsumerWidget {
   const _MascotCompanion();
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final colors = context.andillo;
+    final equipped = ref
+        .watch(equippedMascotProvider)
+        .value
+        ?.definition
+        .assetPath;
 
     return SizedBox(
       height: 250,
@@ -477,7 +493,7 @@ class _MascotCompanion extends StatelessWidget {
               ),
             ),
           ),
-          Image.asset(HomeScreen.mascotAsset, fit: BoxFit.contain),
+          Image.asset(equipped ?? HomeScreen.mascotAsset, fit: BoxFit.contain),
         ],
       ),
     );

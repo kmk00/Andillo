@@ -6160,6 +6160,642 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Japanese subtitles are ready.'**
   String get youtubeSubtitlesReady;
+
+  /// Navigation label for the gamification progress screen
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get navProgress;
+
+  /// Progress screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Your progress'**
+  String get progressTitle;
+
+  /// Achievements tab label
+  ///
+  /// In en, this message translates to:
+  /// **'Achievements'**
+  String get progressTabAchievements;
+
+  /// Wallet tab label
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet'**
+  String get progressTabWallet;
+
+  /// Mascot gallery tab label
+  ///
+  /// In en, this message translates to:
+  /// **'Mascot gallery'**
+  String get progressTabGallery;
+
+  /// Shop tab label
+  ///
+  /// In en, this message translates to:
+  /// **'Shop'**
+  String get progressTabShop;
+
+  /// Coins label
+  ///
+  /// In en, this message translates to:
+  /// **'Coins'**
+  String get progressCoinsLabel;
+
+  /// Coin balance with plural forms
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No coins} =1{1 coin} other{{count} coins}}'**
+  String progressCoinsBalance(int count);
+
+  /// Achievement unlock summary
+  ///
+  /// In en, this message translates to:
+  /// **'{unlocked} of {total} unlocked'**
+  String progressUnlockedCount(int unlocked, int total);
+
+  /// Achievements empty state
+  ///
+  /// In en, this message translates to:
+  /// **'No achievements yet — finish your first review.'**
+  String get progressEmptyAchievements;
+
+  /// Locked achievement label
+  ///
+  /// In en, this message translates to:
+  /// **'Locked'**
+  String get progressLocked;
+
+  /// Unlocked achievement label
+  ///
+  /// In en, this message translates to:
+  /// **'Unlocked'**
+  String get progressUnlocked;
+
+  /// Achievement progress fraction
+  ///
+  /// In en, this message translates to:
+  /// **'{current} / {target}'**
+  String progressAchievementProgress(int current, int target);
+
+  /// Unlock toast title
+  ///
+  /// In en, this message translates to:
+  /// **'Achievement unlocked'**
+  String get progressUnlockToastTitle;
+
+  /// Unlock toast body with bonus coins
+  ///
+  /// In en, this message translates to:
+  /// **'{title} · +{coins} coins'**
+  String progressUnlockToastBody(String title, int coins);
+
+  /// Recent coin ledger section title
+  ///
+  /// In en, this message translates to:
+  /// **'Recent coins'**
+  String get progressWalletRecent;
+
+  /// Wallet empty state
+  ///
+  /// In en, this message translates to:
+  /// **'No coins yet. Reach your daily goal to earn some.'**
+  String get progressWalletEmpty;
+
+  /// Coin ledger reason: daily goal
+  ///
+  /// In en, this message translates to:
+  /// **'Daily goal'**
+  String get progressWalletReasonDailyGoal;
+
+  /// Coin ledger reason: reviews
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews'**
+  String get progressWalletReasonReview;
+
+  /// Coin ledger reason: achievement
+  ///
+  /// In en, this message translates to:
+  /// **'Achievement bonus'**
+  String get progressWalletReasonAchievement;
+
+  /// Coin ledger reason: purchase
+  ///
+  /// In en, this message translates to:
+  /// **'Shop purchase'**
+  String get progressWalletReasonPurchase;
+
+  /// Coin ledger reason: other bonus
+  ///
+  /// In en, this message translates to:
+  /// **'Bonus'**
+  String get progressWalletReasonBonus;
+
+  /// Gallery equipped badge
+  ///
+  /// In en, this message translates to:
+  /// **'Equipped'**
+  String get progressGalleryEquipped;
+
+  /// Gallery locked item condition
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock in the shop for {price} coins'**
+  String progressGalleryLockedCondition(int price);
+
+  /// Shop buy button
+  ///
+  /// In en, this message translates to:
+  /// **'Buy'**
+  String get progressShopBuy;
+
+  /// Shop buy button with price
+  ///
+  /// In en, this message translates to:
+  /// **'Buy for {price} coins'**
+  String progressShopBuyFor(int price);
+
+  /// Shop item already owned
+  ///
+  /// In en, this message translates to:
+  /// **'Owned'**
+  String get progressShopOwned;
+
+  /// Equip shop item button
+  ///
+  /// In en, this message translates to:
+  /// **'Equip'**
+  String get progressShopEquip;
+
+  /// Shop item equipped badge
+  ///
+  /// In en, this message translates to:
+  /// **'Equipped'**
+  String get progressShopEquipped;
+
+  /// Shop purchase confirmation title
+  ///
+  /// In en, this message translates to:
+  /// **'Buy this item?'**
+  String get progressShopConfirmTitle;
+
+  /// Shop purchase confirmation body
+  ///
+  /// In en, this message translates to:
+  /// **'{title} for {price} coins.'**
+  String progressShopConfirmBody(String title, int price);
+
+  /// Shop purchase confirmation button
+  ///
+  /// In en, this message translates to:
+  /// **'Buy'**
+  String get progressShopConfirmBuy;
+
+  /// Shop purchase cancel button
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get progressShopCancel;
+
+  /// Shop insufficient coins error
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough coins.'**
+  String get progressShopInsufficient;
+
+  /// Shop purchase success
+  ///
+  /// In en, this message translates to:
+  /// **'Purchased and added to your collection.'**
+  String get progressShopPurchased;
+
+  /// Shop already owned error
+  ///
+  /// In en, this message translates to:
+  /// **'You already own this item.'**
+  String get progressShopAlreadyOwned;
+
+  /// Shop item missing error
+  ///
+  /// In en, this message translates to:
+  /// **'This item is no longer available.'**
+  String get progressShopNotFound;
+
+  /// Equip success toast
+  ///
+  /// In en, this message translates to:
+  /// **'Equipped {title}.'**
+  String progressShopEquippedToast(String title);
+
+  /// Free shop item price
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get progressShopFree;
+
+  /// Shop item price
+  ///
+  /// In en, this message translates to:
+  /// **'{price} coins'**
+  String progressShopPrice(int price);
+
+  /// Shop fairness note
+  ///
+  /// In en, this message translates to:
+  /// **'Coins are earned by studying. Cosmetics only — never pay-to-win.'**
+  String get progressShopSupportNote;
+
+  /// Shop item kind: mascot
+  ///
+  /// In en, this message translates to:
+  /// **'Mascot'**
+  String get progressKindMascot;
+
+  /// Shop item kind: background
+  ///
+  /// In en, this message translates to:
+  /// **'Background'**
+  String get progressKindBackground;
+
+  /// Shop item kind: frame
+  ///
+  /// In en, this message translates to:
+  /// **'Frame'**
+  String get progressKindFrame;
+
+  /// Achievement category: start
+  ///
+  /// In en, this message translates to:
+  /// **'First steps'**
+  String get progressCategoryStart;
+
+  /// Achievement category: discipline
+  ///
+  /// In en, this message translates to:
+  /// **'Discipline'**
+  String get progressCategoryDiscipline;
+
+  /// Achievement category: review
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews'**
+  String get progressCategoryReview;
+
+  /// Achievement category: mining
+  ///
+  /// In en, this message translates to:
+  /// **'Mining'**
+  String get progressCategoryMining;
+
+  /// Achievement category: lexicon
+  ///
+  /// In en, this message translates to:
+  /// **'Lexicon'**
+  String get progressCategoryLexicon;
+
+  /// Achievement category: immersion
+  ///
+  /// In en, this message translates to:
+  /// **'Immersion'**
+  String get progressCategoryImmersion;
+
+  /// Achievement category: comeback
+  ///
+  /// In en, this message translates to:
+  /// **'Comeback'**
+  String get progressCategoryComeback;
+
+  /// Achievement category: collection
+  ///
+  /// In en, this message translates to:
+  /// **'Collection'**
+  String get progressCategoryCollection;
+
+  /// Achievement title: First steps
+  ///
+  /// In en, this message translates to:
+  /// **'First steps'**
+  String get achievementFirstStepsTitle;
+
+  /// Achievement description: First steps
+  ///
+  /// In en, this message translates to:
+  /// **'Create your first card and start your journey.'**
+  String get achievementFirstStepsDesc;
+
+  /// Achievement title: Daily habit
+  ///
+  /// In en, this message translates to:
+  /// **'Daily habit'**
+  String get achievementDailyGoalOneTitle;
+
+  /// Achievement description: Daily habit
+  ///
+  /// In en, this message translates to:
+  /// **'Reach your daily review goal once.'**
+  String get achievementDailyGoalOneDesc;
+
+  /// Achievement title: Daily discipline
+  ///
+  /// In en, this message translates to:
+  /// **'Daily discipline'**
+  String get achievementDailyGoalSevenTitle;
+
+  /// Achievement description: Daily discipline
+  ///
+  /// In en, this message translates to:
+  /// **'Reach your daily review goal 7 times.'**
+  String get achievementDailyGoalSevenDesc;
+
+  /// Achievement title: Unbreakable routine
+  ///
+  /// In en, this message translates to:
+  /// **'Unbreakable routine'**
+  String get achievementDailyGoalThirtyTitle;
+
+  /// Achievement description: Unbreakable routine
+  ///
+  /// In en, this message translates to:
+  /// **'Reach your daily review goal 30 times.'**
+  String get achievementDailyGoalThirtyDesc;
+
+  /// Achievement title: Week-long streak
+  ///
+  /// In en, this message translates to:
+  /// **'Week-long streak'**
+  String get achievementStreakSevenTitle;
+
+  /// Achievement description: Week-long streak
+  ///
+  /// In en, this message translates to:
+  /// **'Study for 7 days in a row.'**
+  String get achievementStreakSevenDesc;
+
+  /// Achievement title: Month-long streak
+  ///
+  /// In en, this message translates to:
+  /// **'Month-long streak'**
+  String get achievementStreakThirtyTitle;
+
+  /// Achievement description: Month-long streak
+  ///
+  /// In en, this message translates to:
+  /// **'Study for 30 days in a row.'**
+  String get achievementStreakThirtyDesc;
+
+  /// Achievement title: Hundred reviews
+  ///
+  /// In en, this message translates to:
+  /// **'Hundred reviews'**
+  String get achievementReviewsHundredTitle;
+
+  /// Achievement description: Hundred reviews
+  ///
+  /// In en, this message translates to:
+  /// **'Answer 100 reviews.'**
+  String get achievementReviewsHundredDesc;
+
+  /// Achievement title: Thousand reviews
+  ///
+  /// In en, this message translates to:
+  /// **'Thousand reviews'**
+  String get achievementReviewsThousandTitle;
+
+  /// Achievement description: Thousand reviews
+  ///
+  /// In en, this message translates to:
+  /// **'Answer 1,000 reviews.'**
+  String get achievementReviewsThousandDesc;
+
+  /// Achievement title: Five thousand reviews
+  ///
+  /// In en, this message translates to:
+  /// **'Five thousand reviews'**
+  String get achievementReviewsFiveThousandTitle;
+
+  /// Achievement description: Five thousand reviews
+  ///
+  /// In en, this message translates to:
+  /// **'Answer 5,000 reviews.'**
+  String get achievementReviewsFiveThousandDesc;
+
+  /// Achievement title: First mine
+  ///
+  /// In en, this message translates to:
+  /// **'First mine'**
+  String get achievementMinerOneTitle;
+
+  /// Achievement description: First mine
+  ///
+  /// In en, this message translates to:
+  /// **'Create your first mined card.'**
+  String get achievementMinerOneDesc;
+
+  /// Achievement title: Miner
+  ///
+  /// In en, this message translates to:
+  /// **'Miner'**
+  String get achievementMinerHundredTitle;
+
+  /// Achievement description: Miner
+  ///
+  /// In en, this message translates to:
+  /// **'Create 100 mined cards.'**
+  String get achievementMinerHundredDesc;
+
+  /// Achievement title: Deep miner
+  ///
+  /// In en, this message translates to:
+  /// **'Deep miner'**
+  String get achievementMinerFiveHundredTitle;
+
+  /// Achievement description: Deep miner
+  ///
+  /// In en, this message translates to:
+  /// **'Create 500 mined cards.'**
+  String get achievementMinerFiveHundredDesc;
+
+  /// Achievement title: Growing lexicon
+  ///
+  /// In en, this message translates to:
+  /// **'Growing lexicon'**
+  String get achievementLexiconHundredTitle;
+
+  /// Achievement description: Growing lexicon
+  ///
+  /// In en, this message translates to:
+  /// **'Mark 100 words as known.'**
+  String get achievementLexiconHundredDesc;
+
+  /// Achievement title: Word collector
+  ///
+  /// In en, this message translates to:
+  /// **'Word collector'**
+  String get achievementLexiconFiveHundredTitle;
+
+  /// Achievement description: Word collector
+  ///
+  /// In en, this message translates to:
+  /// **'Mark 500 words as known.'**
+  String get achievementLexiconFiveHundredDesc;
+
+  /// Achievement title: First episode
+  ///
+  /// In en, this message translates to:
+  /// **'First episode'**
+  String get achievementImmersionOneTitle;
+
+  /// Achievement description: First episode
+  ///
+  /// In en, this message translates to:
+  /// **'Finish watching your first episode.'**
+  String get achievementImmersionOneDesc;
+
+  /// Achievement title: Ten episodes
+  ///
+  /// In en, this message translates to:
+  /// **'Ten episodes'**
+  String get achievementImmersionTenTitle;
+
+  /// Achievement description: Ten episodes
+  ///
+  /// In en, this message translates to:
+  /// **'Finish watching 10 episodes.'**
+  String get achievementImmersionTenDesc;
+
+  /// Achievement title: Comeback
+  ///
+  /// In en, this message translates to:
+  /// **'Comeback'**
+  String get achievementComebackTitle;
+
+  /// Achievement description: Comeback
+  ///
+  /// In en, this message translates to:
+  /// **'Return after a long break.'**
+  String get achievementComebackDesc;
+
+  /// Achievement title: Crocodile friend
+  ///
+  /// In en, this message translates to:
+  /// **'Crocodile friend'**
+  String get achievementCollectorThreeTitle;
+
+  /// Achievement description: Crocodile friend
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock 3 mascot images.'**
+  String get achievementCollectorThreeDesc;
+
+  /// Achievement title: Perfect session
+  ///
+  /// In en, this message translates to:
+  /// **'Perfect session'**
+  String get achievementPerfectSessionTitle;
+
+  /// Achievement description: Perfect session
+  ///
+  /// In en, this message translates to:
+  /// **'Finish a review session with at least 90% retention.'**
+  String get achievementPerfectSessionDesc;
+
+  /// Shop item title: Croc mascot
+  ///
+  /// In en, this message translates to:
+  /// **'Croc mascot'**
+  String get shopItemDefaultMascotTitle;
+
+  /// Shop item description: Croc mascot
+  ///
+  /// In en, this message translates to:
+  /// **'The classic Andillo mascot.'**
+  String get shopItemDefaultMascotDesc;
+
+  /// Shop item title: Croc buddy
+  ///
+  /// In en, this message translates to:
+  /// **'Croc buddy'**
+  String get shopItemCrocBuddyTitle;
+
+  /// Shop item description: Croc buddy
+  ///
+  /// In en, this message translates to:
+  /// **'A friendly little crocodile companion.'**
+  String get shopItemCrocBuddyDesc;
+
+  /// Shop item title: Happy star
+  ///
+  /// In en, this message translates to:
+  /// **'Happy star'**
+  String get shopItemHappyStarTitle;
+
+  /// Shop item description: Happy star
+  ///
+  /// In en, this message translates to:
+  /// **'Croc celebrating with sparkles.'**
+  String get shopItemHappyStarDesc;
+
+  /// Shop item title: Plush hug
+  ///
+  /// In en, this message translates to:
+  /// **'Plush hug'**
+  String get shopItemLovePlushTitle;
+
+  /// Shop item description: Plush hug
+  ///
+  /// In en, this message translates to:
+  /// **'A warm hug for your progress.'**
+  String get shopItemLovePlushDesc;
+
+  /// Shop item title: Cool shades
+  ///
+  /// In en, this message translates to:
+  /// **'Cool shades'**
+  String get shopItemApprovalShadesTitle;
+
+  /// Shop item description: Cool shades
+  ///
+  /// In en, this message translates to:
+  /// **'Approval with sunglasses and a thumbs up.'**
+  String get shopItemApprovalShadesDesc;
+
+  /// Shop item title: Shy peek
+  ///
+  /// In en, this message translates to:
+  /// **'Shy peek'**
+  String get shopItemShyPeekTitle;
+
+  /// Shop item description: Shy peek
+  ///
+  /// In en, this message translates to:
+  /// **'A shy crocodile peeking from a hood.'**
+  String get shopItemShyPeekDesc;
+
+  /// Shop item title: Sleepy croc
+  ///
+  /// In en, this message translates to:
+  /// **'Sleepy croc'**
+  String get shopItemSleepyYawnTitle;
+
+  /// Shop item description: Sleepy croc
+  ///
+  /// In en, this message translates to:
+  /// **'A cozy, yawning mascot for rest days.'**
+  String get shopItemSleepyYawnDesc;
+
+  /// Shop item title: Golden frame
+  ///
+  /// In en, this message translates to:
+  /// **'Golden frame'**
+  String get shopItemCrocFrameTitle;
+
+  /// Shop item description: Golden frame
+  ///
+  /// In en, this message translates to:
+  /// **'A golden frame for your favourite mascot.'**
+  String get shopItemCrocFrameDesc;
 }
 
 class _AppLocalizationsDelegate

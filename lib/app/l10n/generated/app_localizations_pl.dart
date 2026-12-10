@@ -3434,4 +3434,362 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get youtubeSubtitlesReady => 'Japońskie napisy są gotowe.';
+
+  @override
+  String get navProgress => 'Postępy';
+
+  @override
+  String get progressTitle => 'Twoje postępy';
+
+  @override
+  String get progressTabAchievements => 'Osiągnięcia';
+
+  @override
+  String get progressTabWallet => 'Portfel';
+
+  @override
+  String get progressTabGallery => 'Galeria maskotki';
+
+  @override
+  String get progressTabShop => 'Sklep';
+
+  @override
+  String get progressCoinsLabel => 'Monety';
+
+  @override
+  String progressCoinsBalance(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count monety',
+      many: '$count monet',
+      few: '$count monety',
+      one: '1 moneta',
+      zero: 'Brak monet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String progressUnlockedCount(int unlocked, int total) {
+    return '$unlocked z $total odblokowanych';
+  }
+
+  @override
+  String get progressEmptyAchievements =>
+      'Brak osiągnięć — ukończ pierwszą powtórkę.';
+
+  @override
+  String get progressLocked => 'Zablokowane';
+
+  @override
+  String get progressUnlocked => 'Odblokowane';
+
+  @override
+  String progressAchievementProgress(int current, int target) {
+    return '$current / $target';
+  }
+
+  @override
+  String get progressUnlockToastTitle => 'Osiągnięcie odblokowane';
+
+  @override
+  String progressUnlockToastBody(String title, int coins) {
+    return '$title · +$coins monet';
+  }
+
+  @override
+  String get progressWalletRecent => 'Ostatnie monety';
+
+  @override
+  String get progressWalletEmpty =>
+      'Nie masz jeszcze monet. Osiągnij dzienny cel, aby je zdobyć.';
+
+  @override
+  String get progressWalletReasonDailyGoal => 'Cel dzienny';
+
+  @override
+  String get progressWalletReasonReview => 'Powtórki';
+
+  @override
+  String get progressWalletReasonAchievement => 'Bonus za osiągnięcie';
+
+  @override
+  String get progressWalletReasonPurchase => 'Zakup w sklepie';
+
+  @override
+  String get progressWalletReasonBonus => 'Bonus';
+
+  @override
+  String get progressGalleryEquipped => 'Założone';
+
+  @override
+  String progressGalleryLockedCondition(int price) {
+    return 'Odblokuj w sklepie za $price monet';
+  }
+
+  @override
+  String get progressShopBuy => 'Kup';
+
+  @override
+  String progressShopBuyFor(int price) {
+    return 'Kup za $price monet';
+  }
+
+  @override
+  String get progressShopOwned => 'Posiadane';
+
+  @override
+  String get progressShopEquip => 'Załóż';
+
+  @override
+  String get progressShopEquipped => 'Założone';
+
+  @override
+  String get progressShopConfirmTitle => 'Kupić ten przedmiot?';
+
+  @override
+  String progressShopConfirmBody(String title, int price) {
+    return '$title za $price monet.';
+  }
+
+  @override
+  String get progressShopConfirmBuy => 'Kup';
+
+  @override
+  String get progressShopCancel => 'Anuluj';
+
+  @override
+  String get progressShopInsufficient => 'Za mało monet.';
+
+  @override
+  String get progressShopPurchased => 'Kupione i dodane do kolekcji.';
+
+  @override
+  String get progressShopAlreadyOwned => 'Masz już ten przedmiot.';
+
+  @override
+  String get progressShopNotFound => 'Ten przedmiot nie jest już dostępny.';
+
+  @override
+  String progressShopEquippedToast(String title) {
+    return 'Założono: $title.';
+  }
+
+  @override
+  String get progressShopFree => 'Bezpłatne';
+
+  @override
+  String progressShopPrice(int price) {
+    return '$price monet';
+  }
+
+  @override
+  String get progressShopSupportNote =>
+      'Monety zdobywasz, ucząc się. Tylko kosmetyki — bez pay-to-win.';
+
+  @override
+  String get progressKindMascot => 'Maskotka';
+
+  @override
+  String get progressKindBackground => 'Tło';
+
+  @override
+  String get progressKindFrame => 'Rama';
+
+  @override
+  String get progressCategoryStart => 'Pierwsze kroki';
+
+  @override
+  String get progressCategoryDiscipline => 'Dyscyplina';
+
+  @override
+  String get progressCategoryReview => 'Powtórki';
+
+  @override
+  String get progressCategoryMining => 'Wydobywanie';
+
+  @override
+  String get progressCategoryLexicon => 'Słownictwo';
+
+  @override
+  String get progressCategoryImmersion => 'Immersja';
+
+  @override
+  String get progressCategoryComeback => 'Powrót';
+
+  @override
+  String get progressCategoryCollection => 'Kolekcja';
+
+  @override
+  String get achievementFirstStepsTitle => 'Pierwsze kroki';
+
+  @override
+  String get achievementFirstStepsDesc =>
+      'Utwórz pierwszą kartę i rozpocznij swoją podróż.';
+
+  @override
+  String get achievementDailyGoalOneTitle => 'Codzienny nawyk';
+
+  @override
+  String get achievementDailyGoalOneDesc =>
+      'Osiągnij dzienny cel powtórek raz.';
+
+  @override
+  String get achievementDailyGoalSevenTitle => 'Codzienna dyscyplina';
+
+  @override
+  String get achievementDailyGoalSevenDesc =>
+      'Osiągnij dzienny cel powtórek 7 razy.';
+
+  @override
+  String get achievementDailyGoalThirtyTitle => 'Nieprzerwana rutyna';
+
+  @override
+  String get achievementDailyGoalThirtyDesc =>
+      'Osiągnij dzienny cel powtórek 30 razy.';
+
+  @override
+  String get achievementStreakSevenTitle => 'Tygodniowa seria';
+
+  @override
+  String get achievementStreakSevenDesc => 'Ucz się 7 dni z rzędu.';
+
+  @override
+  String get achievementStreakThirtyTitle => 'Miesięczna seria';
+
+  @override
+  String get achievementStreakThirtyDesc => 'Ucz się 30 dni z rzędu.';
+
+  @override
+  String get achievementReviewsHundredTitle => 'Sto powtórek';
+
+  @override
+  String get achievementReviewsHundredDesc => 'Odpowiedz na 100 powtórek.';
+
+  @override
+  String get achievementReviewsThousandTitle => 'Tysiąc powtórek';
+
+  @override
+  String get achievementReviewsThousandDesc => 'Odpowiedz na 1000 powtórek.';
+
+  @override
+  String get achievementReviewsFiveThousandTitle => 'Pięć tysięcy powtórek';
+
+  @override
+  String get achievementReviewsFiveThousandDesc =>
+      'Odpowiedz na 5000 powtórek.';
+
+  @override
+  String get achievementMinerOneTitle => 'Pierwsze wydobycie';
+
+  @override
+  String get achievementMinerOneDesc => 'Utwórz pierwszą wydobytą kartę.';
+
+  @override
+  String get achievementMinerHundredTitle => 'Górnik';
+
+  @override
+  String get achievementMinerHundredDesc => 'Utwórz 100 wydobytych kart.';
+
+  @override
+  String get achievementMinerFiveHundredTitle => 'Głęboki górnik';
+
+  @override
+  String get achievementMinerFiveHundredDesc => 'Utwórz 500 wydobytych kart.';
+
+  @override
+  String get achievementLexiconHundredTitle => 'Rosnące słownictwo';
+
+  @override
+  String get achievementLexiconHundredDesc => 'Oznacz 100 słów jako znane.';
+
+  @override
+  String get achievementLexiconFiveHundredTitle => 'Kolekcjoner słów';
+
+  @override
+  String get achievementLexiconFiveHundredDesc => 'Oznacz 500 słów jako znane.';
+
+  @override
+  String get achievementImmersionOneTitle => 'Pierwszy odcinek';
+
+  @override
+  String get achievementImmersionOneDesc =>
+      'Ukończ oglądanie pierwszego odcinka.';
+
+  @override
+  String get achievementImmersionTenTitle => 'Dziesięć odcinków';
+
+  @override
+  String get achievementImmersionTenDesc => 'Ukończ oglądanie 10 odcinków.';
+
+  @override
+  String get achievementComebackTitle => 'Powrót';
+
+  @override
+  String get achievementComebackDesc => 'Wróć po długiej przerwie.';
+
+  @override
+  String get achievementCollectorThreeTitle => 'Przyjaciel krokodyla';
+
+  @override
+  String get achievementCollectorThreeDesc => 'Odblokuj 3 obrazki maskotki.';
+
+  @override
+  String get achievementPerfectSessionTitle => 'Idealna sesja';
+
+  @override
+  String get achievementPerfectSessionDesc =>
+      'Ukończ sesję powtórek z retencją co najmniej 90%.';
+
+  @override
+  String get shopItemDefaultMascotTitle => 'Krokodyl';
+
+  @override
+  String get shopItemDefaultMascotDesc => 'Klasyczna maskotka Andillo.';
+
+  @override
+  String get shopItemCrocBuddyTitle => 'Kolega krokodyl';
+
+  @override
+  String get shopItemCrocBuddyDesc => 'Przyjazny mały towarzysz krokodyl.';
+
+  @override
+  String get shopItemHappyStarTitle => 'Radosna gwiazdka';
+
+  @override
+  String get shopItemHappyStarDesc => 'Krokodyl świętujący z iskierkami.';
+
+  @override
+  String get shopItemLovePlushTitle => 'Przytulanka';
+
+  @override
+  String get shopItemLovePlushDesc => 'Ciepły uścisk za Twoje postępy.';
+
+  @override
+  String get shopItemApprovalShadesTitle => 'Fajne okulary';
+
+  @override
+  String get shopItemApprovalShadesDesc =>
+      'Aprobata w okularach i z kciukiem w górę.';
+
+  @override
+  String get shopItemShyPeekTitle => 'Nieśmiała zerka';
+
+  @override
+  String get shopItemShyPeekDesc => 'Nieśmiały krokodyl wyglądający z kaptura.';
+
+  @override
+  String get shopItemSleepyYawnTitle => 'Śpiący krokodyl';
+
+  @override
+  String get shopItemSleepyYawnDesc =>
+      'Przytulna, ziewająca maskotka na dni odpoczynku.';
+
+  @override
+  String get shopItemCrocFrameTitle => 'Złota rama';
+
+  @override
+  String get shopItemCrocFrameDesc =>
+      'Złota rama dla Twojej ulubionej maskotki.';
 }

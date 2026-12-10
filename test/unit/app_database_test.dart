@@ -34,24 +34,32 @@ WHERE type = 'table'
     'ai_threads',
     'ai_messages',
     'ai_cache',
-    'word_notes'
+    'word_notes',
+    'achievements',
+    'user_achievements',
+    'coin_ledger',
+    'shop_items',
+    'inventory'
   )
 ORDER BY name
 ''').get();
 
-    expect(database.schemaVersion, 10);
+    expect(database.schemaVersion, 11);
     expect(rows.map((row) => row.read<String>('name')), [
+      'achievements',
       'ai_cache',
       'ai_messages',
       'ai_profiles',
       'ai_threads',
       'app_settings',
       'cards',
+      'coin_ledger',
       'deck_options',
       'decks',
       'dict_kanji',
       'dict_terms',
       'dictionary_sources',
+      'inventory',
       'known_words',
       'library_episodes',
       'library_shows',
@@ -62,9 +70,11 @@ ORDER BY name
       'notes',
       'reviews',
       'saved_filters',
+      'shop_items',
       'subtitle_lines',
       'subtitle_tracks',
       'tags',
+      'user_achievements',
       'word_notes',
     ]);
   });

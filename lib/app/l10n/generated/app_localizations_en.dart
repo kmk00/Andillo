@@ -3411,4 +3411,358 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get youtubeSubtitlesReady => 'Japanese subtitles are ready.';
+
+  @override
+  String get navProgress => 'Progress';
+
+  @override
+  String get progressTitle => 'Your progress';
+
+  @override
+  String get progressTabAchievements => 'Achievements';
+
+  @override
+  String get progressTabWallet => 'Wallet';
+
+  @override
+  String get progressTabGallery => 'Mascot gallery';
+
+  @override
+  String get progressTabShop => 'Shop';
+
+  @override
+  String get progressCoinsLabel => 'Coins';
+
+  @override
+  String progressCoinsBalance(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count coins',
+      one: '1 coin',
+      zero: 'No coins',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String progressUnlockedCount(int unlocked, int total) {
+    return '$unlocked of $total unlocked';
+  }
+
+  @override
+  String get progressEmptyAchievements =>
+      'No achievements yet — finish your first review.';
+
+  @override
+  String get progressLocked => 'Locked';
+
+  @override
+  String get progressUnlocked => 'Unlocked';
+
+  @override
+  String progressAchievementProgress(int current, int target) {
+    return '$current / $target';
+  }
+
+  @override
+  String get progressUnlockToastTitle => 'Achievement unlocked';
+
+  @override
+  String progressUnlockToastBody(String title, int coins) {
+    return '$title · +$coins coins';
+  }
+
+  @override
+  String get progressWalletRecent => 'Recent coins';
+
+  @override
+  String get progressWalletEmpty =>
+      'No coins yet. Reach your daily goal to earn some.';
+
+  @override
+  String get progressWalletReasonDailyGoal => 'Daily goal';
+
+  @override
+  String get progressWalletReasonReview => 'Reviews';
+
+  @override
+  String get progressWalletReasonAchievement => 'Achievement bonus';
+
+  @override
+  String get progressWalletReasonPurchase => 'Shop purchase';
+
+  @override
+  String get progressWalletReasonBonus => 'Bonus';
+
+  @override
+  String get progressGalleryEquipped => 'Equipped';
+
+  @override
+  String progressGalleryLockedCondition(int price) {
+    return 'Unlock in the shop for $price coins';
+  }
+
+  @override
+  String get progressShopBuy => 'Buy';
+
+  @override
+  String progressShopBuyFor(int price) {
+    return 'Buy for $price coins';
+  }
+
+  @override
+  String get progressShopOwned => 'Owned';
+
+  @override
+  String get progressShopEquip => 'Equip';
+
+  @override
+  String get progressShopEquipped => 'Equipped';
+
+  @override
+  String get progressShopConfirmTitle => 'Buy this item?';
+
+  @override
+  String progressShopConfirmBody(String title, int price) {
+    return '$title for $price coins.';
+  }
+
+  @override
+  String get progressShopConfirmBuy => 'Buy';
+
+  @override
+  String get progressShopCancel => 'Cancel';
+
+  @override
+  String get progressShopInsufficient => 'Not enough coins.';
+
+  @override
+  String get progressShopPurchased => 'Purchased and added to your collection.';
+
+  @override
+  String get progressShopAlreadyOwned => 'You already own this item.';
+
+  @override
+  String get progressShopNotFound => 'This item is no longer available.';
+
+  @override
+  String progressShopEquippedToast(String title) {
+    return 'Equipped $title.';
+  }
+
+  @override
+  String get progressShopFree => 'Free';
+
+  @override
+  String progressShopPrice(int price) {
+    return '$price coins';
+  }
+
+  @override
+  String get progressShopSupportNote =>
+      'Coins are earned by studying. Cosmetics only — never pay-to-win.';
+
+  @override
+  String get progressKindMascot => 'Mascot';
+
+  @override
+  String get progressKindBackground => 'Background';
+
+  @override
+  String get progressKindFrame => 'Frame';
+
+  @override
+  String get progressCategoryStart => 'First steps';
+
+  @override
+  String get progressCategoryDiscipline => 'Discipline';
+
+  @override
+  String get progressCategoryReview => 'Reviews';
+
+  @override
+  String get progressCategoryMining => 'Mining';
+
+  @override
+  String get progressCategoryLexicon => 'Lexicon';
+
+  @override
+  String get progressCategoryImmersion => 'Immersion';
+
+  @override
+  String get progressCategoryComeback => 'Comeback';
+
+  @override
+  String get progressCategoryCollection => 'Collection';
+
+  @override
+  String get achievementFirstStepsTitle => 'First steps';
+
+  @override
+  String get achievementFirstStepsDesc =>
+      'Create your first card and start your journey.';
+
+  @override
+  String get achievementDailyGoalOneTitle => 'Daily habit';
+
+  @override
+  String get achievementDailyGoalOneDesc =>
+      'Reach your daily review goal once.';
+
+  @override
+  String get achievementDailyGoalSevenTitle => 'Daily discipline';
+
+  @override
+  String get achievementDailyGoalSevenDesc =>
+      'Reach your daily review goal 7 times.';
+
+  @override
+  String get achievementDailyGoalThirtyTitle => 'Unbreakable routine';
+
+  @override
+  String get achievementDailyGoalThirtyDesc =>
+      'Reach your daily review goal 30 times.';
+
+  @override
+  String get achievementStreakSevenTitle => 'Week-long streak';
+
+  @override
+  String get achievementStreakSevenDesc => 'Study for 7 days in a row.';
+
+  @override
+  String get achievementStreakThirtyTitle => 'Month-long streak';
+
+  @override
+  String get achievementStreakThirtyDesc => 'Study for 30 days in a row.';
+
+  @override
+  String get achievementReviewsHundredTitle => 'Hundred reviews';
+
+  @override
+  String get achievementReviewsHundredDesc => 'Answer 100 reviews.';
+
+  @override
+  String get achievementReviewsThousandTitle => 'Thousand reviews';
+
+  @override
+  String get achievementReviewsThousandDesc => 'Answer 1,000 reviews.';
+
+  @override
+  String get achievementReviewsFiveThousandTitle => 'Five thousand reviews';
+
+  @override
+  String get achievementReviewsFiveThousandDesc => 'Answer 5,000 reviews.';
+
+  @override
+  String get achievementMinerOneTitle => 'First mine';
+
+  @override
+  String get achievementMinerOneDesc => 'Create your first mined card.';
+
+  @override
+  String get achievementMinerHundredTitle => 'Miner';
+
+  @override
+  String get achievementMinerHundredDesc => 'Create 100 mined cards.';
+
+  @override
+  String get achievementMinerFiveHundredTitle => 'Deep miner';
+
+  @override
+  String get achievementMinerFiveHundredDesc => 'Create 500 mined cards.';
+
+  @override
+  String get achievementLexiconHundredTitle => 'Growing lexicon';
+
+  @override
+  String get achievementLexiconHundredDesc => 'Mark 100 words as known.';
+
+  @override
+  String get achievementLexiconFiveHundredTitle => 'Word collector';
+
+  @override
+  String get achievementLexiconFiveHundredDesc => 'Mark 500 words as known.';
+
+  @override
+  String get achievementImmersionOneTitle => 'First episode';
+
+  @override
+  String get achievementImmersionOneDesc =>
+      'Finish watching your first episode.';
+
+  @override
+  String get achievementImmersionTenTitle => 'Ten episodes';
+
+  @override
+  String get achievementImmersionTenDesc => 'Finish watching 10 episodes.';
+
+  @override
+  String get achievementComebackTitle => 'Comeback';
+
+  @override
+  String get achievementComebackDesc => 'Return after a long break.';
+
+  @override
+  String get achievementCollectorThreeTitle => 'Crocodile friend';
+
+  @override
+  String get achievementCollectorThreeDesc => 'Unlock 3 mascot images.';
+
+  @override
+  String get achievementPerfectSessionTitle => 'Perfect session';
+
+  @override
+  String get achievementPerfectSessionDesc =>
+      'Finish a review session with at least 90% retention.';
+
+  @override
+  String get shopItemDefaultMascotTitle => 'Croc mascot';
+
+  @override
+  String get shopItemDefaultMascotDesc => 'The classic Andillo mascot.';
+
+  @override
+  String get shopItemCrocBuddyTitle => 'Croc buddy';
+
+  @override
+  String get shopItemCrocBuddyDesc => 'A friendly little crocodile companion.';
+
+  @override
+  String get shopItemHappyStarTitle => 'Happy star';
+
+  @override
+  String get shopItemHappyStarDesc => 'Croc celebrating with sparkles.';
+
+  @override
+  String get shopItemLovePlushTitle => 'Plush hug';
+
+  @override
+  String get shopItemLovePlushDesc => 'A warm hug for your progress.';
+
+  @override
+  String get shopItemApprovalShadesTitle => 'Cool shades';
+
+  @override
+  String get shopItemApprovalShadesDesc =>
+      'Approval with sunglasses and a thumbs up.';
+
+  @override
+  String get shopItemShyPeekTitle => 'Shy peek';
+
+  @override
+  String get shopItemShyPeekDesc => 'A shy crocodile peeking from a hood.';
+
+  @override
+  String get shopItemSleepyYawnTitle => 'Sleepy croc';
+
+  @override
+  String get shopItemSleepyYawnDesc => 'A cozy, yawning mascot for rest days.';
+
+  @override
+  String get shopItemCrocFrameTitle => 'Golden frame';
+
+  @override
+  String get shopItemCrocFrameDesc =>
+      'A golden frame for your favourite mascot.';
 }
