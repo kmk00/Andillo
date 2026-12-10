@@ -3199,4 +3199,78 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get settingsBackgroundAniListDownloadFailed =>
       'Nie udało się pobrać banera z AniList.';
+
+  @override
+  String get libraryScript => 'Scenariusz';
+
+  @override
+  String get scriptTitle => 'Scenariusz';
+
+  @override
+  String get scriptNoSubtitlesTitle => 'Brak napisów dla tego odcinka';
+
+  @override
+  String get scriptNoSubtitlesBody =>
+      'Wygeneruj napisy w odtwarzaczu, a potem wróć tutaj, aby czytać scenariusz, oznaczać słowa i tworzyć karty.';
+
+  @override
+  String get scriptGenerateSubtitles => 'Wygeneruj napisy w odtwarzaczu';
+
+  @override
+  String get scriptOpenPlayer => 'Otwórz odtwarzacz';
+
+  @override
+  String get scriptAllLines => 'Wszystkie linie';
+
+  @override
+  String get scriptUnknownOnly => 'Nieznane słowa';
+
+  @override
+  String get scriptNotMined => 'Niewydobyte';
+
+  @override
+  String get scriptAnalyzing => 'Analizowanie słów…';
+
+  @override
+  String get scriptEmptyFilter => 'Żadna linia nie pasuje do tego filtra.';
+
+  @override
+  String get scriptAutoScroll => 'Automatyczne przewijanie';
+
+  @override
+  String get scriptMarkKnown => 'Oznacz słowa jako znane';
+
+  @override
+  String get scriptMarkedKnown => 'Oznaczono słowa jako znane';
+
+  @override
+  String get scriptMineWord => 'Wydobądź słowo';
+
+  @override
+  String get scriptCopyLine => 'Kopiuj linię';
+
+  @override
+  String get scriptCopied => 'Skopiowano linię';
+
+  @override
+  String get scriptPreviousEpisode => 'Poprzedni odcinek';
+
+  @override
+  String get scriptNextEpisode => 'Następny odcinek';
+
+  @override
+  String get scriptTrack => 'Ścieżka';
+
+  @override
+  String get scriptVideoMissing => 'Nie znaleziono pliku wideo';
+
+  @override
+  String get scriptAudioOnly => 'Tylko dźwięk';
+
+  @override
+  String get scriptKeyboardHint =>
+      'Spacja: odtwarzanie/pauza · ↑/↓: poprzednia/następna linia';
+
+  @override
+  String get scriptMined => 'Wydobyte';
 }

@@ -3177,4 +3177,78 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsBackgroundAniListDownloadFailed =>
       'Could not download the AniList banner.';
+
+  @override
+  String get libraryScript => 'Script';
+
+  @override
+  String get scriptTitle => 'Script';
+
+  @override
+  String get scriptNoSubtitlesTitle => 'No subtitles for this episode';
+
+  @override
+  String get scriptNoSubtitlesBody =>
+      'Generate subtitles in the player, then come back here to read the script, mark words and mine cards.';
+
+  @override
+  String get scriptGenerateSubtitles => 'Generate subtitles in the player';
+
+  @override
+  String get scriptOpenPlayer => 'Open player';
+
+  @override
+  String get scriptAllLines => 'All lines';
+
+  @override
+  String get scriptUnknownOnly => 'Unknown words';
+
+  @override
+  String get scriptNotMined => 'Not mined';
+
+  @override
+  String get scriptAnalyzing => 'Analyzing words…';
+
+  @override
+  String get scriptEmptyFilter => 'No lines match this filter.';
+
+  @override
+  String get scriptAutoScroll => 'Auto-scroll';
+
+  @override
+  String get scriptMarkKnown => 'Mark words known';
+
+  @override
+  String get scriptMarkedKnown => 'Marked words as known';
+
+  @override
+  String get scriptMineWord => 'Mine word';
+
+  @override
+  String get scriptCopyLine => 'Copy line';
+
+  @override
+  String get scriptCopied => 'Line copied';
+
+  @override
+  String get scriptPreviousEpisode => 'Previous episode';
+
+  @override
+  String get scriptNextEpisode => 'Next episode';
+
+  @override
+  String get scriptTrack => 'Track';
+
+  @override
+  String get scriptVideoMissing => 'Video file not found';
+
+  @override
+  String get scriptAudioOnly => 'Audio only';
+
+  @override
+  String get scriptKeyboardHint =>
+      'Space: play/pause · ↑/↓: previous/next line';
+
+  @override
+  String get scriptMined => 'Mined';
 }

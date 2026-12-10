@@ -5728,6 +5728,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not download the AniList banner.'**
   String get settingsBackgroundAniListDownloadFailed;
+
+  /// Open the episode script view
+  ///
+  /// In en, this message translates to:
+  /// **'Script'**
+  String get libraryScript;
+
+  /// Episode script screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Script'**
+  String get scriptTitle;
+
+  /// Empty state title when the episode has no subtitle lines
+  ///
+  /// In en, this message translates to:
+  /// **'No subtitles for this episode'**
+  String get scriptNoSubtitlesTitle;
+
+  /// Empty state body explaining how to generate subtitles
+  ///
+  /// In en, this message translates to:
+  /// **'Generate subtitles in the player, then come back here to read the script, mark words and mine cards.'**
+  String get scriptNoSubtitlesBody;
+
+  /// Button that opens the player to generate subtitles
+  ///
+  /// In en, this message translates to:
+  /// **'Generate subtitles in the player'**
+  String get scriptGenerateSubtitles;
+
+  /// Placeholder label for the script mini player
+  ///
+  /// In en, this message translates to:
+  /// **'Open player'**
+  String get scriptOpenPlayer;
+
+  /// Script filter showing every subtitle line
+  ///
+  /// In en, this message translates to:
+  /// **'All lines'**
+  String get scriptAllLines;
+
+  /// Script filter showing lines with unknown words
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown words'**
+  String get scriptUnknownOnly;
+
+  /// Script filter showing lines with words that have no note yet
+  ///
+  /// In en, this message translates to:
+  /// **'Not mined'**
+  String get scriptNotMined;
+
+  /// Progress label while dictionary annotations are computed
+  ///
+  /// In en, this message translates to:
+  /// **'Analyzing words…'**
+  String get scriptAnalyzing;
+
+  /// Empty state when the active script filter hides every line
+  ///
+  /// In en, this message translates to:
+  /// **'No lines match this filter.'**
+  String get scriptEmptyFilter;
+
+  /// Toggle that keeps the active script line in view
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-scroll'**
+  String get scriptAutoScroll;
+
+  /// Mark all unknown words on a script line as known
+  ///
+  /// In en, this message translates to:
+  /// **'Mark words known'**
+  String get scriptMarkKnown;
+
+  /// Confirmation after marking a line's words as known
+  ///
+  /// In en, this message translates to:
+  /// **'Marked words as known'**
+  String get scriptMarkedKnown;
+
+  /// Add a word from the script line to a deck
+  ///
+  /// In en, this message translates to:
+  /// **'Mine word'**
+  String get scriptMineWord;
+
+  /// Copy the subtitle line text
+  ///
+  /// In en, this message translates to:
+  /// **'Copy line'**
+  String get scriptCopyLine;
+
+  /// Confirmation after copying a script line
+  ///
+  /// In en, this message translates to:
+  /// **'Line copied'**
+  String get scriptCopied;
+
+  /// Navigate to the previous episode script
+  ///
+  /// In en, this message translates to:
+  /// **'Previous episode'**
+  String get scriptPreviousEpisode;
+
+  /// Navigate to the next episode script
+  ///
+  /// In en, this message translates to:
+  /// **'Next episode'**
+  String get scriptNextEpisode;
+
+  /// Subtitle track selector label in the script view
+  ///
+  /// In en, this message translates to:
+  /// **'Track'**
+  String get scriptTrack;
+
+  /// Placeholder when the episode video file is missing
+  ///
+  /// In en, this message translates to:
+  /// **'Video file not found'**
+  String get scriptVideoMissing;
+
+  /// Placeholder when the episode has no video stream
+  ///
+  /// In en, this message translates to:
+  /// **'Audio only'**
+  String get scriptAudioOnly;
+
+  /// Keyboard shortcut hint under the script player
+  ///
+  /// In en, this message translates to:
+  /// **'Space: play/pause · ↑/↓: previous/next line'**
+  String get scriptKeyboardHint;
+
+  /// Indicator that a word on the line already has a note
+  ///
+  /// In en, this message translates to:
+  /// **'Mined'**
+  String get scriptMined;
 }
 
 class _AppLocalizationsDelegate
