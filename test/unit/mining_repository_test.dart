@@ -1,6 +1,7 @@
 import 'package:andillo/core/database/app_database.dart';
 import 'package:andillo/features/mining/data/mining_repository.dart';
 import 'package:andillo/features/mining/domain/mining_models.dart';
+import 'package:drift/drift.dart' show Value;
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -156,6 +157,78 @@ void main() {
     await repository.deleteNotes(ids);
     expect(await repository.getNotes(), isEmpty);
     expect(await database.select(database.cards).get(), isEmpty);
+  });
+
+  test(
+    'moveNotes moves notes and preserves cards, tags and SRS state',
+    () async {
+      final root = await repository.ensureDefaultDeck();
+      final target = await repository.createDeck('Target');
+      final noteId = await repository.createNote(noteInput(root));
+      final before = (await repository.getNotes()).single;
+
+      await (database.update(
+        database.cards,
+      )..where((table) => table.noteId.equals(noteId))).write(
+        CardsCompanion(
+          state: const Value('review'),
+          dueAt: Value(DateTime(2030).millisecondsSinceEpoch),
+          reps: const Value(7),
+          stability: const Value(3.5),
+        ),
+      );
+      final cardsBefore = await database.select(database.cards).get();
+
+      expect(await repository.moveNotes(const [], target), 0);
+      expect(await repository.moveNotes([noteId], target), 1);
+
+      final moved = await repository.getNote(noteId);
+      expect(moved, isNotNull);
+      expect(moved!.deckId, target);
+      expect(
+        moved.updatedAt,
+        greaterThanOrEqualTo(before.createdAt.millisecondsSinceEpoch),
+      );
+
+      final note = (await repository.getNotes()).single;
+      expect(note.deckId, target);
+      expect(note.tags, before.tags);
+      expect(note.cardTypes, before.cardTypes);
+
+      final cardsAfter = await database.select(database.cards).get();
+      expect(cardsAfter, hasLength(cardsBefore.length));
+      for (var index = 0; index < cardsAfter.length; index++) {
+        final beforeCard = cardsBefore[index];
+        final afterCard = cardsAfter[index];
+        expect(afterCard.id, beforeCard.id);
+        expect(afterCard.noteId, beforeCard.noteId);
+        expect(afterCard.state, beforeCard.state);
+        expect(afterCard.dueAt, beforeCard.dueAt);
+        expect(afterCard.reps, beforeCard.reps);
+        expect(afterCard.stability, beforeCard.stability);
+        expect(afterCard.suspended, beforeCard.suspended);
+      }
+
+      final decks = await repository.getDecks();
+      expect(decks.firstWhere((deck) => deck.id == target).noteCount, 1);
+      expect(decks.firstWhere((deck) => deck.id == root).noteCount, 0);
+
+      // Moving to the same deck again is a safe no-op.
+      expect(await repository.moveNotes([noteId], target), 0);
+    },
+  );
+
+  test('moveNotes rejects an unknown target without modifying notes', () async {
+    final deck = await repository.ensureDefaultDeck();
+    final noteId = await repository.createNote(noteInput(deck));
+
+    await expectLater(
+      repository.moveNotes([noteId], 'missing-deck'),
+      throwsStateError,
+    );
+    final note = await repository.getNote(noteId);
+    expect(note, isNotNull);
+    expect(note!.deckId, deck);
   });
 
   test('card filters match state, media and due range', () async {

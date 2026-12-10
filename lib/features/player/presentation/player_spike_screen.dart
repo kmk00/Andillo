@@ -1703,6 +1703,7 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
       sentenceEndMs: line.endMs,
       sourceTitle: p.basename(path),
       audioTrack: audioIndex < 0 ? 0 : audioIndex,
+      origin: MiningOrigin.player,
     );
     unawaited(context.push('/mining/compose', extra: draft));
   }

@@ -102,6 +102,7 @@ GoRouter createAppRouter({Future<bool> Function()? shouldShowOnboarding}) {
                       definitions: ['movie', 'film'],
                     ),
                   ],
+                  origin: MiningOrigin.dictionary,
                 )
               : const MiningDraft(expression: '', sentence: '');
           return ComposerScreen(draft: draft);

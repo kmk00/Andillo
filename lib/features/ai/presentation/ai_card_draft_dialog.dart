@@ -157,6 +157,7 @@ class _AiCardDraftDialogState extends ConsumerState<AiCardDraftDialog> {
         sourceEpisodeLabel:
             playback?.sourceEpisodeLabel ?? widget.sourceEpisodeLabel,
         audioTrack: playback?.audioTrack ?? 0,
+        origin: MiningOrigin.ai,
       );
       final repository = ref.read(miningRepositoryProvider);
       final noteId = await repository.createNote(

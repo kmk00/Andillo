@@ -481,6 +481,45 @@ LIMIT ?
     });
   }
 
+  /// Moves notes to [targetDeckId] while preserving cards, SRS state, tags,
+  /// media and source metadata.
+  ///
+  /// Returns the number of notes that actually changed deck. Empty selections
+  /// and notes already in the target deck are safe no-ops. A missing target
+  /// deck throws a [StateError] without touching any note.
+  Future<int> moveNotes(Iterable<String> noteIds, String targetDeckId) {
+    final ids = noteIds.toSet();
+    if (ids.isEmpty) {
+      return Future.syncValue(0);
+    }
+    return _db.transaction(() async {
+      final target = await (_db.select(
+        _db.decks,
+      )..where((table) => table.id.equals(targetDeckId))).getSingleOrNull();
+      if (target == null) {
+        throw StateError('Target deck not found');
+      }
+      final rows = await (_db.select(
+        _db.notes,
+      )..where((table) => table.id.isIn(ids))).get();
+      final movedIds = rows
+          .where((row) => row.deckId != targetDeckId)
+          .map((row) => row.id)
+          .toList(growable: false);
+      if (movedIds.isEmpty) {
+        return 0;
+      }
+      return await (_db.update(
+        _db.notes,
+      )..where((table) => table.id.isIn(movedIds))).write(
+        NotesCompanion(
+          deckId: Value(targetDeckId),
+          updatedAt: Value(DateTime.now().millisecondsSinceEpoch),
+        ),
+      );
+    });
+  }
+
   Future<void> setNotesSuspended(
     Iterable<String> noteIds, {
     required bool suspended,

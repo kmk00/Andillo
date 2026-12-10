@@ -222,6 +222,109 @@ void main() {
     expect(find.text('Kanji'), findsOneWidget);
   });
 
+  testWidgets('hovering a token opens the popup for that token', (
+    tester,
+  ) async {
+    useDesktopSurface(tester);
+    final service = (await tester.runAsync(importAndLoad))!;
+
+    await tester.pumpWidget(
+      wrap(
+        const Scaffold(
+          body: Center(
+            child: DictionaryHoverText(
+              text: '映画と猫',
+              style: TextStyle(fontSize: 28),
+            ),
+          ),
+        ),
+        service: service,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final gesture = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    await gesture.addPointer(location: Offset.zero);
+    addTearDown(gesture.removePointer);
+
+    await gesture.moveTo(tester.getCenter(find.text('猫')));
+    await tester.pump(const Duration(milliseconds: 250));
+    await tester.pumpAndSettle();
+
+    final popup = find.byType(DictionaryPopup);
+    expect(popup, findsOneWidget);
+    expect(find.descendant(of: popup, matching: find.text('猫')), findsWidgets);
+    expect(find.descendant(of: popup, matching: find.text('ねこ')), findsWidgets);
+    expect(
+      find.descendant(of: popup, matching: find.text('えいが')),
+      findsNothing,
+    );
+  });
+
+  testWidgets('changing the line resets stale token contexts', (tester) async {
+    useDesktopSurface(tester);
+    final service = (await tester.runAsync(importAndLoad))!;
+    final gate = GlobalKey();
+
+    await tester.pumpWidget(
+      wrap(
+        Scaffold(
+          body: Center(
+            child: DictionaryHoverText(
+              key: gate,
+              text: '映画',
+              style: const TextStyle(fontSize: 28),
+            ),
+          ),
+        ),
+        service: service,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final gesture = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    await gesture.addPointer(location: Offset.zero);
+    addTearDown(gesture.removePointer);
+    await gesture.moveTo(tester.getCenter(find.text('映画')));
+    await tester.pump(const Duration(milliseconds: 250));
+    await tester.pumpAndSettle();
+    expect(find.byType(DictionaryPopup), findsOneWidget);
+    expect(find.text('えいが'), findsWidgets);
+
+    await gesture.moveTo(const Offset(10, 10));
+    await tester.pump(const Duration(milliseconds: 250));
+    await tester.pumpAndSettle();
+
+    await tester.pumpWidget(
+      wrap(
+        Scaffold(
+          body: Center(
+            child: DictionaryHoverText(
+              key: gate,
+              text: '猫',
+              style: const TextStyle(fontSize: 28),
+            ),
+          ),
+        ),
+        service: service,
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(DictionaryPopup), findsNothing);
+
+    await gesture.moveTo(tester.getCenter(find.text('猫')));
+    await tester.pump(const Duration(milliseconds: 250));
+    await tester.pumpAndSettle();
+
+    final popup = find.byType(DictionaryPopup);
+    expect(popup, findsOneWidget);
+    expect(find.descendant(of: popup, matching: find.text('ねこ')), findsWidgets);
+    expect(
+      find.descendant(of: popup, matching: find.text('えいが')),
+      findsNothing,
+    );
+  });
+
   testWidgets('reports when the lookup popup actually opens', (tester) async {
     useDesktopSurface(tester);
     final service = (await tester.runAsync(importAndLoad))!;

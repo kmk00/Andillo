@@ -804,6 +804,14 @@
   "@miningMediaUnavailable": {
     "description": "Media unavailable hint"
   },
+  "miningReusingDefaults": "Reusing the last deck and tags from this viewing session.",
+  "@miningReusingDefaults": {
+    "description": "Composer remembers deck and tags hint"
+  },
+  "miningDefaultsDeckMissing": "The remembered deck no longer exists. Using the default deck instead.",
+  "@miningDefaultsDeckMissing": {
+    "description": "Remembered deck was deleted"
+  },
   "cardSentenceRecognition": "Sentence recognition",
   "@cardSentenceRecognition": {
     "description": "Card type"
@@ -945,6 +953,14 @@
   "commonCancel": "Cancel",
   "@commonCancel": {
     "description": "Common cancel"
+  },
+  "commonClear": "Clear",
+  "@commonClear": {
+    "description": "commonClear"
+  },
+  "commonUndo": "Undo",
+  "@commonUndo": {
+    "description": "commonUndo"
   },
   "commonCreate": "Create",
   "@commonCreate": {
@@ -3122,6 +3138,38 @@
   "decksBulkTags": "Tags",
   "@decksBulkTags": {
     "description": "decksBulkTags"
+  },
+  "decksBulkMove": "Move to deck…",
+  "@decksBulkMove": {
+    "description": "decksBulkMove"
+  },
+  "decksMoveTitle": "Move to deck",
+  "@decksMoveTitle": {
+    "description": "decksMoveTitle"
+  },
+  "decksMoveAction": "Move to deck",
+  "@decksMoveAction": {
+    "description": "decksMoveAction"
+  },
+  "decksMoveCurrent": "Current deck",
+  "@decksMoveCurrent": {
+    "description": "decksMoveCurrent"
+  },
+  "decksMoved": "Moved {count} notes to {deck}",
+  "@decksMoved": {
+    "description": "decksMoved",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "deck": {
+        "type": "String"
+      }
+    }
+  },
+  "decksMoveUndone": "Move undone",
+  "@decksMoveUndone": {
+    "description": "decksMoveUndone"
   },
   "decksBulkSuspend": "Suspend",
   "@decksBulkSuspend": {

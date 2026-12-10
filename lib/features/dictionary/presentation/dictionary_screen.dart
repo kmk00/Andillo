@@ -477,6 +477,7 @@ void _openComposer(
         reading: match.reading,
         sentence: sentence,
         definitions: definitions,
+        origin: MiningOrigin.dictionary,
       ),
     ),
   );

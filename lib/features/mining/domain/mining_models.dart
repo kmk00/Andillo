@@ -20,6 +20,13 @@ enum CardType {
   }
 }
 
+/// Where a mining draft came from.
+///
+/// The origin is used to pick sensible card type defaults: adding a word from
+/// the dictionary should create a word-recognition card, while mining from the
+/// player should keep the sentence-recognition default.
+enum MiningOrigin { manual, dictionary, player, ai }
+
 class DeckNode {
   const DeckNode({
     required this.id,
@@ -60,6 +67,7 @@ class MiningDraft {
     this.sourceTitle,
     this.sourceEpisodeLabel,
     this.audioTrack = 0,
+    this.origin = MiningOrigin.manual,
   });
 
   final String expression;
@@ -73,6 +81,18 @@ class MiningDraft {
   final String? sourceTitle;
   final String? sourceEpisodeLabel;
   final int audioTrack;
+  final MiningOrigin origin;
+
+  /// Card types the composer should start with for this draft.
+  ///
+  /// Callers can still change every toggle in the composer; these are only
+  /// initial values.
+  List<CardType> get preferredCardTypes => switch (origin) {
+    MiningOrigin.dictionary => const [CardType.wordRecognition],
+    MiningOrigin.manual ||
+    MiningOrigin.player ||
+    MiningOrigin.ai => const [CardType.sentenceRecognition],
+  };
 
   bool get canGenerateAudio =>
       sourcePath != null &&
