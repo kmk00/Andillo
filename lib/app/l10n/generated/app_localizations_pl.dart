@@ -620,6 +620,14 @@ class AppLocalizationsPl extends AppLocalizations {
       'Otwórz odtwarzacz, aby wygenerować audio, obrazek i wideo.';
 
   @override
+  String get miningReusingDefaults =>
+      'Ponownie używamy ostatniej talii i tagów z tej sesji oglądania.';
+
+  @override
+  String get miningDefaultsDeckMissing =>
+      'Zapamiętana talia już nie istnieje. Używamy domyślnej talii.';
+
+  @override
   String get cardSentenceRecognition => 'Rozpoznawanie zdania';
 
   @override
@@ -714,6 +722,12 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get commonCancel => 'Anuluj';
+
+  @override
+  String get commonClear => 'Wyczyść';
+
+  @override
+  String get commonUndo => 'Cofnij';
 
   @override
   String get commonCreate => 'Utwórz';
@@ -2366,6 +2380,26 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get decksBulkTags => 'Tagi';
+
+  @override
+  String get decksBulkMove => 'Przenieś do talii…';
+
+  @override
+  String get decksMoveTitle => 'Przenieś do talii';
+
+  @override
+  String get decksMoveAction => 'Przenieś do talii';
+
+  @override
+  String get decksMoveCurrent => 'Bieżąca talia';
+
+  @override
+  String decksMoved(int count, String deck) {
+    return 'Przeniesiono notatki: $count do $deck';
+  }
+
+  @override
+  String get decksMoveUndone => 'Przenoszenie cofnięte';
 
   @override
   String get decksBulkSuspend => 'Wstrzymaj';

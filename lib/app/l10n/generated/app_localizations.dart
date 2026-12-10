@@ -1175,6 +1175,18 @@ abstract class AppLocalizations {
   /// **'Open the player to generate audio, image and video clips.'**
   String get miningMediaUnavailable;
 
+  /// Composer remembers deck and tags hint
+  ///
+  /// In en, this message translates to:
+  /// **'Reusing the last deck and tags from this viewing session.'**
+  String get miningReusingDefaults;
+
+  /// Remembered deck was deleted
+  ///
+  /// In en, this message translates to:
+  /// **'The remembered deck no longer exists. Using the default deck instead.'**
+  String get miningDefaultsDeckMissing;
+
   /// Card type
   ///
   /// In en, this message translates to:
@@ -1342,6 +1354,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cancel'**
   String get commonCancel;
+
+  /// commonClear
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get commonClear;
+
+  /// commonUndo
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get commonUndo;
 
   /// Common create
   ///
@@ -4312,6 +4336,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tags'**
   String get decksBulkTags;
+
+  /// decksBulkMove
+  ///
+  /// In en, this message translates to:
+  /// **'Move to deck…'**
+  String get decksBulkMove;
+
+  /// decksMoveTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Move to deck'**
+  String get decksMoveTitle;
+
+  /// decksMoveAction
+  ///
+  /// In en, this message translates to:
+  /// **'Move to deck'**
+  String get decksMoveAction;
+
+  /// decksMoveCurrent
+  ///
+  /// In en, this message translates to:
+  /// **'Current deck'**
+  String get decksMoveCurrent;
+
+  /// decksMoved
+  ///
+  /// In en, this message translates to:
+  /// **'Moved {count} notes to {deck}'**
+  String decksMoved(int count, String deck);
+
+  /// decksMoveUndone
+  ///
+  /// In en, this message translates to:
+  /// **'Move undone'**
+  String get decksMoveUndone;
 
   /// decksBulkSuspend
   ///

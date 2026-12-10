@@ -612,6 +612,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Open the player to generate audio, image and video clips.';
 
   @override
+  String get miningReusingDefaults =>
+      'Reusing the last deck and tags from this viewing session.';
+
+  @override
+  String get miningDefaultsDeckMissing =>
+      'The remembered deck no longer exists. Using the default deck instead.';
+
+  @override
   String get cardSentenceRecognition => 'Sentence recognition';
 
   @override
@@ -706,6 +714,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get commonCancel => 'Cancel';
+
+  @override
+  String get commonClear => 'Clear';
+
+  @override
+  String get commonUndo => 'Undo';
 
   @override
   String get commonCreate => 'Create';
@@ -2347,6 +2361,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get decksBulkTags => 'Tags';
+
+  @override
+  String get decksBulkMove => 'Move to deck…';
+
+  @override
+  String get decksMoveTitle => 'Move to deck';
+
+  @override
+  String get decksMoveAction => 'Move to deck';
+
+  @override
+  String get decksMoveCurrent => 'Current deck';
+
+  @override
+  String decksMoved(int count, String deck) {
+    return 'Moved $count notes to $deck';
+  }
+
+  @override
+  String get decksMoveUndone => 'Move undone';
 
   @override
   String get decksBulkSuspend => 'Suspend';
