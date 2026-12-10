@@ -1199,6 +1199,54 @@ abstract class AppLocalizations {
   /// **'Cloze'**
   String get cardCloze;
 
+  /// Card scheduling state
+  ///
+  /// In en, this message translates to:
+  /// **'new'**
+  String get cardStateNew;
+
+  /// Card scheduling state
+  ///
+  /// In en, this message translates to:
+  /// **'learning'**
+  String get cardStateLearning;
+
+  /// Card scheduling state
+  ///
+  /// In en, this message translates to:
+  /// **'relearning'**
+  String get cardStateRelearning;
+
+  /// Card scheduling state
+  ///
+  /// In en, this message translates to:
+  /// **'review'**
+  String get cardStateReview;
+
+  /// Screen reader label for the card type
+  ///
+  /// In en, this message translates to:
+  /// **'Card type: {type}'**
+  String cardTypeSemantics(String type);
+
+  /// Screen reader label for the card state
+  ///
+  /// In en, this message translates to:
+  /// **'Card state: {state}'**
+  String cardStateSemantics(String state);
+
+  /// Screen reader label for a single card tag
+  ///
+  /// In en, this message translates to:
+  /// **'Tag: {tag}'**
+  String cardTagSemantics(String tag);
+
+  /// Number of tags hidden behind the overflow indicator
+  ///
+  /// In en, this message translates to:
+  /// **'{count} more tags'**
+  String cardMoreTags(int count);
+
   /// Create deck dialog title
   ///
   /// In en, this message translates to:
@@ -1540,6 +1588,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No media'**
   String get reviewNoMedia;
+
+  /// Listening card without a sentence audio or video asset
+  ///
+  /// In en, this message translates to:
+  /// **'No audio for this card'**
+  String get reviewNoAudio;
+
+  /// Compact audio indicator while the prompt is playing
+  ///
+  /// In en, this message translates to:
+  /// **'Playing audio'**
+  String get reviewAudioPlaying;
+
+  /// Cards still needed to reach the daily goal
+  ///
+  /// In en, this message translates to:
+  /// **'{count} left today'**
+  String reviewDailyGoalRemaining(int count);
+
+  /// Shown when the enforced daily goal has been reached
+  ///
+  /// In en, this message translates to:
+  /// **'You answered {reviewed} of {goal} cards today. Come back after the next day cutover.'**
+  String reviewGoalReachedBody(int reviewed, int goal);
 
   /// reviewSuspend
   ///
@@ -4126,6 +4198,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Daily goal'**
   String get settingsDailyGoal;
+
+  /// Disables the daily goal
+  ///
+  /// In en, this message translates to:
+  /// **'No goal'**
+  String get settingsDailyGoalNone;
+
+  /// Text field for a custom daily goal
+  ///
+  /// In en, this message translates to:
+  /// **'Custom goal'**
+  String get settingsDailyGoalCustom;
+
+  /// Explains what the daily goal counts
+  ///
+  /// In en, this message translates to:
+  /// **'Counts new cards and due reviews answered today. Deck new/review limits still apply; the smaller limit wins.'**
+  String get settingsDailyGoalExplanation;
+
+  /// Caps the review session at the remaining daily goal
+  ///
+  /// In en, this message translates to:
+  /// **'Stop at daily goal'**
+  String get settingsEnforceDailyGoal;
+
+  /// Explains the enforced daily goal behaviour
+  ///
+  /// In en, this message translates to:
+  /// **'When enabled, a session never contains more cards than the remaining goal.'**
+  String get settingsEnforceDailyGoalBody;
 
   /// decksStateAll
   ///

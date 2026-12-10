@@ -624,6 +624,38 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cardCloze => 'Cloze';
 
   @override
+  String get cardStateNew => 'new';
+
+  @override
+  String get cardStateLearning => 'learning';
+
+  @override
+  String get cardStateRelearning => 'relearning';
+
+  @override
+  String get cardStateReview => 'review';
+
+  @override
+  String cardTypeSemantics(String type) {
+    return 'Card type: $type';
+  }
+
+  @override
+  String cardStateSemantics(String state) {
+    return 'Card state: $state';
+  }
+
+  @override
+  String cardTagSemantics(String tag) {
+    return 'Tag: $tag';
+  }
+
+  @override
+  String cardMoreTags(int count) {
+    return '$count more tags';
+  }
+
+  @override
   String get decksCreateTitle => 'New deck';
 
   @override
@@ -803,6 +835,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reviewNoMedia => 'No media';
+
+  @override
+  String get reviewNoAudio => 'No audio for this card';
+
+  @override
+  String get reviewAudioPlaying => 'Playing audio';
+
+  @override
+  String reviewDailyGoalRemaining(int count) {
+    return '$count left today';
+  }
+
+  @override
+  String reviewGoalReachedBody(int reviewed, int goal) {
+    return 'You answered $reviewed of $goal cards today. Come back after the next day cutover.';
+  }
 
   @override
   String get reviewSuspend => 'Suspend card';
@@ -2230,6 +2278,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsDailyGoal => 'Daily goal';
+
+  @override
+  String get settingsDailyGoalNone => 'No goal';
+
+  @override
+  String get settingsDailyGoalCustom => 'Custom goal';
+
+  @override
+  String get settingsDailyGoalExplanation =>
+      'Counts new cards and due reviews answered today. Deck new/review limits still apply; the smaller limit wins.';
+
+  @override
+  String get settingsEnforceDailyGoal => 'Stop at daily goal';
+
+  @override
+  String get settingsEnforceDailyGoalBody =>
+      'When enabled, a session never contains more cards than the remaining goal.';
 
   @override
   String get decksStateAll => 'State: all';

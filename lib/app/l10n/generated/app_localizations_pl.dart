@@ -632,6 +632,38 @@ class AppLocalizationsPl extends AppLocalizations {
   String get cardCloze => 'Cloze';
 
   @override
+  String get cardStateNew => 'nowa';
+
+  @override
+  String get cardStateLearning => 'w nauce';
+
+  @override
+  String get cardStateRelearning => 'ponowna nauka';
+
+  @override
+  String get cardStateReview => 'powtórka';
+
+  @override
+  String cardTypeSemantics(String type) {
+    return 'Typ karty: $type';
+  }
+
+  @override
+  String cardStateSemantics(String state) {
+    return 'Stan karty: $state';
+  }
+
+  @override
+  String cardTagSemantics(String tag) {
+    return 'Tag: $tag';
+  }
+
+  @override
+  String cardMoreTags(int count) {
+    return 'Jeszcze $count tagów';
+  }
+
+  @override
   String get decksCreateTitle => 'Nowa talia';
 
   @override
@@ -811,6 +843,22 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get reviewNoMedia => 'Brak mediów';
+
+  @override
+  String get reviewNoAudio => 'Brak audio dla tej karty';
+
+  @override
+  String get reviewAudioPlaying => 'Odtwarzanie audio';
+
+  @override
+  String reviewDailyGoalRemaining(int count) {
+    return 'Pozostało dziś: $count';
+  }
+
+  @override
+  String reviewGoalReachedBody(int reviewed, int goal) {
+    return 'Odpowiedziałeś dziś na $reviewed z $goal kart. Wróć po najbliższym przełączeniu dnia.';
+  }
 
   @override
   String get reviewSuspend => 'Zawieś kartę';
@@ -2247,6 +2295,23 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get settingsDailyGoal => 'Cel dzienny';
+
+  @override
+  String get settingsDailyGoalNone => 'Bez celu';
+
+  @override
+  String get settingsDailyGoalCustom => 'Własny cel';
+
+  @override
+  String get settingsDailyGoalExplanation =>
+      'Liczy nowe karty i powtórki odpowiedziane dziś. Limity tali nadal obowiązują; wygrywa mniejszy limit.';
+
+  @override
+  String get settingsEnforceDailyGoal => 'Zatrzymaj na celu dziennym';
+
+  @override
+  String get settingsEnforceDailyGoalBody =>
+      'Po włączeniu sesja nie będzie zawierać więcej kart niż pozostały cel.';
 
   @override
   String get decksStateAll => 'Stan: wszystkie';
