@@ -1851,18 +1851,77 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             ),
           ),
         ),
-        Text('${l10n.settingsDailyGoal}: ${prefs.dailyGoal}'),
-        Slider(
-          min: 10,
-          max: 200,
-          divisions: 19,
-          value: prefs.dailyGoal.clamp(10, 200).toDouble(),
-          label: '${prefs.dailyGoal}',
+        Text(
+          l10n.settingsDailyGoal,
+          style: Theme.of(context).textTheme.titleSmall,
+        ),
+        const SizedBox(height: 6),
+        Wrap(
+          spacing: 6,
+          runSpacing: 4,
+          children: [
+            for (final preset in const [0, 10, 20, 50, 100, 200])
+              ChoiceChip(
+                label: Text(
+                  preset == 0 ? l10n.settingsDailyGoalNone : '$preset',
+                ),
+                selected: prefs.dailyGoal == preset,
+                onSelected: (_) => unawaited(
+                  _savePreference(
+                    ref
+                        .read(preferencesRepositoryProvider)
+                        .setDailyGoal(preset),
+                  ),
+                ),
+              ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: SizedBox(
+            width: 180,
+            child: TextFormField(
+              key: ValueKey('settings-daily-goal-${prefs.dailyGoal}'),
+              initialValue: '${prefs.dailyGoal}',
+              keyboardType: TextInputType.number,
+              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+              decoration: InputDecoration(
+                labelText: l10n.settingsDailyGoalCustom,
+                isDense: true,
+                border: const OutlineInputBorder(),
+              ),
+              onFieldSubmitted: (value) {
+                final parsed = int.tryParse(value.trim());
+                if (parsed != null) {
+                  unawaited(
+                    _savePreference(
+                      ref
+                          .read(preferencesRepositoryProvider)
+                          .setDailyGoal(parsed),
+                    ),
+                  );
+                }
+              },
+            ),
+          ),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          l10n.settingsDailyGoalExplanation,
+          style: Theme.of(context).textTheme.bodySmall
+              ?.copyWith(color: context.andillo.textMuted),
+        ),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          value: prefs.enforceDailyGoal,
+          title: Text(l10n.settingsEnforceDailyGoal),
+          subtitle: Text(l10n.settingsEnforceDailyGoalBody),
           onChanged: (value) => unawaited(
             _savePreference(
               ref
                   .read(preferencesRepositoryProvider)
-                  .setDailyGoal(value.round()),
+                  .setEnforceDailyGoal(value),
             ),
           ),
         ),

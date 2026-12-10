@@ -820,6 +820,58 @@
   "@cardCloze": {
     "description": "Card type"
   },
+  "cardStateNew": "new",
+  "@cardStateNew": {
+    "description": "Card scheduling state"
+  },
+  "cardStateLearning": "learning",
+  "@cardStateLearning": {
+    "description": "Card scheduling state"
+  },
+  "cardStateRelearning": "relearning",
+  "@cardStateRelearning": {
+    "description": "Card scheduling state"
+  },
+  "cardStateReview": "review",
+  "@cardStateReview": {
+    "description": "Card scheduling state"
+  },
+  "cardTypeSemantics": "Card type: {type}",
+  "@cardTypeSemantics": {
+    "description": "Screen reader label for the card type",
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "cardStateSemantics": "Card state: {state}",
+  "@cardStateSemantics": {
+    "description": "Screen reader label for the card state",
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "cardTagSemantics": "Tag: {tag}",
+  "@cardTagSemantics": {
+    "description": "Screen reader label for a single card tag",
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "cardMoreTags": "{count} more tags",
+  "@cardMoreTags": {
+    "description": "Number of tags hidden behind the overflow indicator",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "decksCreateTitle": "New deck",
   "@decksCreateTitle": {
     "description": "Create deck dialog title"
@@ -1075,6 +1127,35 @@
   "reviewNoMedia": "No media",
   "@reviewNoMedia": {
     "description": "reviewNoMedia"
+  },
+  "reviewNoAudio": "No audio for this card",
+  "@reviewNoAudio": {
+    "description": "Listening card without a sentence audio or video asset"
+  },
+  "reviewAudioPlaying": "Playing audio",
+  "@reviewAudioPlaying": {
+    "description": "Compact audio indicator while the prompt is playing"
+  },
+  "reviewDailyGoalRemaining": "{count} left today",
+  "@reviewDailyGoalRemaining": {
+    "description": "Cards still needed to reach the daily goal",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewGoalReachedBody": "You answered {reviewed} of {goal} cards today. Come back after the next day cutover.",
+  "@reviewGoalReachedBody": {
+    "description": "Shown when the enforced daily goal has been reached",
+    "placeholders": {
+      "reviewed": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "int"
+      }
+    }
   },
   "reviewSuspend": "Suspend card",
   "@reviewSuspend": {
@@ -2955,6 +3036,26 @@
   "settingsDailyGoal": "Daily goal",
   "@settingsDailyGoal": {
     "description": "settingsDailyGoal"
+  },
+  "settingsDailyGoalNone": "No goal",
+  "@settingsDailyGoalNone": {
+    "description": "Disables the daily goal"
+  },
+  "settingsDailyGoalCustom": "Custom goal",
+  "@settingsDailyGoalCustom": {
+    "description": "Text field for a custom daily goal"
+  },
+  "settingsDailyGoalExplanation": "Counts new cards and due reviews answered today. Deck new/review limits still apply; the smaller limit wins.",
+  "@settingsDailyGoalExplanation": {
+    "description": "Explains what the daily goal counts"
+  },
+  "settingsEnforceDailyGoal": "Stop at daily goal",
+  "@settingsEnforceDailyGoal": {
+    "description": "Caps the review session at the remaining daily goal"
+  },
+  "settingsEnforceDailyGoalBody": "When enabled, a session never contains more cards than the remaining goal.",
+  "@settingsEnforceDailyGoalBody": {
+    "description": "Explains the enforced daily goal behaviour"
   },
   "decksStateAll": "State: all",
   "@decksStateAll": {

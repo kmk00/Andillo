@@ -774,7 +774,7 @@ class _AiPanelState extends ConsumerState<AiPanel> {
             ),
             if (showMascotReaction)
               Padding(
-                padding: const EdgeInsets.fromLTRB(12, 0, 12, 0),
+                padding: const EdgeInsets.fromLTRB(12, 10, 12, 0),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [

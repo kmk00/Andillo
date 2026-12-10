@@ -126,9 +126,14 @@ class StudyPlan {
 
   int get remaining => remainingNew + remainingDue;
 
+  bool get hasGoal => goal > 0;
+
+  /// Cards still allowed today by the goal (never negative).
+  int get remainingGoal => !hasGoal ? 0 : (goal - reviewed).clamp(0, goal);
+
   double get progress => goal <= 0 ? 0 : (reviewed / goal).clamp(0.0, 1.0);
 
-  bool get goalReached => reviewed >= goal || remaining == 0;
+  bool get goalReached => remaining == 0 || (hasGoal && reviewed >= goal);
 
   Duration get estimatedRemaining =>
       Duration(seconds: (remaining * 18).clamp(0, 60 * 60 * 8));
@@ -207,6 +212,7 @@ class ReviewRepository {
     String? deckId,
     DateTime? now,
     bool studyAhead = false,
+    int? limit,
   }) async {
     final current = now ?? DateTime.now();
     final options = await optionsForDeck(deckId);
@@ -227,6 +233,12 @@ class ReviewRepository {
     final reviewLimit = studyAhead
         ? 10000
         : (options.reviewsPerDay - reviewed).clamp(0, 10000);
+    final sessionLimit = limit?.clamp(0, 10000);
+    final effectiveReviewLimit = sessionLimit == null
+        ? reviewLimit
+        : reviewLimit < sessionLimit
+        ? reviewLimit
+        : sessionLimit;
     final nowMs = current.millisecondsSinceEpoch;
 
     final dueIds = await _cardIds(
@@ -240,8 +252,11 @@ AND (c.buried_until IS NULL OR c.buried_until <= ?)
 ''',
       variables: [Variable.withInt(nowMs), Variable.withInt(nowMs)],
       orderBy: 'c.due_at ASC',
-      limit: reviewLimit,
+      limit: effectiveReviewLimit,
     );
+    final effectiveNewLimit = sessionLimit == null
+        ? newLimit
+        : (sessionLimit - dueIds.length).clamp(0, newLimit);
     final newOrder = switch (options.newOrder) {
       'random' => 'RANDOM()',
       'created' => 'n.created_at DESC',
@@ -254,7 +269,7 @@ AND (c.buried_until IS NULL OR c.buried_until <= ?)
           'AND (c.buried_until IS NULL OR c.buried_until <= ?)',
       variables: [Variable.withInt(nowMs)],
       orderBy: newOrder,
-      limit: newLimit,
+      limit: effectiveNewLimit,
     );
 
     final items = <ReviewItem>[];
@@ -357,22 +372,31 @@ AND (c.buried_until IS NULL OR c.buried_until <= ?)
   }) async {
     final current = now ?? DateTime.now();
     final queue = await buildQueue(deckId: deckId, now: current);
+    final reviewed = await reviewedToday(deckId: deckId, now: current);
+    return StudyPlan(
+      goal: goal <= 0 ? 0 : goal,
+      reviewed: reviewed,
+      remainingNew: queue.newAvailable,
+      remainingDue: queue.dueAvailable,
+    );
+  }
+
+  /// Counts new cards introduced plus due reviews answered since the day
+  /// cutover. Used by the review header and by the optional queue cap without
+  /// inflating the backlog reported by [studyPlan].
+  Future<int> reviewedToday({String? deckId, DateTime? now}) async {
+    final start = dayStart(now ?? DateTime.now()).millisecondsSinceEpoch;
     final introduced = await _countReviews(
       stateNew: true,
-      since: dayStart(current).millisecondsSinceEpoch,
+      since: start,
       deckId: deckId,
     );
     final reviewed = await _countReviews(
       stateNew: false,
-      since: dayStart(current).millisecondsSinceEpoch,
+      since: start,
       deckId: deckId,
     );
-    return StudyPlan(
-      goal: goal <= 0 ? 50 : goal,
-      reviewed: introduced + reviewed,
-      remainingNew: queue.newAvailable,
-      remainingDue: queue.dueAvailable,
-    );
+    return introduced + reviewed;
   }
 
   /// Finds notes with the same expression, reading and sentence.
