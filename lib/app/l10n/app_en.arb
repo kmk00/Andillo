@@ -5025,5 +5025,290 @@
   "shopItemCrocFrameDesc": "A golden frame for your favourite mascot.",
   "@shopItemCrocFrameDesc": {
     "description": "Shop item description: Golden frame"
+  },
+  "jlptTitle": "JLPT",
+  "@jlptTitle": {
+    "description": "JLPT section title"
+  },
+  "jlptSubtitle": "JLPT vocabulary coverage and exam practice",
+  "@jlptSubtitle": {
+    "description": "JLPT screen subtitle"
+  },
+  "jlptShow": "Whole show",
+  "@jlptShow": {
+    "description": "JLPT scope: whole show"
+  },
+  "jlptEpisode": "Episode",
+  "@jlptEpisode": {
+    "description": "JLPT scope: single episode"
+  },
+  "jlptRefresh": "Refresh analysis",
+  "@jlptRefresh": {
+    "description": "Recompute JLPT stats"
+  },
+  "jlptAnalyzingTitle": "Analyzing vocabulary",
+  "@jlptAnalyzingTitle": {
+    "description": "Progress title while analyzing JLPT vocabulary"
+  },
+  "jlptAnalyzingPreparing": "Preparing the dictionary…",
+  "@jlptAnalyzingPreparing": {
+    "description": "Progress label before analysis starts"
+  },
+  "jlptAnalyzing": "Analyzing {label}…",
+  "@jlptAnalyzing": {
+    "description": "Progress label while analyzing a line or episode",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "jlptErrorTitle": "JLPT analysis failed",
+  "@jlptErrorTitle": {
+    "description": "Error title"
+  },
+  "jlptNoSubtitlesTitle": "No Japanese subtitles",
+  "@jlptNoSubtitlesTitle": {
+    "description": "Empty state title"
+  },
+  "jlptNoSubtitlesBody": "Generate or import a Japanese subtitle track first, then refresh the analysis.",
+  "@jlptNoSubtitlesBody": {
+    "description": "Empty state body"
+  },
+  "jlptDifficultyBeginner": "Beginner",
+  "@jlptDifficultyBeginner": {
+    "description": "Difficulty label"
+  },
+  "jlptDifficultyEasy": "Easy",
+  "@jlptDifficultyEasy": {
+    "description": "Difficulty label"
+  },
+  "jlptDifficultyModerate": "Moderate",
+  "@jlptDifficultyModerate": {
+    "description": "Difficulty label"
+  },
+  "jlptDifficultyHard": "Hard",
+  "@jlptDifficultyHard": {
+    "description": "Difficulty label"
+  },
+  "jlptDifficultyExpert": "Expert",
+  "@jlptDifficultyExpert": {
+    "description": "Difficulty label"
+  },
+  "jlptKnownCoverage": "{known} of {total} words known",
+  "@jlptKnownCoverage": {
+    "description": "Known words summary",
+    "placeholders": {
+      "known": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "jlptUniqueWords": "Unique words",
+  "@jlptUniqueWords": {
+    "description": "Metric label"
+  },
+  "jlptOccurrences": "Occurrences",
+  "@jlptOccurrences": {
+    "description": "Metric label"
+  },
+  "jlptEpisodesAnalyzed": "Episodes analyzed",
+  "@jlptEpisodesAnalyzed": {
+    "description": "Metric label"
+  },
+  "jlptLevelBreakdown": "Vocabulary by JLPT level",
+  "@jlptLevelBreakdown": {
+    "description": "Section title"
+  },
+  "jlptKnownCount": "{known}/{total} known",
+  "@jlptKnownCount": {
+    "description": "Per-level known count",
+    "placeholders": {
+      "known": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "jlptShare": "{percent}% of vocabulary",
+  "@jlptShare": {
+    "description": "Share of vocabulary",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "jlptUnclassified": "Unclassified",
+  "@jlptUnclassified": {
+    "description": "Words without a JLPT tag"
+  },
+  "jlptUnclassifiedShort": "?",
+  "@jlptUnclassifiedShort": {
+    "description": "Short badge for unclassified words"
+  },
+  "jlptWordsTitle": "Words",
+  "@jlptWordsTitle": {
+    "description": "Word list title"
+  },
+  "jlptFilterAll": "All",
+  "@jlptFilterAll": {
+    "description": "Filter: all levels"
+  },
+  "jlptFilterKnown": "Known",
+  "@jlptFilterKnown": {
+    "description": "Filter: known words"
+  },
+  "jlptFilterUnknown": "Unknown",
+  "@jlptFilterUnknown": {
+    "description": "Filter: unknown words"
+  },
+  "jlptSearchHint": "Search words…",
+  "@jlptSearchHint": {
+    "description": "Search field hint"
+  },
+  "jlptNoWords": "No words match these filters.",
+  "@jlptNoWords": {
+    "description": "Empty word list"
+  },
+  "jlptGenerateExam": "Generate JLPT exam",
+  "@jlptGenerateExam": {
+    "description": "Open exam setup"
+  },
+  "jlptExamSetupTitle": "Generate exam",
+  "@jlptExamSetupTitle": {
+    "description": "Exam setup dialog title"
+  },
+  "jlptExamLevel": "JLPT level",
+  "@jlptExamLevel": {
+    "description": "Exam level selector"
+  },
+  "jlptExamCount": "Questions",
+  "@jlptExamCount": {
+    "description": "Exam question count selector"
+  },
+  "jlptExamTypes": "Question types",
+  "@jlptExamTypes": {
+    "description": "Exam question types"
+  },
+  "jlptExamTypeMeaning": "Meaning",
+  "@jlptExamTypeMeaning": {
+    "description": "Question type"
+  },
+  "jlptExamTypeReading": "Reading",
+  "@jlptExamTypeReading": {
+    "description": "Question type"
+  },
+  "jlptExamTypeCloze": "Fill the blank",
+  "@jlptExamTypeCloze": {
+    "description": "Question type"
+  },
+  "jlptExamStart": "Start exam",
+  "@jlptExamStart": {
+    "description": "Start exam button"
+  },
+  "jlptExamTitle": "JLPT {level} exam",
+  "@jlptExamTitle": {
+    "description": "Exam screen title",
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "jlptExamLoading": "Building exam…",
+  "@jlptExamLoading": {
+    "description": "Exam loading label"
+  },
+  "jlptExamEmptyTitle": "Not enough vocabulary",
+  "@jlptExamEmptyTitle": {
+    "description": "Exam error title"
+  },
+  "jlptExamQuestionProgress": "Question {current} / {total}",
+  "@jlptExamQuestionProgress": {
+    "description": "Exam progress",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "jlptExamMeaningPrompt": "What does this word mean?",
+  "@jlptExamMeaningPrompt": {
+    "description": "Meaning question prompt"
+  },
+  "jlptExamReadingPrompt": "How do you read this word?",
+  "@jlptExamReadingPrompt": {
+    "description": "Reading question prompt"
+  },
+  "jlptExamClozePrompt": "Choose the missing word.",
+  "@jlptExamClozePrompt": {
+    "description": "Cloze question prompt"
+  },
+  "jlptExamCorrect": "Correct",
+  "@jlptExamCorrect": {
+    "description": "Correct answer feedback"
+  },
+  "jlptExamWrong": "Correct answer: {answer}",
+  "@jlptExamWrong": {
+    "description": "Wrong answer feedback",
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
+  "jlptExamNext": "Next",
+  "@jlptExamNext": {
+    "description": "Next question button"
+  },
+  "jlptExamFinish": "Show result",
+  "@jlptExamFinish": {
+    "description": "Finish exam button"
+  },
+  "jlptExamSummary": "Exam summary",
+  "@jlptExamSummary": {
+    "description": "Summary title"
+  },
+  "jlptExamScore": "{score} / {total}",
+  "@jlptExamScore": {
+    "description": "Exam score",
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "jlptExamScorePercent": "{percent}% correct",
+  "@jlptExamScorePercent": {
+    "description": "Exam score percentage",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "jlptExamMissed": "Words to review",
+  "@jlptExamMissed": {
+    "description": "Missed words section"
+  },
+  "jlptExamRetry": "Try again",
+  "@jlptExamRetry": {
+    "description": "Retry exam button"
+  },
+  "jlptExamClose": "Back to JLPT",
+  "@jlptExamClose": {
+    "description": "Close exam button"
   }
 }

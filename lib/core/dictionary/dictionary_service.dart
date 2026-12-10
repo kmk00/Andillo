@@ -312,6 +312,7 @@ class DictionaryService {
       reading: row.reading,
       definitions: parseGlossaryJson(row.glossaryJson),
       tags: _csv(row.definitionTags) ?? const [],
+      termTags: _csv(row.termTags) ?? const [],
       rules: _csv(row.rules) ?? const [],
       score: row.score,
       sequence: row.sequence,

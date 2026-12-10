@@ -16810,6 +16810,1788 @@ class InventoryCompanion extends UpdateCompanion<InventoryRow> {
   }
 }
 
+class $JlptEpisodeStatsTable extends JlptEpisodeStats
+    with TableInfo<$JlptEpisodeStatsTable, JlptEpisodeStatsRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $JlptEpisodeStatsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _episodeIdMeta = const VerificationMeta(
+    'episodeId',
+  );
+  @override
+  late final GeneratedColumn<String> episodeId = GeneratedColumn<String>(
+    'episode_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES library_episodes (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _showIdMeta = const VerificationMeta('showId');
+  @override
+  late final GeneratedColumn<String> showId = GeneratedColumn<String>(
+    'show_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES library_shows (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _trackIdMeta = const VerificationMeta(
+    'trackId',
+  );
+  @override
+  late final GeneratedColumn<String> trackId = GeneratedColumn<String>(
+    'track_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _computedAtMeta = const VerificationMeta(
+    'computedAt',
+  );
+  @override
+  late final GeneratedColumn<int> computedAt = GeneratedColumn<int>(
+    'computed_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _difficultyScoreMeta = const VerificationMeta(
+    'difficultyScore',
+  );
+  @override
+  late final GeneratedColumn<double> difficultyScore = GeneratedColumn<double>(
+    'difficulty_score',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _difficultyLabelMeta = const VerificationMeta(
+    'difficultyLabel',
+  );
+  @override
+  late final GeneratedColumn<String> difficultyLabel = GeneratedColumn<String>(
+    'difficulty_label',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _totalUniqueMeta = const VerificationMeta(
+    'totalUnique',
+  );
+  @override
+  late final GeneratedColumn<int> totalUnique = GeneratedColumn<int>(
+    'total_unique',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _knownUniqueMeta = const VerificationMeta(
+    'knownUnique',
+  );
+  @override
+  late final GeneratedColumn<int> knownUnique = GeneratedColumn<int>(
+    'known_unique',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _totalOccurrencesMeta = const VerificationMeta(
+    'totalOccurrences',
+  );
+  @override
+  late final GeneratedColumn<int> totalOccurrences = GeneratedColumn<int>(
+    'total_occurrences',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _levelsJsonMeta = const VerificationMeta(
+    'levelsJson',
+  );
+  @override
+  late final GeneratedColumn<String> levelsJson = GeneratedColumn<String>(
+    'levels_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    episodeId,
+    showId,
+    trackId,
+    computedAt,
+    difficultyScore,
+    difficultyLabel,
+    totalUnique,
+    knownUnique,
+    totalOccurrences,
+    levelsJson,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'jlpt_episode_stats';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<JlptEpisodeStatsRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('episode_id')) {
+      context.handle(
+        _episodeIdMeta,
+        episodeId.isAcceptableOrUnknown(data['episode_id']!, _episodeIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_episodeIdMeta);
+    }
+    if (data.containsKey('show_id')) {
+      context.handle(
+        _showIdMeta,
+        showId.isAcceptableOrUnknown(data['show_id']!, _showIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_showIdMeta);
+    }
+    if (data.containsKey('track_id')) {
+      context.handle(
+        _trackIdMeta,
+        trackId.isAcceptableOrUnknown(data['track_id']!, _trackIdMeta),
+      );
+    }
+    if (data.containsKey('computed_at')) {
+      context.handle(
+        _computedAtMeta,
+        computedAt.isAcceptableOrUnknown(data['computed_at']!, _computedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_computedAtMeta);
+    }
+    if (data.containsKey('difficulty_score')) {
+      context.handle(
+        _difficultyScoreMeta,
+        difficultyScore.isAcceptableOrUnknown(
+          data['difficulty_score']!,
+          _difficultyScoreMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_difficultyScoreMeta);
+    }
+    if (data.containsKey('difficulty_label')) {
+      context.handle(
+        _difficultyLabelMeta,
+        difficultyLabel.isAcceptableOrUnknown(
+          data['difficulty_label']!,
+          _difficultyLabelMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_difficultyLabelMeta);
+    }
+    if (data.containsKey('total_unique')) {
+      context.handle(
+        _totalUniqueMeta,
+        totalUnique.isAcceptableOrUnknown(
+          data['total_unique']!,
+          _totalUniqueMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_totalUniqueMeta);
+    }
+    if (data.containsKey('known_unique')) {
+      context.handle(
+        _knownUniqueMeta,
+        knownUnique.isAcceptableOrUnknown(
+          data['known_unique']!,
+          _knownUniqueMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_knownUniqueMeta);
+    }
+    if (data.containsKey('total_occurrences')) {
+      context.handle(
+        _totalOccurrencesMeta,
+        totalOccurrences.isAcceptableOrUnknown(
+          data['total_occurrences']!,
+          _totalOccurrencesMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_totalOccurrencesMeta);
+    }
+    if (data.containsKey('levels_json')) {
+      context.handle(
+        _levelsJsonMeta,
+        levelsJson.isAcceptableOrUnknown(data['levels_json']!, _levelsJsonMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_levelsJsonMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {episodeId};
+  @override
+  JlptEpisodeStatsRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return JlptEpisodeStatsRow(
+      episodeId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}episode_id'],
+      )!,
+      showId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}show_id'],
+      )!,
+      trackId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}track_id'],
+      ),
+      computedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}computed_at'],
+      )!,
+      difficultyScore: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}difficulty_score'],
+      )!,
+      difficultyLabel: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}difficulty_label'],
+      )!,
+      totalUnique: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}total_unique'],
+      )!,
+      knownUnique: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}known_unique'],
+      )!,
+      totalOccurrences: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}total_occurrences'],
+      )!,
+      levelsJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}levels_json'],
+      )!,
+    );
+  }
+
+  @override
+  $JlptEpisodeStatsTable createAlias(String alias) {
+    return $JlptEpisodeStatsTable(attachedDatabase, alias);
+  }
+}
+
+class JlptEpisodeStatsRow extends DataClass
+    implements Insertable<JlptEpisodeStatsRow> {
+  final String episodeId;
+  final String showId;
+  final String? trackId;
+  final int computedAt;
+  final double difficultyScore;
+  final String difficultyLabel;
+  final int totalUnique;
+  final int knownUnique;
+  final int totalOccurrences;
+  final String levelsJson;
+  const JlptEpisodeStatsRow({
+    required this.episodeId,
+    required this.showId,
+    this.trackId,
+    required this.computedAt,
+    required this.difficultyScore,
+    required this.difficultyLabel,
+    required this.totalUnique,
+    required this.knownUnique,
+    required this.totalOccurrences,
+    required this.levelsJson,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['episode_id'] = Variable<String>(episodeId);
+    map['show_id'] = Variable<String>(showId);
+    if (!nullToAbsent || trackId != null) {
+      map['track_id'] = Variable<String>(trackId);
+    }
+    map['computed_at'] = Variable<int>(computedAt);
+    map['difficulty_score'] = Variable<double>(difficultyScore);
+    map['difficulty_label'] = Variable<String>(difficultyLabel);
+    map['total_unique'] = Variable<int>(totalUnique);
+    map['known_unique'] = Variable<int>(knownUnique);
+    map['total_occurrences'] = Variable<int>(totalOccurrences);
+    map['levels_json'] = Variable<String>(levelsJson);
+    return map;
+  }
+
+  JlptEpisodeStatsCompanion toCompanion(bool nullToAbsent) {
+    return JlptEpisodeStatsCompanion(
+      episodeId: Value(episodeId),
+      showId: Value(showId),
+      trackId: trackId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(trackId),
+      computedAt: Value(computedAt),
+      difficultyScore: Value(difficultyScore),
+      difficultyLabel: Value(difficultyLabel),
+      totalUnique: Value(totalUnique),
+      knownUnique: Value(knownUnique),
+      totalOccurrences: Value(totalOccurrences),
+      levelsJson: Value(levelsJson),
+    );
+  }
+
+  factory JlptEpisodeStatsRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return JlptEpisodeStatsRow(
+      episodeId: serializer.fromJson<String>(json['episodeId']),
+      showId: serializer.fromJson<String>(json['showId']),
+      trackId: serializer.fromJson<String?>(json['trackId']),
+      computedAt: serializer.fromJson<int>(json['computedAt']),
+      difficultyScore: serializer.fromJson<double>(json['difficultyScore']),
+      difficultyLabel: serializer.fromJson<String>(json['difficultyLabel']),
+      totalUnique: serializer.fromJson<int>(json['totalUnique']),
+      knownUnique: serializer.fromJson<int>(json['knownUnique']),
+      totalOccurrences: serializer.fromJson<int>(json['totalOccurrences']),
+      levelsJson: serializer.fromJson<String>(json['levelsJson']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'episodeId': serializer.toJson<String>(episodeId),
+      'showId': serializer.toJson<String>(showId),
+      'trackId': serializer.toJson<String?>(trackId),
+      'computedAt': serializer.toJson<int>(computedAt),
+      'difficultyScore': serializer.toJson<double>(difficultyScore),
+      'difficultyLabel': serializer.toJson<String>(difficultyLabel),
+      'totalUnique': serializer.toJson<int>(totalUnique),
+      'knownUnique': serializer.toJson<int>(knownUnique),
+      'totalOccurrences': serializer.toJson<int>(totalOccurrences),
+      'levelsJson': serializer.toJson<String>(levelsJson),
+    };
+  }
+
+  JlptEpisodeStatsRow copyWith({
+    String? episodeId,
+    String? showId,
+    Value<String?> trackId = const Value.absent(),
+    int? computedAt,
+    double? difficultyScore,
+    String? difficultyLabel,
+    int? totalUnique,
+    int? knownUnique,
+    int? totalOccurrences,
+    String? levelsJson,
+  }) => JlptEpisodeStatsRow(
+    episodeId: episodeId ?? this.episodeId,
+    showId: showId ?? this.showId,
+    trackId: trackId.present ? trackId.value : this.trackId,
+    computedAt: computedAt ?? this.computedAt,
+    difficultyScore: difficultyScore ?? this.difficultyScore,
+    difficultyLabel: difficultyLabel ?? this.difficultyLabel,
+    totalUnique: totalUnique ?? this.totalUnique,
+    knownUnique: knownUnique ?? this.knownUnique,
+    totalOccurrences: totalOccurrences ?? this.totalOccurrences,
+    levelsJson: levelsJson ?? this.levelsJson,
+  );
+  JlptEpisodeStatsRow copyWithCompanion(JlptEpisodeStatsCompanion data) {
+    return JlptEpisodeStatsRow(
+      episodeId: data.episodeId.present ? data.episodeId.value : this.episodeId,
+      showId: data.showId.present ? data.showId.value : this.showId,
+      trackId: data.trackId.present ? data.trackId.value : this.trackId,
+      computedAt: data.computedAt.present
+          ? data.computedAt.value
+          : this.computedAt,
+      difficultyScore: data.difficultyScore.present
+          ? data.difficultyScore.value
+          : this.difficultyScore,
+      difficultyLabel: data.difficultyLabel.present
+          ? data.difficultyLabel.value
+          : this.difficultyLabel,
+      totalUnique: data.totalUnique.present
+          ? data.totalUnique.value
+          : this.totalUnique,
+      knownUnique: data.knownUnique.present
+          ? data.knownUnique.value
+          : this.knownUnique,
+      totalOccurrences: data.totalOccurrences.present
+          ? data.totalOccurrences.value
+          : this.totalOccurrences,
+      levelsJson: data.levelsJson.present
+          ? data.levelsJson.value
+          : this.levelsJson,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('JlptEpisodeStatsRow(')
+          ..write('episodeId: $episodeId, ')
+          ..write('showId: $showId, ')
+          ..write('trackId: $trackId, ')
+          ..write('computedAt: $computedAt, ')
+          ..write('difficultyScore: $difficultyScore, ')
+          ..write('difficultyLabel: $difficultyLabel, ')
+          ..write('totalUnique: $totalUnique, ')
+          ..write('knownUnique: $knownUnique, ')
+          ..write('totalOccurrences: $totalOccurrences, ')
+          ..write('levelsJson: $levelsJson')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    episodeId,
+    showId,
+    trackId,
+    computedAt,
+    difficultyScore,
+    difficultyLabel,
+    totalUnique,
+    knownUnique,
+    totalOccurrences,
+    levelsJson,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is JlptEpisodeStatsRow &&
+          other.episodeId == this.episodeId &&
+          other.showId == this.showId &&
+          other.trackId == this.trackId &&
+          other.computedAt == this.computedAt &&
+          other.difficultyScore == this.difficultyScore &&
+          other.difficultyLabel == this.difficultyLabel &&
+          other.totalUnique == this.totalUnique &&
+          other.knownUnique == this.knownUnique &&
+          other.totalOccurrences == this.totalOccurrences &&
+          other.levelsJson == this.levelsJson);
+}
+
+class JlptEpisodeStatsCompanion extends UpdateCompanion<JlptEpisodeStatsRow> {
+  final Value<String> episodeId;
+  final Value<String> showId;
+  final Value<String?> trackId;
+  final Value<int> computedAt;
+  final Value<double> difficultyScore;
+  final Value<String> difficultyLabel;
+  final Value<int> totalUnique;
+  final Value<int> knownUnique;
+  final Value<int> totalOccurrences;
+  final Value<String> levelsJson;
+  final Value<int> rowid;
+  const JlptEpisodeStatsCompanion({
+    this.episodeId = const Value.absent(),
+    this.showId = const Value.absent(),
+    this.trackId = const Value.absent(),
+    this.computedAt = const Value.absent(),
+    this.difficultyScore = const Value.absent(),
+    this.difficultyLabel = const Value.absent(),
+    this.totalUnique = const Value.absent(),
+    this.knownUnique = const Value.absent(),
+    this.totalOccurrences = const Value.absent(),
+    this.levelsJson = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  JlptEpisodeStatsCompanion.insert({
+    required String episodeId,
+    required String showId,
+    this.trackId = const Value.absent(),
+    required int computedAt,
+    required double difficultyScore,
+    required String difficultyLabel,
+    required int totalUnique,
+    required int knownUnique,
+    required int totalOccurrences,
+    required String levelsJson,
+    this.rowid = const Value.absent(),
+  }) : episodeId = Value(episodeId),
+       showId = Value(showId),
+       computedAt = Value(computedAt),
+       difficultyScore = Value(difficultyScore),
+       difficultyLabel = Value(difficultyLabel),
+       totalUnique = Value(totalUnique),
+       knownUnique = Value(knownUnique),
+       totalOccurrences = Value(totalOccurrences),
+       levelsJson = Value(levelsJson);
+  static Insertable<JlptEpisodeStatsRow> custom({
+    Expression<String>? episodeId,
+    Expression<String>? showId,
+    Expression<String>? trackId,
+    Expression<int>? computedAt,
+    Expression<double>? difficultyScore,
+    Expression<String>? difficultyLabel,
+    Expression<int>? totalUnique,
+    Expression<int>? knownUnique,
+    Expression<int>? totalOccurrences,
+    Expression<String>? levelsJson,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (episodeId != null) 'episode_id': episodeId,
+      if (showId != null) 'show_id': showId,
+      if (trackId != null) 'track_id': trackId,
+      if (computedAt != null) 'computed_at': computedAt,
+      if (difficultyScore != null) 'difficulty_score': difficultyScore,
+      if (difficultyLabel != null) 'difficulty_label': difficultyLabel,
+      if (totalUnique != null) 'total_unique': totalUnique,
+      if (knownUnique != null) 'known_unique': knownUnique,
+      if (totalOccurrences != null) 'total_occurrences': totalOccurrences,
+      if (levelsJson != null) 'levels_json': levelsJson,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  JlptEpisodeStatsCompanion copyWith({
+    Value<String>? episodeId,
+    Value<String>? showId,
+    Value<String?>? trackId,
+    Value<int>? computedAt,
+    Value<double>? difficultyScore,
+    Value<String>? difficultyLabel,
+    Value<int>? totalUnique,
+    Value<int>? knownUnique,
+    Value<int>? totalOccurrences,
+    Value<String>? levelsJson,
+    Value<int>? rowid,
+  }) {
+    return JlptEpisodeStatsCompanion(
+      episodeId: episodeId ?? this.episodeId,
+      showId: showId ?? this.showId,
+      trackId: trackId ?? this.trackId,
+      computedAt: computedAt ?? this.computedAt,
+      difficultyScore: difficultyScore ?? this.difficultyScore,
+      difficultyLabel: difficultyLabel ?? this.difficultyLabel,
+      totalUnique: totalUnique ?? this.totalUnique,
+      knownUnique: knownUnique ?? this.knownUnique,
+      totalOccurrences: totalOccurrences ?? this.totalOccurrences,
+      levelsJson: levelsJson ?? this.levelsJson,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (episodeId.present) {
+      map['episode_id'] = Variable<String>(episodeId.value);
+    }
+    if (showId.present) {
+      map['show_id'] = Variable<String>(showId.value);
+    }
+    if (trackId.present) {
+      map['track_id'] = Variable<String>(trackId.value);
+    }
+    if (computedAt.present) {
+      map['computed_at'] = Variable<int>(computedAt.value);
+    }
+    if (difficultyScore.present) {
+      map['difficulty_score'] = Variable<double>(difficultyScore.value);
+    }
+    if (difficultyLabel.present) {
+      map['difficulty_label'] = Variable<String>(difficultyLabel.value);
+    }
+    if (totalUnique.present) {
+      map['total_unique'] = Variable<int>(totalUnique.value);
+    }
+    if (knownUnique.present) {
+      map['known_unique'] = Variable<int>(knownUnique.value);
+    }
+    if (totalOccurrences.present) {
+      map['total_occurrences'] = Variable<int>(totalOccurrences.value);
+    }
+    if (levelsJson.present) {
+      map['levels_json'] = Variable<String>(levelsJson.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('JlptEpisodeStatsCompanion(')
+          ..write('episodeId: $episodeId, ')
+          ..write('showId: $showId, ')
+          ..write('trackId: $trackId, ')
+          ..write('computedAt: $computedAt, ')
+          ..write('difficultyScore: $difficultyScore, ')
+          ..write('difficultyLabel: $difficultyLabel, ')
+          ..write('totalUnique: $totalUnique, ')
+          ..write('knownUnique: $knownUnique, ')
+          ..write('totalOccurrences: $totalOccurrences, ')
+          ..write('levelsJson: $levelsJson, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $JlptEpisodeWordsTable extends JlptEpisodeWords
+    with TableInfo<$JlptEpisodeWordsTable, JlptEpisodeWordRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $JlptEpisodeWordsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _episodeIdMeta = const VerificationMeta(
+    'episodeId',
+  );
+  @override
+  late final GeneratedColumn<String> episodeId = GeneratedColumn<String>(
+    'episode_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES library_episodes (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _expressionMeta = const VerificationMeta(
+    'expression',
+  );
+  @override
+  late final GeneratedColumn<String> expression = GeneratedColumn<String>(
+    'expression',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _readingMeta = const VerificationMeta(
+    'reading',
+  );
+  @override
+  late final GeneratedColumn<String> reading = GeneratedColumn<String>(
+    'reading',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _levelMeta = const VerificationMeta('level');
+  @override
+  late final GeneratedColumn<int> level = GeneratedColumn<int>(
+    'level',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _occurrencesMeta = const VerificationMeta(
+    'occurrences',
+  );
+  @override
+  late final GeneratedColumn<int> occurrences = GeneratedColumn<int>(
+    'occurrences',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
+  );
+  static const VerificationMeta _exampleSentenceMeta = const VerificationMeta(
+    'exampleSentence',
+  );
+  @override
+  late final GeneratedColumn<String> exampleSentence = GeneratedColumn<String>(
+    'example_sentence',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _exampleSurfaceMeta = const VerificationMeta(
+    'exampleSurface',
+  );
+  @override
+  late final GeneratedColumn<String> exampleSurface = GeneratedColumn<String>(
+    'example_surface',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    episodeId,
+    expression,
+    reading,
+    level,
+    occurrences,
+    exampleSentence,
+    exampleSurface,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'jlpt_episode_words';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<JlptEpisodeWordRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('episode_id')) {
+      context.handle(
+        _episodeIdMeta,
+        episodeId.isAcceptableOrUnknown(data['episode_id']!, _episodeIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_episodeIdMeta);
+    }
+    if (data.containsKey('expression')) {
+      context.handle(
+        _expressionMeta,
+        expression.isAcceptableOrUnknown(data['expression']!, _expressionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_expressionMeta);
+    }
+    if (data.containsKey('reading')) {
+      context.handle(
+        _readingMeta,
+        reading.isAcceptableOrUnknown(data['reading']!, _readingMeta),
+      );
+    }
+    if (data.containsKey('level')) {
+      context.handle(
+        _levelMeta,
+        level.isAcceptableOrUnknown(data['level']!, _levelMeta),
+      );
+    }
+    if (data.containsKey('occurrences')) {
+      context.handle(
+        _occurrencesMeta,
+        occurrences.isAcceptableOrUnknown(
+          data['occurrences']!,
+          _occurrencesMeta,
+        ),
+      );
+    }
+    if (data.containsKey('example_sentence')) {
+      context.handle(
+        _exampleSentenceMeta,
+        exampleSentence.isAcceptableOrUnknown(
+          data['example_sentence']!,
+          _exampleSentenceMeta,
+        ),
+      );
+    }
+    if (data.containsKey('example_surface')) {
+      context.handle(
+        _exampleSurfaceMeta,
+        exampleSurface.isAcceptableOrUnknown(
+          data['example_surface']!,
+          _exampleSurfaceMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {episodeId, expression},
+  ];
+  @override
+  JlptEpisodeWordRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return JlptEpisodeWordRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      episodeId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}episode_id'],
+      )!,
+      expression: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}expression'],
+      )!,
+      reading: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reading'],
+      ),
+      level: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}level'],
+      ),
+      occurrences: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}occurrences'],
+      )!,
+      exampleSentence: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}example_sentence'],
+      ),
+      exampleSurface: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}example_surface'],
+      ),
+    );
+  }
+
+  @override
+  $JlptEpisodeWordsTable createAlias(String alias) {
+    return $JlptEpisodeWordsTable(attachedDatabase, alias);
+  }
+}
+
+class JlptEpisodeWordRow extends DataClass
+    implements Insertable<JlptEpisodeWordRow> {
+  final int id;
+  final String episodeId;
+  final String expression;
+  final String? reading;
+
+  /// 1 = N5 … 5 = N1. Null means the word has no JLPT tag.
+  final int? level;
+  final int occurrences;
+  final String? exampleSentence;
+  final String? exampleSurface;
+  const JlptEpisodeWordRow({
+    required this.id,
+    required this.episodeId,
+    required this.expression,
+    this.reading,
+    this.level,
+    required this.occurrences,
+    this.exampleSentence,
+    this.exampleSurface,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['episode_id'] = Variable<String>(episodeId);
+    map['expression'] = Variable<String>(expression);
+    if (!nullToAbsent || reading != null) {
+      map['reading'] = Variable<String>(reading);
+    }
+    if (!nullToAbsent || level != null) {
+      map['level'] = Variable<int>(level);
+    }
+    map['occurrences'] = Variable<int>(occurrences);
+    if (!nullToAbsent || exampleSentence != null) {
+      map['example_sentence'] = Variable<String>(exampleSentence);
+    }
+    if (!nullToAbsent || exampleSurface != null) {
+      map['example_surface'] = Variable<String>(exampleSurface);
+    }
+    return map;
+  }
+
+  JlptEpisodeWordsCompanion toCompanion(bool nullToAbsent) {
+    return JlptEpisodeWordsCompanion(
+      id: Value(id),
+      episodeId: Value(episodeId),
+      expression: Value(expression),
+      reading: reading == null && nullToAbsent
+          ? const Value.absent()
+          : Value(reading),
+      level: level == null && nullToAbsent
+          ? const Value.absent()
+          : Value(level),
+      occurrences: Value(occurrences),
+      exampleSentence: exampleSentence == null && nullToAbsent
+          ? const Value.absent()
+          : Value(exampleSentence),
+      exampleSurface: exampleSurface == null && nullToAbsent
+          ? const Value.absent()
+          : Value(exampleSurface),
+    );
+  }
+
+  factory JlptEpisodeWordRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return JlptEpisodeWordRow(
+      id: serializer.fromJson<int>(json['id']),
+      episodeId: serializer.fromJson<String>(json['episodeId']),
+      expression: serializer.fromJson<String>(json['expression']),
+      reading: serializer.fromJson<String?>(json['reading']),
+      level: serializer.fromJson<int?>(json['level']),
+      occurrences: serializer.fromJson<int>(json['occurrences']),
+      exampleSentence: serializer.fromJson<String?>(json['exampleSentence']),
+      exampleSurface: serializer.fromJson<String?>(json['exampleSurface']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'episodeId': serializer.toJson<String>(episodeId),
+      'expression': serializer.toJson<String>(expression),
+      'reading': serializer.toJson<String?>(reading),
+      'level': serializer.toJson<int?>(level),
+      'occurrences': serializer.toJson<int>(occurrences),
+      'exampleSentence': serializer.toJson<String?>(exampleSentence),
+      'exampleSurface': serializer.toJson<String?>(exampleSurface),
+    };
+  }
+
+  JlptEpisodeWordRow copyWith({
+    int? id,
+    String? episodeId,
+    String? expression,
+    Value<String?> reading = const Value.absent(),
+    Value<int?> level = const Value.absent(),
+    int? occurrences,
+    Value<String?> exampleSentence = const Value.absent(),
+    Value<String?> exampleSurface = const Value.absent(),
+  }) => JlptEpisodeWordRow(
+    id: id ?? this.id,
+    episodeId: episodeId ?? this.episodeId,
+    expression: expression ?? this.expression,
+    reading: reading.present ? reading.value : this.reading,
+    level: level.present ? level.value : this.level,
+    occurrences: occurrences ?? this.occurrences,
+    exampleSentence: exampleSentence.present
+        ? exampleSentence.value
+        : this.exampleSentence,
+    exampleSurface: exampleSurface.present
+        ? exampleSurface.value
+        : this.exampleSurface,
+  );
+  JlptEpisodeWordRow copyWithCompanion(JlptEpisodeWordsCompanion data) {
+    return JlptEpisodeWordRow(
+      id: data.id.present ? data.id.value : this.id,
+      episodeId: data.episodeId.present ? data.episodeId.value : this.episodeId,
+      expression: data.expression.present
+          ? data.expression.value
+          : this.expression,
+      reading: data.reading.present ? data.reading.value : this.reading,
+      level: data.level.present ? data.level.value : this.level,
+      occurrences: data.occurrences.present
+          ? data.occurrences.value
+          : this.occurrences,
+      exampleSentence: data.exampleSentence.present
+          ? data.exampleSentence.value
+          : this.exampleSentence,
+      exampleSurface: data.exampleSurface.present
+          ? data.exampleSurface.value
+          : this.exampleSurface,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('JlptEpisodeWordRow(')
+          ..write('id: $id, ')
+          ..write('episodeId: $episodeId, ')
+          ..write('expression: $expression, ')
+          ..write('reading: $reading, ')
+          ..write('level: $level, ')
+          ..write('occurrences: $occurrences, ')
+          ..write('exampleSentence: $exampleSentence, ')
+          ..write('exampleSurface: $exampleSurface')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    episodeId,
+    expression,
+    reading,
+    level,
+    occurrences,
+    exampleSentence,
+    exampleSurface,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is JlptEpisodeWordRow &&
+          other.id == this.id &&
+          other.episodeId == this.episodeId &&
+          other.expression == this.expression &&
+          other.reading == this.reading &&
+          other.level == this.level &&
+          other.occurrences == this.occurrences &&
+          other.exampleSentence == this.exampleSentence &&
+          other.exampleSurface == this.exampleSurface);
+}
+
+class JlptEpisodeWordsCompanion extends UpdateCompanion<JlptEpisodeWordRow> {
+  final Value<int> id;
+  final Value<String> episodeId;
+  final Value<String> expression;
+  final Value<String?> reading;
+  final Value<int?> level;
+  final Value<int> occurrences;
+  final Value<String?> exampleSentence;
+  final Value<String?> exampleSurface;
+  const JlptEpisodeWordsCompanion({
+    this.id = const Value.absent(),
+    this.episodeId = const Value.absent(),
+    this.expression = const Value.absent(),
+    this.reading = const Value.absent(),
+    this.level = const Value.absent(),
+    this.occurrences = const Value.absent(),
+    this.exampleSentence = const Value.absent(),
+    this.exampleSurface = const Value.absent(),
+  });
+  JlptEpisodeWordsCompanion.insert({
+    this.id = const Value.absent(),
+    required String episodeId,
+    required String expression,
+    this.reading = const Value.absent(),
+    this.level = const Value.absent(),
+    this.occurrences = const Value.absent(),
+    this.exampleSentence = const Value.absent(),
+    this.exampleSurface = const Value.absent(),
+  }) : episodeId = Value(episodeId),
+       expression = Value(expression);
+  static Insertable<JlptEpisodeWordRow> custom({
+    Expression<int>? id,
+    Expression<String>? episodeId,
+    Expression<String>? expression,
+    Expression<String>? reading,
+    Expression<int>? level,
+    Expression<int>? occurrences,
+    Expression<String>? exampleSentence,
+    Expression<String>? exampleSurface,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (episodeId != null) 'episode_id': episodeId,
+      if (expression != null) 'expression': expression,
+      if (reading != null) 'reading': reading,
+      if (level != null) 'level': level,
+      if (occurrences != null) 'occurrences': occurrences,
+      if (exampleSentence != null) 'example_sentence': exampleSentence,
+      if (exampleSurface != null) 'example_surface': exampleSurface,
+    });
+  }
+
+  JlptEpisodeWordsCompanion copyWith({
+    Value<int>? id,
+    Value<String>? episodeId,
+    Value<String>? expression,
+    Value<String?>? reading,
+    Value<int?>? level,
+    Value<int>? occurrences,
+    Value<String?>? exampleSentence,
+    Value<String?>? exampleSurface,
+  }) {
+    return JlptEpisodeWordsCompanion(
+      id: id ?? this.id,
+      episodeId: episodeId ?? this.episodeId,
+      expression: expression ?? this.expression,
+      reading: reading ?? this.reading,
+      level: level ?? this.level,
+      occurrences: occurrences ?? this.occurrences,
+      exampleSentence: exampleSentence ?? this.exampleSentence,
+      exampleSurface: exampleSurface ?? this.exampleSurface,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (episodeId.present) {
+      map['episode_id'] = Variable<String>(episodeId.value);
+    }
+    if (expression.present) {
+      map['expression'] = Variable<String>(expression.value);
+    }
+    if (reading.present) {
+      map['reading'] = Variable<String>(reading.value);
+    }
+    if (level.present) {
+      map['level'] = Variable<int>(level.value);
+    }
+    if (occurrences.present) {
+      map['occurrences'] = Variable<int>(occurrences.value);
+    }
+    if (exampleSentence.present) {
+      map['example_sentence'] = Variable<String>(exampleSentence.value);
+    }
+    if (exampleSurface.present) {
+      map['example_surface'] = Variable<String>(exampleSurface.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('JlptEpisodeWordsCompanion(')
+          ..write('id: $id, ')
+          ..write('episodeId: $episodeId, ')
+          ..write('expression: $expression, ')
+          ..write('reading: $reading, ')
+          ..write('level: $level, ')
+          ..write('occurrences: $occurrences, ')
+          ..write('exampleSentence: $exampleSentence, ')
+          ..write('exampleSurface: $exampleSurface')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $JlptShowStatsTable extends JlptShowStats
+    with TableInfo<$JlptShowStatsTable, JlptShowStatsRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $JlptShowStatsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _showIdMeta = const VerificationMeta('showId');
+  @override
+  late final GeneratedColumn<String> showId = GeneratedColumn<String>(
+    'show_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES library_shows (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _computedAtMeta = const VerificationMeta(
+    'computedAt',
+  );
+  @override
+  late final GeneratedColumn<int> computedAt = GeneratedColumn<int>(
+    'computed_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _difficultyScoreMeta = const VerificationMeta(
+    'difficultyScore',
+  );
+  @override
+  late final GeneratedColumn<double> difficultyScore = GeneratedColumn<double>(
+    'difficulty_score',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _difficultyLabelMeta = const VerificationMeta(
+    'difficultyLabel',
+  );
+  @override
+  late final GeneratedColumn<String> difficultyLabel = GeneratedColumn<String>(
+    'difficulty_label',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _totalUniqueMeta = const VerificationMeta(
+    'totalUnique',
+  );
+  @override
+  late final GeneratedColumn<int> totalUnique = GeneratedColumn<int>(
+    'total_unique',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _knownUniqueMeta = const VerificationMeta(
+    'knownUnique',
+  );
+  @override
+  late final GeneratedColumn<int> knownUnique = GeneratedColumn<int>(
+    'known_unique',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _totalOccurrencesMeta = const VerificationMeta(
+    'totalOccurrences',
+  );
+  @override
+  late final GeneratedColumn<int> totalOccurrences = GeneratedColumn<int>(
+    'total_occurrences',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _episodeCountMeta = const VerificationMeta(
+    'episodeCount',
+  );
+  @override
+  late final GeneratedColumn<int> episodeCount = GeneratedColumn<int>(
+    'episode_count',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _levelsJsonMeta = const VerificationMeta(
+    'levelsJson',
+  );
+  @override
+  late final GeneratedColumn<String> levelsJson = GeneratedColumn<String>(
+    'levels_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    showId,
+    computedAt,
+    difficultyScore,
+    difficultyLabel,
+    totalUnique,
+    knownUnique,
+    totalOccurrences,
+    episodeCount,
+    levelsJson,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'jlpt_show_stats';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<JlptShowStatsRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('show_id')) {
+      context.handle(
+        _showIdMeta,
+        showId.isAcceptableOrUnknown(data['show_id']!, _showIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_showIdMeta);
+    }
+    if (data.containsKey('computed_at')) {
+      context.handle(
+        _computedAtMeta,
+        computedAt.isAcceptableOrUnknown(data['computed_at']!, _computedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_computedAtMeta);
+    }
+    if (data.containsKey('difficulty_score')) {
+      context.handle(
+        _difficultyScoreMeta,
+        difficultyScore.isAcceptableOrUnknown(
+          data['difficulty_score']!,
+          _difficultyScoreMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_difficultyScoreMeta);
+    }
+    if (data.containsKey('difficulty_label')) {
+      context.handle(
+        _difficultyLabelMeta,
+        difficultyLabel.isAcceptableOrUnknown(
+          data['difficulty_label']!,
+          _difficultyLabelMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_difficultyLabelMeta);
+    }
+    if (data.containsKey('total_unique')) {
+      context.handle(
+        _totalUniqueMeta,
+        totalUnique.isAcceptableOrUnknown(
+          data['total_unique']!,
+          _totalUniqueMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_totalUniqueMeta);
+    }
+    if (data.containsKey('known_unique')) {
+      context.handle(
+        _knownUniqueMeta,
+        knownUnique.isAcceptableOrUnknown(
+          data['known_unique']!,
+          _knownUniqueMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_knownUniqueMeta);
+    }
+    if (data.containsKey('total_occurrences')) {
+      context.handle(
+        _totalOccurrencesMeta,
+        totalOccurrences.isAcceptableOrUnknown(
+          data['total_occurrences']!,
+          _totalOccurrencesMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_totalOccurrencesMeta);
+    }
+    if (data.containsKey('episode_count')) {
+      context.handle(
+        _episodeCountMeta,
+        episodeCount.isAcceptableOrUnknown(
+          data['episode_count']!,
+          _episodeCountMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_episodeCountMeta);
+    }
+    if (data.containsKey('levels_json')) {
+      context.handle(
+        _levelsJsonMeta,
+        levelsJson.isAcceptableOrUnknown(data['levels_json']!, _levelsJsonMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_levelsJsonMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {showId};
+  @override
+  JlptShowStatsRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return JlptShowStatsRow(
+      showId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}show_id'],
+      )!,
+      computedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}computed_at'],
+      )!,
+      difficultyScore: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}difficulty_score'],
+      )!,
+      difficultyLabel: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}difficulty_label'],
+      )!,
+      totalUnique: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}total_unique'],
+      )!,
+      knownUnique: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}known_unique'],
+      )!,
+      totalOccurrences: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}total_occurrences'],
+      )!,
+      episodeCount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}episode_count'],
+      )!,
+      levelsJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}levels_json'],
+      )!,
+    );
+  }
+
+  @override
+  $JlptShowStatsTable createAlias(String alias) {
+    return $JlptShowStatsTable(attachedDatabase, alias);
+  }
+}
+
+class JlptShowStatsRow extends DataClass
+    implements Insertable<JlptShowStatsRow> {
+  final String showId;
+  final int computedAt;
+  final double difficultyScore;
+  final String difficultyLabel;
+  final int totalUnique;
+  final int knownUnique;
+  final int totalOccurrences;
+  final int episodeCount;
+  final String levelsJson;
+  const JlptShowStatsRow({
+    required this.showId,
+    required this.computedAt,
+    required this.difficultyScore,
+    required this.difficultyLabel,
+    required this.totalUnique,
+    required this.knownUnique,
+    required this.totalOccurrences,
+    required this.episodeCount,
+    required this.levelsJson,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['show_id'] = Variable<String>(showId);
+    map['computed_at'] = Variable<int>(computedAt);
+    map['difficulty_score'] = Variable<double>(difficultyScore);
+    map['difficulty_label'] = Variable<String>(difficultyLabel);
+    map['total_unique'] = Variable<int>(totalUnique);
+    map['known_unique'] = Variable<int>(knownUnique);
+    map['total_occurrences'] = Variable<int>(totalOccurrences);
+    map['episode_count'] = Variable<int>(episodeCount);
+    map['levels_json'] = Variable<String>(levelsJson);
+    return map;
+  }
+
+  JlptShowStatsCompanion toCompanion(bool nullToAbsent) {
+    return JlptShowStatsCompanion(
+      showId: Value(showId),
+      computedAt: Value(computedAt),
+      difficultyScore: Value(difficultyScore),
+      difficultyLabel: Value(difficultyLabel),
+      totalUnique: Value(totalUnique),
+      knownUnique: Value(knownUnique),
+      totalOccurrences: Value(totalOccurrences),
+      episodeCount: Value(episodeCount),
+      levelsJson: Value(levelsJson),
+    );
+  }
+
+  factory JlptShowStatsRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return JlptShowStatsRow(
+      showId: serializer.fromJson<String>(json['showId']),
+      computedAt: serializer.fromJson<int>(json['computedAt']),
+      difficultyScore: serializer.fromJson<double>(json['difficultyScore']),
+      difficultyLabel: serializer.fromJson<String>(json['difficultyLabel']),
+      totalUnique: serializer.fromJson<int>(json['totalUnique']),
+      knownUnique: serializer.fromJson<int>(json['knownUnique']),
+      totalOccurrences: serializer.fromJson<int>(json['totalOccurrences']),
+      episodeCount: serializer.fromJson<int>(json['episodeCount']),
+      levelsJson: serializer.fromJson<String>(json['levelsJson']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'showId': serializer.toJson<String>(showId),
+      'computedAt': serializer.toJson<int>(computedAt),
+      'difficultyScore': serializer.toJson<double>(difficultyScore),
+      'difficultyLabel': serializer.toJson<String>(difficultyLabel),
+      'totalUnique': serializer.toJson<int>(totalUnique),
+      'knownUnique': serializer.toJson<int>(knownUnique),
+      'totalOccurrences': serializer.toJson<int>(totalOccurrences),
+      'episodeCount': serializer.toJson<int>(episodeCount),
+      'levelsJson': serializer.toJson<String>(levelsJson),
+    };
+  }
+
+  JlptShowStatsRow copyWith({
+    String? showId,
+    int? computedAt,
+    double? difficultyScore,
+    String? difficultyLabel,
+    int? totalUnique,
+    int? knownUnique,
+    int? totalOccurrences,
+    int? episodeCount,
+    String? levelsJson,
+  }) => JlptShowStatsRow(
+    showId: showId ?? this.showId,
+    computedAt: computedAt ?? this.computedAt,
+    difficultyScore: difficultyScore ?? this.difficultyScore,
+    difficultyLabel: difficultyLabel ?? this.difficultyLabel,
+    totalUnique: totalUnique ?? this.totalUnique,
+    knownUnique: knownUnique ?? this.knownUnique,
+    totalOccurrences: totalOccurrences ?? this.totalOccurrences,
+    episodeCount: episodeCount ?? this.episodeCount,
+    levelsJson: levelsJson ?? this.levelsJson,
+  );
+  JlptShowStatsRow copyWithCompanion(JlptShowStatsCompanion data) {
+    return JlptShowStatsRow(
+      showId: data.showId.present ? data.showId.value : this.showId,
+      computedAt: data.computedAt.present
+          ? data.computedAt.value
+          : this.computedAt,
+      difficultyScore: data.difficultyScore.present
+          ? data.difficultyScore.value
+          : this.difficultyScore,
+      difficultyLabel: data.difficultyLabel.present
+          ? data.difficultyLabel.value
+          : this.difficultyLabel,
+      totalUnique: data.totalUnique.present
+          ? data.totalUnique.value
+          : this.totalUnique,
+      knownUnique: data.knownUnique.present
+          ? data.knownUnique.value
+          : this.knownUnique,
+      totalOccurrences: data.totalOccurrences.present
+          ? data.totalOccurrences.value
+          : this.totalOccurrences,
+      episodeCount: data.episodeCount.present
+          ? data.episodeCount.value
+          : this.episodeCount,
+      levelsJson: data.levelsJson.present
+          ? data.levelsJson.value
+          : this.levelsJson,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('JlptShowStatsRow(')
+          ..write('showId: $showId, ')
+          ..write('computedAt: $computedAt, ')
+          ..write('difficultyScore: $difficultyScore, ')
+          ..write('difficultyLabel: $difficultyLabel, ')
+          ..write('totalUnique: $totalUnique, ')
+          ..write('knownUnique: $knownUnique, ')
+          ..write('totalOccurrences: $totalOccurrences, ')
+          ..write('episodeCount: $episodeCount, ')
+          ..write('levelsJson: $levelsJson')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    showId,
+    computedAt,
+    difficultyScore,
+    difficultyLabel,
+    totalUnique,
+    knownUnique,
+    totalOccurrences,
+    episodeCount,
+    levelsJson,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is JlptShowStatsRow &&
+          other.showId == this.showId &&
+          other.computedAt == this.computedAt &&
+          other.difficultyScore == this.difficultyScore &&
+          other.difficultyLabel == this.difficultyLabel &&
+          other.totalUnique == this.totalUnique &&
+          other.knownUnique == this.knownUnique &&
+          other.totalOccurrences == this.totalOccurrences &&
+          other.episodeCount == this.episodeCount &&
+          other.levelsJson == this.levelsJson);
+}
+
+class JlptShowStatsCompanion extends UpdateCompanion<JlptShowStatsRow> {
+  final Value<String> showId;
+  final Value<int> computedAt;
+  final Value<double> difficultyScore;
+  final Value<String> difficultyLabel;
+  final Value<int> totalUnique;
+  final Value<int> knownUnique;
+  final Value<int> totalOccurrences;
+  final Value<int> episodeCount;
+  final Value<String> levelsJson;
+  final Value<int> rowid;
+  const JlptShowStatsCompanion({
+    this.showId = const Value.absent(),
+    this.computedAt = const Value.absent(),
+    this.difficultyScore = const Value.absent(),
+    this.difficultyLabel = const Value.absent(),
+    this.totalUnique = const Value.absent(),
+    this.knownUnique = const Value.absent(),
+    this.totalOccurrences = const Value.absent(),
+    this.episodeCount = const Value.absent(),
+    this.levelsJson = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  JlptShowStatsCompanion.insert({
+    required String showId,
+    required int computedAt,
+    required double difficultyScore,
+    required String difficultyLabel,
+    required int totalUnique,
+    required int knownUnique,
+    required int totalOccurrences,
+    required int episodeCount,
+    required String levelsJson,
+    this.rowid = const Value.absent(),
+  }) : showId = Value(showId),
+       computedAt = Value(computedAt),
+       difficultyScore = Value(difficultyScore),
+       difficultyLabel = Value(difficultyLabel),
+       totalUnique = Value(totalUnique),
+       knownUnique = Value(knownUnique),
+       totalOccurrences = Value(totalOccurrences),
+       episodeCount = Value(episodeCount),
+       levelsJson = Value(levelsJson);
+  static Insertable<JlptShowStatsRow> custom({
+    Expression<String>? showId,
+    Expression<int>? computedAt,
+    Expression<double>? difficultyScore,
+    Expression<String>? difficultyLabel,
+    Expression<int>? totalUnique,
+    Expression<int>? knownUnique,
+    Expression<int>? totalOccurrences,
+    Expression<int>? episodeCount,
+    Expression<String>? levelsJson,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (showId != null) 'show_id': showId,
+      if (computedAt != null) 'computed_at': computedAt,
+      if (difficultyScore != null) 'difficulty_score': difficultyScore,
+      if (difficultyLabel != null) 'difficulty_label': difficultyLabel,
+      if (totalUnique != null) 'total_unique': totalUnique,
+      if (knownUnique != null) 'known_unique': knownUnique,
+      if (totalOccurrences != null) 'total_occurrences': totalOccurrences,
+      if (episodeCount != null) 'episode_count': episodeCount,
+      if (levelsJson != null) 'levels_json': levelsJson,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  JlptShowStatsCompanion copyWith({
+    Value<String>? showId,
+    Value<int>? computedAt,
+    Value<double>? difficultyScore,
+    Value<String>? difficultyLabel,
+    Value<int>? totalUnique,
+    Value<int>? knownUnique,
+    Value<int>? totalOccurrences,
+    Value<int>? episodeCount,
+    Value<String>? levelsJson,
+    Value<int>? rowid,
+  }) {
+    return JlptShowStatsCompanion(
+      showId: showId ?? this.showId,
+      computedAt: computedAt ?? this.computedAt,
+      difficultyScore: difficultyScore ?? this.difficultyScore,
+      difficultyLabel: difficultyLabel ?? this.difficultyLabel,
+      totalUnique: totalUnique ?? this.totalUnique,
+      knownUnique: knownUnique ?? this.knownUnique,
+      totalOccurrences: totalOccurrences ?? this.totalOccurrences,
+      episodeCount: episodeCount ?? this.episodeCount,
+      levelsJson: levelsJson ?? this.levelsJson,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (showId.present) {
+      map['show_id'] = Variable<String>(showId.value);
+    }
+    if (computedAt.present) {
+      map['computed_at'] = Variable<int>(computedAt.value);
+    }
+    if (difficultyScore.present) {
+      map['difficulty_score'] = Variable<double>(difficultyScore.value);
+    }
+    if (difficultyLabel.present) {
+      map['difficulty_label'] = Variable<String>(difficultyLabel.value);
+    }
+    if (totalUnique.present) {
+      map['total_unique'] = Variable<int>(totalUnique.value);
+    }
+    if (knownUnique.present) {
+      map['known_unique'] = Variable<int>(knownUnique.value);
+    }
+    if (totalOccurrences.present) {
+      map['total_occurrences'] = Variable<int>(totalOccurrences.value);
+    }
+    if (episodeCount.present) {
+      map['episode_count'] = Variable<int>(episodeCount.value);
+    }
+    if (levelsJson.present) {
+      map['levels_json'] = Variable<String>(levelsJson.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('JlptShowStatsCompanion(')
+          ..write('showId: $showId, ')
+          ..write('computedAt: $computedAt, ')
+          ..write('difficultyScore: $difficultyScore, ')
+          ..write('difficultyLabel: $difficultyLabel, ')
+          ..write('totalUnique: $totalUnique, ')
+          ..write('knownUnique: $knownUnique, ')
+          ..write('totalOccurrences: $totalOccurrences, ')
+          ..write('episodeCount: $episodeCount, ')
+          ..write('levelsJson: $levelsJson, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -16848,6 +18630,13 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $CoinLedgerTable coinLedger = $CoinLedgerTable(this);
   late final $ShopItemsTable shopItems = $ShopItemsTable(this);
   late final $InventoryTable inventory = $InventoryTable(this);
+  late final $JlptEpisodeStatsTable jlptEpisodeStats = $JlptEpisodeStatsTable(
+    this,
+  );
+  late final $JlptEpisodeWordsTable jlptEpisodeWords = $JlptEpisodeWordsTable(
+    this,
+  );
+  late final $JlptShowStatsTable jlptShowStats = $JlptShowStatsTable(this);
   late final Index idxLibraryShowsAnilist = Index(
     'idx_library_shows_anilist',
     'CREATE UNIQUE INDEX idx_library_shows_anilist ON library_shows (anilist_id)',
@@ -17000,6 +18789,14 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     'idx_inventory_equipped',
     'CREATE INDEX idx_inventory_equipped ON inventory (equipped)',
   );
+  late final Index idxJlptWordsEpisode = Index(
+    'idx_jlpt_words_episode',
+    'CREATE INDEX idx_jlpt_words_episode ON jlpt_episode_words (episode_id)',
+  );
+  late final Index idxJlptWordsLevel = Index(
+    'idx_jlpt_words_level',
+    'CREATE INDEX idx_jlpt_words_level ON jlpt_episode_words (level)',
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -17035,6 +18832,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     coinLedger,
     shopItems,
     inventory,
+    jlptEpisodeStats,
+    jlptEpisodeWords,
+    jlptShowStats,
     idxLibraryShowsAnilist,
     idxLibraryEpisodesShow,
     idxLibraryEpisodesShowNumber,
@@ -17073,6 +18873,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     idxCoinLedgerCreated,
     idxCoinLedgerRef,
     idxInventoryEquipped,
+    idxJlptWordsEpisode,
+    idxJlptWordsLevel,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -17215,6 +19017,34 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('inventory', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'library_episodes',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('jlpt_episode_stats', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'library_shows',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('jlpt_episode_stats', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'library_episodes',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('jlpt_episode_words', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'library_shows',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('jlpt_show_stats', kind: UpdateKind.delete)],
     ),
   ]);
 }
@@ -17473,6 +19303,44 @@ final class $$LibraryShowsTableReferences
       manager.$state.copyWith(prefetchedData: cache),
     );
   }
+
+  static MultiTypedResultKey<$JlptEpisodeStatsTable, List<JlptEpisodeStatsRow>>
+  _jlptEpisodeStatsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.jlptEpisodeStats,
+    aliasName: 'library_shows__id__jlpt_episode_stats__show_id',
+  );
+
+  $$JlptEpisodeStatsTableProcessedTableManager get jlptEpisodeStatsRefs {
+    final manager = $$JlptEpisodeStatsTableTableManager(
+      $_db,
+      $_db.jlptEpisodeStats,
+    ).filter((f) => f.showId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _jlptEpisodeStatsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$JlptShowStatsTable, List<JlptShowStatsRow>>
+  _jlptShowStatsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.jlptShowStats,
+    aliasName: 'library_shows__id__jlpt_show_stats__show_id',
+  );
+
+  $$JlptShowStatsTableProcessedTableManager get jlptShowStatsRefs {
+    final manager = $$JlptShowStatsTableTableManager(
+      $_db,
+      $_db.jlptShowStats,
+    ).filter((f) => f.showId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_jlptShowStatsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
 }
 
 class $$LibraryShowsTableFilterComposer
@@ -17605,6 +19473,56 @@ class $$LibraryShowsTableFilterComposer
           }) => $$NotesTableFilterComposer(
             $db: $db,
             $table: $db.notes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> jlptEpisodeStatsRefs(
+    Expression<bool> Function($$JlptEpisodeStatsTableFilterComposer f) f,
+  ) {
+    final $$JlptEpisodeStatsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.jlptEpisodeStats,
+      getReferencedColumn: (t) => t.showId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$JlptEpisodeStatsTableFilterComposer(
+            $db: $db,
+            $table: $db.jlptEpisodeStats,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> jlptShowStatsRefs(
+    Expression<bool> Function($$JlptShowStatsTableFilterComposer f) f,
+  ) {
+    final $$JlptShowStatsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.jlptShowStats,
+      getReferencedColumn: (t) => t.showId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$JlptShowStatsTableFilterComposer(
+            $db: $db,
+            $table: $db.jlptShowStats,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -17827,6 +19745,56 @@ class $$LibraryShowsTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> jlptEpisodeStatsRefs<T extends Object>(
+    Expression<T> Function($$JlptEpisodeStatsTableAnnotationComposer a) f,
+  ) {
+    final $$JlptEpisodeStatsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.jlptEpisodeStats,
+      getReferencedColumn: (t) => t.showId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$JlptEpisodeStatsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.jlptEpisodeStats,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> jlptShowStatsRefs<T extends Object>(
+    Expression<T> Function($$JlptShowStatsTableAnnotationComposer a) f,
+  ) {
+    final $$JlptShowStatsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.jlptShowStats,
+      getReferencedColumn: (t) => t.showId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$JlptShowStatsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.jlptShowStats,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$LibraryShowsTableTableManager
@@ -17842,7 +19810,12 @@ class $$LibraryShowsTableTableManager
           $$LibraryShowsTableUpdateCompanionBuilder,
           (LibraryShowRow, $$LibraryShowsTableReferences),
           LibraryShowRow,
-          PrefetchHooks Function({bool libraryEpisodesRefs, bool notesRefs})
+          PrefetchHooks Function({
+            bool libraryEpisodesRefs,
+            bool notesRefs,
+            bool jlptEpisodeStatsRefs,
+            bool jlptShowStatsRefs,
+          })
         > {
   $$LibraryShowsTableTableManager(_$AppDatabase db, $LibraryShowsTable table)
     : super(
@@ -17940,12 +19913,19 @@ class $$LibraryShowsTableTableManager
               )
               .toList(),
           prefetchHooksCallback:
-              ({libraryEpisodesRefs = false, notesRefs = false}) {
+              ({
+                libraryEpisodesRefs = false,
+                notesRefs = false,
+                jlptEpisodeStatsRefs = false,
+                jlptShowStatsRefs = false,
+              }) {
                 return PrefetchHooks(
                   db: db,
                   explicitlyWatchedTables: [
                     if (libraryEpisodesRefs) db.libraryEpisodes,
                     if (notesRefs) db.notes,
+                    if (jlptEpisodeStatsRefs) db.jlptEpisodeStats,
+                    if (jlptShowStatsRefs) db.jlptShowStats,
                   ],
                   addJoins: null,
                   getPrefetchedDataCallback: (items) async {
@@ -17990,6 +19970,46 @@ class $$LibraryShowsTableTableManager
                           referencedColumn: 'source_show_id',
                           typedResults: items,
                         ),
+                      if (jlptEpisodeStatsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          LibraryShowRow,
+                          $LibraryShowsTable,
+                          JlptEpisodeStatsRow,
+                          $JlptEpisodeStatsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$LibraryShowsTableReferences
+                              ._jlptEpisodeStatsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$LibraryShowsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).jlptEpisodeStatsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'show_id',
+                          typedResults: items,
+                        ),
+                      if (jlptShowStatsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          LibraryShowRow,
+                          $LibraryShowsTable,
+                          JlptShowStatsRow,
+                          $JlptShowStatsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$LibraryShowsTableReferences
+                              ._jlptShowStatsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$LibraryShowsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).jlptShowStatsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'show_id',
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -18010,7 +20030,12 @@ typedef $$LibraryShowsTableProcessedTableManager =
       $$LibraryShowsTableUpdateCompanionBuilder,
       (LibraryShowRow, $$LibraryShowsTableReferences),
       LibraryShowRow,
-      PrefetchHooks Function({bool libraryEpisodesRefs, bool notesRefs})
+      PrefetchHooks Function({
+        bool libraryEpisodesRefs,
+        bool notesRefs,
+        bool jlptEpisodeStatsRefs,
+        bool jlptShowStatsRefs,
+      })
     >;
 typedef $$LibraryEpisodesTableCreateCompanionBuilder =
     LibraryEpisodesCompanion Function({
@@ -18128,6 +20153,46 @@ final class $$LibraryEpisodesTableReferences
     ).filter((f) => f.episodeId.id.sqlEquals($_itemColumn<String>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_aiThreadsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$JlptEpisodeStatsTable, List<JlptEpisodeStatsRow>>
+  _jlptEpisodeStatsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.jlptEpisodeStats,
+    aliasName: 'library_episodes__id__jlpt_episode_stats__episode_id',
+  );
+
+  $$JlptEpisodeStatsTableProcessedTableManager get jlptEpisodeStatsRefs {
+    final manager = $$JlptEpisodeStatsTableTableManager(
+      $_db,
+      $_db.jlptEpisodeStats,
+    ).filter((f) => f.episodeId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _jlptEpisodeStatsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$JlptEpisodeWordsTable, List<JlptEpisodeWordRow>>
+  _jlptEpisodeWordsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.jlptEpisodeWords,
+    aliasName: 'library_episodes__id__jlpt_episode_words__episode_id',
+  );
+
+  $$JlptEpisodeWordsTableProcessedTableManager get jlptEpisodeWordsRefs {
+    final manager = $$JlptEpisodeWordsTableTableManager(
+      $_db,
+      $_db.jlptEpisodeWords,
+    ).filter((f) => f.episodeId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _jlptEpisodeWordsRefsTable($_db),
+    );
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
     );
@@ -18297,6 +20362,56 @@ class $$LibraryEpisodesTableFilterComposer
           }) => $$AiThreadsTableFilterComposer(
             $db: $db,
             $table: $db.aiThreads,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> jlptEpisodeStatsRefs(
+    Expression<bool> Function($$JlptEpisodeStatsTableFilterComposer f) f,
+  ) {
+    final $$JlptEpisodeStatsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.jlptEpisodeStats,
+      getReferencedColumn: (t) => t.episodeId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$JlptEpisodeStatsTableFilterComposer(
+            $db: $db,
+            $table: $db.jlptEpisodeStats,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> jlptEpisodeWordsRefs(
+    Expression<bool> Function($$JlptEpisodeWordsTableFilterComposer f) f,
+  ) {
+    final $$JlptEpisodeWordsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.jlptEpisodeWords,
+      getReferencedColumn: (t) => t.episodeId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$JlptEpisodeWordsTableFilterComposer(
+            $db: $db,
+            $table: $db.jlptEpisodeWords,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -18558,6 +20673,56 @@ class $$LibraryEpisodesTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> jlptEpisodeStatsRefs<T extends Object>(
+    Expression<T> Function($$JlptEpisodeStatsTableAnnotationComposer a) f,
+  ) {
+    final $$JlptEpisodeStatsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.jlptEpisodeStats,
+      getReferencedColumn: (t) => t.episodeId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$JlptEpisodeStatsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.jlptEpisodeStats,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> jlptEpisodeWordsRefs<T extends Object>(
+    Expression<T> Function($$JlptEpisodeWordsTableAnnotationComposer a) f,
+  ) {
+    final $$JlptEpisodeWordsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.jlptEpisodeWords,
+      getReferencedColumn: (t) => t.episodeId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$JlptEpisodeWordsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.jlptEpisodeWords,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$LibraryEpisodesTableTableManager
@@ -18578,6 +20743,8 @@ class $$LibraryEpisodesTableTableManager
             bool subtitleTracksRefs,
             bool notesRefs,
             bool aiThreadsRefs,
+            bool jlptEpisodeStatsRefs,
+            bool jlptEpisodeWordsRefs,
           })
         > {
   $$LibraryEpisodesTableTableManager(
@@ -18675,6 +20842,8 @@ class $$LibraryEpisodesTableTableManager
                 subtitleTracksRefs = false,
                 notesRefs = false,
                 aiThreadsRefs = false,
+                jlptEpisodeStatsRefs = false,
+                jlptEpisodeWordsRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
@@ -18682,6 +20851,8 @@ class $$LibraryEpisodesTableTableManager
                     if (subtitleTracksRefs) db.subtitleTracks,
                     if (notesRefs) db.notes,
                     if (aiThreadsRefs) db.aiThreads,
+                    if (jlptEpisodeStatsRefs) db.jlptEpisodeStats,
+                    if (jlptEpisodeWordsRefs) db.jlptEpisodeWords,
                   ],
                   addJoins:
                       <
@@ -18775,6 +20946,46 @@ class $$LibraryEpisodesTableTableManager
                           referencedColumn: 'episode_id',
                           typedResults: items,
                         ),
+                      if (jlptEpisodeStatsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          LibraryEpisodeRow,
+                          $LibraryEpisodesTable,
+                          JlptEpisodeStatsRow,
+                          $JlptEpisodeStatsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$LibraryEpisodesTableReferences
+                              ._jlptEpisodeStatsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$LibraryEpisodesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).jlptEpisodeStatsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'episode_id',
+                          typedResults: items,
+                        ),
+                      if (jlptEpisodeWordsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          LibraryEpisodeRow,
+                          $LibraryEpisodesTable,
+                          JlptEpisodeWordRow,
+                          $JlptEpisodeWordsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$LibraryEpisodesTableReferences
+                              ._jlptEpisodeWordsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$LibraryEpisodesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).jlptEpisodeWordsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'episode_id',
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -18800,6 +21011,8 @@ typedef $$LibraryEpisodesTableProcessedTableManager =
         bool subtitleTracksRefs,
         bool notesRefs,
         bool aiThreadsRefs,
+        bool jlptEpisodeStatsRefs,
+        bool jlptEpisodeWordsRefs,
       })
     >;
 typedef $$SubtitleTracksTableCreateCompanionBuilder =
@@ -29996,6 +32209,1328 @@ typedef $$InventoryTableProcessedTableManager =
       InventoryRow,
       PrefetchHooks Function({bool itemId})
     >;
+typedef $$JlptEpisodeStatsTableCreateCompanionBuilder =
+    JlptEpisodeStatsCompanion Function({
+      required String episodeId,
+      required String showId,
+      Value<String?> trackId,
+      required int computedAt,
+      required double difficultyScore,
+      required String difficultyLabel,
+      required int totalUnique,
+      required int knownUnique,
+      required int totalOccurrences,
+      required String levelsJson,
+      Value<int> rowid,
+    });
+typedef $$JlptEpisodeStatsTableUpdateCompanionBuilder =
+    JlptEpisodeStatsCompanion Function({
+      Value<String> episodeId,
+      Value<String> showId,
+      Value<String?> trackId,
+      Value<int> computedAt,
+      Value<double> difficultyScore,
+      Value<String> difficultyLabel,
+      Value<int> totalUnique,
+      Value<int> knownUnique,
+      Value<int> totalOccurrences,
+      Value<String> levelsJson,
+      Value<int> rowid,
+    });
+
+final class $$JlptEpisodeStatsTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $JlptEpisodeStatsTable,
+          JlptEpisodeStatsRow
+        > {
+  $$JlptEpisodeStatsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $LibraryEpisodesTable _episodeIdTable(_$AppDatabase db) => db
+      .libraryEpisodes
+      .createAlias('jlpt_episode_stats__episode_id__library_episodes__id');
+
+  $$LibraryEpisodesTableProcessedTableManager get episodeId {
+    final $_column = $_itemColumn<String>('episode_id')!;
+
+    final manager = $$LibraryEpisodesTableTableManager(
+      $_db,
+      $_db.libraryEpisodes,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_episodeIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $LibraryShowsTable _showIdTable(_$AppDatabase db) => db.libraryShows
+      .createAlias('jlpt_episode_stats__show_id__library_shows__id');
+
+  $$LibraryShowsTableProcessedTableManager get showId {
+    final $_column = $_itemColumn<String>('show_id')!;
+
+    final manager = $$LibraryShowsTableTableManager(
+      $_db,
+      $_db.libraryShows,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_showIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$JlptEpisodeStatsTableFilterComposer
+    extends Composer<_$AppDatabase, $JlptEpisodeStatsTable> {
+  $$JlptEpisodeStatsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get trackId => $composableBuilder(
+    column: $table.trackId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get computedAt => $composableBuilder(
+    column: $table.computedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get difficultyScore => $composableBuilder(
+    column: $table.difficultyScore,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get difficultyLabel => $composableBuilder(
+    column: $table.difficultyLabel,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get totalUnique => $composableBuilder(
+    column: $table.totalUnique,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get knownUnique => $composableBuilder(
+    column: $table.knownUnique,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get totalOccurrences => $composableBuilder(
+    column: $table.totalOccurrences,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get levelsJson => $composableBuilder(
+    column: $table.levelsJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$LibraryEpisodesTableFilterComposer get episodeId {
+    final $$LibraryEpisodesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.episodeId,
+      referencedTable: $db.libraryEpisodes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$LibraryEpisodesTableFilterComposer(
+            $db: $db,
+            $table: $db.libraryEpisodes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$LibraryShowsTableFilterComposer get showId {
+    final $$LibraryShowsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.showId,
+      referencedTable: $db.libraryShows,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$LibraryShowsTableFilterComposer(
+            $db: $db,
+            $table: $db.libraryShows,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$JlptEpisodeStatsTableOrderingComposer
+    extends Composer<_$AppDatabase, $JlptEpisodeStatsTable> {
+  $$JlptEpisodeStatsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get trackId => $composableBuilder(
+    column: $table.trackId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get computedAt => $composableBuilder(
+    column: $table.computedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get difficultyScore => $composableBuilder(
+    column: $table.difficultyScore,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get difficultyLabel => $composableBuilder(
+    column: $table.difficultyLabel,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get totalUnique => $composableBuilder(
+    column: $table.totalUnique,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get knownUnique => $composableBuilder(
+    column: $table.knownUnique,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get totalOccurrences => $composableBuilder(
+    column: $table.totalOccurrences,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get levelsJson => $composableBuilder(
+    column: $table.levelsJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$LibraryEpisodesTableOrderingComposer get episodeId {
+    final $$LibraryEpisodesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.episodeId,
+      referencedTable: $db.libraryEpisodes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$LibraryEpisodesTableOrderingComposer(
+            $db: $db,
+            $table: $db.libraryEpisodes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$LibraryShowsTableOrderingComposer get showId {
+    final $$LibraryShowsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.showId,
+      referencedTable: $db.libraryShows,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$LibraryShowsTableOrderingComposer(
+            $db: $db,
+            $table: $db.libraryShows,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$JlptEpisodeStatsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $JlptEpisodeStatsTable> {
+  $$JlptEpisodeStatsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get trackId =>
+      $composableBuilder(column: $table.trackId, builder: (column) => column);
+
+  GeneratedColumn<int> get computedAt => $composableBuilder(
+    column: $table.computedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get difficultyScore => $composableBuilder(
+    column: $table.difficultyScore,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get difficultyLabel => $composableBuilder(
+    column: $table.difficultyLabel,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get totalUnique => $composableBuilder(
+    column: $table.totalUnique,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get knownUnique => $composableBuilder(
+    column: $table.knownUnique,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get totalOccurrences => $composableBuilder(
+    column: $table.totalOccurrences,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get levelsJson => $composableBuilder(
+    column: $table.levelsJson,
+    builder: (column) => column,
+  );
+
+  $$LibraryEpisodesTableAnnotationComposer get episodeId {
+    final $$LibraryEpisodesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.episodeId,
+      referencedTable: $db.libraryEpisodes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$LibraryEpisodesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.libraryEpisodes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$LibraryShowsTableAnnotationComposer get showId {
+    final $$LibraryShowsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.showId,
+      referencedTable: $db.libraryShows,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$LibraryShowsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.libraryShows,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$JlptEpisodeStatsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $JlptEpisodeStatsTable,
+          JlptEpisodeStatsRow,
+          $$JlptEpisodeStatsTableFilterComposer,
+          $$JlptEpisodeStatsTableOrderingComposer,
+          $$JlptEpisodeStatsTableAnnotationComposer,
+          $$JlptEpisodeStatsTableCreateCompanionBuilder,
+          $$JlptEpisodeStatsTableUpdateCompanionBuilder,
+          (JlptEpisodeStatsRow, $$JlptEpisodeStatsTableReferences),
+          JlptEpisodeStatsRow,
+          PrefetchHooks Function({bool episodeId, bool showId})
+        > {
+  $$JlptEpisodeStatsTableTableManager(
+    _$AppDatabase db,
+    $JlptEpisodeStatsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$JlptEpisodeStatsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$JlptEpisodeStatsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$JlptEpisodeStatsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> episodeId = const Value.absent(),
+                Value<String> showId = const Value.absent(),
+                Value<String?> trackId = const Value.absent(),
+                Value<int> computedAt = const Value.absent(),
+                Value<double> difficultyScore = const Value.absent(),
+                Value<String> difficultyLabel = const Value.absent(),
+                Value<int> totalUnique = const Value.absent(),
+                Value<int> knownUnique = const Value.absent(),
+                Value<int> totalOccurrences = const Value.absent(),
+                Value<String> levelsJson = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => JlptEpisodeStatsCompanion(
+                episodeId: episodeId,
+                showId: showId,
+                trackId: trackId,
+                computedAt: computedAt,
+                difficultyScore: difficultyScore,
+                difficultyLabel: difficultyLabel,
+                totalUnique: totalUnique,
+                knownUnique: knownUnique,
+                totalOccurrences: totalOccurrences,
+                levelsJson: levelsJson,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String episodeId,
+                required String showId,
+                Value<String?> trackId = const Value.absent(),
+                required int computedAt,
+                required double difficultyScore,
+                required String difficultyLabel,
+                required int totalUnique,
+                required int knownUnique,
+                required int totalOccurrences,
+                required String levelsJson,
+                Value<int> rowid = const Value.absent(),
+              }) => JlptEpisodeStatsCompanion.insert(
+                episodeId: episodeId,
+                showId: showId,
+                trackId: trackId,
+                computedAt: computedAt,
+                difficultyScore: difficultyScore,
+                difficultyLabel: difficultyLabel,
+                totalUnique: totalUnique,
+                knownUnique: knownUnique,
+                totalOccurrences: totalOccurrences,
+                levelsJson: levelsJson,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$JlptEpisodeStatsTable, JlptEpisodeStatsRow>(
+                    table,
+                  ),
+                  $$JlptEpisodeStatsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({episodeId = false, showId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (episodeId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.episodeId,
+                        referencedTable: $$JlptEpisodeStatsTableReferences
+                            ._episodeIdTable(db),
+                        referencedColumn: $$JlptEpisodeStatsTableReferences
+                            ._episodeIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+                    if (showId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.showId,
+                        referencedTable: $$JlptEpisodeStatsTableReferences
+                            ._showIdTable(db),
+                        referencedColumn: $$JlptEpisodeStatsTableReferences
+                            ._showIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$JlptEpisodeStatsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $JlptEpisodeStatsTable,
+      JlptEpisodeStatsRow,
+      $$JlptEpisodeStatsTableFilterComposer,
+      $$JlptEpisodeStatsTableOrderingComposer,
+      $$JlptEpisodeStatsTableAnnotationComposer,
+      $$JlptEpisodeStatsTableCreateCompanionBuilder,
+      $$JlptEpisodeStatsTableUpdateCompanionBuilder,
+      (JlptEpisodeStatsRow, $$JlptEpisodeStatsTableReferences),
+      JlptEpisodeStatsRow,
+      PrefetchHooks Function({bool episodeId, bool showId})
+    >;
+typedef $$JlptEpisodeWordsTableCreateCompanionBuilder =
+    JlptEpisodeWordsCompanion Function({
+      Value<int> id,
+      required String episodeId,
+      required String expression,
+      Value<String?> reading,
+      Value<int?> level,
+      Value<int> occurrences,
+      Value<String?> exampleSentence,
+      Value<String?> exampleSurface,
+    });
+typedef $$JlptEpisodeWordsTableUpdateCompanionBuilder =
+    JlptEpisodeWordsCompanion Function({
+      Value<int> id,
+      Value<String> episodeId,
+      Value<String> expression,
+      Value<String?> reading,
+      Value<int?> level,
+      Value<int> occurrences,
+      Value<String?> exampleSentence,
+      Value<String?> exampleSurface,
+    });
+
+final class $$JlptEpisodeWordsTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $JlptEpisodeWordsTable,
+          JlptEpisodeWordRow
+        > {
+  $$JlptEpisodeWordsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $LibraryEpisodesTable _episodeIdTable(_$AppDatabase db) => db
+      .libraryEpisodes
+      .createAlias('jlpt_episode_words__episode_id__library_episodes__id');
+
+  $$LibraryEpisodesTableProcessedTableManager get episodeId {
+    final $_column = $_itemColumn<String>('episode_id')!;
+
+    final manager = $$LibraryEpisodesTableTableManager(
+      $_db,
+      $_db.libraryEpisodes,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_episodeIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$JlptEpisodeWordsTableFilterComposer
+    extends Composer<_$AppDatabase, $JlptEpisodeWordsTable> {
+  $$JlptEpisodeWordsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get expression => $composableBuilder(
+    column: $table.expression,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get reading => $composableBuilder(
+    column: $table.reading,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get level => $composableBuilder(
+    column: $table.level,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get occurrences => $composableBuilder(
+    column: $table.occurrences,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get exampleSentence => $composableBuilder(
+    column: $table.exampleSentence,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get exampleSurface => $composableBuilder(
+    column: $table.exampleSurface,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$LibraryEpisodesTableFilterComposer get episodeId {
+    final $$LibraryEpisodesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.episodeId,
+      referencedTable: $db.libraryEpisodes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$LibraryEpisodesTableFilterComposer(
+            $db: $db,
+            $table: $db.libraryEpisodes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$JlptEpisodeWordsTableOrderingComposer
+    extends Composer<_$AppDatabase, $JlptEpisodeWordsTable> {
+  $$JlptEpisodeWordsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get expression => $composableBuilder(
+    column: $table.expression,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get reading => $composableBuilder(
+    column: $table.reading,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get level => $composableBuilder(
+    column: $table.level,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get occurrences => $composableBuilder(
+    column: $table.occurrences,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get exampleSentence => $composableBuilder(
+    column: $table.exampleSentence,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get exampleSurface => $composableBuilder(
+    column: $table.exampleSurface,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$LibraryEpisodesTableOrderingComposer get episodeId {
+    final $$LibraryEpisodesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.episodeId,
+      referencedTable: $db.libraryEpisodes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$LibraryEpisodesTableOrderingComposer(
+            $db: $db,
+            $table: $db.libraryEpisodes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$JlptEpisodeWordsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $JlptEpisodeWordsTable> {
+  $$JlptEpisodeWordsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get expression => $composableBuilder(
+    column: $table.expression,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get reading =>
+      $composableBuilder(column: $table.reading, builder: (column) => column);
+
+  GeneratedColumn<int> get level =>
+      $composableBuilder(column: $table.level, builder: (column) => column);
+
+  GeneratedColumn<int> get occurrences => $composableBuilder(
+    column: $table.occurrences,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get exampleSentence => $composableBuilder(
+    column: $table.exampleSentence,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get exampleSurface => $composableBuilder(
+    column: $table.exampleSurface,
+    builder: (column) => column,
+  );
+
+  $$LibraryEpisodesTableAnnotationComposer get episodeId {
+    final $$LibraryEpisodesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.episodeId,
+      referencedTable: $db.libraryEpisodes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$LibraryEpisodesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.libraryEpisodes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$JlptEpisodeWordsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $JlptEpisodeWordsTable,
+          JlptEpisodeWordRow,
+          $$JlptEpisodeWordsTableFilterComposer,
+          $$JlptEpisodeWordsTableOrderingComposer,
+          $$JlptEpisodeWordsTableAnnotationComposer,
+          $$JlptEpisodeWordsTableCreateCompanionBuilder,
+          $$JlptEpisodeWordsTableUpdateCompanionBuilder,
+          (JlptEpisodeWordRow, $$JlptEpisodeWordsTableReferences),
+          JlptEpisodeWordRow,
+          PrefetchHooks Function({bool episodeId})
+        > {
+  $$JlptEpisodeWordsTableTableManager(
+    _$AppDatabase db,
+    $JlptEpisodeWordsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$JlptEpisodeWordsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$JlptEpisodeWordsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$JlptEpisodeWordsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> episodeId = const Value.absent(),
+                Value<String> expression = const Value.absent(),
+                Value<String?> reading = const Value.absent(),
+                Value<int?> level = const Value.absent(),
+                Value<int> occurrences = const Value.absent(),
+                Value<String?> exampleSentence = const Value.absent(),
+                Value<String?> exampleSurface = const Value.absent(),
+              }) => JlptEpisodeWordsCompanion(
+                id: id,
+                episodeId: episodeId,
+                expression: expression,
+                reading: reading,
+                level: level,
+                occurrences: occurrences,
+                exampleSentence: exampleSentence,
+                exampleSurface: exampleSurface,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String episodeId,
+                required String expression,
+                Value<String?> reading = const Value.absent(),
+                Value<int?> level = const Value.absent(),
+                Value<int> occurrences = const Value.absent(),
+                Value<String?> exampleSentence = const Value.absent(),
+                Value<String?> exampleSurface = const Value.absent(),
+              }) => JlptEpisodeWordsCompanion.insert(
+                id: id,
+                episodeId: episodeId,
+                expression: expression,
+                reading: reading,
+                level: level,
+                occurrences: occurrences,
+                exampleSentence: exampleSentence,
+                exampleSurface: exampleSurface,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$JlptEpisodeWordsTable, JlptEpisodeWordRow>(
+                    table,
+                  ),
+                  $$JlptEpisodeWordsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({episodeId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (episodeId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.episodeId,
+                        referencedTable: $$JlptEpisodeWordsTableReferences
+                            ._episodeIdTable(db),
+                        referencedColumn: $$JlptEpisodeWordsTableReferences
+                            ._episodeIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$JlptEpisodeWordsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $JlptEpisodeWordsTable,
+      JlptEpisodeWordRow,
+      $$JlptEpisodeWordsTableFilterComposer,
+      $$JlptEpisodeWordsTableOrderingComposer,
+      $$JlptEpisodeWordsTableAnnotationComposer,
+      $$JlptEpisodeWordsTableCreateCompanionBuilder,
+      $$JlptEpisodeWordsTableUpdateCompanionBuilder,
+      (JlptEpisodeWordRow, $$JlptEpisodeWordsTableReferences),
+      JlptEpisodeWordRow,
+      PrefetchHooks Function({bool episodeId})
+    >;
+typedef $$JlptShowStatsTableCreateCompanionBuilder =
+    JlptShowStatsCompanion Function({
+      required String showId,
+      required int computedAt,
+      required double difficultyScore,
+      required String difficultyLabel,
+      required int totalUnique,
+      required int knownUnique,
+      required int totalOccurrences,
+      required int episodeCount,
+      required String levelsJson,
+      Value<int> rowid,
+    });
+typedef $$JlptShowStatsTableUpdateCompanionBuilder =
+    JlptShowStatsCompanion Function({
+      Value<String> showId,
+      Value<int> computedAt,
+      Value<double> difficultyScore,
+      Value<String> difficultyLabel,
+      Value<int> totalUnique,
+      Value<int> knownUnique,
+      Value<int> totalOccurrences,
+      Value<int> episodeCount,
+      Value<String> levelsJson,
+      Value<int> rowid,
+    });
+
+final class $$JlptShowStatsTableReferences
+    extends
+        BaseReferences<_$AppDatabase, $JlptShowStatsTable, JlptShowStatsRow> {
+  $$JlptShowStatsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $LibraryShowsTable _showIdTable(_$AppDatabase db) => db.libraryShows
+      .createAlias('jlpt_show_stats__show_id__library_shows__id');
+
+  $$LibraryShowsTableProcessedTableManager get showId {
+    final $_column = $_itemColumn<String>('show_id')!;
+
+    final manager = $$LibraryShowsTableTableManager(
+      $_db,
+      $_db.libraryShows,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_showIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$JlptShowStatsTableFilterComposer
+    extends Composer<_$AppDatabase, $JlptShowStatsTable> {
+  $$JlptShowStatsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get computedAt => $composableBuilder(
+    column: $table.computedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get difficultyScore => $composableBuilder(
+    column: $table.difficultyScore,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get difficultyLabel => $composableBuilder(
+    column: $table.difficultyLabel,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get totalUnique => $composableBuilder(
+    column: $table.totalUnique,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get knownUnique => $composableBuilder(
+    column: $table.knownUnique,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get totalOccurrences => $composableBuilder(
+    column: $table.totalOccurrences,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get episodeCount => $composableBuilder(
+    column: $table.episodeCount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get levelsJson => $composableBuilder(
+    column: $table.levelsJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$LibraryShowsTableFilterComposer get showId {
+    final $$LibraryShowsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.showId,
+      referencedTable: $db.libraryShows,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$LibraryShowsTableFilterComposer(
+            $db: $db,
+            $table: $db.libraryShows,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$JlptShowStatsTableOrderingComposer
+    extends Composer<_$AppDatabase, $JlptShowStatsTable> {
+  $$JlptShowStatsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get computedAt => $composableBuilder(
+    column: $table.computedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get difficultyScore => $composableBuilder(
+    column: $table.difficultyScore,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get difficultyLabel => $composableBuilder(
+    column: $table.difficultyLabel,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get totalUnique => $composableBuilder(
+    column: $table.totalUnique,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get knownUnique => $composableBuilder(
+    column: $table.knownUnique,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get totalOccurrences => $composableBuilder(
+    column: $table.totalOccurrences,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get episodeCount => $composableBuilder(
+    column: $table.episodeCount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get levelsJson => $composableBuilder(
+    column: $table.levelsJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$LibraryShowsTableOrderingComposer get showId {
+    final $$LibraryShowsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.showId,
+      referencedTable: $db.libraryShows,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$LibraryShowsTableOrderingComposer(
+            $db: $db,
+            $table: $db.libraryShows,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$JlptShowStatsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $JlptShowStatsTable> {
+  $$JlptShowStatsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get computedAt => $composableBuilder(
+    column: $table.computedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get difficultyScore => $composableBuilder(
+    column: $table.difficultyScore,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get difficultyLabel => $composableBuilder(
+    column: $table.difficultyLabel,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get totalUnique => $composableBuilder(
+    column: $table.totalUnique,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get knownUnique => $composableBuilder(
+    column: $table.knownUnique,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get totalOccurrences => $composableBuilder(
+    column: $table.totalOccurrences,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get episodeCount => $composableBuilder(
+    column: $table.episodeCount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get levelsJson => $composableBuilder(
+    column: $table.levelsJson,
+    builder: (column) => column,
+  );
+
+  $$LibraryShowsTableAnnotationComposer get showId {
+    final $$LibraryShowsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.showId,
+      referencedTable: $db.libraryShows,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$LibraryShowsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.libraryShows,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$JlptShowStatsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $JlptShowStatsTable,
+          JlptShowStatsRow,
+          $$JlptShowStatsTableFilterComposer,
+          $$JlptShowStatsTableOrderingComposer,
+          $$JlptShowStatsTableAnnotationComposer,
+          $$JlptShowStatsTableCreateCompanionBuilder,
+          $$JlptShowStatsTableUpdateCompanionBuilder,
+          (JlptShowStatsRow, $$JlptShowStatsTableReferences),
+          JlptShowStatsRow,
+          PrefetchHooks Function({bool showId})
+        > {
+  $$JlptShowStatsTableTableManager(_$AppDatabase db, $JlptShowStatsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$JlptShowStatsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$JlptShowStatsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$JlptShowStatsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> showId = const Value.absent(),
+                Value<int> computedAt = const Value.absent(),
+                Value<double> difficultyScore = const Value.absent(),
+                Value<String> difficultyLabel = const Value.absent(),
+                Value<int> totalUnique = const Value.absent(),
+                Value<int> knownUnique = const Value.absent(),
+                Value<int> totalOccurrences = const Value.absent(),
+                Value<int> episodeCount = const Value.absent(),
+                Value<String> levelsJson = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => JlptShowStatsCompanion(
+                showId: showId,
+                computedAt: computedAt,
+                difficultyScore: difficultyScore,
+                difficultyLabel: difficultyLabel,
+                totalUnique: totalUnique,
+                knownUnique: knownUnique,
+                totalOccurrences: totalOccurrences,
+                episodeCount: episodeCount,
+                levelsJson: levelsJson,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String showId,
+                required int computedAt,
+                required double difficultyScore,
+                required String difficultyLabel,
+                required int totalUnique,
+                required int knownUnique,
+                required int totalOccurrences,
+                required int episodeCount,
+                required String levelsJson,
+                Value<int> rowid = const Value.absent(),
+              }) => JlptShowStatsCompanion.insert(
+                showId: showId,
+                computedAt: computedAt,
+                difficultyScore: difficultyScore,
+                difficultyLabel: difficultyLabel,
+                totalUnique: totalUnique,
+                knownUnique: knownUnique,
+                totalOccurrences: totalOccurrences,
+                episodeCount: episodeCount,
+                levelsJson: levelsJson,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$JlptShowStatsTable, JlptShowStatsRow>(table),
+                  $$JlptShowStatsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({showId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (showId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.showId,
+                        referencedTable: $$JlptShowStatsTableReferences
+                            ._showIdTable(db),
+                        referencedColumn: $$JlptShowStatsTableReferences
+                            ._showIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$JlptShowStatsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $JlptShowStatsTable,
+      JlptShowStatsRow,
+      $$JlptShowStatsTableFilterComposer,
+      $$JlptShowStatsTableOrderingComposer,
+      $$JlptShowStatsTableAnnotationComposer,
+      $$JlptShowStatsTableCreateCompanionBuilder,
+      $$JlptShowStatsTableUpdateCompanionBuilder,
+      (JlptShowStatsRow, $$JlptShowStatsTableReferences),
+      JlptShowStatsRow,
+      PrefetchHooks Function({bool showId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -30059,4 +33594,10 @@ class $AppDatabaseManager {
       $$ShopItemsTableTableManager(_db, _db.shopItems);
   $$InventoryTableTableManager get inventory =>
       $$InventoryTableTableManager(_db, _db.inventory);
+  $$JlptEpisodeStatsTableTableManager get jlptEpisodeStats =>
+      $$JlptEpisodeStatsTableTableManager(_db, _db.jlptEpisodeStats);
+  $$JlptEpisodeWordsTableTableManager get jlptEpisodeWords =>
+      $$JlptEpisodeWordsTableTableManager(_db, _db.jlptEpisodeWords);
+  $$JlptShowStatsTableTableManager get jlptShowStats =>
+      $$JlptShowStatsTableTableManager(_db, _db.jlptShowStats);
 }

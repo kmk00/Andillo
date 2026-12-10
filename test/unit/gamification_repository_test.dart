@@ -229,7 +229,7 @@ void main() {
       }
     });
 
-    expect(migrated.schemaVersion, 11);
+    expect(migrated.schemaVersion, 12);
     final tables = await migrated.customSelect('''
 SELECT name FROM sqlite_master
 WHERE type = 'table' AND name IN (

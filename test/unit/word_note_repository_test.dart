@@ -147,7 +147,7 @@ void main() {
         }
       });
 
-      expect(database.schemaVersion, 11);
+      expect(database.schemaVersion, 12);
       final repository = WordNoteRepository(database);
       final id = await repository.create(
         const WordNoteInput(expression: '本', body: 'book'),

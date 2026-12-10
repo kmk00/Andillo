@@ -39,12 +39,15 @@ WHERE type = 'table'
     'user_achievements',
     'coin_ledger',
     'shop_items',
-    'inventory'
+    'inventory',
+    'jlpt_episode_stats',
+    'jlpt_episode_words',
+    'jlpt_show_stats'
   )
 ORDER BY name
 ''').get();
 
-    expect(database.schemaVersion, 11);
+    expect(database.schemaVersion, 12);
     expect(rows.map((row) => row.read<String>('name')), [
       'achievements',
       'ai_cache',
@@ -60,6 +63,9 @@ ORDER BY name
       'dict_terms',
       'dictionary_sources',
       'inventory',
+      'jlpt_episode_stats',
+      'jlpt_episode_words',
+      'jlpt_show_stats',
       'known_words',
       'library_episodes',
       'library_shows',

@@ -664,6 +664,11 @@ class _ShowDetailScreenState extends ConsumerState<ShowDetailScreen> {
         title: Text(show.title),
         actions: [
           IconButton(
+            onPressed: () => context.push('/library/${show.id}/jlpt'),
+            tooltip: l10n.jlptTitle,
+            icon: const Icon(Icons.school_outlined),
+          ),
+          IconButton(
             onPressed: _episodes.isEmpty || _generatingThumbnails
                 ? null
                 : _generateAllThumbnails,
@@ -820,6 +825,9 @@ class _ShowDetailScreenState extends ConsumerState<ShowDetailScreen> {
                         l10n: l10n,
                         onPlay: () => _play(episode),
                         onScript: () => _openScript(episode),
+                        onJlpt: () => context.push(
+                          '/library/${show.id}/jlpt?episode=${episode.id}',
+                        ),
                         onRelink: () => _relink(episode),
                         onRemove: () => _removeEpisode(episode),
                         onReset: () => _resetProgress(episode),
@@ -854,6 +862,7 @@ class _EpisodeRow extends StatelessWidget {
     required this.l10n,
     required this.onPlay,
     required this.onScript,
+    required this.onJlpt,
     required this.onRelink,
     required this.onRemove,
     required this.onReset,
@@ -866,6 +875,7 @@ class _EpisodeRow extends StatelessWidget {
   final AppLocalizations l10n;
   final VoidCallback onPlay;
   final VoidCallback onScript;
+  final VoidCallback onJlpt;
   final VoidCallback onRelink;
   final VoidCallback onRemove;
   final VoidCallback onReset;
@@ -977,6 +987,8 @@ class _EpisodeRow extends StatelessWidget {
               switch (value) {
                 case 'script':
                   onScript();
+                case 'jlpt':
+                  onJlpt();
                 case 'relink':
                   onRelink();
                 case 'reset':
@@ -991,6 +1003,7 @@ class _EpisodeRow extends StatelessWidget {
             },
             itemBuilder: (context) => [
               PopupMenuItem(value: 'script', child: Text(l10n.libraryScript)),
+              PopupMenuItem(value: 'jlpt', child: Text(l10n.jlptTitle)),
               PopupMenuItem(value: 'relink', child: Text(l10n.libraryRelink)),
               PopupMenuItem(
                 value: 'reset',

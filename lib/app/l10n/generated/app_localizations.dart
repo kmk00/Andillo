@@ -6796,6 +6796,348 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A golden frame for your favourite mascot.'**
   String get shopItemCrocFrameDesc;
+
+  /// JLPT section title
+  ///
+  /// In en, this message translates to:
+  /// **'JLPT'**
+  String get jlptTitle;
+
+  /// JLPT screen subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'JLPT vocabulary coverage and exam practice'**
+  String get jlptSubtitle;
+
+  /// JLPT scope: whole show
+  ///
+  /// In en, this message translates to:
+  /// **'Whole show'**
+  String get jlptShow;
+
+  /// JLPT scope: single episode
+  ///
+  /// In en, this message translates to:
+  /// **'Episode'**
+  String get jlptEpisode;
+
+  /// Recompute JLPT stats
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh analysis'**
+  String get jlptRefresh;
+
+  /// Progress title while analyzing JLPT vocabulary
+  ///
+  /// In en, this message translates to:
+  /// **'Analyzing vocabulary'**
+  String get jlptAnalyzingTitle;
+
+  /// Progress label before analysis starts
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing the dictionary…'**
+  String get jlptAnalyzingPreparing;
+
+  /// Progress label while analyzing a line or episode
+  ///
+  /// In en, this message translates to:
+  /// **'Analyzing {label}…'**
+  String jlptAnalyzing(String label);
+
+  /// Error title
+  ///
+  /// In en, this message translates to:
+  /// **'JLPT analysis failed'**
+  String get jlptErrorTitle;
+
+  /// Empty state title
+  ///
+  /// In en, this message translates to:
+  /// **'No Japanese subtitles'**
+  String get jlptNoSubtitlesTitle;
+
+  /// Empty state body
+  ///
+  /// In en, this message translates to:
+  /// **'Generate or import a Japanese subtitle track first, then refresh the analysis.'**
+  String get jlptNoSubtitlesBody;
+
+  /// Difficulty label
+  ///
+  /// In en, this message translates to:
+  /// **'Beginner'**
+  String get jlptDifficultyBeginner;
+
+  /// Difficulty label
+  ///
+  /// In en, this message translates to:
+  /// **'Easy'**
+  String get jlptDifficultyEasy;
+
+  /// Difficulty label
+  ///
+  /// In en, this message translates to:
+  /// **'Moderate'**
+  String get jlptDifficultyModerate;
+
+  /// Difficulty label
+  ///
+  /// In en, this message translates to:
+  /// **'Hard'**
+  String get jlptDifficultyHard;
+
+  /// Difficulty label
+  ///
+  /// In en, this message translates to:
+  /// **'Expert'**
+  String get jlptDifficultyExpert;
+
+  /// Known words summary
+  ///
+  /// In en, this message translates to:
+  /// **'{known} of {total} words known'**
+  String jlptKnownCoverage(int known, int total);
+
+  /// Metric label
+  ///
+  /// In en, this message translates to:
+  /// **'Unique words'**
+  String get jlptUniqueWords;
+
+  /// Metric label
+  ///
+  /// In en, this message translates to:
+  /// **'Occurrences'**
+  String get jlptOccurrences;
+
+  /// Metric label
+  ///
+  /// In en, this message translates to:
+  /// **'Episodes analyzed'**
+  String get jlptEpisodesAnalyzed;
+
+  /// Section title
+  ///
+  /// In en, this message translates to:
+  /// **'Vocabulary by JLPT level'**
+  String get jlptLevelBreakdown;
+
+  /// Per-level known count
+  ///
+  /// In en, this message translates to:
+  /// **'{known}/{total} known'**
+  String jlptKnownCount(int known, int total);
+
+  /// Share of vocabulary
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of vocabulary'**
+  String jlptShare(int percent);
+
+  /// Words without a JLPT tag
+  ///
+  /// In en, this message translates to:
+  /// **'Unclassified'**
+  String get jlptUnclassified;
+
+  /// Short badge for unclassified words
+  ///
+  /// In en, this message translates to:
+  /// **'?'**
+  String get jlptUnclassifiedShort;
+
+  /// Word list title
+  ///
+  /// In en, this message translates to:
+  /// **'Words'**
+  String get jlptWordsTitle;
+
+  /// Filter: all levels
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get jlptFilterAll;
+
+  /// Filter: known words
+  ///
+  /// In en, this message translates to:
+  /// **'Known'**
+  String get jlptFilterKnown;
+
+  /// Filter: unknown words
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get jlptFilterUnknown;
+
+  /// Search field hint
+  ///
+  /// In en, this message translates to:
+  /// **'Search words…'**
+  String get jlptSearchHint;
+
+  /// Empty word list
+  ///
+  /// In en, this message translates to:
+  /// **'No words match these filters.'**
+  String get jlptNoWords;
+
+  /// Open exam setup
+  ///
+  /// In en, this message translates to:
+  /// **'Generate JLPT exam'**
+  String get jlptGenerateExam;
+
+  /// Exam setup dialog title
+  ///
+  /// In en, this message translates to:
+  /// **'Generate exam'**
+  String get jlptExamSetupTitle;
+
+  /// Exam level selector
+  ///
+  /// In en, this message translates to:
+  /// **'JLPT level'**
+  String get jlptExamLevel;
+
+  /// Exam question count selector
+  ///
+  /// In en, this message translates to:
+  /// **'Questions'**
+  String get jlptExamCount;
+
+  /// Exam question types
+  ///
+  /// In en, this message translates to:
+  /// **'Question types'**
+  String get jlptExamTypes;
+
+  /// Question type
+  ///
+  /// In en, this message translates to:
+  /// **'Meaning'**
+  String get jlptExamTypeMeaning;
+
+  /// Question type
+  ///
+  /// In en, this message translates to:
+  /// **'Reading'**
+  String get jlptExamTypeReading;
+
+  /// Question type
+  ///
+  /// In en, this message translates to:
+  /// **'Fill the blank'**
+  String get jlptExamTypeCloze;
+
+  /// Start exam button
+  ///
+  /// In en, this message translates to:
+  /// **'Start exam'**
+  String get jlptExamStart;
+
+  /// Exam screen title
+  ///
+  /// In en, this message translates to:
+  /// **'JLPT {level} exam'**
+  String jlptExamTitle(String level);
+
+  /// Exam loading label
+  ///
+  /// In en, this message translates to:
+  /// **'Building exam…'**
+  String get jlptExamLoading;
+
+  /// Exam error title
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough vocabulary'**
+  String get jlptExamEmptyTitle;
+
+  /// Exam progress
+  ///
+  /// In en, this message translates to:
+  /// **'Question {current} / {total}'**
+  String jlptExamQuestionProgress(int current, int total);
+
+  /// Meaning question prompt
+  ///
+  /// In en, this message translates to:
+  /// **'What does this word mean?'**
+  String get jlptExamMeaningPrompt;
+
+  /// Reading question prompt
+  ///
+  /// In en, this message translates to:
+  /// **'How do you read this word?'**
+  String get jlptExamReadingPrompt;
+
+  /// Cloze question prompt
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the missing word.'**
+  String get jlptExamClozePrompt;
+
+  /// Correct answer feedback
+  ///
+  /// In en, this message translates to:
+  /// **'Correct'**
+  String get jlptExamCorrect;
+
+  /// Wrong answer feedback
+  ///
+  /// In en, this message translates to:
+  /// **'Correct answer: {answer}'**
+  String jlptExamWrong(String answer);
+
+  /// Next question button
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get jlptExamNext;
+
+  /// Finish exam button
+  ///
+  /// In en, this message translates to:
+  /// **'Show result'**
+  String get jlptExamFinish;
+
+  /// Summary title
+  ///
+  /// In en, this message translates to:
+  /// **'Exam summary'**
+  String get jlptExamSummary;
+
+  /// Exam score
+  ///
+  /// In en, this message translates to:
+  /// **'{score} / {total}'**
+  String jlptExamScore(int score, int total);
+
+  /// Exam score percentage
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% correct'**
+  String jlptExamScorePercent(int percent);
+
+  /// Missed words section
+  ///
+  /// In en, this message translates to:
+  /// **'Words to review'**
+  String get jlptExamMissed;
+
+  /// Retry exam button
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get jlptExamRetry;
+
+  /// Close exam button
+  ///
+  /// In en, this message translates to:
+  /// **'Back to JLPT'**
+  String get jlptExamClose;
 }
 
 class _AppLocalizationsDelegate

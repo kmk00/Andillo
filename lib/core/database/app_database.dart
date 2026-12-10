@@ -14,6 +14,9 @@ import 'package:andillo/core/database/tables/dict_kanji.dart';
 import 'package:andillo/core/database/tables/dict_terms.dart';
 import 'package:andillo/core/database/tables/dictionary_sources.dart';
 import 'package:andillo/core/database/tables/inventory.dart';
+import 'package:andillo/core/database/tables/jlpt_episode_stats.dart';
+import 'package:andillo/core/database/tables/jlpt_episode_words.dart';
+import 'package:andillo/core/database/tables/jlpt_show_stats.dart';
 import 'package:andillo/core/database/tables/known_words.dart';
 import 'package:andillo/core/database/tables/library_episodes.dart';
 import 'package:andillo/core/database/tables/library_shows.dart';
@@ -67,6 +70,9 @@ part 'app_database.g.dart';
     CoinLedger,
     ShopItems,
     Inventory,
+    JlptEpisodeStats,
+    JlptEpisodeWords,
+    JlptShowStats,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -81,7 +87,7 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 11;
+  int get schemaVersion => 12;
 
   @override
   MigrationStrategy get migration {
@@ -198,6 +204,14 @@ class AppDatabase extends _$AppDatabase {
             await customStatement(statement);
           }
         }
+        if (from < 12) {
+          await migrator.createTable(jlptEpisodeStats);
+          await migrator.createTable(jlptEpisodeWords);
+          await migrator.createTable(jlptShowStats);
+          for (final statement in _v12Indexes) {
+            await customStatement(statement);
+          }
+        }
       },
       beforeOpen: (details) async {
         await customStatement('PRAGMA foreign_keys = ON');
@@ -260,5 +274,11 @@ class AppDatabase extends _$AppDatabase {
     'CREATE INDEX IF NOT EXISTS idx_coin_ledger_created ON coin_ledger (created_at)',
     'CREATE UNIQUE INDEX IF NOT EXISTS idx_coin_ledger_ref ON coin_ledger (ref_id)',
     'CREATE INDEX IF NOT EXISTS idx_inventory_equipped ON inventory (equipped)',
+  ];
+
+  static const _v12Indexes = <String>[
+    'CREATE INDEX IF NOT EXISTS idx_jlpt_words_episode ON jlpt_episode_words (episode_id)',
+    'CREATE INDEX IF NOT EXISTS idx_jlpt_words_level ON jlpt_episode_words (level)',
+    'CREATE UNIQUE INDEX IF NOT EXISTS idx_jlpt_words_episode_expression ON jlpt_episode_words (episode_id, expression)',
   ];
 }

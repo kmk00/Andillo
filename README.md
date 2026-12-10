@@ -224,6 +224,22 @@ receives text context.
 - Statistics: due/new counts, retention, average time, 30-day forecast and
   heatmap.
 
+### JLPT study
+
+- JLPT vocabulary coverage for a whole show or a single episode, computed from
+  its Japanese subtitle track and the imported dictionary.
+- Per-level (N5–N1) unique/known/unknown word counts, coverage and share of the
+  episode vocabulary, plus a browsable word list with readings and examples.
+- A difficulty score and label derived from the level distribution and the
+  unknown-word ratio.
+- Dictionary JLPT tags are used when present; a bundled community word list
+  (MIT, based on Jonathan Waller's lists) provides an offline fallback.
+- Practice exams generated from the analysed episode/show: meaning, reading and
+  cloze questions with four choices, level/count selection, instant feedback,
+  keyboard shortcuts and a score summary.
+- Open from the show detail screen or an episode menu; episodes without
+  subtitles show a clear empty state.
+
 ### AI tutor
 
 - OpenAI-compatible profiles: OpenCode Go, Ollama, LM Studio and custom.

@@ -1,5 +1,41 @@
 # Changelog
 
+## 1.4.0 — 2026-12-10
+
+### JLPT
+- JLPT vocabulary analysis for a whole show or a single episode: per-level
+  unique/known/unknown word counts, coverage and vocabulary share, plus a
+  persisted word list with readings and example lines.
+- Difficulty score (1.0–5.0) and label derived from the JLPT level distribution
+  and the unknown-word ratio.
+- JLPT-aware practice exams generated from the analysed media: meaning,
+  reading and cloze questions with four choices, level and question-count
+  selection, instant feedback, keyboard shortcuts and a score summary.
+- New `JLPT` action on the show detail screen and in the episode menu. Episodes
+  without Japanese subtitles show an explicit empty state.
+
+### Study and library
+- Local Ollama profiles now use a longer, configurable connect timeout and
+  give actionable errors instead of always timing out.
+- Fixed duplicate AI profiles when using “Fetch models” before saving.
+- The daily goal can be enforced as a session limit, with presets and a
+  progress header in review.
+- Listening cards play prompt audio before reveal, with replay and a fallback
+  to the video soundtrack.
+- Review cards use a calmer card-type/tag metadata header instead of bordered
+  pills.
+- Notes can be moved between decks in bulk with undo.
+- Dictionary-origin cards default to word recognition; the player mining flow
+  remembers the last deck and tags for the viewing session.
+- New episode script view with a mini player, dictionary hover, known-word
+  marking and mining from subtitle lines.
+- Japanese YouTube search/import through yt-dlp with Japanese subtitle
+  preference and Whisper fallback.
+
+### Mascot and gamification
+- Achievements, coins, a mascot gallery/shop and a progress screen.
+- 10 px breathing room above the AI tutor reaction bubble.
+
 ## 1.3.2 — 2026-12-10
 
 ### AI tutor

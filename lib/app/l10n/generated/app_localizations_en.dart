@@ -3765,4 +3765,194 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get shopItemCrocFrameDesc =>
       'A golden frame for your favourite mascot.';
+
+  @override
+  String get jlptTitle => 'JLPT';
+
+  @override
+  String get jlptSubtitle => 'JLPT vocabulary coverage and exam practice';
+
+  @override
+  String get jlptShow => 'Whole show';
+
+  @override
+  String get jlptEpisode => 'Episode';
+
+  @override
+  String get jlptRefresh => 'Refresh analysis';
+
+  @override
+  String get jlptAnalyzingTitle => 'Analyzing vocabulary';
+
+  @override
+  String get jlptAnalyzingPreparing => 'Preparing the dictionary…';
+
+  @override
+  String jlptAnalyzing(String label) {
+    return 'Analyzing $label…';
+  }
+
+  @override
+  String get jlptErrorTitle => 'JLPT analysis failed';
+
+  @override
+  String get jlptNoSubtitlesTitle => 'No Japanese subtitles';
+
+  @override
+  String get jlptNoSubtitlesBody =>
+      'Generate or import a Japanese subtitle track first, then refresh the analysis.';
+
+  @override
+  String get jlptDifficultyBeginner => 'Beginner';
+
+  @override
+  String get jlptDifficultyEasy => 'Easy';
+
+  @override
+  String get jlptDifficultyModerate => 'Moderate';
+
+  @override
+  String get jlptDifficultyHard => 'Hard';
+
+  @override
+  String get jlptDifficultyExpert => 'Expert';
+
+  @override
+  String jlptKnownCoverage(int known, int total) {
+    return '$known of $total words known';
+  }
+
+  @override
+  String get jlptUniqueWords => 'Unique words';
+
+  @override
+  String get jlptOccurrences => 'Occurrences';
+
+  @override
+  String get jlptEpisodesAnalyzed => 'Episodes analyzed';
+
+  @override
+  String get jlptLevelBreakdown => 'Vocabulary by JLPT level';
+
+  @override
+  String jlptKnownCount(int known, int total) {
+    return '$known/$total known';
+  }
+
+  @override
+  String jlptShare(int percent) {
+    return '$percent% of vocabulary';
+  }
+
+  @override
+  String get jlptUnclassified => 'Unclassified';
+
+  @override
+  String get jlptUnclassifiedShort => '?';
+
+  @override
+  String get jlptWordsTitle => 'Words';
+
+  @override
+  String get jlptFilterAll => 'All';
+
+  @override
+  String get jlptFilterKnown => 'Known';
+
+  @override
+  String get jlptFilterUnknown => 'Unknown';
+
+  @override
+  String get jlptSearchHint => 'Search words…';
+
+  @override
+  String get jlptNoWords => 'No words match these filters.';
+
+  @override
+  String get jlptGenerateExam => 'Generate JLPT exam';
+
+  @override
+  String get jlptExamSetupTitle => 'Generate exam';
+
+  @override
+  String get jlptExamLevel => 'JLPT level';
+
+  @override
+  String get jlptExamCount => 'Questions';
+
+  @override
+  String get jlptExamTypes => 'Question types';
+
+  @override
+  String get jlptExamTypeMeaning => 'Meaning';
+
+  @override
+  String get jlptExamTypeReading => 'Reading';
+
+  @override
+  String get jlptExamTypeCloze => 'Fill the blank';
+
+  @override
+  String get jlptExamStart => 'Start exam';
+
+  @override
+  String jlptExamTitle(String level) {
+    return 'JLPT $level exam';
+  }
+
+  @override
+  String get jlptExamLoading => 'Building exam…';
+
+  @override
+  String get jlptExamEmptyTitle => 'Not enough vocabulary';
+
+  @override
+  String jlptExamQuestionProgress(int current, int total) {
+    return 'Question $current / $total';
+  }
+
+  @override
+  String get jlptExamMeaningPrompt => 'What does this word mean?';
+
+  @override
+  String get jlptExamReadingPrompt => 'How do you read this word?';
+
+  @override
+  String get jlptExamClozePrompt => 'Choose the missing word.';
+
+  @override
+  String get jlptExamCorrect => 'Correct';
+
+  @override
+  String jlptExamWrong(String answer) {
+    return 'Correct answer: $answer';
+  }
+
+  @override
+  String get jlptExamNext => 'Next';
+
+  @override
+  String get jlptExamFinish => 'Show result';
+
+  @override
+  String get jlptExamSummary => 'Exam summary';
+
+  @override
+  String jlptExamScore(int score, int total) {
+    return '$score / $total';
+  }
+
+  @override
+  String jlptExamScorePercent(int percent) {
+    return '$percent% correct';
+  }
+
+  @override
+  String get jlptExamMissed => 'Words to review';
+
+  @override
+  String get jlptExamRetry => 'Try again';
+
+  @override
+  String get jlptExamClose => 'Back to JLPT';
 }

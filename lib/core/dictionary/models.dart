@@ -173,6 +173,7 @@ class DictionaryEntry {
     required this.definitions,
     this.reading,
     this.tags = const [],
+    this.termTags = const [],
     this.rules = const [],
     this.score = 0,
     this.sequence,
@@ -187,6 +188,7 @@ class DictionaryEntry {
   final String? reading;
   final List<GlossaryNode> definitions;
   final List<String> tags;
+  final List<String> termTags;
   final List<String> rules;
   final int score;
   final int? sequence;
