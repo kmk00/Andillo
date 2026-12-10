@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.3.2 — 2026-12-10
 
 ### AI tutor
 - The tutor's reaction stickers are now animated WebP clips (16 clips grouped
