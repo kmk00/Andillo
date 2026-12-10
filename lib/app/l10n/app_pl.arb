@@ -405,6 +405,8 @@
   "aiThinkingMax": "Maksymalny",
   "aiMaxTokens": "Maks. tokenów",
   "aiMaxTokensHint": "Domyślnie 4096. Zwiększ, jeśli odpowiedzi się urywają.",
+  "aiRequestTimeout": "Limit czasu żądania (s)",
+  "aiRequestTimeoutHint": "Puste: 120 s lokalnie, 30 s zdalnie. Zwiększ dla wolnych modeli.",
   "aiLocalHint": "Ollama i LM Studio działają lokalnie.",
   "aiSelectModel": "Wybierz model",
   "aiModels": "Modele",

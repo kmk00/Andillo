@@ -30,16 +30,77 @@ class OpenAiCompatibleClient {
   final http.Client _http;
   final SecretStore _secrets;
 
+  /// Generous timeout for local servers, which may spend a long time loading a
+  /// model into memory before sending the first response headers.
+  static const localConnectTimeout = Duration(seconds: 120);
+
+  /// Sensible upper bound for remote providers so they never wait forever.
+  static const remoteConnectTimeout = Duration(seconds: 30);
+
+  /// Effective header/connect timeout for [profile].
+  ///
+  /// An explicit `request_timeout_seconds` profile parameter wins. Otherwise
+  /// local providers (Ollama, LM Studio and localhost/LAN base URLs) get
+  /// [localConnectTimeout] and everything else gets [remoteConnectTimeout].
+  static Duration connectTimeoutFor(AiProfile profile) {
+    final configured = profile.requestTimeoutSeconds;
+    if (configured != null) {
+      final seconds = configured < 1
+          ? 1
+          : configured > 3600
+          ? 3600
+          : configured;
+      return Duration(seconds: seconds);
+    }
+    if (profile.provider == AiProvider.ollama ||
+        profile.provider == AiProvider.lmStudio ||
+        _isLocalBaseUrl(profile.baseUrl)) {
+      return localConnectTimeout;
+    }
+    return remoteConnectTimeout;
+  }
+
+  static bool _isLocalBaseUrl(String baseUrl) {
+    final host = Uri.tryParse(baseUrl.trim())?.host.toLowerCase() ?? '';
+    if (host.isEmpty) {
+      return false;
+    }
+    if (host == 'localhost' ||
+        host == '127.0.0.1' ||
+        host == '::1' ||
+        host == '0.0.0.0' ||
+        host.endsWith('.local')) {
+      return true;
+    }
+    // Private LAN ranges are normally another machine running a local model.
+    final parts = host.split('.');
+    if (parts.length == 4) {
+      final first = int.tryParse(parts[0]);
+      final second = int.tryParse(parts[1]);
+      if (first == 10) {
+        return true;
+      }
+      if (first == 192 && second == 168) {
+        return true;
+      }
+      if (first == 172 && second != null && second >= 16 && second <= 31) {
+        return true;
+      }
+    }
+    return false;
+  }
+
   Future<List<String>> fetchModels(
     AiProfile profile, {
     String? keyOverride,
-    Duration timeout = const Duration(seconds: 20),
+    Duration? timeout,
   }) async {
     final key = keyOverride ?? await _key(profile);
+    final connectTimeout = timeout ?? connectTimeoutFor(profile);
     final request = http.Request('GET', _uri(profile.baseUrl, 'models'))
       ..headers.addAll(_headers(key));
     try {
-      final response = await _http.send(request).timeout(timeout);
+      final response = await _http.send(request).timeout(connectTimeout);
       final body = await response.stream.bytesToString();
       if (response.statusCode != 200) {
         throw _failure(response.statusCode, body);
@@ -66,17 +127,22 @@ class OpenAiCompatibleClient {
     } on AiFailure {
       rethrow;
     } on TimeoutException {
-      throw const AiFailure(
+      throw AiFailure(
         AiFailureType.timeout,
-        'The model list request timed out.',
+        'The model list request to ${profile.baseUrl} timed out after '
+        '${connectTimeout.inSeconds}s. A local model may still be loading: '
+        'try a smaller model, keep it warm, or raise the request timeout.',
       );
     } on SocketException catch (error) {
       throw AiFailure(
         AiFailureType.network,
-        'Could not reach the AI server: ${error.message}',
+        'Could not reach the AI server at ${profile.baseUrl}: ${error.message}',
       );
     } on http.ClientException catch (error) {
-      throw AiFailure(AiFailureType.network, error.message);
+      throw AiFailure(
+        AiFailureType.network,
+        'Could not reach the AI server at ${profile.baseUrl}: ${error.message}',
+      );
     }
   }
 
@@ -116,18 +182,33 @@ class OpenAiCompatibleClient {
           ..body = body;
 
     http.StreamedResponse response;
+    final connectTimeout = connectTimeoutFor(profile);
     try {
-      response = await _http.send(request).timeout(const Duration(seconds: 10));
+      if (cancelToken?.isCancelled ?? false) {
+        throw const AiFailure(AiFailureType.cancelled, 'Cancelled');
+      }
+      response = await _http.send(request).timeout(connectTimeout);
     } on TimeoutException {
-      throw const AiFailure(
+      throw AiFailure(
         AiFailureType.timeout,
-        'The AI server did not respond in time.',
+        'No response from ${profile.model} at ${profile.baseUrl} within '
+        '${connectTimeout.inSeconds}s. A local model may still be loading: '
+        'try a smaller model, keep it warm, or raise the request timeout.',
       );
     } on SocketException catch (error) {
       throw AiFailure(
         AiFailureType.network,
-        'Could not reach the AI server: ${error.message}',
+        'Could not reach the AI server at ${profile.baseUrl}: ${error.message}',
       );
+    } on http.ClientException catch (error) {
+      throw AiFailure(
+        AiFailureType.network,
+        'Could not reach the AI server at ${profile.baseUrl}: ${error.message}',
+      );
+    }
+    if (cancelToken?.isCancelled ?? false) {
+      unawaited(response.stream.listen(null).cancel());
+      throw const AiFailure(AiFailureType.cancelled, 'Cancelled');
     }
     if (response.statusCode != 200) {
       final errorBody = await response.stream.bytesToString();

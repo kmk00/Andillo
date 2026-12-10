@@ -343,6 +343,18 @@ class AiProfile {
     return value is num && value >= 0 ? value.toDouble() : null;
   }
 
+  /// How long to wait for response headers before giving up.
+  ///
+  /// `null` means "use the provider-aware default" in the AI client. Local
+  /// providers get a generous default because model loading can take a while.
+  int? get requestTimeoutSeconds {
+    final value = params['request_timeout_seconds'];
+    if (value is num && value > 0) {
+      return value.toInt();
+    }
+    return null;
+  }
+
   int get effectiveMaxTokens {
     final configured = params['max_tokens'];
     return configured is int && configured > 0

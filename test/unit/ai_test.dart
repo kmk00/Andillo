@@ -382,6 +382,107 @@ void main() {
         ),
       );
     });
+
+    test('uses generous connect timeouts for local providers', () {
+      final remote = profile.copyWith(
+        provider: AiProvider.opencodeGo,
+        baseUrl: 'https://api.example.com/v1',
+      );
+      final local = profile.copyWith(
+        provider: AiProvider.ollama,
+        baseUrl: 'http://localhost:11434/v1',
+      );
+      final lan = profile.copyWith(
+        provider: AiProvider.custom,
+        baseUrl: 'http://192.168.1.20:11434/v1',
+      );
+      final configured = local.copyWith(
+        params: {'request_timeout_seconds': 240},
+      );
+
+      expect(
+        OpenAiCompatibleClient.connectTimeoutFor(local),
+        const Duration(seconds: 120),
+      );
+      expect(
+        OpenAiCompatibleClient.connectTimeoutFor(lan),
+        const Duration(seconds: 120),
+      );
+      expect(
+        OpenAiCompatibleClient.connectTimeoutFor(remote),
+        const Duration(seconds: 30),
+      );
+      expect(
+        OpenAiCompatibleClient.connectTimeoutFor(configured),
+        const Duration(seconds: 240),
+      );
+    });
+
+    test('accepts delayed headers from a local model', () async {
+      final server = await MockHttpServer.start((request) async {
+        await Future<void>.delayed(const Duration(milliseconds: 300));
+        await MockHttpServer.respondSse(
+          request,
+          'data: {"choices":[{"delta":{"content":"slow"}}]}\n\n'
+          'data: [DONE]\n\n',
+        );
+      });
+      addTearDown(server.close);
+      final client = OpenAiCompatibleClient(http.Client(), MemorySecretStore());
+      final local = profile.copyWith(
+        provider: AiProvider.ollama,
+        baseUrl: '${server.baseUri}/v1',
+      );
+      final chunks = await client
+          .streamChat(
+            profile: local,
+            messages: const [AiMessage(role: 'user', content: 'hi')],
+            keyOverride: 'secret',
+          )
+          .toList();
+      expect(chunks.map((chunk) => chunk.delta).join(), 'slow');
+      expect(chunks.last.done, isTrue);
+    });
+
+    test('remote providers still time out while waiting for headers', () async {
+      final server = await MockHttpServer.start((request) async {
+        await Future<void>.delayed(const Duration(seconds: 2));
+        await MockHttpServer.respondSse(
+          request,
+          'data: {"choices":[{"delta":{"content":"too late"}}]}\n\n'
+          'data: [DONE]\n\n',
+        );
+      });
+      addTearDown(server.close);
+      final client = OpenAiCompatibleClient(http.Client(), MemorySecretStore());
+      final remote = profile.copyWith(
+        provider: AiProvider.opencodeGo,
+        baseUrl: '${server.baseUri}/v1',
+        params: {'request_timeout_seconds': 1},
+      );
+      await expectLater(
+        client
+            .streamChat(
+              profile: remote,
+              messages: const [AiMessage(role: 'user', content: 'hi')],
+              keyOverride: 'secret',
+            )
+            .toList(),
+        throwsA(
+          isA<AiFailure>()
+              .having((failure) => failure.type, 'type', AiFailureType.timeout)
+              .having(
+                (failure) => failure.message,
+                'message',
+                allOf(
+                  contains(remote.model),
+                  contains(server.baseUri.toString()),
+                  contains('raise the request timeout'),
+                ),
+              ),
+        ),
+      );
+    });
   });
 
   group('profile repo and secrets', () {
