@@ -2177,6 +2177,18 @@ abstract class AppLocalizations {
   /// **'Default: 4096. Increase it if responses get cut off.'**
   String get aiMaxTokensHint;
 
+  /// Label for the optional AI request timeout field
+  ///
+  /// In en, this message translates to:
+  /// **'Request timeout (seconds)'**
+  String get aiRequestTimeout;
+
+  /// Helper text explaining the AI request timeout
+  ///
+  /// In en, this message translates to:
+  /// **'Blank: 120 s local, 30 s remote. Raise it for slow models.'**
+  String get aiRequestTimeoutHint;
+
   /// aiLocalHint
   ///
   /// In en, this message translates to:

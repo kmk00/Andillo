@@ -1134,6 +1134,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Default: 4096. Increase it if responses get cut off.';
 
   @override
+  String get aiRequestTimeout => 'Request timeout (seconds)';
+
+  @override
+  String get aiRequestTimeoutHint =>
+      'Blank: 120 s local, 30 s remote. Raise it for slow models.';
+
+  @override
   String get aiLocalHint => 'Ollama and LM Studio run locally.';
 
   @override

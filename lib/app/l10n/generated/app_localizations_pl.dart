@@ -1142,6 +1142,13 @@ class AppLocalizationsPl extends AppLocalizations {
       'Domyślnie 4096. Zwiększ, jeśli odpowiedzi się urywają.';
 
   @override
+  String get aiRequestTimeout => 'Limit czasu żądania (s)';
+
+  @override
+  String get aiRequestTimeoutHint =>
+      'Puste: 120 s lokalnie, 30 s zdalnie. Zwiększ dla wolnych modeli.';
+
+  @override
   String get aiLocalHint => 'Ollama i LM Studio działają lokalnie.';
 
   @override
