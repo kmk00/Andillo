@@ -3307,4 +3307,131 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get scriptMined => 'Wydobyte';
+
+  @override
+  String get youtubeImportTitle => 'Import z YouTube';
+
+  @override
+  String get youtubeSearchTitle => 'Szukaj w YouTube';
+
+  @override
+  String get youtubeBinaryPath => 'Plik yt-dlp';
+
+  @override
+  String get youtubeBinaryHint =>
+      'Wykryj automatycznie (PATH lub ANDILLO_YTDLP)';
+
+  @override
+  String get youtubeChooseBinary => 'Wybierz…';
+
+  @override
+  String get youtubeSearchHint => 'Szukaj japońskich filmów…';
+
+  @override
+  String get youtubeSearchAction => 'Szukaj';
+
+  @override
+  String get youtubeJapaneseOnly => 'Tylko japońskie';
+
+  @override
+  String get youtubeSearching => 'Szukam w YouTube…';
+
+  @override
+  String get youtubeNoResults => 'Nie znaleziono filmów.';
+
+  @override
+  String get youtubeNoJapaneseResults =>
+      'Brak japońskich wyników. Wyłącz „Tylko japońskie”, aby zobaczyć wszystkie.';
+
+  @override
+  String get youtubePasteUrl => 'Wklej adres YouTube';
+
+  @override
+  String get youtubeUrlHint => 'https://www.youtube.com/watch?v=…';
+
+  @override
+  String get youtubeImportUrl => 'Importuj adres';
+
+  @override
+  String get youtubeImport => 'Importuj';
+
+  @override
+  String get youtubeImporting => 'Importowanie…';
+
+  @override
+  String get youtubeJapaneseBadge => 'Japoński';
+
+  @override
+  String get youtubeUnknownChannel => 'Nieznany kanał';
+
+  @override
+  String get youtubeNotInstalledTitle => 'Brak yt-dlp';
+
+  @override
+  String youtubeNotInstalledBody(String reason) {
+    return '$reason\n\nZainstaluj yt-dlp, aby wyszukiwać i pobierać filmy z YouTube.';
+  }
+
+  @override
+  String youtubeSearchFailed(String error) {
+    return 'Wyszukiwanie nie powiodło się: $error';
+  }
+
+  @override
+  String youtubeImportFailed(String error) {
+    return 'Import nie powiódł się: $error';
+  }
+
+  @override
+  String get youtubeImportCancelled =>
+      'Anulowano import. Żaden niekompletny plik nie został dodany.';
+
+  @override
+  String get youtubeDownloading => 'Pobieranie…';
+
+  @override
+  String get youtubeProcessing => 'Przetwarzanie pobranego pliku…';
+
+  @override
+  String get youtubeRegistering => 'Dodawanie do biblioteki…';
+
+  @override
+  String youtubeDownloadPercent(String percent) {
+    return 'Pobieranie… $percent%';
+  }
+
+  @override
+  String get youtubeImportedTitle => 'Zaimportowano film';
+
+  @override
+  String get youtubeImportedBody => 'Dodano do biblioteki.';
+
+  @override
+  String get youtubeCaptionsImported =>
+      'Zaimportowano japońskie napisy z YouTube.';
+
+  @override
+  String get youtubeCaptionsMissing =>
+      'Nie znaleziono japońskich napisów. Wygeneruj je lokalnie w Whisper.';
+
+  @override
+  String get youtubeGenerateSubtitles => 'Wygeneruj japońskie napisy';
+
+  @override
+  String get youtubeNotNow => 'Nie teraz';
+
+  @override
+  String get youtubeDone => 'Gotowe';
+
+  @override
+  String get youtubeImportAnother => 'Importuj kolejny';
+
+  @override
+  String get youtubeUrlLookup => 'Sprawdzam adres…';
+
+  @override
+  String get youtubeInvalidUrlTitle => 'Nieprawidłowy adres';
+
+  @override
+  String get youtubeSubtitlesReady => 'Japońskie napisy są gotowe.';
 }

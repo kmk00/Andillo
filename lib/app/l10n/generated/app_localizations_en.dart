@@ -3285,4 +3285,130 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scriptMined => 'Mined';
+
+  @override
+  String get youtubeImportTitle => 'Import from YouTube';
+
+  @override
+  String get youtubeSearchTitle => 'Search YouTube';
+
+  @override
+  String get youtubeBinaryPath => 'yt-dlp executable';
+
+  @override
+  String get youtubeBinaryHint => 'Auto-detect (PATH or ANDILLO_YTDLP)';
+
+  @override
+  String get youtubeChooseBinary => 'Choose…';
+
+  @override
+  String get youtubeSearchHint => 'Search Japanese videos…';
+
+  @override
+  String get youtubeSearchAction => 'Search';
+
+  @override
+  String get youtubeJapaneseOnly => 'Japanese only';
+
+  @override
+  String get youtubeSearching => 'Searching YouTube…';
+
+  @override
+  String get youtubeNoResults => 'No videos found.';
+
+  @override
+  String get youtubeNoJapaneseResults =>
+      'No Japanese videos matched. Turn off “Japanese only” to see all results.';
+
+  @override
+  String get youtubePasteUrl => 'Paste a YouTube URL';
+
+  @override
+  String get youtubeUrlHint => 'https://www.youtube.com/watch?v=…';
+
+  @override
+  String get youtubeImportUrl => 'Import URL';
+
+  @override
+  String get youtubeImport => 'Import';
+
+  @override
+  String get youtubeImporting => 'Importing…';
+
+  @override
+  String get youtubeJapaneseBadge => 'Japanese';
+
+  @override
+  String get youtubeUnknownChannel => 'Unknown channel';
+
+  @override
+  String get youtubeNotInstalledTitle => 'yt-dlp not installed';
+
+  @override
+  String youtubeNotInstalledBody(String reason) {
+    return '$reason\n\nInstall yt-dlp to search and download YouTube videos.';
+  }
+
+  @override
+  String youtubeSearchFailed(String error) {
+    return 'Search failed: $error';
+  }
+
+  @override
+  String youtubeImportFailed(String error) {
+    return 'Import failed: $error';
+  }
+
+  @override
+  String get youtubeImportCancelled =>
+      'Import cancelled. No partial file was added.';
+
+  @override
+  String get youtubeDownloading => 'Downloading…';
+
+  @override
+  String get youtubeProcessing => 'Processing download…';
+
+  @override
+  String get youtubeRegistering => 'Adding to library…';
+
+  @override
+  String youtubeDownloadPercent(String percent) {
+    return 'Downloading… $percent%';
+  }
+
+  @override
+  String get youtubeImportedTitle => 'Video imported';
+
+  @override
+  String get youtubeImportedBody => 'Added to your library.';
+
+  @override
+  String get youtubeCaptionsImported =>
+      'Japanese captions from YouTube were imported.';
+
+  @override
+  String get youtubeCaptionsMissing =>
+      'No Japanese captions were found. Generate them locally with Whisper.';
+
+  @override
+  String get youtubeGenerateSubtitles => 'Generate Japanese subtitles';
+
+  @override
+  String get youtubeNotNow => 'Not now';
+
+  @override
+  String get youtubeDone => 'Done';
+
+  @override
+  String get youtubeImportAnother => 'Import another';
+
+  @override
+  String get youtubeUrlLookup => 'Looking up URL…';
+
+  @override
+  String get youtubeInvalidUrlTitle => 'Invalid URL';
+
+  @override
+  String get youtubeSubtitlesReady => 'Japanese subtitles are ready.';
 }

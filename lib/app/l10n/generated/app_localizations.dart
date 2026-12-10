@@ -5932,6 +5932,234 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Mined'**
   String get scriptMined;
+
+  /// Dialog title for the YouTube import flow
+  ///
+  /// In en, this message translates to:
+  /// **'Import from YouTube'**
+  String get youtubeImportTitle;
+
+  /// Heading for the YouTube search section
+  ///
+  /// In en, this message translates to:
+  /// **'Search YouTube'**
+  String get youtubeSearchTitle;
+
+  /// Label for the yt-dlp binary path field
+  ///
+  /// In en, this message translates to:
+  /// **'yt-dlp executable'**
+  String get youtubeBinaryPath;
+
+  /// Placeholder for automatic yt-dlp detection
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-detect (PATH or ANDILLO_YTDLP)'**
+  String get youtubeBinaryHint;
+
+  /// Button to pick the yt-dlp executable
+  ///
+  /// In en, this message translates to:
+  /// **'Choose…'**
+  String get youtubeChooseBinary;
+
+  /// Placeholder for the YouTube search field
+  ///
+  /// In en, this message translates to:
+  /// **'Search Japanese videos…'**
+  String get youtubeSearchHint;
+
+  /// Button that starts a YouTube search
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get youtubeSearchAction;
+
+  /// Toggle that filters search results to Japanese videos
+  ///
+  /// In en, this message translates to:
+  /// **'Japanese only'**
+  String get youtubeJapaneseOnly;
+
+  /// Shown while a YouTube search is running
+  ///
+  /// In en, this message translates to:
+  /// **'Searching YouTube…'**
+  String get youtubeSearching;
+
+  /// Empty search result state
+  ///
+  /// In en, this message translates to:
+  /// **'No videos found.'**
+  String get youtubeNoResults;
+
+  /// Empty search result state when the Japanese filter removed everything
+  ///
+  /// In en, this message translates to:
+  /// **'No Japanese videos matched. Turn off “Japanese only” to see all results.'**
+  String get youtubeNoJapaneseResults;
+
+  /// Label for the URL import fallback
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a YouTube URL'**
+  String get youtubePasteUrl;
+
+  /// Placeholder for a YouTube URL
+  ///
+  /// In en, this message translates to:
+  /// **'https://www.youtube.com/watch?v=…'**
+  String get youtubeUrlHint;
+
+  /// Button that imports a pasted URL
+  ///
+  /// In en, this message translates to:
+  /// **'Import URL'**
+  String get youtubeImportUrl;
+
+  /// Button that imports a selected search result
+  ///
+  /// In en, this message translates to:
+  /// **'Import'**
+  String get youtubeImport;
+
+  /// Shown while a video is downloading
+  ///
+  /// In en, this message translates to:
+  /// **'Importing…'**
+  String get youtubeImporting;
+
+  /// Badge on Japanese search results
+  ///
+  /// In en, this message translates to:
+  /// **'Japanese'**
+  String get youtubeJapaneseBadge;
+
+  /// Fallback channel name
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown channel'**
+  String get youtubeUnknownChannel;
+
+  /// Title of the missing yt-dlp dialog
+  ///
+  /// In en, this message translates to:
+  /// **'yt-dlp not installed'**
+  String get youtubeNotInstalledTitle;
+
+  /// Explains how to fix a missing yt-dlp binary
+  ///
+  /// In en, this message translates to:
+  /// **'{reason}\n\nInstall yt-dlp to search and download YouTube videos.'**
+  String youtubeNotInstalledBody(String reason);
+
+  /// YouTube search error message
+  ///
+  /// In en, this message translates to:
+  /// **'Search failed: {error}'**
+  String youtubeSearchFailed(String error);
+
+  /// YouTube import error message
+  ///
+  /// In en, this message translates to:
+  /// **'Import failed: {error}'**
+  String youtubeImportFailed(String error);
+
+  /// Cancellation confirmation for a YouTube import
+  ///
+  /// In en, this message translates to:
+  /// **'Import cancelled. No partial file was added.'**
+  String get youtubeImportCancelled;
+
+  /// Download stage label
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading…'**
+  String get youtubeDownloading;
+
+  /// Post-download processing stage label
+  ///
+  /// In en, this message translates to:
+  /// **'Processing download…'**
+  String get youtubeProcessing;
+
+  /// Library registration stage label
+  ///
+  /// In en, this message translates to:
+  /// **'Adding to library…'**
+  String get youtubeRegistering;
+
+  /// Download progress with a percentage
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading… {percent}%'**
+  String youtubeDownloadPercent(String percent);
+
+  /// Success title after importing a YouTube video
+  ///
+  /// In en, this message translates to:
+  /// **'Video imported'**
+  String get youtubeImportedTitle;
+
+  /// Success body after importing a YouTube video
+  ///
+  /// In en, this message translates to:
+  /// **'Added to your library.'**
+  String get youtubeImportedBody;
+
+  /// Shown when yt-dlp found Japanese captions
+  ///
+  /// In en, this message translates to:
+  /// **'Japanese captions from YouTube were imported.'**
+  String get youtubeCaptionsImported;
+
+  /// Shown when the imported video has no Japanese captions
+  ///
+  /// In en, this message translates to:
+  /// **'No Japanese captions were found. Generate them locally with Whisper.'**
+  String get youtubeCaptionsMissing;
+
+  /// Button that starts local ASR for the imported video
+  ///
+  /// In en, this message translates to:
+  /// **'Generate Japanese subtitles'**
+  String get youtubeGenerateSubtitles;
+
+  /// Dismiss the subtitle generation prompt
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get youtubeNotNow;
+
+  /// Close the import dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get youtubeDone;
+
+  /// Reset the dialog to import another video
+  ///
+  /// In en, this message translates to:
+  /// **'Import another'**
+  String get youtubeImportAnother;
+
+  /// Shown while resolving a pasted YouTube URL
+  ///
+  /// In en, this message translates to:
+  /// **'Looking up URL…'**
+  String get youtubeUrlLookup;
+
+  /// Title for an invalid YouTube URL
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid URL'**
+  String get youtubeInvalidUrlTitle;
+
+  /// Confirmation after local subtitle generation
+  ///
+  /// In en, this message translates to:
+  /// **'Japanese subtitles are ready.'**
+  String get youtubeSubtitlesReady;
 }
 
 class _AppLocalizationsDelegate
