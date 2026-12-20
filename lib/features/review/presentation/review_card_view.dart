@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:andillo/app/l10n/generated/app_localizations.dart';
 import 'package:andillo/app/theme/theme_extensions.dart';
 import 'package:andillo/core/media/media_store.dart';
+import 'package:andillo/core/media/player_video_config.dart';
 import 'package:andillo/features/dictionary/presentation/dictionary_hover_text.dart';
 import 'package:andillo/features/mining/domain/mining_models.dart';
 import 'package:andillo/features/mining/presentation/mining_labels.dart';
@@ -320,7 +321,7 @@ class _ReviewMediaState extends State<ReviewMedia> {
     final player = Player();
     _player = player;
     if (video != null && widget.showVideo) {
-      _controller = VideoController(player);
+      _controller = createAppVideoController(player);
     }
     _playingSubscription = player.stream.playing.listen((playing) {
       if (mounted) {
@@ -333,6 +334,7 @@ class _ReviewMediaState extends State<ReviewMedia> {
         unawaited(player.seek(Duration.zero));
       }
     });
+    await configureAppVideoPlayer(player);
     await player.open(
       Media(Uri.file(file.path).toString()),
       play: widget.autoPlay,

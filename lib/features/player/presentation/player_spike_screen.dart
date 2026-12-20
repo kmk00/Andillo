@@ -11,6 +11,7 @@ import 'package:andillo/core/media/ffmpeg_locator.dart';
 import 'package:andillo/core/media/media_job_service.dart';
 import 'package:andillo/core/media/media_models.dart';
 import 'package:andillo/core/media/media_probe.dart';
+import 'package:andillo/core/media/player_video_config.dart';
 import 'package:andillo/core/playback/line_loop.dart';
 import 'package:andillo/core/playback/lookup_pause.dart';
 import 'package:andillo/core/playback/playback_clock.dart';
@@ -181,7 +182,7 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
     _library = ref.read(libraryRepositoryProvider);
     _cardGenerationJobs = _activeCardJobs();
     _player = Player();
-    _videoController = VideoController(_player);
+    _videoController = createAppVideoController(_player);
     _clock = PlaybackClock();
     _bindStreams();
     _subtitleTimer = Timer.periodic(
@@ -824,11 +825,7 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
       if (!File(path).existsSync()) {
         throw FileSystemException('File not found', path);
       }
-      final platform = _player.platform;
-      final hwdec = Platform.environment['ANDILLO_SPIKE_HWDEC'];
-      if (platform is NativePlayer && hwdec != null && hwdec.isNotEmpty) {
-        await platform.setProperty('hwdec', hwdec);
-      }
+      await configureAppVideoPlayer(_player);
       final resume =
           widget.playback != null && widget.playback!.videoPath == path
           ? widget.playback!.startPosition
@@ -849,6 +846,7 @@ class _PlayerSpikeScreenState extends ConsumerState<PlayerSpikeScreen>
         setState(() => _position = resume);
       }
       await _player.setSubtitleTrack(SubtitleTrack.no());
+      final platform = _player.platform;
       if (platform is NativePlayer) {
         await platform.setProperty('sub-auto', 'no');
         await platform.setProperty('sub-visibility', 'no');

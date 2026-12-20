@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Player
+- Disabled hardware decoding for AV1 on Linux. media_kit's bundled libmpv
+  could select `vdpau-copy` for AV1, spinning the mpv core thread at 100% CPU
+  and freezing the whole app on 4K AV1 YouTube imports. AV1 now uses software
+  `libdav1d`, while HEVC/VP9/H.264 keep hardware decoding.
+
 ## 1.4.2 — 2026-12-10
 
 ### Subtitles, JLPT and script view

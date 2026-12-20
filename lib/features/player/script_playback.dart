@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:andillo/core/media/player_video_config.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:media_kit_video/media_kit_video.dart';
@@ -41,7 +42,7 @@ class MediaKitScriptPlayback implements ScriptPlayback {
   MediaKitScriptPlayback() {
     MediaKit.ensureInitialized();
     _player = Player();
-    _videoController = VideoController(_player);
+    _videoController = createAppVideoController(_player);
     _hasVideo = true;
     _widthSubscription = _player.stream.width.listen((width) {
       final hasVideo = width != null && width > 0;
@@ -92,6 +93,7 @@ class MediaKitScriptPlayback implements ScriptPlayback {
 
   @override
   Future<void> open(String path, {Duration start = Duration.zero}) async {
+    await configureAppVideoPlayer(_player);
     await _player.open(
       Media(Uri.file(path).toString(), start: start),
       play: false,
