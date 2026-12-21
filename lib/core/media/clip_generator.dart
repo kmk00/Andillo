@@ -81,12 +81,13 @@ class ClipGenerator {
     await runner.run(
       [
         '-y',
-        '-i',
-        spec.sourcePath,
         '-ss',
         ClipRange.label(range.screenshot),
+        '-i',
+        spec.sourcePath,
         '-frames:v',
         '1',
+        '-an',
         '-vf',
         "scale='min(1280,iw)':-2",
         '-c:v',
