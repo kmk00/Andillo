@@ -28,7 +28,7 @@ class _RecordingMediaJobService extends MediaJobService {
         autoStart: false,
       );
 
-  var resumeCalls = 0;
+  int resumeCalls = 0;
 
   @override
   Future<void> resume() async {
