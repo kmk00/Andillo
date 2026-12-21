@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.4.3 — 2026-12-21
 
 ### Player
 - Disabled hardware decoding for AV1 on Linux. media_kit's bundled libmpv
