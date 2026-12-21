@@ -89,6 +89,49 @@ void main() {
     expect(media['sentence_audio']!.refCount, 1);
   });
 
+  test('processQueue recovers a job left in running state', () async {
+    final root = await Directory.systemTemp.createTemp('andillo-jobs-');
+    final database = AppDatabase.memory();
+    addTearDown(() async {
+      await database.close();
+      if (root.existsSync()) {
+        await root.delete(recursive: true);
+      }
+    });
+    final locator = FfmpegLocator();
+    final service = MediaJobService(
+      database,
+      MediaRepository(database),
+      MediaStore(root),
+      generator: ClipGenerator(
+        runner: FfmpegRunner(locator),
+        probe: MediaProbe(locator),
+        workDirectory: root,
+      ),
+      autoStart: false,
+    );
+    final id = await service.enqueue(
+      kind: MediaKind.audio,
+      payload: const MediaJobPayload(
+        sourcePath: mediaFixture,
+        startMs: 0,
+        endMs: 1000,
+        role: 'sentence_audio',
+      ),
+    );
+    await database.customStatement(
+      "UPDATE media_jobs SET status = 'running', attempts = 1, progress = 0.5 "
+      "WHERE id = '$id'",
+    );
+
+    await service.processQueue();
+
+    final job = (await service.getJobs()).single;
+    expect(job.status, MediaJobStatus.done);
+    expect(job.progress, 1);
+    expect(job.attempts, 2);
+  });
+
   test('resumes running jobs and exposes retry/cancel statuses', () async {
     final root = await Directory.systemTemp.createTemp('andillo-jobs-');
     final database = AppDatabase.memory();

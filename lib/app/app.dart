@@ -13,23 +13,28 @@ import 'package:andillo/features/settings/domain/app_preferences.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-class AndilloApp extends ConsumerWidget {
+class AndilloApp extends ConsumerStatefulWidget {
   const AndilloApp({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<AndilloApp> createState() => _AndilloAppState();
+}
+
+class _AndilloAppState extends ConsumerState<AndilloApp> {
+  @override
+  void initState() {
+    super.initState();
+    if (ref.read(databaseFilePathProvider) != null) {
+      unawaited(ref.read(mediaJobServiceProvider).resume());
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final locale = ref.watch(localeProvider);
     final router = ref.watch(appRouterProvider);
     final preferences =
         ref.watch(appPreferencesProvider).value ?? const AppPreferences();
-    final hasDatabaseFile = ref.watch(databaseFilePathProvider) != null;
-    if (hasDatabaseFile) {
-      ref.listen<MediaJobService>(mediaJobServiceProvider, (previous, next) {
-        if (previous == null) {
-          unawaited(next.resume());
-        }
-      });
-    }
 
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,

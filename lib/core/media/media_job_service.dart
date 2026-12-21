@@ -48,16 +48,39 @@ class MediaJobService {
 
   final _cancelRequests = <String>{};
   bool _draining = false;
+  Future<void>? _recovering;
 
-  Future<void> resume() async {
+  Future<void> _recoverInterruptedJobs() {
+    final inFlight = _recovering;
+    if (inFlight != null) {
+      return inFlight;
+    }
+    final recovery = _resetInterruptedJobs();
+    _recovering = recovery;
+    return recovery.whenComplete(() {
+      if (identical(_recovering, recovery)) {
+        _recovering = null;
+      }
+    });
+  }
+
+  Future<void> _resetInterruptedJobs() async {
     await (_db.update(_db.mediaJobs)
           ..where((table) => table.status.equals(MediaJobStatus.running.name)))
         .write(
           MediaJobsCompanion(
             status: Value(MediaJobStatus.pending.name),
+            progress: const Value(0),
+            error: const Value(null),
             startedAt: const Value(null),
           ),
         );
+  }
+
+  Future<void> resume() async {
+    if (!_draining) {
+      await _recoverInterruptedJobs();
+    }
     if (autoStart) {
       unawaited(_drain());
     }
@@ -213,6 +236,7 @@ class MediaJobService {
     }
     _draining = true;
     try {
+      await _recoverInterruptedJobs();
       while (true) {
         final row = await _nextPending();
         if (row == null) {
