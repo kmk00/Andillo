@@ -18,6 +18,10 @@ BUNDLE="$ROOT/build/linux/x64/release/bundle"
 PORTABLE="$DIST/andillo-linux-x86_64"
 APPIMAGE=1
 STATIC_FFMPEG=1
+FFMPEG_URL="https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz"
+FFMPEG_ARCHIVE="$CACHE/ffmpeg-static.tar.xz"
+FFMPEG_HEADERS="$CACHE/ffmpeg-static.headers"
+FFMPEG_META="$CACHE/ffmpeg-static.curl"
 
 for arg in "$@"; do
   case "$arg" in
@@ -42,23 +46,118 @@ copy_ffmpeg() {
   install -m 0755 "$ffprobe" "$PORTABLE/bin/ffprobe"
 }
 
+show_download_diagnostics() {
+  local archive="$1" headers="$2" meta="$3"
+  local bytes magic
+  {
+    echo "--- download diagnostics ---"
+    if [[ -f "$meta" ]]; then
+      cat "$meta"
+    fi
+    if [[ -f "$headers" ]]; then
+      echo "--- last HTTP response headers ---"
+      tail -n 20 "$headers"
+    fi
+    if [[ -f "$archive" ]]; then
+      bytes="$(wc -c < "$archive" | tr -d ' \n')"
+      magic="$(od -An -tx1 -N6 "$archive" | tr -d ' \n')"
+      echo "--- payload (bytes=$bytes, magic=$magic) ---"
+      head -c 300 "$archive" | tr -cd '\11\12\15\40-\176'
+      echo
+    fi
+  } >&2
+}
+
+fetch_ffmpeg_archive() {
+  local archive="$1" headers="$2" meta="$3"
+  local curl_status=0 http_code content_type size url_effective magic bytes
+
+  rm -f "$archive" "$headers" "$meta"
+  curl -fL --retry 3 --retry-delay 2 --retry-all-errors --connect-timeout 30 \
+    -D "$headers" \
+    -o "$archive" \
+    -w 'http_code=%{http_code}\ncontent_type=%{content_type}\nsize_download=%{size_download}\nurl_effective=%{url_effective}\n' \
+    "$FFMPEG_URL" > "$meta" || curl_status=$?
+
+  http_code="$(awk -F= '$1 == "http_code" { print $2 }' "$meta" 2>/dev/null || true)"
+  content_type="$(awk -F= '$1 == "content_type" { print $2 }' "$meta" 2>/dev/null || true)"
+  size="$(awk -F= '$1 == "size_download" { print $2 }' "$meta" 2>/dev/null || true)"
+  url_effective="$(awk -F= '$1 == "url_effective" { print $2 }' "$meta" 2>/dev/null || true)"
+
+  if [[ "$curl_status" -ne 0 ]]; then
+    echo "error: ffmpeg download failed (curl exit $curl_status, HTTP ${http_code:-unknown})" >&2
+    show_download_diagnostics "$archive" "$headers" "$meta"
+    return 1
+  fi
+
+  echo "ffmpeg download: HTTP ${http_code:-unknown}, type=${content_type:-unknown}, size=${size:-unknown} bytes"
+  echo "ffmpeg url: ${url_effective:-$FFMPEG_URL}"
+
+  if [[ "$http_code" != "200" ]]; then
+    echo "error: unexpected HTTP status for ffmpeg archive: ${http_code:-unknown}" >&2
+    show_download_diagnostics "$archive" "$headers" "$meta"
+    return 1
+  fi
+
+  if [[ ! -s "$archive" ]]; then
+    echo "error: ffmpeg download produced an empty file" >&2
+    show_download_diagnostics "$archive" "$headers" "$meta"
+    return 1
+  fi
+
+  magic="$(od -An -tx1 -N6 "$archive" | tr -d ' \n')"
+  if [[ "$magic" != "fd377a585a00" ]]; then
+    bytes="$(wc -c < "$archive" | tr -d ' \n')"
+    echo "error: ffmpeg download is not an xz archive (magic=$magic, bytes=$bytes)" >&2
+    show_download_diagnostics "$archive" "$headers" "$meta"
+    return 1
+  fi
+
+  if ! tar -tJf "$archive" >/dev/null 2>&1; then
+    echo "error: ffmpeg download is not a valid .tar.xz archive" >&2
+    show_download_diagnostics "$archive" "$headers" "$meta"
+    return 1
+  fi
+
+  return 0
+}
+
+download_ffmpeg_archive() {
+  local archive="$1" headers="$2" meta="$3"
+  local attempt
+  for attempt in 1 2 3; do
+    if fetch_ffmpeg_archive "$archive" "$headers" "$meta"; then
+      return 0
+    fi
+    if [[ "$attempt" -lt 3 ]]; then
+      echo "retrying ffmpeg archive download (attempt $((attempt + 1))/3)" >&2
+      sleep $((attempt * 2))
+    fi
+  done
+  echo "error: could not download a valid ffmpeg .tar.xz archive after 3 attempts" >&2
+  return 1
+}
+
 if [[ -n "${ANDILLO_FFMPEG:-}" && -n "${ANDILLO_FFPROBE:-}" ]]; then
   echo "== bundled ffmpeg from ANDILLO_FFMPEG/ANDILLO_FFPROBE"
   copy_ffmpeg "$ANDILLO_FFMPEG" "$ANDILLO_FFPROBE"
 elif [[ "$STATIC_FFMPEG" == 1 ]]; then
   mkdir -p "$CACHE"
   STATIC_DIR="$CACHE/ffmpeg-static"
-  if [[ ! -x "$STATIC_DIR/ffmpeg" ]]; then
+  if [[ ! -x "$STATIC_DIR/ffmpeg" || ! -x "$STATIC_DIR/ffprobe" ]]; then
     echo "== downloading static ffmpeg"
-    rm -rf "$STATIC_DIR" "$CACHE/ffmpeg-static.tar.xz"
-    curl -L --fail --retry 3 \
-      -o "$CACHE/ffmpeg-static.tar.xz" \
-      https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz
+    rm -rf "$STATIC_DIR"
+    download_ffmpeg_archive "$FFMPEG_ARCHIVE" "$FFMPEG_HEADERS" "$FFMPEG_META"
+    tar -xJf "$FFMPEG_ARCHIVE" -C "$CACHE"
+    EXTRACTED="$(find "$CACHE" -maxdepth 1 -type d -name 'ffmpeg-*-amd64-static' -print -quit)"
+    if [[ -z "$EXTRACTED" || ! -x "$EXTRACTED/ffmpeg" || ! -x "$EXTRACTED/ffprobe" ]]; then
+      echo "error: downloaded ffmpeg archive did not contain ffmpeg and ffprobe binaries" >&2
+      exit 1
+    fi
     mkdir -p "$STATIC_DIR"
-    tar -xJf "$CACHE/ffmpeg-static.tar.xz" -C "$CACHE"
-    EXTRACTED="$(find "$CACHE" -maxdepth 1 -type d -name 'ffmpeg-*-amd64-static' | head -1)"
     cp "$EXTRACTED/ffmpeg" "$EXTRACTED/ffprobe" "$STATIC_DIR/"
     rm -rf "$EXTRACTED"
+    rm -f "$FFMPEG_ARCHIVE" "$FFMPEG_HEADERS" "$FFMPEG_META"
   fi
   copy_ffmpeg "$STATIC_DIR/ffmpeg" "$STATIC_DIR/ffprobe"
 else
