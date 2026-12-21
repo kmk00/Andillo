@@ -18,7 +18,7 @@ BUNDLE="$ROOT/build/linux/x64/release/bundle"
 PORTABLE="$DIST/andillo-linux-x86_64"
 APPIMAGE=1
 STATIC_FFMPEG=1
-FFMPEG_URL="https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz"
+FFMPEG_URL="https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl.tar.xz"
 FFMPEG_ARCHIVE="$CACHE/ffmpeg-static.tar.xz"
 FFMPEG_HEADERS="$CACHE/ffmpeg-static.headers"
 FFMPEG_META="$CACHE/ffmpeg-static.curl"
@@ -148,15 +148,20 @@ elif [[ "$STATIC_FFMPEG" == 1 ]]; then
     echo "== downloading static ffmpeg"
     rm -rf "$STATIC_DIR"
     download_ffmpeg_archive "$FFMPEG_ARCHIVE" "$FFMPEG_HEADERS" "$FFMPEG_META"
-    tar -xJf "$FFMPEG_ARCHIVE" -C "$CACHE"
-    EXTRACTED="$(find "$CACHE" -maxdepth 1 -type d -name 'ffmpeg-*-amd64-static' -print -quit)"
-    if [[ -z "$EXTRACTED" || ! -x "$EXTRACTED/ffmpeg" || ! -x "$EXTRACTED/ffprobe" ]]; then
-      echo "error: downloaded ffmpeg archive did not contain ffmpeg and ffprobe binaries" >&2
+    EXTRACT_ROOT="$CACHE/ffmpeg-extract"
+    rm -rf "$EXTRACT_ROOT"
+    mkdir -p "$EXTRACT_ROOT"
+    tar -xJf "$FFMPEG_ARCHIVE" -C "$EXTRACT_ROOT"
+    FFMPEG_BIN="$(find "$EXTRACT_ROOT" -maxdepth 3 -type f -path '*/bin/ffmpeg' -print -quit)"
+    FFPROBE_BIN="$(find "$EXTRACT_ROOT" -maxdepth 3 -type f -path '*/bin/ffprobe' -print -quit)"
+    if [[ -z "$FFMPEG_BIN" || -z "$FFPROBE_BIN" || ! -x "$FFMPEG_BIN" || ! -x "$FFPROBE_BIN" ]]; then
+      echo "error: downloaded ffmpeg archive did not contain bin/ffmpeg and bin/ffprobe" >&2
       exit 1
     fi
     mkdir -p "$STATIC_DIR"
-    cp "$EXTRACTED/ffmpeg" "$EXTRACTED/ffprobe" "$STATIC_DIR/"
-    rm -rf "$EXTRACTED"
+    install -m 0755 "$FFMPEG_BIN" "$STATIC_DIR/ffmpeg"
+    install -m 0755 "$FFPROBE_BIN" "$STATIC_DIR/ffprobe"
+    rm -rf "$EXTRACT_ROOT"
     rm -f "$FFMPEG_ARCHIVE" "$FFMPEG_HEADERS" "$FFMPEG_META"
   fi
   copy_ffmpeg "$STATIC_DIR/ffmpeg" "$STATIC_DIR/ffprobe"

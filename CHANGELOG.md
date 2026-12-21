@@ -9,6 +9,11 @@
   retried three times and blocked the media queue behind them, so the
   "Generating card…" indicator appeared stuck.
 
+### Packaging
+- Linux packaging now downloads the static FFmpeg archive from
+  BtbN/FFmpeg-Builds on GitHub. johnvansickle.com started returning an HTML
+  anti-bot challenge page with HTTP 200 instead of the .tar.xz archive.
+
 ## 1.4.4 — 2026-12-21
 
 ### Windows packaging and card clip generation
