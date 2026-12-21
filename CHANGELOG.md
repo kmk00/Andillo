@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.4.6 — 2026-12-21
+
+### Card media job recovery
+- The app now resumes the media job queue directly when it starts, so jobs
+  left in `running` after closing or crashing during clip generation are reset
+  to `pending` and processed. Previously the resume listener was not invoked
+  at startup, leaving the "Generating card…" indicator spinning forever.
+- Processing the queue also recovers orphaned `running` jobs before draining
+  pending work.
+
 ## 1.4.5 — 2026-12-21
 
 ### Card media generation
