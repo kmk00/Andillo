@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.4.4 — 2026-12-21
+
+### Windows packaging and card clip generation
+- Windows release archives now bundle `ffmpeg.exe` and `ffprobe.exe` in
+  `bin/`, so audio, image and video clips for cards are generated without a
+  separate FFmpeg installation.
+- The Windows package script downloads and validates a static FFmpeg build when
+  neither `ANDILLO_FFMPEG`/`ANDILLO_FFPROBE` nor tools on `PATH` are available,
+  and fails instead of silently publishing a bundle without them.
+- FFmpeg lookup now splits Windows `PATH` on `;`, looks for `.exe`, `.cmd` and
+  `.bat` executables, and matches environment variable names
+  case-insensitively.
+
 ## 1.4.3 — 2026-12-21
 
 ### Player

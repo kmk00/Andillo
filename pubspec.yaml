@@ -1,7 +1,7 @@
 name: andillo
 description: "Local-first immersion learning app for Japanese."
 publish_to: "none"
-version: 1.4.3+14
+version: 1.4.4+15
 
 environment:
   sdk: ^3.14.2
