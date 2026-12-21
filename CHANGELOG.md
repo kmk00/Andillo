@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.4.5 — 2026-12-21
+
+### Card media generation
+- Image clips now seek before decoding (`-ss` before `-i`) and skip audio,
+  matching audio and video clips. Previously thumbnails for 4K AV1 videos
+  decoded from the start of the file and hit the two-minute timeout, were
+  retried three times and blocked the media queue behind them, so the
+  "Generating card…" indicator appeared stuck.
+
 ## 1.4.4 — 2026-12-21
 
 ### Windows packaging and card clip generation
