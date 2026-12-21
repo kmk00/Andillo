@@ -28,12 +28,17 @@ class FfmpegVersion {
 }
 
 class FfmpegLocator {
-  FfmpegLocator({Map<String, String>? environment, String? resolvedExecutable})
-    : _environment = environment ?? Platform.environment,
-      _resolvedExecutable = resolvedExecutable ?? Platform.resolvedExecutable;
+  FfmpegLocator({
+    Map<String, String>? environment,
+    String? resolvedExecutable,
+    bool? isWindows,
+  }) : _environment = environment ?? Platform.environment,
+       _resolvedExecutable = resolvedExecutable ?? Platform.resolvedExecutable,
+       _isWindows = isWindows ?? Platform.isWindows;
 
   final Map<String, String> _environment;
   final String _resolvedExecutable;
+  final bool _isWindows;
 
   String? _cachedFfmpeg;
   String? _cachedFfprobe;
@@ -42,7 +47,7 @@ class FfmpegLocator {
     if (_cachedFfmpeg != null) {
       return _cachedFfmpeg;
     }
-    final explicit = _environment['ANDILLO_FFMPEG'];
+    final explicit = _environmentValue('ANDILLO_FFMPEG');
     if (explicit != null && explicit.isNotEmpty) {
       if (File(explicit).existsSync()) {
         return _cachedFfmpeg = explicit;
@@ -73,7 +78,7 @@ class FfmpegLocator {
     if (_cachedFfprobe != null) {
       return _cachedFfprobe;
     }
-    final explicit = _environment['ANDILLO_FFPROBE'];
+    final explicit = _environmentValue('ANDILLO_FFPROBE');
     if (explicit != null && explicit.isNotEmpty) {
       if (File(explicit).existsSync()) {
         return _cachedFfprobe = explicit;
@@ -120,7 +125,7 @@ class FfmpegLocator {
 
   List<String> _bundledCandidates(String name) {
     final executable = File(_resolvedExecutable).parent;
-    final extension = Platform.isWindows ? '.exe' : '';
+    final extension = _isWindows ? '.exe' : '';
     return [
       p.join(executable.path, 'bin', '$name$extension'),
       p.join(
@@ -132,14 +137,41 @@ class FfmpegLocator {
   }
 
   Future<String?> _which(String name) async {
-    final path = _environment['PATH'] ?? '';
-    for (final directory in path.split(':')) {
+    final path = _environmentValue('PATH') ?? '';
+    final separator = _isWindows ? ';' : ':';
+    final extensions = _isWindows
+        ? const ['.exe', '.cmd', '.bat', '']
+        : const [''];
+    for (final rawDirectory in path.split(separator)) {
+      var directory = rawDirectory.trim();
       if (directory.isEmpty) {
         continue;
       }
-      final candidate = p.join(directory, name);
-      if (File(candidate).existsSync()) {
-        return candidate;
+      if (_isWindows &&
+          directory.length >= 2 &&
+          directory.startsWith('"') &&
+          directory.endsWith('"')) {
+        directory = directory.substring(1, directory.length - 1);
+      }
+      for (final extension in extensions) {
+        final candidate = p.join(directory, '$name$extension');
+        if (File(candidate).existsSync()) {
+          return candidate;
+        }
+      }
+    }
+    return null;
+  }
+
+  String? _environmentValue(String key) {
+    final direct = _environment[key];
+    if (direct != null || !_isWindows) {
+      return direct;
+    }
+    final upper = key.toUpperCase();
+    for (final entry in _environment.entries) {
+      if (entry.key.toUpperCase() == upper) {
+        return entry.value;
       }
     }
     return null;
