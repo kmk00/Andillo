@@ -17,7 +17,7 @@ AI tutor for context-aware explanations.
 </p>
 
 <p align="center">
-  <strong>Version 1.5.0+18</strong> · Linux desktop · Flutter 3.50.2 · Dart 3.14.2
+  <strong>Version 1.5.1+19</strong> · Linux desktop · Flutter 3.50.2 · Dart 3.14.2
 </p>
 
 > The screenshots use *K-On!* and *Gotoubun no Hanayome* episodes with Japanese
@@ -181,6 +181,10 @@ receives text context.
 - Library-bound playback is scoped to its episode: **Open video** is hidden and
   progress is only written when the loaded file matches the bound episode.
   Standalone sessions still open local files normally.
+- **Episode script view:** synchronized line list with a sticky mini player,
+  Japanese audio preference with manual audio-track switching, subtitle-track
+  switching, unknown/not-mined filters, mark-known/mine/copy line actions and
+  Shift+hover dictionary lookups.
 - Keyboard shortcuts: `Space`/`K` play-pause, `←`/`→` ±15 s, `J`/`L` ±10 s,
   `A`/`D` subtitle lines, `T` translation visibility, `F` fullscreen, `Esc` exit
   fullscreen, `M` mute, `[`/`]` speed, `Shift+T` explain the current line with

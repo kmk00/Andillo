@@ -9,8 +9,10 @@ import 'package:andillo/core/dictionary/deinflector.dart';
 import 'package:andillo/core/dictionary/dictionary_repository.dart';
 import 'package:andillo/core/dictionary/dictionary_service.dart';
 import 'package:andillo/core/dictionary/models.dart';
+import 'package:andillo/core/media/media_probe.dart';
 import 'package:andillo/core/settings/settings_repository.dart';
 import 'package:andillo/core/subtitles/models.dart';
+import 'package:andillo/features/dictionary/presentation/dictionary_hover_text.dart';
 import 'package:andillo/features/library/data/library_repository.dart';
 import 'package:andillo/features/library/domain/library_models.dart';
 import 'package:andillo/features/library/presentation/episode_script_screen.dart';
@@ -23,7 +25,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-class _FakeScriptPlayback implements ScriptPlayback {
+class _FakeScriptPlayback
+    implements ScriptPlayback, AudioTrackSelectablePlayback {
   _FakeScriptPlayback();
 
   final _positionController = StreamController<Duration>.broadcast();
@@ -33,6 +36,7 @@ class _FakeScriptPlayback implements ScriptPlayback {
   final _errorController = StreamController<String>.broadcast();
   final seeks = <Duration>[];
   final opened = <String>[];
+  final selectedAudioTracks = <int>[];
   Duration _position = Duration.zero;
   bool _playing = false;
   var _disposed = false;
@@ -73,6 +77,11 @@ class _FakeScriptPlayback implements ScriptPlayback {
     opened.add(path);
     _position = start;
     _positionController.add(start);
+  }
+
+  @override
+  Future<void> selectAudioTrack(int audioTrackIndex) async {
+    selectedAudioTracks.add(audioTrackIndex);
   }
 
   @override
@@ -214,6 +223,7 @@ Widget _app(
   AppDatabase database,
   _FakeScriptPlayback playback, {
   List<Override> overrides = const [],
+  Future<List<MediaStreamInfo>> Function(String path)? audioProbe,
 }) {
   return ProviderScope(
     overrides: [appDatabaseProvider.overrideWithValue(database), ...overrides],
@@ -226,6 +236,7 @@ Widget _app(
         showId: 'show-1',
         episodeId: 'ep-1',
         playback: playback,
+        audioProbe: audioProbe,
       ),
     ),
   );
@@ -283,6 +294,11 @@ void main() {
     expect(find.text('こんにちは'), findsOneWidget);
     expect(find.byKey(const ValueKey('script-line-active-0')), findsOneWidget);
     expect(find.byKey(const ValueKey('script-line-active-1')), findsNothing);
+    final hoverTexts = tester.widgetList<DictionaryHoverText>(
+      find.byType(DictionaryHoverText),
+    );
+    expect(hoverTexts, isNotEmpty);
+    expect(hoverTexts.every((widget) => widget.requireShift), isTrue);
 
     await tester.tap(find.byKey(const ValueKey('script-timestamp-1')));
     await tester.pump();
@@ -301,6 +317,81 @@ void main() {
     await tester.sendKeyEvent(LogicalKeyboardKey.space);
     await tester.pump();
     expect(playback.playing, isTrue);
+  });
+
+  testWidgets('prefers Japanese audio and lets the user switch tracks', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final database = AppDatabase.memory();
+    addTearDown(database.close);
+    final tempDir = Directory.systemTemp.createTempSync(
+      'andillo-script-audio-',
+    );
+    addTearDown(() {
+      if (tempDir.existsSync()) {
+        tempDir.deleteSync(recursive: true);
+      }
+    });
+    final video = File('${tempDir.path}/episode.mp4')
+      ..writeAsStringSync('fake video');
+    await tester.runAsync(() async {
+      await _seed(database);
+      final library = LibraryRepository(database);
+      final episode = await library.getEpisode('ep-1');
+      await library.upsertEpisode(episode!.copyWith(videoPath: video.path));
+    });
+
+    final playback = _FakeScriptPlayback();
+    addTearDown(playback.dispose);
+
+    await tester.pumpWidget(
+      _app(
+        database,
+        playback,
+        overrides: [
+          dictionaryServiceProvider.overrideWith(
+            (ref) => Completer<DictionaryService>().future,
+          ),
+        ],
+        audioProbe: (_) async => const [
+          MediaStreamInfo(
+            index: 1,
+            type: 'audio',
+            codec: 'aac',
+            channels: 2,
+            language: 'eng',
+            title: 'English',
+            isDefault: true,
+          ),
+          MediaStreamInfo(
+            index: 2,
+            type: 'audio',
+            codec: 'aac',
+            channels: 2,
+            language: 'jpn',
+            title: 'Japanese',
+          ),
+        ],
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const ValueKey('script-audio-track')), findsOneWidget);
+    expect(playback.selectedAudioTracks, contains(1));
+
+    await tester.tap(find.byKey(const ValueKey('script-audio-track')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('ENG · English · aac · 2ch · default').last);
+    await tester.pumpAndSettle();
+
+    expect(playback.selectedAudioTracks.last, 0);
   });
 
   testWidgets('narrow layout keeps the player and script usable', (

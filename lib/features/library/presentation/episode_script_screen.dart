@@ -6,6 +6,8 @@ import 'package:andillo/app/l10n/generated/app_localizations.dart';
 import 'package:andillo/app/theme/theme_extensions.dart';
 import 'package:andillo/core/dictionary/dictionary_service.dart';
 import 'package:andillo/core/dictionary/models.dart';
+import 'package:andillo/core/media/ffmpeg_locator.dart';
+import 'package:andillo/core/media/media_probe.dart';
 import 'package:andillo/core/subtitles/models.dart';
 import 'package:andillo/core/subtitles/subtitle_timeline.dart';
 import 'package:andillo/features/dictionary/presentation/dictionary_hover_text.dart';
@@ -29,6 +31,7 @@ class EpisodeScriptScreen extends ConsumerStatefulWidget {
     required this.showId,
     required this.episodeId,
     this.playback,
+    this.audioProbe,
     super.key,
   });
 
@@ -37,6 +40,9 @@ class EpisodeScriptScreen extends ConsumerStatefulWidget {
 
   /// Test seam. When omitted a `media_kit` player is created.
   final ScriptPlayback? playback;
+
+  /// Test seam for probing the episode's audio streams.
+  final Future<List<MediaStreamInfo>> Function(String path)? audioProbe;
 
   @override
   ConsumerState<EpisodeScriptScreen> createState() =>
@@ -78,6 +84,10 @@ class _EpisodeScriptScreenState extends ConsumerState<EpisodeScriptScreen> {
   Duration _position = Duration.zero;
   Duration _duration = Duration.zero;
   int? _activeLineIndex;
+
+  List<MediaStreamInfo> _audioStreams = const [];
+  var _audioTrackIndex = 0;
+  var _audioTrackEdited = false;
 
   @override
   void initState() {
@@ -164,6 +174,7 @@ class _EpisodeScriptScreenState extends ConsumerState<EpisodeScriptScreen> {
       await _loadLines(track);
       if (episode != null) {
         await _openPlayback(episode);
+        await _loadAudioTracks(episode.videoPath);
       }
     } on Object catch (error) {
       if (mounted) {
@@ -214,6 +225,110 @@ class _EpisodeScriptScreenState extends ConsumerState<EpisodeScriptScreen> {
     }
     setState(() => _track = track);
     await _loadLines(track);
+  }
+
+  Future<void> _loadAudioTracks(String path) async {
+    if (!File(path).existsSync()) {
+      if (mounted && _audioStreams.isNotEmpty) {
+        setState(() {
+          _audioStreams = const [];
+          _audioTrackIndex = 0;
+        });
+      }
+      return;
+    }
+    List<MediaStreamInfo> streams;
+    try {
+      final probe = widget.audioProbe;
+      streams = probe != null
+          ? await probe(path)
+          : (await MediaProbe(FfmpegLocator()).probe(path)).audioStreams;
+    } on Object {
+      streams = const [];
+    }
+    if (!mounted) {
+      return;
+    }
+    var defaultIndex = streams.indexWhere(
+      (stream) => _isJapaneseLanguage(stream.language),
+    );
+    if (defaultIndex < 0) {
+      defaultIndex = streams.indexWhere((stream) => stream.isDefault);
+    }
+    if (defaultIndex < 0) {
+      defaultIndex = 0;
+    }
+    setState(() {
+      _audioStreams = streams;
+      if (!_audioTrackEdited) {
+        _audioTrackIndex = defaultIndex;
+      } else if (_audioTrackIndex >= streams.length) {
+        _audioTrackIndex = 0;
+      }
+    });
+    await _applyAudioTrack();
+  }
+
+  Future<void> _applyAudioTrack() async {
+    if (_playback case final AudioTrackSelectablePlayback playback) {
+      try {
+        await playback.selectAudioTrack(_audioTrackIndex);
+      } on Object catch (error) {
+        if (mounted) {
+          setState(() => _playerError = '$error');
+        }
+      }
+    }
+  }
+
+  Future<void> _selectAudioTrack(int index) async {
+    if (index == _audioTrackIndex) {
+      return;
+    }
+    setState(() {
+      _audioTrackIndex = index;
+      _audioTrackEdited = true;
+    });
+    await _applyAudioTrack();
+  }
+
+  static bool _isJapaneseLanguage(String? value) {
+    final clean = (value ?? '').trim().toLowerCase();
+    return clean == 'ja' ||
+        clean == 'jp' ||
+        clean == 'jpn' ||
+        clean == 'japanese' ||
+        clean.startsWith('ja-') ||
+        clean.startsWith('ja_');
+  }
+
+  static String _audioTrackLabel(
+    AppLocalizations l10n,
+    MediaStreamInfo stream,
+    int index,
+  ) {
+    final parts = <String>[];
+    final language = stream.language?.trim();
+    if (language != null && language.isNotEmpty) {
+      parts.add(language.toUpperCase());
+    }
+    final title = stream.title?.trim();
+    if (title != null && title.isNotEmpty) {
+      parts.add(title);
+    }
+    final codec = stream.codec?.trim();
+    if (codec != null && codec.isNotEmpty) {
+      parts.add(codec);
+    }
+    if (stream.channels != null) {
+      parts.add('${stream.channels}ch');
+    }
+    if (stream.isDefault) {
+      parts.add(l10n.quizAudioDefaultBadge);
+    }
+    return parts.isEmpty
+        ? '${l10n.playerAudioTrack} ${index + 1}'
+        : parts.join(' · ');
   }
 
   Future<void> _openPlayback(Episode episode) async {
@@ -707,6 +822,62 @@ class _EpisodeScriptScreenState extends ConsumerState<EpisodeScriptScreen> {
                 ),
             ],
           ),
+          if (_audioStreams.length > 1) ...[
+            const SizedBox(height: 6),
+            Row(
+              children: [
+                Icon(
+                  Icons.audiotrack_outlined,
+                  size: 16,
+                  color: colors.textMuted,
+                ),
+                const SizedBox(width: 6),
+                Text(
+                  l10n.playerAudioTrack,
+                  style: Theme.of(context).textTheme.bodySmall
+                      ?.copyWith(color: colors.textMuted),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: DropdownButtonHideUnderline(
+                    child: DropdownButton<int>(
+                      key: const ValueKey('script-audio-track'),
+                      value: _audioTrackIndex < _audioStreams.length
+                          ? _audioTrackIndex
+                          : 0,
+                      isDense: true,
+                      isExpanded: true,
+                      borderRadius: BorderRadius.circular(AndilloRadii.md),
+                      items: [
+                        for (
+                          var index = 0;
+                          index < _audioStreams.length;
+                          index++
+                        )
+                          DropdownMenuItem(
+                            value: index,
+                            child: Text(
+                              _audioTrackLabel(
+                                l10n,
+                                _audioStreams[index],
+                                index,
+                              ),
+                              overflow: TextOverflow.ellipsis,
+                              style: Theme.of(context).textTheme.bodySmall,
+                            ),
+                          ),
+                      ],
+                      onChanged: (value) {
+                        if (value != null) {
+                          unawaited(_selectAudioTrack(value));
+                        }
+                      },
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
           const SizedBox(height: 8),
           _buildVideoSurface(context, l10n),
           if (_playerError != null)
@@ -982,6 +1153,7 @@ class _EpisodeScriptScreenState extends ConsumerState<EpisodeScriptScreen> {
                     child: DictionaryHoverText(
                       text: line.text,
                       showFurigana: showFurigana,
+                      requireShift: true,
                       style: textStyle,
                       onAddToDeck: (match) => _openComposer(match, line),
                     ),

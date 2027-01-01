@@ -57,6 +57,10 @@ UI code depends on repositories/services through Riverpod providers.
 7. Home shows up to 20 resumable episodes in a horizontally scrollable
    “Continue watching” slider with previous/next arrows and a per-card remove
    button (clears `last_position_ms` and offers Undo).
+8. The episode script view pairs the synchronized line list with a sticky mini
+   player, subtitle-track switching and an audio-track selector (Japanese audio
+   is preferred by default); dictionary lookups require holding Shift, matching
+   the player and quiz.
 
 ### Dictionary
 

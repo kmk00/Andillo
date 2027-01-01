@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.5.1 — 2027-01-01
+
+### Script view
+- Dictionary hover in the episode script now requires holding **Shift**, matching
+  the player and quiz behaviour; plain hover no longer opens the lookup popup.
+- The script mini player now detects the episode's audio tracks, prefers the
+  Japanese track by default and lets the learner switch audio tracks (for example
+  English vs. Japanese), matching the quiz preview.
+
 ## 1.5.0 — 2027-01-01
 
 ### Clip quiz ("Sprawdzian")

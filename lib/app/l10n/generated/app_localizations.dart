@@ -5924,7 +5924,7 @@ abstract class AppLocalizations {
   /// Keyboard shortcut hint under the script player
   ///
   /// In en, this message translates to:
-  /// **'Space: play/pause · ↑/↓: previous/next line'**
+  /// **'Space: play/pause · ↑/↓: previous/next line · Shift+hover: dictionary'**
   String get scriptKeyboardHint;
 
   /// Indicator that a word on the line already has a note

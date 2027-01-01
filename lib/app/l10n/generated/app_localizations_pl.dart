@@ -3303,7 +3303,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get scriptKeyboardHint =>
-      'Spacja: odtwarzanie/pauza · ↑/↓: poprzednia/następna linia';
+      'Spacja: odtwarzanie/pauza · ↑/↓: poprzednia/następna linia · Shift+najedź: słownik';
 
   @override
   String get scriptMined => 'Wydobyte';

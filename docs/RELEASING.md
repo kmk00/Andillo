@@ -78,7 +78,7 @@ does not download or install anything, and fails visibly with an error message.
 
 ## Versioning
 
-- `pubspec.yaml` `version:` is the source of truth (`1.5.0+18`).
+- `pubspec.yaml` `version:` is the source of truth (`1.5.1+19`).
 - Tags use `v<version>`.
 - Release notes currently use GitHub's generated notes; keep `CHANGELOG.md`
   updated for users who read the repository.

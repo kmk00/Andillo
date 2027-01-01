@@ -4365,7 +4365,7 @@
   "@scriptAudioOnly": {
     "description": "Placeholder when the episode has no video stream"
   },
-  "scriptKeyboardHint": "Space: play/pause · ↑/↓: previous/next line",
+  "scriptKeyboardHint": "Space: play/pause · ↑/↓: previous/next line · Shift+hover: dictionary",
   "@scriptKeyboardHint": {
     "description": "Keyboard shortcut hint under the script player"
   },

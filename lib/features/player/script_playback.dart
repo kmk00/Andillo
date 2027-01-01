@@ -62,6 +62,11 @@ class MediaKitScriptPlayback
       _audioTracks = tracks.audio
           .where((track) => track.id != 'auto' && track.id != 'no')
           .toList(growable: false);
+      final pending = _pendingAudioTrackIndex;
+      if (pending != null && pending < _audioTracks.length) {
+        _pendingAudioTrackIndex = null;
+        unawaited(_player.setAudioTrack(_audioTracks[pending]));
+      }
     });
   }
 
@@ -71,6 +76,7 @@ class MediaKitScriptPlayback
   StreamSubscription<int?>? _widthSubscription;
   StreamSubscription<Tracks>? _tracksSubscription;
   List<AudioTrack> _audioTracks = const [];
+  int? _pendingAudioTrackIndex;
   var _hasVideo = true;
 
   @override
@@ -122,15 +128,24 @@ class MediaKitScriptPlayback
 
   @override
   Future<void> selectAudioTrack(int audioTrackIndex) async {
+    if (audioTrackIndex < 0) {
+      return;
+    }
     var tracks = _audioTracks;
     if (tracks.isEmpty) {
       tracks = _player.state.tracks.audio
           .where((track) => track.id != 'auto' && track.id != 'no')
           .toList(growable: false);
     }
-    if (audioTrackIndex < 0 || audioTrackIndex >= tracks.length) {
+    if (tracks.isEmpty) {
+      // Tracks often arrive after `open`; apply the choice once they do.
+      _pendingAudioTrackIndex = audioTrackIndex;
       return;
     }
+    if (audioTrackIndex >= tracks.length) {
+      return;
+    }
+    _pendingAudioTrackIndex = null;
     await _player.setAudioTrack(tracks[audioTrackIndex]);
   }
 

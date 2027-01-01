@@ -1167,7 +1167,7 @@
   "scriptTrack": "Ścieżka",
   "scriptVideoMissing": "Nie znaleziono pliku wideo",
   "scriptAudioOnly": "Tylko dźwięk",
-  "scriptKeyboardHint": "Spacja: odtwarzanie/pauza · ↑/↓: poprzednia/następna linia",
+  "scriptKeyboardHint": "Spacja: odtwarzanie/pauza · ↑/↓: poprzednia/następna linia · Shift+najedź: słownik",
   "scriptMined": "Wydobyte",
   "youtubeImportTitle": "Import z YouTube",
   "youtubeSearchTitle": "Szukaj w YouTube",

@@ -3281,7 +3281,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scriptKeyboardHint =>
-      'Space: play/pause · ↑/↓: previous/next line';
+      'Space: play/pause · ↑/↓: previous/next line · Shift+hover: dictionary';
 
   @override
   String get scriptMined => 'Mined';
