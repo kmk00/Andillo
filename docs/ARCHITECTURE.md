@@ -54,15 +54,27 @@ UI code depends on repositories/services through Riverpod providers.
    subtitles. The primary and translation pickers share a per-video extraction
    cache, bitmap tracks are filtered out and the primary track cannot be reused
    as translation. `T` toggles the translation line without unloading it.
+7. Home shows up to 20 resumable episodes in a horizontally scrollable
+   “Continue watching” slider with previous/next arrows and a per-card remove
+   button (clears `last_position_ms` and offers Undo).
 
 ### Dictionary
 
 1. Yomitan ZIP files are imported into `dictionary_sources`, `dict_terms` and
-   `dict_kanji` tables in a transaction.
-2. The deinflector expands inflected forms using bundled rules.
-3. The scanner finds the longest dictionary matches in a line.
+   `dict_kanji` tables in a transaction. Kanji-only packages such as KANJIDIC
+   (`kanji_bank_*` without `term_bank_*`) are valid imports.
+2. The deinflector expands inflected forms using bundled rules and keeps the
+   required part-of-speech (`rulesOut`) for each form. Matches whose POS does
+   not intersect the dictionary term's rules are rejected (e.g. `します` resolves
+   to `する`, not `しる`).
+3. The scanner finds the longest dictionary match among both expressions and
+   readings, so kana input resolves to kanji terms (`ごはん` → `ご飯`,
+   `おかえりなさい` → `お帰りなさい`).
 4. The annotator adds furigana, known-word state and ranked definitions.
 5. The popup renders structured content, frequency, pitch and kanji metadata.
+6. Quiz kanji questions use enabled `dict_kanji` entries; when a term-only
+   dictionary such as Jitendex has no kanji bank, single-character terms provide
+   fallback meanings and distractors.
 
 ### Word notes
 
@@ -150,20 +162,58 @@ UI code depends on repositories/services through Riverpod providers.
 Under the application support directory:
 
 ```text
-andillo.sqlite     # drift schema v9
+andillo.sqlite     # drift schema v15
 media/             # generated audio, image and video clips
 covers/            # AniList and manually chosen covers/banners
 backgrounds/       # custom/URL, playlist and per-deck background images
 thumbnails/        # episode thumbnails
 generated-subtitles/ # optional ASR SRT tracks, per episode
+quizzes/           # generated clip-quiz videos, grouped by quiz id
 logs/              # rotating application logs
 backups/           # ZIP backups created by the app
 ```
 
 The database stores library, dictionary, notes, cards, reviews, media metadata,
-word notes, AI threads/cache and settings. AI keys are stored separately in the
-system keychain. Schema v8 added `word_notes`; schema v9 added nullable
-`decks.background_path`. Both migrations are in-place and covered by tests.
+word notes, AI threads/cache, JLPT analysis, clip quizzes, quiz attempts and
+settings. AI keys are stored separately in the system keychain. Schema v8 added
+`word_notes`; schema v9 added nullable `decks.background_path`; schema v12
+added JLPT analysis tables; schema v13 added `quizzes` and `quiz_attempts`;
+schema v14 added `quizzes.subtitle_offset_ms`; schema v15 added
+`quizzes.audio_track` (the selected subtitle track is stored in
+`quizzes.source_track_id`). Migrations are in-place and covered by tests.
+
+### Clip quizzes ("Sprawdzian")
+
+1. The learner opens **Sprawdzian** from an episode row or the episode menu.
+   `QuizHubScreen` configures JLPT levels (any combination of N5–N1), question
+   count, task types, the audio track used for clips/preview and the subtitle
+   source (an existing track, a newly imported file or Whisper transcription).
+   The shared subtitle offset and a mini subtitle preview player let the
+   learner verify synchronization before generation; the choices and offset are
+   saved with the quiz. Saved quizzes and completed attempts are listed below.
+2. Generation reads the selected Japanese subtitle track (and an optional
+   translation track), strips speaker labels and filler/onomatopoeia-only
+   lines, groups adjacent lines into short dialogue clips and annotates them
+   with the local dictionary. Candidate target words must belong to one of the
+   selected JLPT levels; lines with harder supporting words are still usable
+   (easier clips are preferred first), and unclassified words are allowed when
+   all levels are selected.
+3. Question types are mixed and rotated: ABCD word meaning, free-form "what is
+   it about", translation, kanji meaning, listening word choice, reading,
+   cloze and true/false. Each question carries its source transcript,
+   translation/gloss reference, explanation, choices or accepted keywords.
+   Each clip is used at most once. When no translation subtitle exists, the
+   optional AI profile translates whole utterances during generation.
+4. `ffmpeg` cuts each clip into `quizzes/<quizId>/<questionId>.mp4` with the
+   chosen subtitle offset and audio track. The full quiz snapshot (including
+   clip paths) is stored in `quizzes`, and every completed run is stored in
+   `quiz_attempts` with per-question answers and score.
+5. Saved quizzes can be replayed without regenerating clips; the review list
+   shows “Questions and clips”. Free-form answers get a keyword-based hint and
+   the learner confirms the final grade. Japanese quiz text uses the same
+   dictionary popup as subtitles (Shift+hover, no furigana) and the quiz uses
+   larger typography. Quiz clips are included in ZIP backups and restores.
+
 
 ### App background
 

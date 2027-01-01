@@ -18592,6 +18592,1217 @@ class JlptShowStatsCompanion extends UpdateCompanion<JlptShowStatsRow> {
   }
 }
 
+class $QuizzesTable extends Quizzes with TableInfo<$QuizzesTable, QuizRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $QuizzesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _showIdMeta = const VerificationMeta('showId');
+  @override
+  late final GeneratedColumn<String> showId = GeneratedColumn<String>(
+    'show_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES library_shows (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _episodeIdMeta = const VerificationMeta(
+    'episodeId',
+  );
+  @override
+  late final GeneratedColumn<String> episodeId = GeneratedColumn<String>(
+    'episode_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES library_episodes (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _levelsJsonMeta = const VerificationMeta(
+    'levelsJson',
+  );
+  @override
+  late final GeneratedColumn<String> levelsJson = GeneratedColumn<String>(
+    'levels_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _typesJsonMeta = const VerificationMeta(
+    'typesJson',
+  );
+  @override
+  late final GeneratedColumn<String> typesJson = GeneratedColumn<String>(
+    'types_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _questionCountMeta = const VerificationMeta(
+    'questionCount',
+  );
+  @override
+  late final GeneratedColumn<int> questionCount = GeneratedColumn<int>(
+    'question_count',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _subtitleOffsetMsMeta = const VerificationMeta(
+    'subtitleOffsetMs',
+  );
+  @override
+  late final GeneratedColumn<int> subtitleOffsetMs = GeneratedColumn<int>(
+    'subtitle_offset_ms',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _audioTrackMeta = const VerificationMeta(
+    'audioTrack',
+  );
+  @override
+  late final GeneratedColumn<int> audioTrack = GeneratedColumn<int>(
+    'audio_track',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _questionsJsonMeta = const VerificationMeta(
+    'questionsJson',
+  );
+  @override
+  late final GeneratedColumn<String> questionsJson = GeneratedColumn<String>(
+    'questions_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sourceTrackIdMeta = const VerificationMeta(
+    'sourceTrackId',
+  );
+  @override
+  late final GeneratedColumn<String> sourceTrackId = GeneratedColumn<String>(
+    'source_track_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    showId,
+    episodeId,
+    createdAt,
+    levelsJson,
+    typesJson,
+    questionCount,
+    subtitleOffsetMs,
+    audioTrack,
+    questionsJson,
+    sourceTrackId,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'quizzes';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<QuizRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('show_id')) {
+      context.handle(
+        _showIdMeta,
+        showId.isAcceptableOrUnknown(data['show_id']!, _showIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_showIdMeta);
+    }
+    if (data.containsKey('episode_id')) {
+      context.handle(
+        _episodeIdMeta,
+        episodeId.isAcceptableOrUnknown(data['episode_id']!, _episodeIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_episodeIdMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('levels_json')) {
+      context.handle(
+        _levelsJsonMeta,
+        levelsJson.isAcceptableOrUnknown(data['levels_json']!, _levelsJsonMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_levelsJsonMeta);
+    }
+    if (data.containsKey('types_json')) {
+      context.handle(
+        _typesJsonMeta,
+        typesJson.isAcceptableOrUnknown(data['types_json']!, _typesJsonMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_typesJsonMeta);
+    }
+    if (data.containsKey('question_count')) {
+      context.handle(
+        _questionCountMeta,
+        questionCount.isAcceptableOrUnknown(
+          data['question_count']!,
+          _questionCountMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_questionCountMeta);
+    }
+    if (data.containsKey('subtitle_offset_ms')) {
+      context.handle(
+        _subtitleOffsetMsMeta,
+        subtitleOffsetMs.isAcceptableOrUnknown(
+          data['subtitle_offset_ms']!,
+          _subtitleOffsetMsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('audio_track')) {
+      context.handle(
+        _audioTrackMeta,
+        audioTrack.isAcceptableOrUnknown(data['audio_track']!, _audioTrackMeta),
+      );
+    }
+    if (data.containsKey('questions_json')) {
+      context.handle(
+        _questionsJsonMeta,
+        questionsJson.isAcceptableOrUnknown(
+          data['questions_json']!,
+          _questionsJsonMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_questionsJsonMeta);
+    }
+    if (data.containsKey('source_track_id')) {
+      context.handle(
+        _sourceTrackIdMeta,
+        sourceTrackId.isAcceptableOrUnknown(
+          data['source_track_id']!,
+          _sourceTrackIdMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  QuizRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return QuizRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      showId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}show_id'],
+      )!,
+      episodeId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}episode_id'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+      levelsJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}levels_json'],
+      )!,
+      typesJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}types_json'],
+      )!,
+      questionCount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}question_count'],
+      )!,
+      subtitleOffsetMs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}subtitle_offset_ms'],
+      )!,
+      audioTrack: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}audio_track'],
+      )!,
+      questionsJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}questions_json'],
+      )!,
+      sourceTrackId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source_track_id'],
+      ),
+    );
+  }
+
+  @override
+  $QuizzesTable createAlias(String alias) {
+    return $QuizzesTable(attachedDatabase, alias);
+  }
+}
+
+class QuizRow extends DataClass implements Insertable<QuizRow> {
+  final String id;
+  final String showId;
+  final String episodeId;
+  final int createdAt;
+
+  /// JSON list of selected JLPT level names.
+  final String levelsJson;
+
+  /// JSON list of enabled question type names.
+  final String typesJson;
+  final int questionCount;
+
+  /// Subtitle/clip offset in milliseconds used while generating this quiz.
+  final int subtitleOffsetMs;
+
+  /// Zero-based ordinal of the source audio stream used for clips.
+  final int audioTrack;
+
+  /// Full JSON snapshot of the generated questions, including clip paths.
+  final String questionsJson;
+  final String? sourceTrackId;
+  const QuizRow({
+    required this.id,
+    required this.showId,
+    required this.episodeId,
+    required this.createdAt,
+    required this.levelsJson,
+    required this.typesJson,
+    required this.questionCount,
+    required this.subtitleOffsetMs,
+    required this.audioTrack,
+    required this.questionsJson,
+    this.sourceTrackId,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['show_id'] = Variable<String>(showId);
+    map['episode_id'] = Variable<String>(episodeId);
+    map['created_at'] = Variable<int>(createdAt);
+    map['levels_json'] = Variable<String>(levelsJson);
+    map['types_json'] = Variable<String>(typesJson);
+    map['question_count'] = Variable<int>(questionCount);
+    map['subtitle_offset_ms'] = Variable<int>(subtitleOffsetMs);
+    map['audio_track'] = Variable<int>(audioTrack);
+    map['questions_json'] = Variable<String>(questionsJson);
+    if (!nullToAbsent || sourceTrackId != null) {
+      map['source_track_id'] = Variable<String>(sourceTrackId);
+    }
+    return map;
+  }
+
+  QuizzesCompanion toCompanion(bool nullToAbsent) {
+    return QuizzesCompanion(
+      id: Value(id),
+      showId: Value(showId),
+      episodeId: Value(episodeId),
+      createdAt: Value(createdAt),
+      levelsJson: Value(levelsJson),
+      typesJson: Value(typesJson),
+      questionCount: Value(questionCount),
+      subtitleOffsetMs: Value(subtitleOffsetMs),
+      audioTrack: Value(audioTrack),
+      questionsJson: Value(questionsJson),
+      sourceTrackId: sourceTrackId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(sourceTrackId),
+    );
+  }
+
+  factory QuizRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return QuizRow(
+      id: serializer.fromJson<String>(json['id']),
+      showId: serializer.fromJson<String>(json['showId']),
+      episodeId: serializer.fromJson<String>(json['episodeId']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+      levelsJson: serializer.fromJson<String>(json['levelsJson']),
+      typesJson: serializer.fromJson<String>(json['typesJson']),
+      questionCount: serializer.fromJson<int>(json['questionCount']),
+      subtitleOffsetMs: serializer.fromJson<int>(json['subtitleOffsetMs']),
+      audioTrack: serializer.fromJson<int>(json['audioTrack']),
+      questionsJson: serializer.fromJson<String>(json['questionsJson']),
+      sourceTrackId: serializer.fromJson<String?>(json['sourceTrackId']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'showId': serializer.toJson<String>(showId),
+      'episodeId': serializer.toJson<String>(episodeId),
+      'createdAt': serializer.toJson<int>(createdAt),
+      'levelsJson': serializer.toJson<String>(levelsJson),
+      'typesJson': serializer.toJson<String>(typesJson),
+      'questionCount': serializer.toJson<int>(questionCount),
+      'subtitleOffsetMs': serializer.toJson<int>(subtitleOffsetMs),
+      'audioTrack': serializer.toJson<int>(audioTrack),
+      'questionsJson': serializer.toJson<String>(questionsJson),
+      'sourceTrackId': serializer.toJson<String?>(sourceTrackId),
+    };
+  }
+
+  QuizRow copyWith({
+    String? id,
+    String? showId,
+    String? episodeId,
+    int? createdAt,
+    String? levelsJson,
+    String? typesJson,
+    int? questionCount,
+    int? subtitleOffsetMs,
+    int? audioTrack,
+    String? questionsJson,
+    Value<String?> sourceTrackId = const Value.absent(),
+  }) => QuizRow(
+    id: id ?? this.id,
+    showId: showId ?? this.showId,
+    episodeId: episodeId ?? this.episodeId,
+    createdAt: createdAt ?? this.createdAt,
+    levelsJson: levelsJson ?? this.levelsJson,
+    typesJson: typesJson ?? this.typesJson,
+    questionCount: questionCount ?? this.questionCount,
+    subtitleOffsetMs: subtitleOffsetMs ?? this.subtitleOffsetMs,
+    audioTrack: audioTrack ?? this.audioTrack,
+    questionsJson: questionsJson ?? this.questionsJson,
+    sourceTrackId: sourceTrackId.present
+        ? sourceTrackId.value
+        : this.sourceTrackId,
+  );
+  QuizRow copyWithCompanion(QuizzesCompanion data) {
+    return QuizRow(
+      id: data.id.present ? data.id.value : this.id,
+      showId: data.showId.present ? data.showId.value : this.showId,
+      episodeId: data.episodeId.present ? data.episodeId.value : this.episodeId,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      levelsJson: data.levelsJson.present
+          ? data.levelsJson.value
+          : this.levelsJson,
+      typesJson: data.typesJson.present ? data.typesJson.value : this.typesJson,
+      questionCount: data.questionCount.present
+          ? data.questionCount.value
+          : this.questionCount,
+      subtitleOffsetMs: data.subtitleOffsetMs.present
+          ? data.subtitleOffsetMs.value
+          : this.subtitleOffsetMs,
+      audioTrack: data.audioTrack.present
+          ? data.audioTrack.value
+          : this.audioTrack,
+      questionsJson: data.questionsJson.present
+          ? data.questionsJson.value
+          : this.questionsJson,
+      sourceTrackId: data.sourceTrackId.present
+          ? data.sourceTrackId.value
+          : this.sourceTrackId,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('QuizRow(')
+          ..write('id: $id, ')
+          ..write('showId: $showId, ')
+          ..write('episodeId: $episodeId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('levelsJson: $levelsJson, ')
+          ..write('typesJson: $typesJson, ')
+          ..write('questionCount: $questionCount, ')
+          ..write('subtitleOffsetMs: $subtitleOffsetMs, ')
+          ..write('audioTrack: $audioTrack, ')
+          ..write('questionsJson: $questionsJson, ')
+          ..write('sourceTrackId: $sourceTrackId')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    showId,
+    episodeId,
+    createdAt,
+    levelsJson,
+    typesJson,
+    questionCount,
+    subtitleOffsetMs,
+    audioTrack,
+    questionsJson,
+    sourceTrackId,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is QuizRow &&
+          other.id == this.id &&
+          other.showId == this.showId &&
+          other.episodeId == this.episodeId &&
+          other.createdAt == this.createdAt &&
+          other.levelsJson == this.levelsJson &&
+          other.typesJson == this.typesJson &&
+          other.questionCount == this.questionCount &&
+          other.subtitleOffsetMs == this.subtitleOffsetMs &&
+          other.audioTrack == this.audioTrack &&
+          other.questionsJson == this.questionsJson &&
+          other.sourceTrackId == this.sourceTrackId);
+}
+
+class QuizzesCompanion extends UpdateCompanion<QuizRow> {
+  final Value<String> id;
+  final Value<String> showId;
+  final Value<String> episodeId;
+  final Value<int> createdAt;
+  final Value<String> levelsJson;
+  final Value<String> typesJson;
+  final Value<int> questionCount;
+  final Value<int> subtitleOffsetMs;
+  final Value<int> audioTrack;
+  final Value<String> questionsJson;
+  final Value<String?> sourceTrackId;
+  final Value<int> rowid;
+  const QuizzesCompanion({
+    this.id = const Value.absent(),
+    this.showId = const Value.absent(),
+    this.episodeId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.levelsJson = const Value.absent(),
+    this.typesJson = const Value.absent(),
+    this.questionCount = const Value.absent(),
+    this.subtitleOffsetMs = const Value.absent(),
+    this.audioTrack = const Value.absent(),
+    this.questionsJson = const Value.absent(),
+    this.sourceTrackId = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  QuizzesCompanion.insert({
+    required String id,
+    required String showId,
+    required String episodeId,
+    required int createdAt,
+    required String levelsJson,
+    required String typesJson,
+    required int questionCount,
+    this.subtitleOffsetMs = const Value.absent(),
+    this.audioTrack = const Value.absent(),
+    required String questionsJson,
+    this.sourceTrackId = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       showId = Value(showId),
+       episodeId = Value(episodeId),
+       createdAt = Value(createdAt),
+       levelsJson = Value(levelsJson),
+       typesJson = Value(typesJson),
+       questionCount = Value(questionCount),
+       questionsJson = Value(questionsJson);
+  static Insertable<QuizRow> custom({
+    Expression<String>? id,
+    Expression<String>? showId,
+    Expression<String>? episodeId,
+    Expression<int>? createdAt,
+    Expression<String>? levelsJson,
+    Expression<String>? typesJson,
+    Expression<int>? questionCount,
+    Expression<int>? subtitleOffsetMs,
+    Expression<int>? audioTrack,
+    Expression<String>? questionsJson,
+    Expression<String>? sourceTrackId,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (showId != null) 'show_id': showId,
+      if (episodeId != null) 'episode_id': episodeId,
+      if (createdAt != null) 'created_at': createdAt,
+      if (levelsJson != null) 'levels_json': levelsJson,
+      if (typesJson != null) 'types_json': typesJson,
+      if (questionCount != null) 'question_count': questionCount,
+      if (subtitleOffsetMs != null) 'subtitle_offset_ms': subtitleOffsetMs,
+      if (audioTrack != null) 'audio_track': audioTrack,
+      if (questionsJson != null) 'questions_json': questionsJson,
+      if (sourceTrackId != null) 'source_track_id': sourceTrackId,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  QuizzesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? showId,
+    Value<String>? episodeId,
+    Value<int>? createdAt,
+    Value<String>? levelsJson,
+    Value<String>? typesJson,
+    Value<int>? questionCount,
+    Value<int>? subtitleOffsetMs,
+    Value<int>? audioTrack,
+    Value<String>? questionsJson,
+    Value<String?>? sourceTrackId,
+    Value<int>? rowid,
+  }) {
+    return QuizzesCompanion(
+      id: id ?? this.id,
+      showId: showId ?? this.showId,
+      episodeId: episodeId ?? this.episodeId,
+      createdAt: createdAt ?? this.createdAt,
+      levelsJson: levelsJson ?? this.levelsJson,
+      typesJson: typesJson ?? this.typesJson,
+      questionCount: questionCount ?? this.questionCount,
+      subtitleOffsetMs: subtitleOffsetMs ?? this.subtitleOffsetMs,
+      audioTrack: audioTrack ?? this.audioTrack,
+      questionsJson: questionsJson ?? this.questionsJson,
+      sourceTrackId: sourceTrackId ?? this.sourceTrackId,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (showId.present) {
+      map['show_id'] = Variable<String>(showId.value);
+    }
+    if (episodeId.present) {
+      map['episode_id'] = Variable<String>(episodeId.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (levelsJson.present) {
+      map['levels_json'] = Variable<String>(levelsJson.value);
+    }
+    if (typesJson.present) {
+      map['types_json'] = Variable<String>(typesJson.value);
+    }
+    if (questionCount.present) {
+      map['question_count'] = Variable<int>(questionCount.value);
+    }
+    if (subtitleOffsetMs.present) {
+      map['subtitle_offset_ms'] = Variable<int>(subtitleOffsetMs.value);
+    }
+    if (audioTrack.present) {
+      map['audio_track'] = Variable<int>(audioTrack.value);
+    }
+    if (questionsJson.present) {
+      map['questions_json'] = Variable<String>(questionsJson.value);
+    }
+    if (sourceTrackId.present) {
+      map['source_track_id'] = Variable<String>(sourceTrackId.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('QuizzesCompanion(')
+          ..write('id: $id, ')
+          ..write('showId: $showId, ')
+          ..write('episodeId: $episodeId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('levelsJson: $levelsJson, ')
+          ..write('typesJson: $typesJson, ')
+          ..write('questionCount: $questionCount, ')
+          ..write('subtitleOffsetMs: $subtitleOffsetMs, ')
+          ..write('audioTrack: $audioTrack, ')
+          ..write('questionsJson: $questionsJson, ')
+          ..write('sourceTrackId: $sourceTrackId, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $QuizAttemptsTable extends QuizAttempts
+    with TableInfo<$QuizAttemptsTable, QuizAttemptRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $QuizAttemptsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _quizIdMeta = const VerificationMeta('quizId');
+  @override
+  late final GeneratedColumn<String> quizId = GeneratedColumn<String>(
+    'quiz_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES quizzes (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _startedAtMeta = const VerificationMeta(
+    'startedAt',
+  );
+  @override
+  late final GeneratedColumn<int> startedAt = GeneratedColumn<int>(
+    'started_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _completedAtMeta = const VerificationMeta(
+    'completedAt',
+  );
+  @override
+  late final GeneratedColumn<int> completedAt = GeneratedColumn<int>(
+    'completed_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _scoreMeta = const VerificationMeta('score');
+  @override
+  late final GeneratedColumn<int> score = GeneratedColumn<int>(
+    'score',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _totalMeta = const VerificationMeta('total');
+  @override
+  late final GeneratedColumn<int> total = GeneratedColumn<int>(
+    'total',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _elapsedMsMeta = const VerificationMeta(
+    'elapsedMs',
+  );
+  @override
+  late final GeneratedColumn<int> elapsedMs = GeneratedColumn<int>(
+    'elapsed_ms',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _answersJsonMeta = const VerificationMeta(
+    'answersJson',
+  );
+  @override
+  late final GeneratedColumn<String> answersJson = GeneratedColumn<String>(
+    'answers_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    quizId,
+    startedAt,
+    completedAt,
+    score,
+    total,
+    elapsedMs,
+    answersJson,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'quiz_attempts';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<QuizAttemptRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('quiz_id')) {
+      context.handle(
+        _quizIdMeta,
+        quizId.isAcceptableOrUnknown(data['quiz_id']!, _quizIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_quizIdMeta);
+    }
+    if (data.containsKey('started_at')) {
+      context.handle(
+        _startedAtMeta,
+        startedAt.isAcceptableOrUnknown(data['started_at']!, _startedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_startedAtMeta);
+    }
+    if (data.containsKey('completed_at')) {
+      context.handle(
+        _completedAtMeta,
+        completedAt.isAcceptableOrUnknown(
+          data['completed_at']!,
+          _completedAtMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_completedAtMeta);
+    }
+    if (data.containsKey('score')) {
+      context.handle(
+        _scoreMeta,
+        score.isAcceptableOrUnknown(data['score']!, _scoreMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_scoreMeta);
+    }
+    if (data.containsKey('total')) {
+      context.handle(
+        _totalMeta,
+        total.isAcceptableOrUnknown(data['total']!, _totalMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_totalMeta);
+    }
+    if (data.containsKey('elapsed_ms')) {
+      context.handle(
+        _elapsedMsMeta,
+        elapsedMs.isAcceptableOrUnknown(data['elapsed_ms']!, _elapsedMsMeta),
+      );
+    }
+    if (data.containsKey('answers_json')) {
+      context.handle(
+        _answersJsonMeta,
+        answersJson.isAcceptableOrUnknown(
+          data['answers_json']!,
+          _answersJsonMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_answersJsonMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  QuizAttemptRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return QuizAttemptRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      quizId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}quiz_id'],
+      )!,
+      startedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}started_at'],
+      )!,
+      completedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}completed_at'],
+      )!,
+      score: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}score'],
+      )!,
+      total: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}total'],
+      )!,
+      elapsedMs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}elapsed_ms'],
+      )!,
+      answersJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}answers_json'],
+      )!,
+    );
+  }
+
+  @override
+  $QuizAttemptsTable createAlias(String alias) {
+    return $QuizAttemptsTable(attachedDatabase, alias);
+  }
+}
+
+class QuizAttemptRow extends DataClass implements Insertable<QuizAttemptRow> {
+  final String id;
+  final String quizId;
+  final int startedAt;
+  final int completedAt;
+  final int score;
+  final int total;
+  final int elapsedMs;
+
+  /// JSON list of answers (question id, response text, correctness).
+  final String answersJson;
+  const QuizAttemptRow({
+    required this.id,
+    required this.quizId,
+    required this.startedAt,
+    required this.completedAt,
+    required this.score,
+    required this.total,
+    required this.elapsedMs,
+    required this.answersJson,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['quiz_id'] = Variable<String>(quizId);
+    map['started_at'] = Variable<int>(startedAt);
+    map['completed_at'] = Variable<int>(completedAt);
+    map['score'] = Variable<int>(score);
+    map['total'] = Variable<int>(total);
+    map['elapsed_ms'] = Variable<int>(elapsedMs);
+    map['answers_json'] = Variable<String>(answersJson);
+    return map;
+  }
+
+  QuizAttemptsCompanion toCompanion(bool nullToAbsent) {
+    return QuizAttemptsCompanion(
+      id: Value(id),
+      quizId: Value(quizId),
+      startedAt: Value(startedAt),
+      completedAt: Value(completedAt),
+      score: Value(score),
+      total: Value(total),
+      elapsedMs: Value(elapsedMs),
+      answersJson: Value(answersJson),
+    );
+  }
+
+  factory QuizAttemptRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return QuizAttemptRow(
+      id: serializer.fromJson<String>(json['id']),
+      quizId: serializer.fromJson<String>(json['quizId']),
+      startedAt: serializer.fromJson<int>(json['startedAt']),
+      completedAt: serializer.fromJson<int>(json['completedAt']),
+      score: serializer.fromJson<int>(json['score']),
+      total: serializer.fromJson<int>(json['total']),
+      elapsedMs: serializer.fromJson<int>(json['elapsedMs']),
+      answersJson: serializer.fromJson<String>(json['answersJson']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'quizId': serializer.toJson<String>(quizId),
+      'startedAt': serializer.toJson<int>(startedAt),
+      'completedAt': serializer.toJson<int>(completedAt),
+      'score': serializer.toJson<int>(score),
+      'total': serializer.toJson<int>(total),
+      'elapsedMs': serializer.toJson<int>(elapsedMs),
+      'answersJson': serializer.toJson<String>(answersJson),
+    };
+  }
+
+  QuizAttemptRow copyWith({
+    String? id,
+    String? quizId,
+    int? startedAt,
+    int? completedAt,
+    int? score,
+    int? total,
+    int? elapsedMs,
+    String? answersJson,
+  }) => QuizAttemptRow(
+    id: id ?? this.id,
+    quizId: quizId ?? this.quizId,
+    startedAt: startedAt ?? this.startedAt,
+    completedAt: completedAt ?? this.completedAt,
+    score: score ?? this.score,
+    total: total ?? this.total,
+    elapsedMs: elapsedMs ?? this.elapsedMs,
+    answersJson: answersJson ?? this.answersJson,
+  );
+  QuizAttemptRow copyWithCompanion(QuizAttemptsCompanion data) {
+    return QuizAttemptRow(
+      id: data.id.present ? data.id.value : this.id,
+      quizId: data.quizId.present ? data.quizId.value : this.quizId,
+      startedAt: data.startedAt.present ? data.startedAt.value : this.startedAt,
+      completedAt: data.completedAt.present
+          ? data.completedAt.value
+          : this.completedAt,
+      score: data.score.present ? data.score.value : this.score,
+      total: data.total.present ? data.total.value : this.total,
+      elapsedMs: data.elapsedMs.present ? data.elapsedMs.value : this.elapsedMs,
+      answersJson: data.answersJson.present
+          ? data.answersJson.value
+          : this.answersJson,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('QuizAttemptRow(')
+          ..write('id: $id, ')
+          ..write('quizId: $quizId, ')
+          ..write('startedAt: $startedAt, ')
+          ..write('completedAt: $completedAt, ')
+          ..write('score: $score, ')
+          ..write('total: $total, ')
+          ..write('elapsedMs: $elapsedMs, ')
+          ..write('answersJson: $answersJson')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    quizId,
+    startedAt,
+    completedAt,
+    score,
+    total,
+    elapsedMs,
+    answersJson,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is QuizAttemptRow &&
+          other.id == this.id &&
+          other.quizId == this.quizId &&
+          other.startedAt == this.startedAt &&
+          other.completedAt == this.completedAt &&
+          other.score == this.score &&
+          other.total == this.total &&
+          other.elapsedMs == this.elapsedMs &&
+          other.answersJson == this.answersJson);
+}
+
+class QuizAttemptsCompanion extends UpdateCompanion<QuizAttemptRow> {
+  final Value<String> id;
+  final Value<String> quizId;
+  final Value<int> startedAt;
+  final Value<int> completedAt;
+  final Value<int> score;
+  final Value<int> total;
+  final Value<int> elapsedMs;
+  final Value<String> answersJson;
+  final Value<int> rowid;
+  const QuizAttemptsCompanion({
+    this.id = const Value.absent(),
+    this.quizId = const Value.absent(),
+    this.startedAt = const Value.absent(),
+    this.completedAt = const Value.absent(),
+    this.score = const Value.absent(),
+    this.total = const Value.absent(),
+    this.elapsedMs = const Value.absent(),
+    this.answersJson = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  QuizAttemptsCompanion.insert({
+    required String id,
+    required String quizId,
+    required int startedAt,
+    required int completedAt,
+    required int score,
+    required int total,
+    this.elapsedMs = const Value.absent(),
+    required String answersJson,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       quizId = Value(quizId),
+       startedAt = Value(startedAt),
+       completedAt = Value(completedAt),
+       score = Value(score),
+       total = Value(total),
+       answersJson = Value(answersJson);
+  static Insertable<QuizAttemptRow> custom({
+    Expression<String>? id,
+    Expression<String>? quizId,
+    Expression<int>? startedAt,
+    Expression<int>? completedAt,
+    Expression<int>? score,
+    Expression<int>? total,
+    Expression<int>? elapsedMs,
+    Expression<String>? answersJson,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (quizId != null) 'quiz_id': quizId,
+      if (startedAt != null) 'started_at': startedAt,
+      if (completedAt != null) 'completed_at': completedAt,
+      if (score != null) 'score': score,
+      if (total != null) 'total': total,
+      if (elapsedMs != null) 'elapsed_ms': elapsedMs,
+      if (answersJson != null) 'answers_json': answersJson,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  QuizAttemptsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? quizId,
+    Value<int>? startedAt,
+    Value<int>? completedAt,
+    Value<int>? score,
+    Value<int>? total,
+    Value<int>? elapsedMs,
+    Value<String>? answersJson,
+    Value<int>? rowid,
+  }) {
+    return QuizAttemptsCompanion(
+      id: id ?? this.id,
+      quizId: quizId ?? this.quizId,
+      startedAt: startedAt ?? this.startedAt,
+      completedAt: completedAt ?? this.completedAt,
+      score: score ?? this.score,
+      total: total ?? this.total,
+      elapsedMs: elapsedMs ?? this.elapsedMs,
+      answersJson: answersJson ?? this.answersJson,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (quizId.present) {
+      map['quiz_id'] = Variable<String>(quizId.value);
+    }
+    if (startedAt.present) {
+      map['started_at'] = Variable<int>(startedAt.value);
+    }
+    if (completedAt.present) {
+      map['completed_at'] = Variable<int>(completedAt.value);
+    }
+    if (score.present) {
+      map['score'] = Variable<int>(score.value);
+    }
+    if (total.present) {
+      map['total'] = Variable<int>(total.value);
+    }
+    if (elapsedMs.present) {
+      map['elapsed_ms'] = Variable<int>(elapsedMs.value);
+    }
+    if (answersJson.present) {
+      map['answers_json'] = Variable<String>(answersJson.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('QuizAttemptsCompanion(')
+          ..write('id: $id, ')
+          ..write('quizId: $quizId, ')
+          ..write('startedAt: $startedAt, ')
+          ..write('completedAt: $completedAt, ')
+          ..write('score: $score, ')
+          ..write('total: $total, ')
+          ..write('elapsedMs: $elapsedMs, ')
+          ..write('answersJson: $answersJson, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -18637,6 +19848,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     this,
   );
   late final $JlptShowStatsTable jlptShowStats = $JlptShowStatsTable(this);
+  late final $QuizzesTable quizzes = $QuizzesTable(this);
+  late final $QuizAttemptsTable quizAttempts = $QuizAttemptsTable(this);
   late final Index idxLibraryShowsAnilist = Index(
     'idx_library_shows_anilist',
     'CREATE UNIQUE INDEX idx_library_shows_anilist ON library_shows (anilist_id)',
@@ -18797,6 +20010,22 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     'idx_jlpt_words_level',
     'CREATE INDEX idx_jlpt_words_level ON jlpt_episode_words (level)',
   );
+  late final Index idxQuizzesEpisode = Index(
+    'idx_quizzes_episode',
+    'CREATE INDEX idx_quizzes_episode ON quizzes (episode_id)',
+  );
+  late final Index idxQuizzesCreated = Index(
+    'idx_quizzes_created',
+    'CREATE INDEX idx_quizzes_created ON quizzes (created_at)',
+  );
+  late final Index idxQuizAttemptsQuiz = Index(
+    'idx_quiz_attempts_quiz',
+    'CREATE INDEX idx_quiz_attempts_quiz ON quiz_attempts (quiz_id)',
+  );
+  late final Index idxQuizAttemptsCompleted = Index(
+    'idx_quiz_attempts_completed',
+    'CREATE INDEX idx_quiz_attempts_completed ON quiz_attempts (completed_at)',
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -18835,6 +20064,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     jlptEpisodeStats,
     jlptEpisodeWords,
     jlptShowStats,
+    quizzes,
+    quizAttempts,
     idxLibraryShowsAnilist,
     idxLibraryEpisodesShow,
     idxLibraryEpisodesShowNumber,
@@ -18875,6 +20106,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     idxInventoryEquipped,
     idxJlptWordsEpisode,
     idxJlptWordsLevel,
+    idxQuizzesEpisode,
+    idxQuizzesCreated,
+    idxQuizAttemptsQuiz,
+    idxQuizAttemptsCompleted,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -19045,6 +20280,27 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('jlpt_show_stats', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'library_shows',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('quizzes', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'library_episodes',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('quizzes', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'quizzes',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('quiz_attempts', kind: UpdateKind.delete)],
     ),
   ]);
 }
@@ -19341,6 +20597,25 @@ final class $$LibraryShowsTableReferences
       manager.$state.copyWith(prefetchedData: cache),
     );
   }
+
+  static MultiTypedResultKey<$QuizzesTable, List<QuizRow>> _quizzesRefsTable(
+    _$AppDatabase db,
+  ) => MultiTypedResultKey.fromTable(
+    db.quizzes,
+    aliasName: 'library_shows__id__quizzes__show_id',
+  );
+
+  $$QuizzesTableProcessedTableManager get quizzesRefs {
+    final manager = $$QuizzesTableTableManager(
+      $_db,
+      $_db.quizzes,
+    ).filter((f) => f.showId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_quizzesRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
 }
 
 class $$LibraryShowsTableFilterComposer
@@ -19523,6 +20798,31 @@ class $$LibraryShowsTableFilterComposer
           }) => $$JlptShowStatsTableFilterComposer(
             $db: $db,
             $table: $db.jlptShowStats,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> quizzesRefs(
+    Expression<bool> Function($$QuizzesTableFilterComposer f) f,
+  ) {
+    final $$QuizzesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.quizzes,
+      getReferencedColumn: (t) => t.showId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$QuizzesTableFilterComposer(
+            $db: $db,
+            $table: $db.quizzes,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -19795,6 +21095,31 @@ class $$LibraryShowsTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> quizzesRefs<T extends Object>(
+    Expression<T> Function($$QuizzesTableAnnotationComposer a) f,
+  ) {
+    final $$QuizzesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.quizzes,
+      getReferencedColumn: (t) => t.showId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$QuizzesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.quizzes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$LibraryShowsTableTableManager
@@ -19815,6 +21140,7 @@ class $$LibraryShowsTableTableManager
             bool notesRefs,
             bool jlptEpisodeStatsRefs,
             bool jlptShowStatsRefs,
+            bool quizzesRefs,
           })
         > {
   $$LibraryShowsTableTableManager(_$AppDatabase db, $LibraryShowsTable table)
@@ -19918,6 +21244,7 @@ class $$LibraryShowsTableTableManager
                 notesRefs = false,
                 jlptEpisodeStatsRefs = false,
                 jlptShowStatsRefs = false,
+                quizzesRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
@@ -19926,6 +21253,7 @@ class $$LibraryShowsTableTableManager
                     if (notesRefs) db.notes,
                     if (jlptEpisodeStatsRefs) db.jlptEpisodeStats,
                     if (jlptShowStatsRefs) db.jlptShowStats,
+                    if (quizzesRefs) db.quizzes,
                   ],
                   addJoins: null,
                   getPrefetchedDataCallback: (items) async {
@@ -20010,6 +21338,26 @@ class $$LibraryShowsTableTableManager
                           referencedColumn: 'show_id',
                           typedResults: items,
                         ),
+                      if (quizzesRefs)
+                        await $_getPrefetchedDataByColumns<
+                          LibraryShowRow,
+                          $LibraryShowsTable,
+                          QuizRow,
+                          $QuizzesTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$LibraryShowsTableReferences
+                              ._quizzesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$LibraryShowsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).quizzesRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'show_id',
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -20035,6 +21383,7 @@ typedef $$LibraryShowsTableProcessedTableManager =
         bool notesRefs,
         bool jlptEpisodeStatsRefs,
         bool jlptShowStatsRefs,
+        bool quizzesRefs,
       })
     >;
 typedef $$LibraryEpisodesTableCreateCompanionBuilder =
@@ -20193,6 +21542,25 @@ final class $$LibraryEpisodesTableReferences
     final cache = $_typedResult.readTableOrNull(
       _jlptEpisodeWordsRefsTable($_db),
     );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$QuizzesTable, List<QuizRow>> _quizzesRefsTable(
+    _$AppDatabase db,
+  ) => MultiTypedResultKey.fromTable(
+    db.quizzes,
+    aliasName: 'library_episodes__id__quizzes__episode_id',
+  );
+
+  $$QuizzesTableProcessedTableManager get quizzesRefs {
+    final manager = $$QuizzesTableTableManager(
+      $_db,
+      $_db.quizzes,
+    ).filter((f) => f.episodeId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_quizzesRefsTable($_db));
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
     );
@@ -20412,6 +21780,31 @@ class $$LibraryEpisodesTableFilterComposer
           }) => $$JlptEpisodeWordsTableFilterComposer(
             $db: $db,
             $table: $db.jlptEpisodeWords,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> quizzesRefs(
+    Expression<bool> Function($$QuizzesTableFilterComposer f) f,
+  ) {
+    final $$QuizzesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.quizzes,
+      getReferencedColumn: (t) => t.episodeId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$QuizzesTableFilterComposer(
+            $db: $db,
+            $table: $db.quizzes,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -20723,6 +22116,31 @@ class $$LibraryEpisodesTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> quizzesRefs<T extends Object>(
+    Expression<T> Function($$QuizzesTableAnnotationComposer a) f,
+  ) {
+    final $$QuizzesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.quizzes,
+      getReferencedColumn: (t) => t.episodeId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$QuizzesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.quizzes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$LibraryEpisodesTableTableManager
@@ -20745,6 +22163,7 @@ class $$LibraryEpisodesTableTableManager
             bool aiThreadsRefs,
             bool jlptEpisodeStatsRefs,
             bool jlptEpisodeWordsRefs,
+            bool quizzesRefs,
           })
         > {
   $$LibraryEpisodesTableTableManager(
@@ -20844,6 +22263,7 @@ class $$LibraryEpisodesTableTableManager
                 aiThreadsRefs = false,
                 jlptEpisodeStatsRefs = false,
                 jlptEpisodeWordsRefs = false,
+                quizzesRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
@@ -20853,6 +22273,7 @@ class $$LibraryEpisodesTableTableManager
                     if (aiThreadsRefs) db.aiThreads,
                     if (jlptEpisodeStatsRefs) db.jlptEpisodeStats,
                     if (jlptEpisodeWordsRefs) db.jlptEpisodeWords,
+                    if (quizzesRefs) db.quizzes,
                   ],
                   addJoins:
                       <
@@ -20986,6 +22407,26 @@ class $$LibraryEpisodesTableTableManager
                           referencedColumn: 'episode_id',
                           typedResults: items,
                         ),
+                      if (quizzesRefs)
+                        await $_getPrefetchedDataByColumns<
+                          LibraryEpisodeRow,
+                          $LibraryEpisodesTable,
+                          QuizRow,
+                          $QuizzesTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$LibraryEpisodesTableReferences
+                              ._quizzesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$LibraryEpisodesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).quizzesRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'episode_id',
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -21013,6 +22454,7 @@ typedef $$LibraryEpisodesTableProcessedTableManager =
         bool aiThreadsRefs,
         bool jlptEpisodeStatsRefs,
         bool jlptEpisodeWordsRefs,
+        bool quizzesRefs,
       })
     >;
 typedef $$SubtitleTracksTableCreateCompanionBuilder =
@@ -33531,6 +34973,1006 @@ typedef $$JlptShowStatsTableProcessedTableManager =
       JlptShowStatsRow,
       PrefetchHooks Function({bool showId})
     >;
+typedef $$QuizzesTableCreateCompanionBuilder = QuizzesCompanion Function({
+  required String id,
+  required String showId,
+  required String episodeId,
+  required int createdAt,
+  required String levelsJson,
+  required String typesJson,
+  required int questionCount,
+  Value<int> subtitleOffsetMs,
+  Value<int> audioTrack,
+  required String questionsJson,
+  Value<String?> sourceTrackId,
+  Value<int> rowid,
+});
+typedef $$QuizzesTableUpdateCompanionBuilder = QuizzesCompanion Function({
+  Value<String> id,
+  Value<String> showId,
+  Value<String> episodeId,
+  Value<int> createdAt,
+  Value<String> levelsJson,
+  Value<String> typesJson,
+  Value<int> questionCount,
+  Value<int> subtitleOffsetMs,
+  Value<int> audioTrack,
+  Value<String> questionsJson,
+  Value<String?> sourceTrackId,
+  Value<int> rowid,
+});
+
+final class $$QuizzesTableReferences
+    extends BaseReferences<_$AppDatabase, $QuizzesTable, QuizRow> {
+  $$QuizzesTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $LibraryShowsTable _showIdTable(_$AppDatabase db) =>
+      db.libraryShows.createAlias('quizzes__show_id__library_shows__id');
+
+  $$LibraryShowsTableProcessedTableManager get showId {
+    final $_column = $_itemColumn<String>('show_id')!;
+
+    final manager = $$LibraryShowsTableTableManager(
+      $_db,
+      $_db.libraryShows,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_showIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $LibraryEpisodesTable _episodeIdTable(_$AppDatabase db) => db
+      .libraryEpisodes
+      .createAlias('quizzes__episode_id__library_episodes__id');
+
+  $$LibraryEpisodesTableProcessedTableManager get episodeId {
+    final $_column = $_itemColumn<String>('episode_id')!;
+
+    final manager = $$LibraryEpisodesTableTableManager(
+      $_db,
+      $_db.libraryEpisodes,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_episodeIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static MultiTypedResultKey<$QuizAttemptsTable, List<QuizAttemptRow>>
+  _quizAttemptsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.quizAttempts,
+    aliasName: 'quizzes__id__quiz_attempts__quiz_id',
+  );
+
+  $$QuizAttemptsTableProcessedTableManager get quizAttemptsRefs {
+    final manager = $$QuizAttemptsTableTableManager(
+      $_db,
+      $_db.quizAttempts,
+    ).filter((f) => f.quizId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_quizAttemptsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$QuizzesTableFilterComposer
+    extends Composer<_$AppDatabase, $QuizzesTable> {
+  $$QuizzesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get levelsJson => $composableBuilder(
+    column: $table.levelsJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get typesJson => $composableBuilder(
+    column: $table.typesJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get questionCount => $composableBuilder(
+    column: $table.questionCount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get subtitleOffsetMs => $composableBuilder(
+    column: $table.subtitleOffsetMs,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get audioTrack => $composableBuilder(
+    column: $table.audioTrack,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get questionsJson => $composableBuilder(
+    column: $table.questionsJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sourceTrackId => $composableBuilder(
+    column: $table.sourceTrackId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$LibraryShowsTableFilterComposer get showId {
+    final $$LibraryShowsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.showId,
+      referencedTable: $db.libraryShows,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$LibraryShowsTableFilterComposer(
+            $db: $db,
+            $table: $db.libraryShows,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$LibraryEpisodesTableFilterComposer get episodeId {
+    final $$LibraryEpisodesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.episodeId,
+      referencedTable: $db.libraryEpisodes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$LibraryEpisodesTableFilterComposer(
+            $db: $db,
+            $table: $db.libraryEpisodes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<bool> quizAttemptsRefs(
+    Expression<bool> Function($$QuizAttemptsTableFilterComposer f) f,
+  ) {
+    final $$QuizAttemptsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.quizAttempts,
+      getReferencedColumn: (t) => t.quizId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$QuizAttemptsTableFilterComposer(
+            $db: $db,
+            $table: $db.quizAttempts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$QuizzesTableOrderingComposer
+    extends Composer<_$AppDatabase, $QuizzesTable> {
+  $$QuizzesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get levelsJson => $composableBuilder(
+    column: $table.levelsJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get typesJson => $composableBuilder(
+    column: $table.typesJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get questionCount => $composableBuilder(
+    column: $table.questionCount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get subtitleOffsetMs => $composableBuilder(
+    column: $table.subtitleOffsetMs,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get audioTrack => $composableBuilder(
+    column: $table.audioTrack,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get questionsJson => $composableBuilder(
+    column: $table.questionsJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sourceTrackId => $composableBuilder(
+    column: $table.sourceTrackId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$LibraryShowsTableOrderingComposer get showId {
+    final $$LibraryShowsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.showId,
+      referencedTable: $db.libraryShows,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$LibraryShowsTableOrderingComposer(
+            $db: $db,
+            $table: $db.libraryShows,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$LibraryEpisodesTableOrderingComposer get episodeId {
+    final $$LibraryEpisodesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.episodeId,
+      referencedTable: $db.libraryEpisodes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$LibraryEpisodesTableOrderingComposer(
+            $db: $db,
+            $table: $db.libraryEpisodes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$QuizzesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $QuizzesTable> {
+  $$QuizzesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<String> get levelsJson => $composableBuilder(
+    column: $table.levelsJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get typesJson =>
+      $composableBuilder(column: $table.typesJson, builder: (column) => column);
+
+  GeneratedColumn<int> get questionCount => $composableBuilder(
+    column: $table.questionCount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get subtitleOffsetMs => $composableBuilder(
+    column: $table.subtitleOffsetMs,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get audioTrack => $composableBuilder(
+    column: $table.audioTrack,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get questionsJson => $composableBuilder(
+    column: $table.questionsJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get sourceTrackId => $composableBuilder(
+    column: $table.sourceTrackId,
+    builder: (column) => column,
+  );
+
+  $$LibraryShowsTableAnnotationComposer get showId {
+    final $$LibraryShowsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.showId,
+      referencedTable: $db.libraryShows,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$LibraryShowsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.libraryShows,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$LibraryEpisodesTableAnnotationComposer get episodeId {
+    final $$LibraryEpisodesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.episodeId,
+      referencedTable: $db.libraryEpisodes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$LibraryEpisodesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.libraryEpisodes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<T> quizAttemptsRefs<T extends Object>(
+    Expression<T> Function($$QuizAttemptsTableAnnotationComposer a) f,
+  ) {
+    final $$QuizAttemptsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.quizAttempts,
+      getReferencedColumn: (t) => t.quizId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$QuizAttemptsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.quizAttempts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$QuizzesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $QuizzesTable,
+          QuizRow,
+          $$QuizzesTableFilterComposer,
+          $$QuizzesTableOrderingComposer,
+          $$QuizzesTableAnnotationComposer,
+          $$QuizzesTableCreateCompanionBuilder,
+          $$QuizzesTableUpdateCompanionBuilder,
+          (QuizRow, $$QuizzesTableReferences),
+          QuizRow,
+          PrefetchHooks Function({
+            bool showId,
+            bool episodeId,
+            bool quizAttemptsRefs,
+          })
+        > {
+  $$QuizzesTableTableManager(_$AppDatabase db, $QuizzesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$QuizzesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$QuizzesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$QuizzesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> showId = const Value.absent(),
+                Value<String> episodeId = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<String> levelsJson = const Value.absent(),
+                Value<String> typesJson = const Value.absent(),
+                Value<int> questionCount = const Value.absent(),
+                Value<int> subtitleOffsetMs = const Value.absent(),
+                Value<int> audioTrack = const Value.absent(),
+                Value<String> questionsJson = const Value.absent(),
+                Value<String?> sourceTrackId = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => QuizzesCompanion(
+                id: id,
+                showId: showId,
+                episodeId: episodeId,
+                createdAt: createdAt,
+                levelsJson: levelsJson,
+                typesJson: typesJson,
+                questionCount: questionCount,
+                subtitleOffsetMs: subtitleOffsetMs,
+                audioTrack: audioTrack,
+                questionsJson: questionsJson,
+                sourceTrackId: sourceTrackId,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String showId,
+                required String episodeId,
+                required int createdAt,
+                required String levelsJson,
+                required String typesJson,
+                required int questionCount,
+                Value<int> subtitleOffsetMs = const Value.absent(),
+                Value<int> audioTrack = const Value.absent(),
+                required String questionsJson,
+                Value<String?> sourceTrackId = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => QuizzesCompanion.insert(
+                id: id,
+                showId: showId,
+                episodeId: episodeId,
+                createdAt: createdAt,
+                levelsJson: levelsJson,
+                typesJson: typesJson,
+                questionCount: questionCount,
+                subtitleOffsetMs: subtitleOffsetMs,
+                audioTrack: audioTrack,
+                questionsJson: questionsJson,
+                sourceTrackId: sourceTrackId,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$QuizzesTable, QuizRow>(table),
+                  $$QuizzesTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({showId = false, episodeId = false, quizAttemptsRefs = false}) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (quizAttemptsRefs) db.quizAttempts,
+                  ],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (showId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.showId,
+                            referencedTable: $$QuizzesTableReferences
+                                ._showIdTable(db),
+                            referencedColumn: $$QuizzesTableReferences
+                                ._showIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+                        if (episodeId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.episodeId,
+                            referencedTable: $$QuizzesTableReferences
+                                ._episodeIdTable(db),
+                            referencedColumn: $$QuizzesTableReferences
+                                ._episodeIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (quizAttemptsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          QuizRow,
+                          $QuizzesTable,
+                          QuizAttemptRow,
+                          $QuizAttemptsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$QuizzesTableReferences
+                              ._quizAttemptsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$QuizzesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).quizAttemptsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'quiz_id',
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$QuizzesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $QuizzesTable,
+      QuizRow,
+      $$QuizzesTableFilterComposer,
+      $$QuizzesTableOrderingComposer,
+      $$QuizzesTableAnnotationComposer,
+      $$QuizzesTableCreateCompanionBuilder,
+      $$QuizzesTableUpdateCompanionBuilder,
+      (QuizRow, $$QuizzesTableReferences),
+      QuizRow,
+      PrefetchHooks Function({
+        bool showId,
+        bool episodeId,
+        bool quizAttemptsRefs,
+      })
+    >;
+typedef $$QuizAttemptsTableCreateCompanionBuilder =
+    QuizAttemptsCompanion Function({
+      required String id,
+      required String quizId,
+      required int startedAt,
+      required int completedAt,
+      required int score,
+      required int total,
+      Value<int> elapsedMs,
+      required String answersJson,
+      Value<int> rowid,
+    });
+typedef $$QuizAttemptsTableUpdateCompanionBuilder =
+    QuizAttemptsCompanion Function({
+      Value<String> id,
+      Value<String> quizId,
+      Value<int> startedAt,
+      Value<int> completedAt,
+      Value<int> score,
+      Value<int> total,
+      Value<int> elapsedMs,
+      Value<String> answersJson,
+      Value<int> rowid,
+    });
+
+final class $$QuizAttemptsTableReferences
+    extends BaseReferences<_$AppDatabase, $QuizAttemptsTable, QuizAttemptRow> {
+  $$QuizAttemptsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $QuizzesTable _quizIdTable(_$AppDatabase db) =>
+      db.quizzes.createAlias('quiz_attempts__quiz_id__quizzes__id');
+
+  $$QuizzesTableProcessedTableManager get quizId {
+    final $_column = $_itemColumn<String>('quiz_id')!;
+
+    final manager = $$QuizzesTableTableManager(
+      $_db,
+      $_db.quizzes,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_quizIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$QuizAttemptsTableFilterComposer
+    extends Composer<_$AppDatabase, $QuizAttemptsTable> {
+  $$QuizAttemptsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get startedAt => $composableBuilder(
+    column: $table.startedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get completedAt => $composableBuilder(
+    column: $table.completedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get score => $composableBuilder(
+    column: $table.score,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get total => $composableBuilder(
+    column: $table.total,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get elapsedMs => $composableBuilder(
+    column: $table.elapsedMs,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get answersJson => $composableBuilder(
+    column: $table.answersJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$QuizzesTableFilterComposer get quizId {
+    final $$QuizzesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.quizId,
+      referencedTable: $db.quizzes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$QuizzesTableFilterComposer(
+            $db: $db,
+            $table: $db.quizzes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$QuizAttemptsTableOrderingComposer
+    extends Composer<_$AppDatabase, $QuizAttemptsTable> {
+  $$QuizAttemptsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get startedAt => $composableBuilder(
+    column: $table.startedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get completedAt => $composableBuilder(
+    column: $table.completedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get score => $composableBuilder(
+    column: $table.score,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get total => $composableBuilder(
+    column: $table.total,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get elapsedMs => $composableBuilder(
+    column: $table.elapsedMs,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get answersJson => $composableBuilder(
+    column: $table.answersJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$QuizzesTableOrderingComposer get quizId {
+    final $$QuizzesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.quizId,
+      referencedTable: $db.quizzes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$QuizzesTableOrderingComposer(
+            $db: $db,
+            $table: $db.quizzes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$QuizAttemptsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $QuizAttemptsTable> {
+  $$QuizAttemptsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get startedAt =>
+      $composableBuilder(column: $table.startedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get completedAt => $composableBuilder(
+    column: $table.completedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get score =>
+      $composableBuilder(column: $table.score, builder: (column) => column);
+
+  GeneratedColumn<int> get total =>
+      $composableBuilder(column: $table.total, builder: (column) => column);
+
+  GeneratedColumn<int> get elapsedMs =>
+      $composableBuilder(column: $table.elapsedMs, builder: (column) => column);
+
+  GeneratedColumn<String> get answersJson => $composableBuilder(
+    column: $table.answersJson,
+    builder: (column) => column,
+  );
+
+  $$QuizzesTableAnnotationComposer get quizId {
+    final $$QuizzesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.quizId,
+      referencedTable: $db.quizzes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$QuizzesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.quizzes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$QuizAttemptsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $QuizAttemptsTable,
+          QuizAttemptRow,
+          $$QuizAttemptsTableFilterComposer,
+          $$QuizAttemptsTableOrderingComposer,
+          $$QuizAttemptsTableAnnotationComposer,
+          $$QuizAttemptsTableCreateCompanionBuilder,
+          $$QuizAttemptsTableUpdateCompanionBuilder,
+          (QuizAttemptRow, $$QuizAttemptsTableReferences),
+          QuizAttemptRow,
+          PrefetchHooks Function({bool quizId})
+        > {
+  $$QuizAttemptsTableTableManager(_$AppDatabase db, $QuizAttemptsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$QuizAttemptsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$QuizAttemptsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$QuizAttemptsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> quizId = const Value.absent(),
+                Value<int> startedAt = const Value.absent(),
+                Value<int> completedAt = const Value.absent(),
+                Value<int> score = const Value.absent(),
+                Value<int> total = const Value.absent(),
+                Value<int> elapsedMs = const Value.absent(),
+                Value<String> answersJson = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => QuizAttemptsCompanion(
+                id: id,
+                quizId: quizId,
+                startedAt: startedAt,
+                completedAt: completedAt,
+                score: score,
+                total: total,
+                elapsedMs: elapsedMs,
+                answersJson: answersJson,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String quizId,
+                required int startedAt,
+                required int completedAt,
+                required int score,
+                required int total,
+                Value<int> elapsedMs = const Value.absent(),
+                required String answersJson,
+                Value<int> rowid = const Value.absent(),
+              }) => QuizAttemptsCompanion.insert(
+                id: id,
+                quizId: quizId,
+                startedAt: startedAt,
+                completedAt: completedAt,
+                score: score,
+                total: total,
+                elapsedMs: elapsedMs,
+                answersJson: answersJson,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$QuizAttemptsTable, QuizAttemptRow>(table),
+                  $$QuizAttemptsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({quizId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (quizId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.quizId,
+                        referencedTable: $$QuizAttemptsTableReferences
+                            ._quizIdTable(db),
+                        referencedColumn: $$QuizAttemptsTableReferences
+                            ._quizIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$QuizAttemptsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $QuizAttemptsTable,
+      QuizAttemptRow,
+      $$QuizAttemptsTableFilterComposer,
+      $$QuizAttemptsTableOrderingComposer,
+      $$QuizAttemptsTableAnnotationComposer,
+      $$QuizAttemptsTableCreateCompanionBuilder,
+      $$QuizAttemptsTableUpdateCompanionBuilder,
+      (QuizAttemptRow, $$QuizAttemptsTableReferences),
+      QuizAttemptRow,
+      PrefetchHooks Function({bool quizId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -33600,4 +36042,8 @@ class $AppDatabaseManager {
       $$JlptEpisodeWordsTableTableManager(_db, _db.jlptEpisodeWords);
   $$JlptShowStatsTableTableManager get jlptShowStats =>
       $$JlptShowStatsTableTableManager(_db, _db.jlptShowStats);
+  $$QuizzesTableTableManager get quizzes =>
+      $$QuizzesTableTableManager(_db, _db.quizzes);
+  $$QuizAttemptsTableTableManager get quizAttempts =>
+      $$QuizAttemptsTableTableManager(_db, _db.quizAttempts);
 }

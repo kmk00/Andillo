@@ -124,6 +124,27 @@ void main() {
     );
   });
 
+  test(
+    'clearContinuePosition removes an episode from continue watching',
+    () async {
+      await repository.upsertShow(makeShow());
+      await repository.upsertEpisode(makeEpisode());
+      await repository.updateProgress(
+        episodeId: 'ep-1',
+        position: const Duration(minutes: 7),
+        watched: const Duration(minutes: 9),
+        finished: false,
+      );
+      expect(await repository.continueWatching(), hasLength(1));
+
+      await repository.clearContinuePosition('ep-1');
+      expect(await repository.continueWatching(), isEmpty);
+      final episode = await repository.getEpisode('ep-1');
+      expect(episode!.lastPosition, Duration.zero);
+      expect(episode.watched, const Duration(minutes: 9));
+    },
+  );
+
   test('persists tracks and subtitle lines atomically', () async {
     await repository.upsertShow(makeShow());
     await repository.upsertEpisode(makeEpisode());

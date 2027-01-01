@@ -297,7 +297,7 @@ LIMIT ?
   JlptTerm? _termFromRow(QueryRow row) {
     final expression = row.read<String>('expression');
     final glossary = parseGlossaryJson(row.read<String>('glossary_json'));
-    final definition = glossaryPlainText(glossary);
+    final definition = glossaryDefinitionText(glossary);
     if (definition.isEmpty) {
       return null;
     }

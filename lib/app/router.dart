@@ -20,6 +20,7 @@ import 'package:andillo/features/mobile/presentation/mobile_server_screen.dart';
 import 'package:andillo/features/onboarding/data/onboarding_repository.dart';
 import 'package:andillo/features/onboarding/presentation/onboarding_screen.dart';
 import 'package:andillo/features/player/presentation/player_spike_screen.dart';
+import 'package:andillo/features/quiz/presentation/quiz_hub_screen.dart';
 import 'package:andillo/features/review/presentation/card_preview_screen.dart';
 import 'package:andillo/features/review/presentation/review_screen.dart';
 import 'package:andillo/features/review/presentation/stats_screen.dart';
@@ -67,6 +68,13 @@ GoRouter createAppRouter({Future<bool> Function()? shouldShowOnboarding}) {
       GoRoute(
         path: '/library/:showId/episode/:episodeId/script',
         builder: (context, state) => EpisodeScriptScreen(
+          showId: state.pathParameters['showId'] ?? '',
+          episodeId: state.pathParameters['episodeId'] ?? '',
+        ),
+      ),
+      GoRoute(
+        path: '/library/:showId/episode/:episodeId/quiz',
+        builder: (context, state) => QuizHubScreen(
           showId: state.pathParameters['showId'] ?? '',
           episodeId: state.pathParameters['episodeId'] ?? '',
         ),

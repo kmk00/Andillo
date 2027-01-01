@@ -221,6 +221,17 @@ LIMIT ?
         );
   }
 
+  Future<void> clearContinuePosition(String episodeId) async {
+    await (_db.update(
+      _db.libraryEpisodes,
+    )..where((table) => table.id.equals(episodeId))).write(
+      LibraryEpisodesCompanion(
+        lastPositionMs: const Value(0),
+        updatedAt: Value(_ms(DateTime.now())),
+      ),
+    );
+  }
+
   Future<void> updateProgress({
     required String episodeId,
     required Duration position,

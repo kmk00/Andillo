@@ -24,6 +24,9 @@ class AppPaths {
   Directory get backupsDirectory =>
       Directory(p.join(supportDirectory.path, 'backups'));
 
+  Directory get quizzesDirectory =>
+      Directory(p.join(supportDirectory.path, 'quizzes'));
+
   Future<void> ensureDirectories() async {
     await supportDirectory.create(recursive: true);
     for (final directory in <Directory>[
@@ -32,6 +35,7 @@ class AppPaths {
       backgroundsDirectory,
       logsDirectory,
       backupsDirectory,
+      quizzesDirectory,
     ]) {
       await directory.create(recursive: true);
     }

@@ -68,6 +68,7 @@ class _FakeAsrSubtitleService extends AsrSubtitleService {
   Future<SubtitleTrack> generateForEpisode({
     required String episodeId,
     String language = 'ja',
+    int audioTrack = 0,
     String? executable,
     String? modelPath,
     bool setPrimary = true,
@@ -103,6 +104,7 @@ class _FakeAsrService extends AsrService {
     required File media,
     required File output,
     String language = 'ja',
+    int audioTrack = 0,
     String? executable,
     String? modelPath,
     AsrCancellation? cancellation,

@@ -88,4 +88,30 @@ void main() {
     expect(line.tokens.map((token) => token.text), ['映画', 'な']);
     expect(line.tokens.first.match!.matchedForm, '映画');
   });
+
+  test('matches kana input through dictionary readings', () async {
+    final line = await service.annotate('えいが');
+    expectConsistentTokens(line);
+    expect(line.tokens, hasLength(1));
+    expect(line.tokens.single.text, 'えいが');
+    expect(line.tokens.single.match!.entries.first.expression, '映画');
+    expect(line.tokens.single.match!.reading, 'えいが');
+  });
+
+  test('deinflects kana verbs through readings and part of speech', () async {
+    final cooked = await service.annotate('たべて');
+    expectConsistentTokens(cooked);
+    expect(cooked.tokens, hasLength(1));
+    expect(cooked.tokens.single.match!.entries.first.expression, '食べる');
+
+    final ran = await service.annotate('はしります');
+    expectConsistentTokens(ran);
+    expect(ran.tokens, hasLength(1));
+    expect(ran.tokens.single.text, 'はしります');
+    expect(ran.tokens.single.match!.entries.first.expression, '走る');
+
+    final watched = await service.annotate('みました');
+    expectConsistentTokens(watched);
+    expect(watched.tokens.single.match!.entries.first.expression, '見る');
+  });
 }

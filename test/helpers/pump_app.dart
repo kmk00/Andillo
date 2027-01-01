@@ -19,12 +19,16 @@ Future<AppDatabase> pumpAndilloApp(
   Locale? initialLocale,
   bool onboardingCompleted = true,
   AppPreferences? preferences,
+  Future<void> Function(AppDatabase database)? seedDatabase,
 }) async {
   final database = AppDatabase.memory();
   addTearDown(database.close);
   if (onboardingCompleted) {
     await SettingsRepository(database)
         .setBool(OnboardingRepository.completedKey, value: true);
+  }
+  if (seedDatabase != null) {
+    await seedDatabase(database);
   }
 
   await tester.pumpWidget(

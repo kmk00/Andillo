@@ -17,28 +17,29 @@ AI tutor for context-aware explanations.
 </p>
 
 <p align="center">
-  <strong>Version 1.3.1+9</strong> · Linux desktop · Flutter 3.50.2 · Dart 3.14.2
+  <strong>Version 1.5.0+18</strong> · Linux desktop · Flutter 3.50.2 · Dart 3.14.2
 </p>
 
-> The screenshots use *K-On!* episode 1 with Japanese subtitles as local sample
-> media. Video and subtitle files are **not** included in this repository.
+> The screenshots use *K-On!* and *Gotoubun no Hanayome* episodes with Japanese
+> subtitles as local sample media. Video and subtitle files are **not** included
+> in this repository.
 
 ## Screenshots
 
-All captures come from the current desktop build using the user's own K-ON!
-library, Japanese subtitles, word notes and the K-ON! cover as the app
-background. Images are published as compact WebP files in
-[`docs/screenshots/`](docs/screenshots/).
+All captures come from the current desktop build using the user's own K-ON! and
+*Gotoubun no Hanayome* library, Japanese subtitles, Jitendex/KANJIDIC
+dictionaries, word notes and the user's background artwork. Images are published
+as compact WebP files in [`docs/screenshots/`](docs/screenshots/).
 
 ### Core workflow
 
 <table>
 <tr>
-<td width="50%"><img src="docs/screenshots/home.webp" alt="Home with Continue watching" width="100%"><br><sub><b>Home</b> — Continue watching, daily study target and the real feature menu (no debug entries).</sub></td>
+<td width="50%"><img src="docs/screenshots/home.webp" alt="Home with Continue watching slider" width="100%"><br><sub><b>Home</b> — Continue watching slider with arrows and remove buttons, daily study status and the feature menu.</sub></td>
 <td width="50%"><img src="docs/screenshots/library.webp" alt="Library grid with real covers" width="100%"><br><sub><b>Library</b> — real covers, search, filters, optional manual cover and bottom-inset titles.</sub></td>
 </tr>
 <tr>
-<td><img src="docs/screenshots/show-detail.webp" alt="Show detail" width="100%"><br><sub><b>Show detail</b> — AniList metadata, episodes, subtitles and progress.</sub></td>
+<td><img src="docs/screenshots/show-detail.webp" alt="Show detail" width="100%"><br><sub><b>Show detail</b> — AniList metadata, episodes, subtitles, clip quiz entry and progress.</sub></td>
 <td><img src="docs/screenshots/composer.webp" alt="Card composer" width="100%"><br><sub><b>Card composer</b> — word, reading, sentence, translation, card types, media and deck.</sub></td>
 </tr>
 <tr>
@@ -46,7 +47,7 @@ background. Images are published as compact WebP files in
 <td><img src="docs/screenshots/stats.webp" alt="Statistics" width="100%"><br><sub><b>Statistics</b> — review forecast, retention and deck activity.</sub></td>
 </tr>
 <tr>
-<td><img src="docs/screenshots/dictionary.webp" alt="Dictionary management" width="100%"><br><sub><b>Dictionary</b> — Jitendex source, priorities, updates and lookup preview.</sub></td>
+<td><img src="docs/screenshots/dictionary.webp" alt="Dictionary management" width="100%"><br><sub><b>Dictionary</b> — Jitendex/KANJIDIC-style sources, priorities, updates and lookup preview.</sub></td>
 <td><img src="docs/screenshots/settings.webp" alt="Settings" width="100%"><br><sub><b>Settings</b> — appearance, subtitles, playback, SRS, AI, data and shortcuts.</sub></td>
 </tr>
 </table>
@@ -65,6 +66,19 @@ background. Images are published as compact WebP files in
 <tr>
 <td><img src="docs/screenshots/translation-hidden.webp" alt="Translation hidden with T" width="100%"><br><sub><b>Toggle with T</b> — hides only the translation; primary subtitles and dictionary hover keep working.</sub></td>
 <td><img src="docs/screenshots/whisper.webp" alt="Whisper from player settings" width="100%"><br><sub><b>Whisper</b> — generate subtitles from player settings when no track exists; installed CLI/model is detected.</sub></td>
+</tr>
+</table>
+
+### Clip quiz ("Sprawdzian")
+
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/quiz-hub.webp" alt="Clip quiz setup" width="100%"><br><sub><b>Quiz setup</b> — JLPT levels, question count, eight task types, audio track and subtitle source.</sub></td>
+<td width="50%"><img src="docs/screenshots/quiz-preview.webp" alt="Quiz subtitle preview and offset" width="100%"><br><sub><b>Subtitle preview</b> — offset controls and a mini player to check subtitle sync before generating clips.</sub></td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/quiz-question.webp" alt="Clip quiz question" width="100%"><br><sub><b>Question</b> — short video clip with four-choice or free-form tasks and instant feedback.</sub></td>
+<td><img src="docs/screenshots/quiz-hover.webp" alt="Dictionary hover inside a quiz" width="100%"><br><sub><b>Dictionary in quiz</b> — Shift+hover on Japanese quiz text opens full dictionary definitions, readings and kanji.</sub></td>
 </tr>
 </table>
 
@@ -137,7 +151,9 @@ receives text context.
 
 ### Library and playback
 
-- Local library with covers, search, filters, sorting and “Continue watching”.
+- Local library with covers, search, filters, sorting and a **Continue watching**
+  horizontal slider (up to 20 entries, arrow buttons, scrollbar and per-card
+  remove with Undo).
 - Manual show creation with an optional local JPG/PNG/WebP cover, plus AniList
   GraphQL search with cached covers.
 - Folder import with filename parsing, recursive scanning, subtitle pairing and
@@ -172,10 +188,13 @@ receives text context.
 
 ### Yomitan dictionary
 
-- Import Yomitan ZIP dictionaries such as Jitendex, JMdict and KANJIDIC.
+- Import Yomitan ZIP dictionaries such as Jitendex, JMdict and KANJIDIC — including
+  kanji-only dictionaries (ZIP with `kanji_bank_*` but no `term_bank_*`).
 - Background import through an isolate with progress and cancellation.
 - Multiple dictionary sources with enable/disable, priority and deletion.
-- Deinflection rules, longest-prefix scanning and multi-dictionary ranking.
+- Deinflection rules validate the matched part of speech, kana lookups resolve
+  through dictionary readings (`ごはん` → `ご飯`, `おかえりなさい` →
+  `お帰りなさい`) and longest-prefix scanning ranks multiple dictionaries.
 - Furigana, structured-content rendering, kanji metadata, frequency and pitch.
 - Hover/click popup with definitions, deinflection chain, copy, “Mark known”
   and “Add to deck”.
@@ -239,6 +258,38 @@ receives text context.
   keyboard shortcuts and a score summary.
 - Open from the show detail screen or an episode menu; episodes without
   subtitles show a clear empty state.
+
+### Clip quiz ("Sprawdzian")
+
+- Episode-level quiz mode that cuts short video clips from the video with
+  `ffmpeg` and asks questions about each clip.
+- Setup chooses mixable JLPT levels (N5–N1), question count, the eight task
+  types, the audio track used for clips/preview, and the subtitle source: any
+  existing track, a newly imported subtitle file or subtitles generated from
+  Whisper transcription. The shared subtitle offset is saved with the quiz.
+- Mini subtitle preview player in setup: play/pause, scrub slider, previous/next
+  subtitle line and live Japanese + translation overlay to verify sync before
+  generating clips.
+- Eight task types: ABCD word meaning, writing what the scene is about,
+  translation, kanji meaning, listening word choice, reading, cloze and
+  true/false. Speaker labels and filler/onomatopoeia-only lines are skipped;
+  each clip is used at most once.
+- Listening questions play the whole utterance first and then the focus
+  fragment containing the target word. Free-form answers show a model answer,
+  keywords and a heuristic suggestion, then let the learner confirm the grade.
+  When no translation track exists, the active AI profile can translate
+  utterances during generation; offline generation still works.
+- The whole quiz UI uses slightly larger typography, and Japanese prompts,
+  choices, transcripts, answers and previews support **Shift+hover** dictionary
+  lookups without spoiling reading questions (furigana stays off in the quiz).
+- Kanji-meaning questions work with term-only dictionaries such as Jitendex —
+  if no kanji bank is installed, meanings/distractors are derived from
+  single-character dictionary entries — and with a full KANJIDIC import.
+- Generated quizzes and every completed attempt (answers and score) are saved
+  locally; replay the same quiz with its clips, inspect results, review the
+  “Questions and clips” list or generate a new one. Generated clips live in
+  `quizzes/` and are included in ZIP backups.
+- Open **Sprawdzian** from the episode row or episode menu.
 
 ### AI tutor
 
@@ -313,7 +364,8 @@ receives text context.
 - **Flutter 3.50.2 / Dart 3.14.2**
 - `material_ui` for Material widgets
 - `media_kit` fork with bundled libmpv/FFmpeg
-- `drift` + SQLite (schema v9: word notes in v8, per-deck backgrounds in v9)
+- `drift` + SQLite (schema v15: JLPT analysis in v12, clip quizzes in v13,
+  quiz subtitle offset in v14 and audio track in v15)
 - `ffmpeg`/`ffprobe` for media clips, thumbnails and embedded subtitle extraction
 - `fsrs` for scheduling
 - `riverpod` for state, `go_router` for navigation
@@ -426,7 +478,7 @@ publishes a GitHub release. See [docs/RELEASING.md](docs/RELEASING.md).
 lib/
 ├── app/          # MaterialApp, theme, routing, localization
 ├── core/         # database, subtitles, dictionary, media, SRS, settings
-├── features/     # library, player, dictionary, word notes, mining, decks, review, AI, settings
+├── features/     # library, player, dictionary, quiz, word notes, mining, decks, review, AI, settings
 └── shared/       # shared widgets
 
 assets/           # fonts, images and bundled dictionary rules
@@ -438,16 +490,16 @@ docs/             # public architecture, testing and screenshots
 ## Data and privacy
 
 - All user data stays on the machine, under the application support directory:
-  SQLite database, `media/`, `covers/`, `backgrounds/`, `thumbnails/`,
-  `generated-subtitles/`, `logs/` and `backups/`.
+  SQLite database, `media/`, `covers/`, `backgrounds/`, `quizzes/`,
+  `thumbnails/`, `generated-subtitles/`, `logs/` and `backups/`.
 - AI keys live in the system keychain. They are never written to SQLite or logs.
 - AI requests send text context only (line, previous lines, selected word and
   dictionary definitions); no video, audio or file paths are sent. AI card
   drafts can use local playback metadata to queue media generation, but that
   metadata stays on the machine.
-- Backups contain the database, media, covers and backgrounds. They do **not**
-  contain logs, API keys or user-imported fonts. Word notes are part of the
-  database.
+- Backups contain the database, media, covers, backgrounds and generated quiz
+  clips. They do **not** contain logs, API keys or user-imported fonts. Word
+  notes and quiz attempts are part of the database.
 - No telemetry or managed accounts. Optional snapshot sync writes a backup ZIP
   to a folder or WebDAV server chosen by the user.
 
@@ -480,8 +532,8 @@ docs/             # public architecture, testing and screenshots
   or embedded text subtitles are required for dictionary hover.
 - Some full manual acceptance scenarios (100-show libraries, 30-minute episode
   runs, clean-VM AppImage) are still pending.
-- The *K-On!* screenshots are documentation examples only. The repository does
-  not distribute the episode or subtitle files.
+- The *K-On!* and *Gotoubun no Hanayome* screenshots are documentation examples
+  only. The repository does not distribute the episodes or subtitle files.
 
 ## Public documentation
 

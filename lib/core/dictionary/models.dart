@@ -73,6 +73,156 @@ String glossaryPlainText(List<GlossaryNode> nodes) {
       .trim();
 }
 
+const _glossaryIgnoredContents = <String>{
+  'part-of-speech-info',
+  'misc-info',
+  'extra-info',
+  'example-sentence',
+  'example-sentence-a',
+  'example-sentence-b',
+  'attribution',
+};
+
+/// Returns only the dictionary meanings/glosses from structured glossary
+/// nodes, skipping part-of-speech labels, tags, examples and other metadata
+/// that Jitendex/Yomitan embed in the same tree.
+String glossaryDefinitionText(List<GlossaryNode> nodes) {
+  final items = _findGlossaryItems(nodes);
+  if (items != null) {
+    final cleaned = items
+        .map((item) => item.trim())
+        .where((item) => item.isNotEmpty)
+        .toList(growable: false);
+    if (cleaned.isNotEmpty) {
+      return cleaned.join('; ');
+    }
+  }
+  return _plainDefinitionText(nodes).trim();
+}
+
+List<String>? _findGlossaryItems(List<GlossaryNode> nodes) {
+  for (final node in nodes) {
+    if (node is GlossaryElement) {
+      if (node.data['content'] == 'glossary') {
+        final items = _glossaryItems(node.children);
+        if (items.isNotEmpty) {
+          return items;
+        }
+      }
+      final nested = _findGlossaryItems(node.children);
+      if (nested != null) {
+        return nested;
+      }
+    }
+  }
+  return null;
+}
+
+List<String> _glossaryItems(List<GlossaryNode> nodes) {
+  final items = <String>[];
+  for (final node in nodes) {
+    if (node is GlossaryElement && node.tag.toLowerCase() == 'li') {
+      final text = _glossaryNodeText(node.children).trim();
+      if (text.isNotEmpty) {
+        items.add(text);
+      }
+    }
+  }
+  if (items.isNotEmpty) {
+    return items;
+  }
+  final text = _glossaryNodeText(nodes).trim();
+  return text.isEmpty ? const [] : [text];
+}
+
+String _glossaryNodeText(List<GlossaryNode> nodes) {
+  final buffer = StringBuffer();
+  for (final node in nodes) {
+    if (node is GlossaryText) {
+      buffer.write(node.text);
+    } else if (node is GlossaryElement) {
+      final content = node.data['content'];
+      if (content is String && _glossaryIgnoredContents.contains(content)) {
+        continue;
+      }
+      if (node.data['class'] == 'tag') {
+        continue;
+      }
+      final tag = node.tag.toLowerCase();
+      if (tag == 'rt') {
+        continue;
+      }
+      if (tag == 'br') {
+        buffer.write('\n');
+        continue;
+      }
+      buffer.write(_glossaryNodeText(node.children));
+    }
+  }
+  return buffer.toString();
+}
+
+String _plainDefinitionText(List<GlossaryNode> nodes) {
+  const blockTags = {
+    'div',
+    'p',
+    'li',
+    'ul',
+    'ol',
+    'tr',
+    'td',
+    'th',
+    'details',
+    'summary',
+  };
+  final buffer = StringBuffer();
+
+  void ensureBreak() {
+    final text = buffer.toString();
+    if (text.isNotEmpty && !text.endsWith('\n')) {
+      buffer.write('\n');
+    }
+  }
+
+  void visit(GlossaryNode node) {
+    if (node is GlossaryText) {
+      buffer.write(node.text);
+      return;
+    }
+    if (node is GlossaryElement) {
+      final content = node.data['content'];
+      if (content is String && _glossaryIgnoredContents.contains(content)) {
+        return;
+      }
+      if (node.data['class'] == 'tag') {
+        return;
+      }
+      final tag = node.tag.toLowerCase();
+      if (tag == 'rt') {
+        return;
+      }
+      if (tag == 'br') {
+        buffer.write('\n');
+        return;
+      }
+      final isBlock = blockTags.contains(tag);
+      if (isBlock) {
+        ensureBreak();
+      }
+      node.children.forEach(visit);
+      if (isBlock) {
+        ensureBreak();
+      }
+    }
+  }
+
+  nodes.forEach(visit);
+  return buffer
+      .toString()
+      .replaceAll(RegExp(r'[ \t]+\n'), '\n')
+      .replaceAll(RegExp(r'\n{3,}'), '\n\n');
+}
+
 List<GlossaryNode> parseGlossaryJson(String? raw) {
   if (raw == null || raw.isEmpty) {
     return const [];
@@ -229,6 +379,62 @@ class DeinflectedForm {
   final List<String> reasons;
   final int depth;
   final List<String> rulesOut;
+}
+
+/// Part-of-speech bits used to validate deinflected forms against dictionary
+/// entries. Deinflection chains end with `rulesOut`; a term is only a valid
+/// match when its own `rules` tags intersect that set (e.g. `します` may only
+/// resolve to `する` (vs), not to `知る` (v5)).
+abstract final class DictionaryPos {
+  static const int adjI = 1 << 0;
+  static const int iru = 1 << 1;
+  static const int v1 = 1 << 2;
+  static const int v5 = 1 << 3;
+  static const int vk = 1 << 4;
+  static const int vs = 1 << 5;
+  static const int vz = 1 << 6;
+
+  static int maskForTag(String rawTag) {
+    final tag = rawTag.trim();
+    if (tag == 'adj-i') {
+      return adjI;
+    }
+    if (tag == 'iru') {
+      return iru;
+    }
+    if (tag == 'v1') {
+      return v1;
+    }
+    if (tag.startsWith('v5')) {
+      return v5;
+    }
+    if (tag == 'vk') {
+      return vk;
+    }
+    if (tag.startsWith('vs')) {
+      return vs;
+    }
+    if (tag == 'vz') {
+      return vz;
+    }
+    return 0;
+  }
+
+  static int maskForTags(Iterable<String> tags) {
+    var mask = 0;
+    for (final tag in tags) {
+      mask |= maskForTag(tag);
+    }
+    return mask;
+  }
+
+  /// Parses Yomitan `rules` fields, which may use commas or spaces.
+  static int maskForRuleCsv(String? raw) {
+    if (raw == null || raw.isEmpty) {
+      return 0;
+    }
+    return maskForTags(raw.split(RegExp(r'[,\s]+')));
+  }
 }
 
 class DictionaryMatch {

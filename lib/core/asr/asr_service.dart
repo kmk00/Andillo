@@ -35,6 +35,7 @@ class AsrService {
     required File media,
     required File output,
     String language = 'ja',
+    int audioTrack = 0,
     String? executable,
     String? modelPath,
     AsrCancellation? cancellation,
@@ -70,6 +71,7 @@ class AsrService {
         ffmpeg,
         media.path,
         wav.path,
+        audioTrack: audioTrack,
         cancellation: cancellation,
       );
       if (cancellation?.isCancelled == true) {
@@ -120,12 +122,15 @@ class AsrService {
     String ffmpeg,
     String input,
     String output, {
+    int audioTrack = 0,
     AsrCancellation? cancellation,
   }) async {
     final process = await Process.start(ffmpeg, [
       '-y',
       '-i',
       input,
+      '-map',
+      '0:a:$audioTrack?',
       '-vn',
       '-ac',
       '1',

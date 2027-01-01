@@ -3982,4 +3982,509 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get jlptExamClose => 'Wróć do JLPT';
+
+  @override
+  String get quizTitle => 'Sprawdzian';
+
+  @override
+  String get quizSubtitle =>
+      'Sprawdź, co rozumiesz z odcinka, na krótkich klipach wideo';
+
+  @override
+  String get quizNewTitle => 'Nowy sprawdzian';
+
+  @override
+  String get quizNewDescription =>
+      'Wybierz poziomy JLPT, liczbę pytań i rodzaje zadań. Krótkie klipy wideo zostaną wycięte z tego odcinka.';
+
+  @override
+  String get quizLevelsLabel => 'Poziomy trudności';
+
+  @override
+  String get quizLevelsHint => 'Możesz połączyć kilka poziomów, np. N5 i N4.';
+
+  @override
+  String get quizLevelsRequired => 'Wybierz co najmniej jeden poziom.';
+
+  @override
+  String get quizCountLabel => 'Liczba pytań';
+
+  @override
+  String get quizTypesLabel => 'Rodzaje pytań';
+
+  @override
+  String get quizTypesRequired => 'Wybierz co najmniej jeden typ zadania.';
+
+  @override
+  String get quizTypesSelectAll => 'Wszystkie';
+
+  @override
+  String get quizGenerate => 'Generuj nowy sprawdzian';
+
+  @override
+  String get quizGenerateAgain => 'Generuj nowy';
+
+  @override
+  String get quizGeneratingTitle => 'Przygotowuję sprawdzian…';
+
+  @override
+  String get quizGeneratingPreparing => 'Wczytuję odcinek i napisy…';
+
+  @override
+  String get quizGeneratingQuestions => 'Układam pytania i odpowiedzi…';
+
+  @override
+  String quizGeneratingClips(int current, int total) {
+    return 'Wycinam klip $current z $total…';
+  }
+
+  @override
+  String get quizGeneratingSaving => 'Zapisuję sprawdzian…';
+
+  @override
+  String get quizErrorTitle => 'Nie udało się wygenerować sprawdzianu';
+
+  @override
+  String get quizErrorInvalidConfig =>
+      'Nieprawidłowa konfiguracja sprawdzianu.';
+
+  @override
+  String get quizErrorEpisodeNotFound => 'Nie znaleziono odcinka.';
+
+  @override
+  String get quizErrorMissingVideo =>
+      'Plik wideo odcinka jest niedostępny. Napraw ścieżkę odcinka w bibliotece.';
+
+  @override
+  String get quizErrorNoSubtitles =>
+      'Ten odcinek nie ma japońskich napisów. Dodaj napisy, aby wygenerować sprawdzian.';
+
+  @override
+  String get quizErrorNoDictionary =>
+      'Zaimportuj i włącz słownik, aby generować pytania.';
+
+  @override
+  String get quizErrorNoMatchingWords =>
+      'W tym odcinku nie ma słów z wybranych poziomów JLPT. Spróbuj wybrać inne poziomy.';
+
+  @override
+  String get quizErrorNoQuestions =>
+      'Z dostępnych klipów nie udało się ułożyć pytań. Spróbuj wybrać więcej typów zadań lub inne poziomy.';
+
+  @override
+  String get quizErrorClipFailed =>
+      'Nie udało się wyciąć klipu wideo. Sprawdź ffmpeg i plik odcinka.';
+
+  @override
+  String quizErrorUnknown(String details) {
+    return 'Wystąpił nieoczekiwany błąd: $details';
+  }
+
+  @override
+  String get quizTypeMultipleChoice => 'ABCD: znaczenie słowa';
+
+  @override
+  String get quizTypeFreeMeaning => 'Napisz, o co chodzi';
+
+  @override
+  String get quizTypeTranslation => 'Podaj tłumaczenie';
+
+  @override
+  String get quizTypeKanjiMeaning => 'Co znaczy kanji';
+
+  @override
+  String get quizTypeListeningChoice => 'Co usłyszałeś';
+
+  @override
+  String get quizTypeReadingChoice => 'Jak się czyta';
+
+  @override
+  String get quizTypeClozeChoice => 'Uzupełnij lukę';
+
+  @override
+  String get quizTypeTrueFalse => 'Prawda / fałsz';
+
+  @override
+  String get quizHistoryTitle => 'Zapisane sprawdziany';
+
+  @override
+  String get quizHistoryLoading => 'Wczytuję zapisane sprawdziany…';
+
+  @override
+  String get quizHistoryEmpty =>
+      'Nie masz jeszcze zapisanych sprawdzianów dla tego odcinka.';
+
+  @override
+  String get quizHistoryLoadError =>
+      'Nie udało się wczytać zapisanych sprawdzianów.';
+
+  @override
+  String quizHistoryAttempts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count podejścia',
+      many: '$count podejść',
+      few: '$count podejścia',
+      one: '1 podejście',
+      zero: 'Brak podejść',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String quizHistoryBest(int percent) {
+    return 'Najlepszy wynik: $percent%';
+  }
+
+  @override
+  String quizHistoryLast(int score, int total) {
+    return 'Ostatni wynik: $score / $total';
+  }
+
+  @override
+  String quizHistoryQuestions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pytań',
+      many: '$count pytań',
+      few: '$count pytania',
+      one: '1 pytanie',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get quizHistoryReplay => 'Rozwiąż ponownie';
+
+  @override
+  String get quizHistoryNew => 'Nowy';
+
+  @override
+  String get quizHistoryResults => 'Wyniki';
+
+  @override
+  String get quizHistoryDelete => 'Usuń sprawdzian';
+
+  @override
+  String get quizHistoryDeleteConfirm =>
+      'Usunąć ten sprawdzian razem z klipami i zapisanymi wynikami?';
+
+  @override
+  String quizHistoryCreatedAt(String date) {
+    return 'Utworzono $date';
+  }
+
+  @override
+  String get quizHistoryNoAttempts => 'Brak ukończonych podejść';
+
+  @override
+  String get quizAttemptsTitle => 'Wyniki sprawdzianu';
+
+  @override
+  String get quizAttemptsEmpty =>
+      'Ten sprawdzian nie ma jeszcze ukończonych podejść.';
+
+  @override
+  String quizAttemptScore(int score, int total, int percent) {
+    return '$score / $total · $percent%';
+  }
+
+  @override
+  String quizAttemptDuration(String duration) {
+    return 'Czas: $duration';
+  }
+
+  @override
+  String get quizSummaryClose => 'Wróć do sprawdzianów';
+
+  @override
+  String get quizSummaryRetry => 'Rozwiąż ponownie';
+
+  @override
+  String get quizSummaryNew => 'Nowy sprawdzian';
+
+  @override
+  String get quizLoading => 'Wczytuję sprawdzian…';
+
+  @override
+  String quizQuestionProgress(int current, int total) {
+    return 'Pytanie $current / $total';
+  }
+
+  @override
+  String get quizClipUnavailable => 'Klip wideo jest niedostępny.';
+
+  @override
+  String quizClipError(String details) {
+    return 'Nie udało się odtworzyć klipu: $details';
+  }
+
+  @override
+  String get quizPlayClip => 'Odtwórz klip';
+
+  @override
+  String get quizPauseClip => 'Pauza';
+
+  @override
+  String get quizReplayClip => 'Odtwórz ponownie';
+
+  @override
+  String quizPromptMultipleChoice(String word) {
+    return 'Co znaczy słowo「$word」?';
+  }
+
+  @override
+  String get quizPromptFreeMeaning =>
+      'Napisz własnymi słowami, o co chodzi w tej scenie.';
+
+  @override
+  String get quizPromptTranslation => 'Przetłumacz ten fragment.';
+
+  @override
+  String quizPromptKanjiMeaning(String kanji) {
+    return 'Co znaczy kanji「$kanji」?';
+  }
+
+  @override
+  String get quizPromptListening => 'Które słowo słyszysz w tym fragmencie?';
+
+  @override
+  String quizPromptReading(String word) {
+    return 'Jak czyta się słowo「$word」?';
+  }
+
+  @override
+  String get quizPromptCloze => 'Uzupełnij lukę.';
+
+  @override
+  String get quizPromptTrueFalse => 'Czy to zdanie jest prawdziwe?';
+
+  @override
+  String get quizTrue => 'Prawda';
+
+  @override
+  String get quizFalse => 'Fałsz';
+
+  @override
+  String quizStatementWord(String word) {
+    return 'W tym fragmencie pada słowo「$word」.';
+  }
+
+  @override
+  String get quizFreeHint =>
+      'Wpisz odpowiedź po polsku, angielsku lub po japońsku…';
+
+  @override
+  String get quizSubmit => 'Sprawdź';
+
+  @override
+  String get quizDontKnow => 'Nie wiem';
+
+  @override
+  String get quizYourAnswer => 'Twoja odpowiedź';
+
+  @override
+  String get quizReferenceTranslation => 'Tłumaczenie wzorcowe';
+
+  @override
+  String get quizReferenceMeaning => 'Przykładowa odpowiedź';
+
+  @override
+  String get quizKeyWords => 'Słowa kluczowe';
+
+  @override
+  String get quizTranscript => 'Tekst z klipu';
+
+  @override
+  String get quizSelfGradePrompt => 'Czy Twoja odpowiedź była trafna?';
+
+  @override
+  String get quizSelfGradeCorrect => 'Zalicz';
+
+  @override
+  String get quizSelfGradeWrong => 'Nie zaliczaj';
+
+  @override
+  String get quizFreeSuggestedCorrect =>
+      'Twoja odpowiedź zawiera kluczowe słowa.';
+
+  @override
+  String get quizFreeSuggestedWrong =>
+      'Brakuje kluczowych słów — porównaj z odpowiedzią wzorcową.';
+
+  @override
+  String get quizCorrect => 'Dobrze!';
+
+  @override
+  String get quizIncorrect => 'Niepoprawnie';
+
+  @override
+  String quizCorrectAnswer(String answer) {
+    return 'Poprawna odpowiedź: $answer';
+  }
+
+  @override
+  String get quizExplanation => 'Wyjaśnienie';
+
+  @override
+  String get quizNext => 'Dalej';
+
+  @override
+  String get quizFinish => 'Pokaż wynik';
+
+  @override
+  String get quizSummaryTitle => 'Wynik sprawdzianu';
+
+  @override
+  String quizSummaryScore(int score, int total) {
+    return '$score / $total';
+  }
+
+  @override
+  String quizSummaryPercent(int percent) {
+    return '$percent% poprawnych';
+  }
+
+  @override
+  String get quizSummarySaved =>
+      'Sprawdzian i wynik zostały zapisane lokalnie.';
+
+  @override
+  String get quizSummaryMissed => 'Pytania do powtórki';
+
+  @override
+  String get quizSummaryByType => 'Według typu zadań';
+
+  @override
+  String quizSummarySaveError(String details) {
+    return 'Nie udało się zapisać wyniku: $details';
+  }
+
+  @override
+  String quizHistoryDeleteError(String details) {
+    return 'Nie udało się usunąć sprawdzianu: $details';
+  }
+
+  @override
+  String get quizSavingResult => 'Zapisuję wynik…';
+
+  @override
+  String get quizReviewTitle => 'Pytania i klipy';
+
+  @override
+  String get quizReferenceFallback =>
+      'Brak tłumaczenia w napisach — użyj tych znaczeń:';
+
+  @override
+  String get quizListeningHint =>
+      'Najpierw usłyszysz całą wypowiedź, a potem fragment ze słowem.';
+
+  @override
+  String get quizClipFocus => 'Odtwórz fragment';
+
+  @override
+  String quizReviewQuestion(int current) {
+    return 'Pytanie $current';
+  }
+
+  @override
+  String get quizGeneratingTranslations => 'Tłumaczę wypowiedzi…';
+
+  @override
+  String get quizSubtitleOffsetLabel => 'Offset napisów (ms)';
+
+  @override
+  String get quizSubtitleOffsetHint =>
+      'Użyj tej samej wartości co offset w odtwarzaczu. Dodatnia przesuwa napisy i początek klipu wcześniej, ujemna później.';
+
+  @override
+  String get quizSubtitleOffsetReset => 'Wyzeruj';
+
+  @override
+  String get quizPreviewPlayerTitle => 'Podgląd napisów';
+
+  @override
+  String get quizPreviewPlayerHint =>
+      'Sprawdź synchronizację napisów z wybranym offsetem przed wygenerowaniem sprawdzianu.';
+
+  @override
+  String get quizPreviewPlay => 'Odtwórz';
+
+  @override
+  String get quizPreviewPreviousLine => 'Poprzedni napis';
+
+  @override
+  String get quizPreviewNextLine => 'Następny napis';
+
+  @override
+  String get quizPreviewNoSubtitle => 'Brak napisu w tym miejscu';
+
+  @override
+  String quizPreviewOffset(int offset) {
+    return 'Offset: $offset ms';
+  }
+
+  @override
+  String get quizPreviewUnavailable => 'Podgląd wideo jest niedostępny.';
+
+  @override
+  String get homeContinueRemove => 'Usuń z kontynuowania';
+
+  @override
+  String get homeContinueRemoved => 'Usunięto z kontynuowania';
+
+  @override
+  String get homeContinueUndo => 'Cofnij';
+
+  @override
+  String get homeContinuePrevious => 'Poprzednie';
+
+  @override
+  String get homeContinueNext => 'Następne';
+
+  @override
+  String get quizAudioTrackLabel => 'Język audio';
+
+  @override
+  String get quizAudioTrackHint =>
+      'Wybierz ścieżkę audio używaną w klipach i podglądzie.';
+
+  @override
+  String get quizAudioDefaultTrack => 'Domyślna ścieżka audio';
+
+  @override
+  String get quizAudioDefaultBadge => 'domyślna';
+
+  @override
+  String quizAudioTrackNumber(int number) {
+    return 'Ścieżka $number';
+  }
+
+  @override
+  String get quizSubtitleTrackLabel => 'Źródło napisów';
+
+  @override
+  String get quizSubtitleTrackHint =>
+      'Wybierz istniejący plik napisów, dodaj inny plik lub wygeneruj napisy z transkrypcji.';
+
+  @override
+  String get quizSubtitlePickFile => 'Wybierz plik…';
+
+  @override
+  String get quizSubtitleGenerate => 'Generuj z transkrypcji';
+
+  @override
+  String get quizSubtitleGeneratedBadge => 'transkrypcja';
+
+  @override
+  String get quizSubtitlePrimaryBadge => 'główne';
+
+  @override
+  String get quizNoSubtitleTracks =>
+      'Brak napisów. Wybierz plik lub wygeneruj z transkrypcji.';
+
+  @override
+  String get quizSubtitleAdded => 'Dodano napisy';
 }

@@ -29,6 +29,8 @@ class DictionaryHoverText extends ConsumerStatefulWidget {
     this.highlightExpression,
     this.hoverEnabled = true,
     this.requireShift = false,
+    this.tapEnabled = true,
+    this.showLookupStyle = true,
     super.key,
   });
 
@@ -56,6 +58,15 @@ class DictionaryHoverText extends ConsumerStatefulWidget {
 
   /// When true, the user must hold Shift while hovering to open the popup.
   final bool requireShift;
+
+  /// When false, tapping a token does not open the popup and the tap falls
+  /// through to ancestor buttons. Hover lookups still work.
+  final bool tapEnabled;
+
+  /// When false, dictionary lookup styling (dimmed known words, dotted
+  /// underline on unknown words) is disabled while hover/tap lookups keep
+  /// working. Used by quiz texts and answer options.
+  final bool showLookupStyle;
 
   @override
   ConsumerState<DictionaryHoverText> createState() =>
@@ -242,7 +253,7 @@ class _DictionaryHoverTextState extends ConsumerState<DictionaryHoverText> {
   }
 
   void _onTokenTap(AnnotatedToken token, BuildContext tokenContext) {
-    if (!widget.hoverEnabled) {
+    if (!widget.hoverEnabled || !widget.tapEnabled) {
       return;
     }
     final match = token.match;
@@ -523,22 +534,30 @@ class _DictionaryHoverTextState extends ConsumerState<DictionaryHoverText> {
           widget.highlightExpression != null &&
           (match.matchedForm == widget.highlightExpression ||
               token.text == widget.highlightExpression);
-      final tokenStyle = baseStyle.copyWith(
-        color: highlighted
-            ? colors.primarySoft
-            : token.isKnown
-            ? (baseStyle.color ?? Colors.white).withValues(alpha: 0.55)
-            : baseStyle.color,
-        fontWeight: highlighted ? FontWeight.w700 : baseStyle.fontWeight,
-        backgroundColor: highlighted
-            ? colors.primary.withValues(alpha: 0.18)
-            : null,
-        decoration: token.isKnown
-            ? TextDecoration.none
-            : TextDecoration.underline,
-        decorationStyle: TextDecorationStyle.dotted,
-        decorationColor: baseStyle.color?.withValues(alpha: 0.45),
-      );
+      final tokenStyle = widget.showLookupStyle
+          ? baseStyle.copyWith(
+              color: highlighted
+                  ? colors.primarySoft
+                  : token.isKnown
+                  ? (baseStyle.color ?? Colors.white).withValues(alpha: 0.55)
+                  : baseStyle.color,
+              fontWeight: highlighted ? FontWeight.w700 : baseStyle.fontWeight,
+              backgroundColor: highlighted
+                  ? colors.primary.withValues(alpha: 0.18)
+                  : null,
+              decoration: token.isKnown
+                  ? TextDecoration.none
+                  : TextDecoration.underline,
+              decorationStyle: TextDecorationStyle.dotted,
+              decorationColor: baseStyle.color?.withValues(alpha: 0.45),
+            )
+          : baseStyle.copyWith(
+              color: highlighted ? colors.primarySoft : baseStyle.color,
+              fontWeight: highlighted ? FontWeight.w700 : baseStyle.fontWeight,
+              backgroundColor: highlighted
+                  ? colors.primary.withValues(alpha: 0.18)
+                  : baseStyle.backgroundColor,
+            );
 
       final hasFurigana = _shouldShowFurigana(token);
       final showHoverHighlight =
@@ -552,39 +571,42 @@ class _DictionaryHoverTextState extends ConsumerState<DictionaryHoverText> {
           final content = hasFurigana
               ? _withFurigana(token, text, tokenStyle)
               : text;
+          final tokenContent = showHoverHighlight
+              ? Stack(
+                  clipBehavior: Clip.none,
+                  alignment: Alignment.center,
+                  children: [
+                    Positioned.fill(
+                      left: -2,
+                      top: -1,
+                      right: -2,
+                      bottom: -1,
+                      child: DecoratedBox(
+                        key: ValueKey('dictionary-token-highlight-$index'),
+                        decoration: BoxDecoration(
+                          color: colors.primary.withValues(alpha: 0.14),
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                      ),
+                    ),
+                    content,
+                  ],
+                )
+              : content;
           return MouseRegion(
             cursor: widget.hoverEnabled
                 ? SystemMouseCursors.click
                 : SystemMouseCursors.basic,
             onEnter: (_) => _onTokenEnter(index, token, tokenContext),
             onExit: (_) => _onTokenExit(index, token),
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: () => _onTokenTap(token, tokenContext),
-              onSecondaryTap: () => _onTokenSecondaryTap(token),
-              child: showHoverHighlight
-                  ? Stack(
-                      clipBehavior: Clip.none,
-                      alignment: Alignment.center,
-                      children: [
-                        Positioned.fill(
-                          left: -2,
-                          top: -1,
-                          right: -2,
-                          bottom: -1,
-                          child: DecoratedBox(
-                            key: ValueKey('dictionary-token-highlight-$index'),
-                            decoration: BoxDecoration(
-                              color: colors.primary.withValues(alpha: 0.14),
-                              borderRadius: BorderRadius.circular(4),
-                            ),
-                          ),
-                        ),
-                        content,
-                      ],
-                    )
-                  : content,
-            ),
+            child: widget.tapEnabled
+                ? GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => _onTokenTap(token, tokenContext),
+                    onSecondaryTap: () => _onTokenSecondaryTap(token),
+                    child: tokenContent,
+                  )
+                : tokenContent,
           );
         },
       );

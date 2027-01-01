@@ -13,6 +13,7 @@ import 'package:andillo/core/settings/settings_repository.dart';
 import 'package:andillo/features/dictionary/presentation/dictionary_hover_text.dart';
 import 'package:andillo/features/dictionary/presentation/dictionary_popup.dart';
 import 'package:andillo/features/dictionary/presentation/dictionary_screen.dart';
+import 'package:andillo/features/quiz/presentation/quiz_japanese_text.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -220,6 +221,46 @@ void main() {
 
     expect(find.text('Mini Test Dictionary'), findsWidgets);
     expect(find.text('Kanji'), findsOneWidget);
+  });
+
+  testWidgets('tapEnabled false lets button taps through while hover works', (
+    tester,
+  ) async {
+    useDesktopSurface(tester);
+    final service = (await tester.runAsync(importAndLoad))!;
+    var pressed = false;
+
+    await tester.pumpWidget(
+      wrap(
+        Scaffold(
+          body: Center(
+            child: FilledButton(
+              onPressed: () => pressed = true,
+              child: const DictionaryHoverText(
+                text: '映画',
+                style: TextStyle(fontSize: 28),
+                tapEnabled: false,
+              ),
+            ),
+          ),
+        ),
+        service: service,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('映画'));
+    await tester.pumpAndSettle();
+    expect(pressed, isTrue);
+    expect(find.byType(DictionaryPopup), findsNothing);
+
+    final gesture = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    await gesture.addPointer(location: Offset.zero);
+    addTearDown(gesture.removePointer);
+    await gesture.moveTo(tester.getCenter(find.text('映画')));
+    await tester.pump(const Duration(milliseconds: 250));
+    await tester.pumpAndSettle();
+    expect(find.byType(DictionaryPopup), findsOneWidget);
   });
 
   testWidgets('hovering a token opens the popup for that token', (
@@ -528,6 +569,52 @@ void main() {
       findsOneWidget,
     );
   });
+
+  testWidgets(
+    'quiz Japanese text keeps plain colors and needs Shift for hover lookup',
+    (tester) async {
+      useDesktopSurface(tester);
+      final service = (await tester.runAsync(importAndLoad))!;
+      final before = (await tester.runAsync(() => service.annotate('映画')))!;
+      await tester.runAsync(
+        () => service.markKnown(before.tokens.first.match!),
+      );
+      const textColor = Color(0xFFF3FFF4);
+
+      await tester.pumpWidget(
+        wrap(
+          const Scaffold(
+            body: Center(
+              child: QuizJapaneseText(
+                '映画',
+                style: TextStyle(fontSize: 28, color: textColor),
+              ),
+            ),
+          ),
+          service: service,
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final token = tester.widget<Text>(find.text('映画'));
+      expect(token.style?.color, textColor);
+      expect(token.style?.decoration, isNot(TextDecoration.underline));
+
+      final gesture = await tester.createGesture(kind: PointerDeviceKind.mouse);
+      await gesture.addPointer(location: Offset.zero);
+      addTearDown(gesture.removePointer);
+      await gesture.moveTo(tester.getCenter(find.text('映画')));
+      await tester.pump(const Duration(milliseconds: 250));
+      await tester.pumpAndSettle();
+      expect(find.byType(DictionaryPopup), findsNothing);
+
+      await simulateKeyDownEvent(LogicalKeyboardKey.shiftLeft);
+      addTearDown(() => simulateKeyUpEvent(LogicalKeyboardKey.shiftLeft));
+      await tester.pump(const Duration(milliseconds: 250));
+      await tester.pumpAndSettle();
+      expect(find.byType(DictionaryPopup), findsOneWidget);
+    },
+  );
 
   testWidgets('known words are reflected after marking from annotator', (
     tester,

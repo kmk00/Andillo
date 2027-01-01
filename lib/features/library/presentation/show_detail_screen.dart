@@ -825,6 +825,9 @@ class _ShowDetailScreenState extends ConsumerState<ShowDetailScreen> {
                         l10n: l10n,
                         onPlay: () => _play(episode),
                         onScript: () => _openScript(episode),
+                        onQuiz: () => context.push(
+                          '/library/${show.id}/episode/${episode.id}/quiz',
+                        ),
                         onJlpt: () => context.push(
                           '/library/${show.id}/jlpt?episode=${episode.id}',
                         ),
@@ -862,6 +865,7 @@ class _EpisodeRow extends StatelessWidget {
     required this.l10n,
     required this.onPlay,
     required this.onScript,
+    required this.onQuiz,
     required this.onJlpt,
     required this.onRelink,
     required this.onRemove,
@@ -875,6 +879,7 @@ class _EpisodeRow extends StatelessWidget {
   final AppLocalizations l10n;
   final VoidCallback onPlay;
   final VoidCallback onScript;
+  final VoidCallback onQuiz;
   final VoidCallback onJlpt;
   final VoidCallback onRelink;
   final VoidCallback onRemove;
@@ -976,6 +981,12 @@ class _EpisodeRow extends StatelessWidget {
             color: colors.primarySoft,
           ),
           IconButton(
+            onPressed: onQuiz,
+            tooltip: l10n.quizTitle,
+            icon: const Icon(Icons.quiz_outlined),
+            color: colors.secondary,
+          ),
+          IconButton(
             onPressed: missing ? onRelink : onPlay,
             tooltip: missing ? l10n.libraryRelink : l10n.libraryPlay,
             icon: Icon(missing ? Icons.folder_open : Icons.play_arrow),
@@ -987,6 +998,8 @@ class _EpisodeRow extends StatelessWidget {
               switch (value) {
                 case 'script':
                   onScript();
+                case 'quiz':
+                  onQuiz();
                 case 'jlpt':
                   onJlpt();
                 case 'relink':
@@ -1003,6 +1016,7 @@ class _EpisodeRow extends StatelessWidget {
             },
             itemBuilder: (context) => [
               PopupMenuItem(value: 'script', child: Text(l10n.libraryScript)),
+              PopupMenuItem(value: 'quiz', child: Text(l10n.quizTitle)),
               PopupMenuItem(value: 'jlpt', child: Text(l10n.jlptTitle)),
               PopupMenuItem(value: 'relink', child: Text(l10n.libraryRelink)),
               PopupMenuItem(

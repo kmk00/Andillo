@@ -39,8 +39,8 @@ Release builds keep the route disabled unless `ANDILLO_DEBUG_TOOLS=1` is set.
 
 | Layer | Location | Covers |
 | --- | --- | --- |
-| Unit | `test/unit/` | Database/migrations/integrity, library, dictionary, subtitles, media pipeline, SRS, AI, settings, backups, diagnostics, Anki import/export, ASR, update checks, stress budgets, word notes, background store/rotation, deck backgrounds, Linux firewall helper |
-| Widget | `test/widget/` | Home, dictionary, mining composer, decks, review, library, settings, ASR configuration, AI settings, translation chooser/toggle, word notes/AI notes, background editor, deck background thumbnail, manual show cover, player bound/standalone open-video behaviour |
+| Unit | `test/unit/` | Database/migrations/integrity, library, dictionary (including kana reading/POS deinflection and kanji-only imports), subtitles, media pipeline, SRS, AI, settings, backups, diagnostics, Anki import/export, ASR, update checks, stress budgets, word notes, background store/rotation, deck backgrounds, Linux firewall helper, quiz generator/scoring/service/clips/translation/migrations/repository |
+| Widget | `test/widget/` | Home (including Continue watching slider), dictionary, mining composer, decks, review, library, settings, ASR configuration, AI settings, translation chooser/toggle, word notes/AI notes, background editor, deck background thumbnail, manual show cover, player bound/standalone open-video behaviour, quiz hub/setup/preview and quiz question screen |
 | Golden | `test/golden/` | Home screen baseline (`goldens/home_en.png`) |
 | Integration | `integration_test/` | Real `media_kit` player smoke test (display required) |
 | Fixtures | `test/fixtures/` | Mini Yomitan dictionary, generated video, subtitle formats, AniList and AI SSE fixtures |
@@ -72,25 +72,33 @@ when missing.
    progress for a different file.
 3. **Dictionary** — import Jitendex or the mini fixture, hover a word, check
    definitions, furigana, kanji, frequency/pitch, known state, “Add to deck” and
-   word notes in the popup.
-4. **Mining** — save a card with audio, image and video; open the media dialog
+   word notes in the popup. Import a kanji-only ZIP such as KANJIDIC and verify
+   it appears with a kanji count; check kana lookups (`ごはん`, `おかえりなさい`)
+   resolve to the expected entries.
+4. **Clip quiz** — open **Sprawdzian** from an episode, choose levels/count/
+   types, audio track, subtitle source and offset, scrub the subtitle preview,
+   generate a quiz, answer choice/free-form questions, inspect feedback and
+   review, verify Shift+hover dictionary lookup in quiz text, replay a saved
+   quiz, check results/attempts and delete confirmation; verify kanji questions
+   work with Jitendex alone and with KANJIDIC enabled.
+5. **Mining** — save a card with audio, image and video; open the media dialog
    and verify statuses, previews and regeneration.
-5. **SRS** — run a review session with reveal, ratings, undo, summary and stats.
-6. **AI** — configure a provider, stream an explanation, stop/regenerate, try
+6. **SRS** — run a review session with reveal, ratings, undo, summary and stats.
+7. **AI** — configure a provider, stream an explanation, stop/regenerate, try
    the interactive quiz, change thinking effort, run Word/Kanji/Examples/Quiz/
    Draft actions with Shift + right-click, generate an AI word note (including a
    duplicate replace/append), and try a draft card with and without playback
    media. Verify the key survives a restart.
-7. **Data** — create a backup, change data, restore the backup, restart and
-   verify the restored state including word notes, covers and backgrounds; run
-   verify/GC/VACUUM.
-8. **Appearance** — try every background source, mirror, zoom/offset/dim/blur,
+8. **Data** — create a backup, change data, restore the backup, restart and
+   verify the restored state including word notes, covers, backgrounds and quiz
+   clips/attempts; run verify/GC/VACUUM.
+9. **Appearance** — try every background source, mirror, zoom/offset/dim/blur,
    a two-item timed playlist, AniList search set/add and a per-deck background
    in deck browsing, card preview and review.
-9. **Phone access** — start the server, open the recommended link on a phone,
-   check `/health`, request diagnostics, the responsive card dialog and the UFW
-   helper (including cancel/no-polkit paths).
-10. **Packaging** — run the release bundle and portable package; AppImage should
+10. **Phone access** — start the server, open the recommended link on a phone,
+    check `/health`, request diagnostics, the responsive card dialog and the UFW
+    helper (including cancel/no-polkit paths).
+11. **Packaging** — run the release bundle and portable package; AppImage should
     be checked on a clean VM without system ffmpeg.
 
 ## Feature visual evidence (2026-12)
@@ -112,6 +120,7 @@ are stored outside the published repository and are not bundled into releases.
 | Word notes and AI note generation | `.docs/agent-screenshots/features-2026-12/21-word-note-editor.png`, `22-word-note-ai.png`, `23-word-note-ai-examples.png`, `24-word-notes.png` |
 | Manual show cover | `.docs/agent-screenshots/features-2026-12/05-add-show-cover.png` |
 | Responsive PWA on a phone | `.docs/agent-screenshots/features-2026-12/25-pwa-mobile-list.png`, `26-pwa-mobile-detail.png` |
+| Clip quiz setup, preview, question and dictionary hover | `docs/screenshots/quiz-hub.webp`, `quiz-preview.webp`, `quiz-question.webp`, `quiz-hover.webp` |
 
 ## New automated coverage
 
@@ -134,6 +143,17 @@ are stored outside the published repository and are not bundled into releases.
 - `test/widget/add_show_cover_test.dart`, `background_editor_test.dart`,
   `deck_options_background_test.dart` and `decks_background_thumbnail_test.dart`
   cover the library/background UI additions.
+- `test/unit/quiz_generator_test.dart`, `quiz_scoring_test.dart`,
+  `quiz_service_test.dart`, `quiz_repository_test.dart`,
+  `quiz_translation_service_test.dart`, `quiz_migration_test.dart` and
+  `quiz_clip_service_test.dart` cover clip quiz generation, grading, AI
+  translation, persistence, migrations and clip extraction;
+  `test/widget/quiz_hub_screen_test.dart` and `quiz_screen_test.dart` cover the
+  setup/preview, question, feedback and summary flows.
+- `test/unit/dictionary_annotation_boundary_test.dart` covers kana-reading
+  lookups and POS-validated deinflection; `dictionary_importer_test.dart` covers
+  kanji-only (KANJIDIC) imports. `test/widget/dictionary_widget_test.dart`
+  covers quiz Japanese text with Shift-hover and button tap pass-through.
 
 ## Player integration test
 

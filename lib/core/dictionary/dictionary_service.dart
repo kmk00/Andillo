@@ -34,7 +34,7 @@ class DictionaryService {
   List<DictionarySource> _sources = const [];
   Map<String, DictionarySource> _sourceById = const {};
   Set<String> _enabledSourceIds = const {};
-  Set<String> _expressions = const {};
+  Map<String, int> _lookupMasks = const {};
   Set<String> _knownExpressions = const {};
   final _annotationCache = <String, AnnotatedLine>{};
   final _deinflectCache = <String, List<DeinflectedForm>>{};
@@ -50,7 +50,7 @@ class DictionaryService {
       for (final source in _sources)
         if (source.enabled) source.id,
     };
-    _expressions = await _repository.getExpressions(_enabledSourceIds);
+    _lookupMasks = await _repository.getLookupFormMasks(_enabledSourceIds);
     _knownExpressions = await _repository.getKnownExpressions();
     _annotationCache.clear();
     _deinflectCache.clear();
@@ -90,7 +90,7 @@ class DictionaryService {
         final forms = _deinflectCache.putIfAbsent(prefix, () {
           return _deinflector
               .deinflect(prefix, maxForms: 120)
-              .where((form) => _expressions.contains(form.text))
+              .where(_formMatchesDictionary)
               .toList(growable: false);
         });
         if (forms.isEmpty) {
@@ -125,7 +125,7 @@ class DictionaryService {
       }
     }
 
-    final rowsByExpression = await _repository.getTermsForExpressions(
+    final rowsByExpression = await _repository.getTermsForForms(
       matchedForms,
       _enabledSourceIds,
     );
@@ -283,23 +283,46 @@ class DictionaryService {
     _revision++;
   }
 
+  bool _formMatchesDictionary(DeinflectedForm form) {
+    final mask = _lookupMasks[form.text];
+    if (mask == null) {
+      return false;
+    }
+    if (form.rulesOut.isEmpty) {
+      return true;
+    }
+    final required = DictionaryPos.maskForTags(form.rulesOut);
+    return required == 0 || (mask & required) != 0;
+  }
+
   List<DictionaryEntry> _entriesFor(
     DeinflectedForm form,
     Map<String, List<DictTermRow>> rowsByExpression,
   ) {
-    final cached = _entryCache[form.text];
+    final cacheKey = '${form.text}\u0000${form.rulesOut.join(',')}';
+    final cached = _entryCache[cacheKey];
     if (cached != null) {
       return cached;
     }
     final rows = rowsByExpression[form.text] ?? const [];
-    final entries = rows.map(_entryFromRow).toList(growable: false)
-      ..sort((a, b) {
-        final priorityA = _sourceById[a.sourceId]?.priority ?? 0;
-        final priorityB = _sourceById[b.sourceId]?.priority ?? 0;
-        final priority = priorityA.compareTo(priorityB);
-        return priority != 0 ? priority : b.score.compareTo(a.score);
-      });
-    _entryCache[form.text] = entries;
+    final required = DictionaryPos.maskForTags(form.rulesOut);
+    final entries =
+        rows
+            .where((row) {
+              if (form.rulesOut.isEmpty || required == 0) {
+                return true;
+              }
+              return (DictionaryPos.maskForRuleCsv(row.rules) & required) != 0;
+            })
+            .map(_entryFromRow)
+            .toList(growable: false)
+          ..sort((a, b) {
+            final priorityA = _sourceById[a.sourceId]?.priority ?? 0;
+            final priorityB = _sourceById[b.sourceId]?.priority ?? 0;
+            final priority = priorityA.compareTo(priorityB);
+            return priority != 0 ? priority : b.score.compareTo(a.score);
+          });
+    _entryCache[cacheKey] = entries;
     return entries;
   }
 

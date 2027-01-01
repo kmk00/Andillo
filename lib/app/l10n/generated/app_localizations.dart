@@ -7138,6 +7138,840 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Back to JLPT'**
   String get jlptExamClose;
+
+  /// quizTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Clip quiz'**
+  String get quizTitle;
+
+  /// quizSubtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Check your understanding of episode scenes with short video clips'**
+  String get quizSubtitle;
+
+  /// quizNewTitle
+  ///
+  /// In en, this message translates to:
+  /// **'New quiz'**
+  String get quizNewTitle;
+
+  /// quizNewDescription
+  ///
+  /// In en, this message translates to:
+  /// **'Pick JLPT levels, number of questions and task types. Short video clips will be cut from this episode.'**
+  String get quizNewDescription;
+
+  /// quizLevelsLabel
+  ///
+  /// In en, this message translates to:
+  /// **'Difficulty levels'**
+  String get quizLevelsLabel;
+
+  /// quizLevelsHint
+  ///
+  /// In en, this message translates to:
+  /// **'You can combine several levels, e.g. N5 and N4.'**
+  String get quizLevelsHint;
+
+  /// quizLevelsRequired
+  ///
+  /// In en, this message translates to:
+  /// **'Select at least one level.'**
+  String get quizLevelsRequired;
+
+  /// quizCountLabel
+  ///
+  /// In en, this message translates to:
+  /// **'Number of questions'**
+  String get quizCountLabel;
+
+  /// quizTypesLabel
+  ///
+  /// In en, this message translates to:
+  /// **'Question types'**
+  String get quizTypesLabel;
+
+  /// quizTypesRequired
+  ///
+  /// In en, this message translates to:
+  /// **'Select at least one question type.'**
+  String get quizTypesRequired;
+
+  /// quizTypesSelectAll
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get quizTypesSelectAll;
+
+  /// quizGenerate
+  ///
+  /// In en, this message translates to:
+  /// **'Generate new quiz'**
+  String get quizGenerate;
+
+  /// quizGenerateAgain
+  ///
+  /// In en, this message translates to:
+  /// **'Generate new'**
+  String get quizGenerateAgain;
+
+  /// quizGeneratingTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing your quiz…'**
+  String get quizGeneratingTitle;
+
+  /// quizGeneratingPreparing
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the episode and subtitles…'**
+  String get quizGeneratingPreparing;
+
+  /// quizGeneratingQuestions
+  ///
+  /// In en, this message translates to:
+  /// **'Building questions and answers…'**
+  String get quizGeneratingQuestions;
+
+  /// quizGeneratingClips
+  ///
+  /// In en, this message translates to:
+  /// **'Cutting clip {current} of {total}…'**
+  String quizGeneratingClips(int current, int total);
+
+  /// quizGeneratingSaving
+  ///
+  /// In en, this message translates to:
+  /// **'Saving the quiz…'**
+  String get quizGeneratingSaving;
+
+  /// quizErrorTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Could not generate the quiz'**
+  String get quizErrorTitle;
+
+  /// quizErrorInvalidConfig
+  ///
+  /// In en, this message translates to:
+  /// **'The quiz settings are invalid.'**
+  String get quizErrorInvalidConfig;
+
+  /// quizErrorEpisodeNotFound
+  ///
+  /// In en, this message translates to:
+  /// **'Episode not found.'**
+  String get quizErrorEpisodeNotFound;
+
+  /// quizErrorMissingVideo
+  ///
+  /// In en, this message translates to:
+  /// **'The episode video file is missing. Relink the episode in the library.'**
+  String get quizErrorMissingVideo;
+
+  /// quizErrorNoSubtitles
+  ///
+  /// In en, this message translates to:
+  /// **'This episode has no Japanese subtitles. Add subtitles before generating a quiz.'**
+  String get quizErrorNoSubtitles;
+
+  /// quizErrorNoDictionary
+  ///
+  /// In en, this message translates to:
+  /// **'Import and enable a dictionary to generate questions.'**
+  String get quizErrorNoDictionary;
+
+  /// quizErrorNoMatchingWords
+  ///
+  /// In en, this message translates to:
+  /// **'No words from the selected JLPT levels were found in this episode. Try different levels.'**
+  String get quizErrorNoMatchingWords;
+
+  /// quizErrorNoQuestions
+  ///
+  /// In en, this message translates to:
+  /// **'Could not build questions from the available clips. Try more task types or different levels.'**
+  String get quizErrorNoQuestions;
+
+  /// quizErrorClipFailed
+  ///
+  /// In en, this message translates to:
+  /// **'Could not cut a video clip. Check ffmpeg and the episode file.'**
+  String get quizErrorClipFailed;
+
+  /// quizErrorUnknown
+  ///
+  /// In en, this message translates to:
+  /// **'Unexpected error: {details}'**
+  String quizErrorUnknown(String details);
+
+  /// quizTypeMultipleChoice
+  ///
+  /// In en, this message translates to:
+  /// **'ABCD: word meaning'**
+  String get quizTypeMultipleChoice;
+
+  /// quizTypeFreeMeaning
+  ///
+  /// In en, this message translates to:
+  /// **'Write what it is about'**
+  String get quizTypeFreeMeaning;
+
+  /// quizTypeTranslation
+  ///
+  /// In en, this message translates to:
+  /// **'Give a translation'**
+  String get quizTypeTranslation;
+
+  /// quizTypeKanjiMeaning
+  ///
+  /// In en, this message translates to:
+  /// **'What does the kanji mean'**
+  String get quizTypeKanjiMeaning;
+
+  /// quizTypeListeningChoice
+  ///
+  /// In en, this message translates to:
+  /// **'What did you hear'**
+  String get quizTypeListeningChoice;
+
+  /// quizTypeReadingChoice
+  ///
+  /// In en, this message translates to:
+  /// **'How is it read'**
+  String get quizTypeReadingChoice;
+
+  /// quizTypeClozeChoice
+  ///
+  /// In en, this message translates to:
+  /// **'Fill the blank'**
+  String get quizTypeClozeChoice;
+
+  /// quizTypeTrueFalse
+  ///
+  /// In en, this message translates to:
+  /// **'True / false'**
+  String get quizTypeTrueFalse;
+
+  /// quizHistoryTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Saved quizzes'**
+  String get quizHistoryTitle;
+
+  /// quizHistoryLoading
+  ///
+  /// In en, this message translates to:
+  /// **'Loading saved quizzes…'**
+  String get quizHistoryLoading;
+
+  /// quizHistoryEmpty
+  ///
+  /// In en, this message translates to:
+  /// **'No saved quizzes for this episode yet.'**
+  String get quizHistoryEmpty;
+
+  /// quizHistoryLoadError
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load saved quizzes.'**
+  String get quizHistoryLoadError;
+
+  /// quizHistoryAttempts
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No attempts} =1{1 attempt} other{{count} attempts}}'**
+  String quizHistoryAttempts(int count);
+
+  /// quizHistoryBest
+  ///
+  /// In en, this message translates to:
+  /// **'Best score: {percent}%'**
+  String quizHistoryBest(int percent);
+
+  /// quizHistoryLast
+  ///
+  /// In en, this message translates to:
+  /// **'Last score: {score} / {total}'**
+  String quizHistoryLast(int score, int total);
+
+  /// quizHistoryQuestions
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 question} other{{count} questions}}'**
+  String quizHistoryQuestions(int count);
+
+  /// quizHistoryReplay
+  ///
+  /// In en, this message translates to:
+  /// **'Solve again'**
+  String get quizHistoryReplay;
+
+  /// quizHistoryNew
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get quizHistoryNew;
+
+  /// quizHistoryResults
+  ///
+  /// In en, this message translates to:
+  /// **'Results'**
+  String get quizHistoryResults;
+
+  /// quizHistoryDelete
+  ///
+  /// In en, this message translates to:
+  /// **'Delete quiz'**
+  String get quizHistoryDelete;
+
+  /// quizHistoryDeleteConfirm
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this quiz together with its clips and saved results?'**
+  String get quizHistoryDeleteConfirm;
+
+  /// quizHistoryCreatedAt
+  ///
+  /// In en, this message translates to:
+  /// **'Created {date}'**
+  String quizHistoryCreatedAt(String date);
+
+  /// quizHistoryNoAttempts
+  ///
+  /// In en, this message translates to:
+  /// **'No completed attempts'**
+  String get quizHistoryNoAttempts;
+
+  /// quizAttemptsTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Quiz results'**
+  String get quizAttemptsTitle;
+
+  /// quizAttemptsEmpty
+  ///
+  /// In en, this message translates to:
+  /// **'This quiz has no completed attempts yet.'**
+  String get quizAttemptsEmpty;
+
+  /// quizAttemptScore
+  ///
+  /// In en, this message translates to:
+  /// **'{score} / {total} · {percent}%'**
+  String quizAttemptScore(int score, int total, int percent);
+
+  /// quizAttemptDuration
+  ///
+  /// In en, this message translates to:
+  /// **'Time: {duration}'**
+  String quizAttemptDuration(String duration);
+
+  /// quizSummaryClose
+  ///
+  /// In en, this message translates to:
+  /// **'Back to quizzes'**
+  String get quizSummaryClose;
+
+  /// quizSummaryRetry
+  ///
+  /// In en, this message translates to:
+  /// **'Solve again'**
+  String get quizSummaryRetry;
+
+  /// quizSummaryNew
+  ///
+  /// In en, this message translates to:
+  /// **'New quiz'**
+  String get quizSummaryNew;
+
+  /// quizLoading
+  ///
+  /// In en, this message translates to:
+  /// **'Loading quiz…'**
+  String get quizLoading;
+
+  /// quizQuestionProgress
+  ///
+  /// In en, this message translates to:
+  /// **'Question {current} / {total}'**
+  String quizQuestionProgress(int current, int total);
+
+  /// quizClipUnavailable
+  ///
+  /// In en, this message translates to:
+  /// **'The video clip is unavailable.'**
+  String get quizClipUnavailable;
+
+  /// quizClipError
+  ///
+  /// In en, this message translates to:
+  /// **'Could not play the clip: {details}'**
+  String quizClipError(String details);
+
+  /// quizPlayClip
+  ///
+  /// In en, this message translates to:
+  /// **'Play clip'**
+  String get quizPlayClip;
+
+  /// quizPauseClip
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get quizPauseClip;
+
+  /// quizReplayClip
+  ///
+  /// In en, this message translates to:
+  /// **'Replay clip'**
+  String get quizReplayClip;
+
+  /// quizPromptMultipleChoice
+  ///
+  /// In en, this message translates to:
+  /// **'What does the word「{word}」mean?'**
+  String quizPromptMultipleChoice(String word);
+
+  /// quizPromptFreeMeaning
+  ///
+  /// In en, this message translates to:
+  /// **'Explain in your own words what is happening in this scene.'**
+  String get quizPromptFreeMeaning;
+
+  /// quizPromptTranslation
+  ///
+  /// In en, this message translates to:
+  /// **'Translate this fragment.'**
+  String get quizPromptTranslation;
+
+  /// quizPromptKanjiMeaning
+  ///
+  /// In en, this message translates to:
+  /// **'What does the kanji「{kanji}」mean?'**
+  String quizPromptKanjiMeaning(String kanji);
+
+  /// quizPromptListening
+  ///
+  /// In en, this message translates to:
+  /// **'Which word can you hear in this clip?'**
+  String get quizPromptListening;
+
+  /// quizPromptReading
+  ///
+  /// In en, this message translates to:
+  /// **'How do you read the word「{word}」?'**
+  String quizPromptReading(String word);
+
+  /// quizPromptCloze
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in the missing word.'**
+  String get quizPromptCloze;
+
+  /// quizPromptTrueFalse
+  ///
+  /// In en, this message translates to:
+  /// **'Is this statement true?'**
+  String get quizPromptTrueFalse;
+
+  /// quizTrue
+  ///
+  /// In en, this message translates to:
+  /// **'True'**
+  String get quizTrue;
+
+  /// quizFalse
+  ///
+  /// In en, this message translates to:
+  /// **'False'**
+  String get quizFalse;
+
+  /// quizStatementWord
+  ///
+  /// In en, this message translates to:
+  /// **'The word「{word}」appears in this clip.'**
+  String quizStatementWord(String word);
+
+  /// quizFreeHint
+  ///
+  /// In en, this message translates to:
+  /// **'Write your answer in Polish, English or Japanese…'**
+  String get quizFreeHint;
+
+  /// quizSubmit
+  ///
+  /// In en, this message translates to:
+  /// **'Check'**
+  String get quizSubmit;
+
+  /// quizDontKnow
+  ///
+  /// In en, this message translates to:
+  /// **'I don\'t know'**
+  String get quizDontKnow;
+
+  /// quizYourAnswer
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer'**
+  String get quizYourAnswer;
+
+  /// quizReferenceTranslation
+  ///
+  /// In en, this message translates to:
+  /// **'Reference translation'**
+  String get quizReferenceTranslation;
+
+  /// quizReferenceMeaning
+  ///
+  /// In en, this message translates to:
+  /// **'Model answer'**
+  String get quizReferenceMeaning;
+
+  /// quizKeyWords
+  ///
+  /// In en, this message translates to:
+  /// **'Keywords'**
+  String get quizKeyWords;
+
+  /// quizTranscript
+  ///
+  /// In en, this message translates to:
+  /// **'Clip transcript'**
+  String get quizTranscript;
+
+  /// quizSelfGradePrompt
+  ///
+  /// In en, this message translates to:
+  /// **'Was your answer a match?'**
+  String get quizSelfGradePrompt;
+
+  /// quizSelfGradeCorrect
+  ///
+  /// In en, this message translates to:
+  /// **'Count as correct'**
+  String get quizSelfGradeCorrect;
+
+  /// quizSelfGradeWrong
+  ///
+  /// In en, this message translates to:
+  /// **'Do not count'**
+  String get quizSelfGradeWrong;
+
+  /// quizFreeSuggestedCorrect
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer contains the key words.'**
+  String get quizFreeSuggestedCorrect;
+
+  /// quizFreeSuggestedWrong
+  ///
+  /// In en, this message translates to:
+  /// **'Some key words are missing — compare with the model answer.'**
+  String get quizFreeSuggestedWrong;
+
+  /// quizCorrect
+  ///
+  /// In en, this message translates to:
+  /// **'Correct!'**
+  String get quizCorrect;
+
+  /// quizIncorrect
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect'**
+  String get quizIncorrect;
+
+  /// quizCorrectAnswer
+  ///
+  /// In en, this message translates to:
+  /// **'Correct answer: {answer}'**
+  String quizCorrectAnswer(String answer);
+
+  /// quizExplanation
+  ///
+  /// In en, this message translates to:
+  /// **'Explanation'**
+  String get quizExplanation;
+
+  /// quizNext
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get quizNext;
+
+  /// quizFinish
+  ///
+  /// In en, this message translates to:
+  /// **'Show result'**
+  String get quizFinish;
+
+  /// quizSummaryTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Quiz result'**
+  String get quizSummaryTitle;
+
+  /// quizSummaryScore
+  ///
+  /// In en, this message translates to:
+  /// **'{score} / {total}'**
+  String quizSummaryScore(int score, int total);
+
+  /// quizSummaryPercent
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% correct'**
+  String quizSummaryPercent(int percent);
+
+  /// quizSummarySaved
+  ///
+  /// In en, this message translates to:
+  /// **'The quiz and result were saved locally.'**
+  String get quizSummarySaved;
+
+  /// quizSummaryMissed
+  ///
+  /// In en, this message translates to:
+  /// **'Questions to review'**
+  String get quizSummaryMissed;
+
+  /// quizSummaryByType
+  ///
+  /// In en, this message translates to:
+  /// **'By question type'**
+  String get quizSummaryByType;
+
+  /// quizSummarySaveError
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the result: {details}'**
+  String quizSummarySaveError(String details);
+
+  /// quizHistoryDeleteError
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete the quiz: {details}'**
+  String quizHistoryDeleteError(String details);
+
+  /// quizSavingResult
+  ///
+  /// In en, this message translates to:
+  /// **'Saving result…'**
+  String get quizSavingResult;
+
+  /// quizReviewTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Questions and clips'**
+  String get quizReviewTitle;
+
+  /// quizReferenceFallback
+  ///
+  /// In en, this message translates to:
+  /// **'No translation subtitle — use these meanings:'**
+  String get quizReferenceFallback;
+
+  /// quizListeningHint
+  ///
+  /// In en, this message translates to:
+  /// **'You will hear the whole utterance first, then the fragment with the word.'**
+  String get quizListeningHint;
+
+  /// quizClipFocus
+  ///
+  /// In en, this message translates to:
+  /// **'Play fragment'**
+  String get quizClipFocus;
+
+  /// quizReviewQuestion
+  ///
+  /// In en, this message translates to:
+  /// **'Question {current}'**
+  String quizReviewQuestion(int current);
+
+  /// quizGeneratingTranslations
+  ///
+  /// In en, this message translates to:
+  /// **'Translating utterances…'**
+  String get quizGeneratingTranslations;
+
+  /// quizSubtitleOffsetLabel
+  ///
+  /// In en, this message translates to:
+  /// **'Subtitle offset (ms)'**
+  String get quizSubtitleOffsetLabel;
+
+  /// quizSubtitleOffsetHint
+  ///
+  /// In en, this message translates to:
+  /// **'Use the same offset as in the player. Positive shifts subtitles and clip starts earlier, negative shifts them later.'**
+  String get quizSubtitleOffsetHint;
+
+  /// quizSubtitleOffsetReset
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get quizSubtitleOffsetReset;
+
+  /// quizPreviewPlayerTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Subtitle preview'**
+  String get quizPreviewPlayerTitle;
+
+  /// quizPreviewPlayerHint
+  ///
+  /// In en, this message translates to:
+  /// **'Check subtitle sync with the selected offset before generating the quiz.'**
+  String get quizPreviewPlayerHint;
+
+  /// quizPreviewPlay
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get quizPreviewPlay;
+
+  /// quizPreviewPreviousLine
+  ///
+  /// In en, this message translates to:
+  /// **'Previous subtitle'**
+  String get quizPreviewPreviousLine;
+
+  /// quizPreviewNextLine
+  ///
+  /// In en, this message translates to:
+  /// **'Next subtitle'**
+  String get quizPreviewNextLine;
+
+  /// quizPreviewNoSubtitle
+  ///
+  /// In en, this message translates to:
+  /// **'No subtitle at this position'**
+  String get quizPreviewNoSubtitle;
+
+  /// quizPreviewOffset
+  ///
+  /// In en, this message translates to:
+  /// **'Offset: {offset} ms'**
+  String quizPreviewOffset(int offset);
+
+  /// quizPreviewUnavailable
+  ///
+  /// In en, this message translates to:
+  /// **'Video preview is unavailable.'**
+  String get quizPreviewUnavailable;
+
+  /// homeContinueRemove
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from continue watching'**
+  String get homeContinueRemove;
+
+  /// homeContinueRemoved
+  ///
+  /// In en, this message translates to:
+  /// **'Removed from continue watching'**
+  String get homeContinueRemoved;
+
+  /// homeContinueUndo
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get homeContinueUndo;
+
+  /// homeContinuePrevious
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get homeContinuePrevious;
+
+  /// homeContinueNext
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get homeContinueNext;
+
+  /// quizAudioTrackLabel
+  ///
+  /// In en, this message translates to:
+  /// **'Audio language'**
+  String get quizAudioTrackLabel;
+
+  /// quizAudioTrackHint
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the audio track used for clips and the preview player.'**
+  String get quizAudioTrackHint;
+
+  /// quizAudioDefaultTrack
+  ///
+  /// In en, this message translates to:
+  /// **'Default audio track'**
+  String get quizAudioDefaultTrack;
+
+  /// quizAudioDefaultBadge
+  ///
+  /// In en, this message translates to:
+  /// **'default'**
+  String get quizAudioDefaultBadge;
+
+  /// quizAudioTrackNumber
+  ///
+  /// In en, this message translates to:
+  /// **'Track {number}'**
+  String quizAudioTrackNumber(int number);
+
+  /// quizSubtitleTrackLabel
+  ///
+  /// In en, this message translates to:
+  /// **'Subtitle source'**
+  String get quizSubtitleTrackLabel;
+
+  /// quizSubtitleTrackHint
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an existing subtitle file, import another file, or generate subtitles from transcription.'**
+  String get quizSubtitleTrackHint;
+
+  /// quizSubtitlePickFile
+  ///
+  /// In en, this message translates to:
+  /// **'Choose file…'**
+  String get quizSubtitlePickFile;
+
+  /// quizSubtitleGenerate
+  ///
+  /// In en, this message translates to:
+  /// **'Generate from transcription'**
+  String get quizSubtitleGenerate;
+
+  /// quizSubtitleGeneratedBadge
+  ///
+  /// In en, this message translates to:
+  /// **'transcription'**
+  String get quizSubtitleGeneratedBadge;
+
+  /// quizSubtitlePrimaryBadge
+  ///
+  /// In en, this message translates to:
+  /// **'primary'**
+  String get quizSubtitlePrimaryBadge;
+
+  /// quizNoSubtitleTracks
+  ///
+  /// In en, this message translates to:
+  /// **'No subtitles. Choose a file or generate from transcription.'**
+  String get quizNoSubtitleTracks;
+
+  /// quizSubtitleAdded
+  ///
+  /// In en, this message translates to:
+  /// **'Subtitles added'**
+  String get quizSubtitleAdded;
 }
 
 class _AppLocalizationsDelegate

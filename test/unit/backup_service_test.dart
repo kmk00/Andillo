@@ -53,6 +53,9 @@ void main() {
       ..createSync(recursive: true);
     File(p.join(backgrounds.path, 'custom.png'))
         .writeAsBytesSync(const [1, 2, 3, 4]);
+    final quizClips = Directory(p.join(support.path, 'quizzes', 'quiz-1'))
+      ..createSync(recursive: true);
+    File(p.join(quizClips.path, 'q1.mp4')).writeAsBytesSync(const [5, 6, 7, 8]);
 
     final service = BackupService(
       supportDirectory: support,
@@ -79,6 +82,10 @@ void main() {
     expect(File(p.join(target.path, asset.relativePath)).existsSync(), isTrue);
     expect(
       File(p.join(target.path, 'backgrounds', 'custom.png')).existsSync(),
+      isTrue,
+    );
+    expect(
+      File(p.join(target.path, 'quizzes', 'quiz-1', 'q1.mp4')).existsSync(),
       isTrue,
     );
     final restored = AppDatabase.open(restoredDb.path);

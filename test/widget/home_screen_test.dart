@@ -1,3 +1,5 @@
+import 'package:andillo/features/library/data/library_repository.dart';
+import 'package:andillo/features/library/domain/library_models.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -64,6 +66,71 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Library'), findsOneWidget);
+  });
+
+  testWidgets('continue watching slides horizontally and removes entries', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1400, 1100);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final database = await pumpAndilloApp(
+      tester,
+      seedDatabase: (database) async {
+        final repository = LibraryRepository(database);
+        final now = DateTime(2027);
+        for (var index = 1; index <= 6; index++) {
+          await repository.upsertShow(
+            Show(
+              id: 'show-$index',
+              title: 'Show $index',
+              createdAt: now,
+              updatedAt: now,
+            ),
+          );
+          await repository.upsertEpisode(
+            Episode(
+              id: 'ep-$index',
+              showId: 'show-$index',
+              number: 1,
+              videoPath: '/tmp/show-$index-ep1.mkv',
+              addedAt: now,
+              updatedAt: now,
+            ),
+          );
+          await repository.updateProgress(
+            episodeId: 'ep-$index',
+            position: const Duration(minutes: 2),
+            watched: const Duration(minutes: 2),
+            finished: false,
+          );
+        }
+      },
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Continue watching'), findsOneWidget);
+    final slider = find.byKey(const ValueKey('home-continue-slider'));
+    expect(slider, findsOneWidget);
+    final scrollable = tester.state<ScrollableState>(
+      find.descendant(of: slider, matching: find.byType(Scrollable)),
+    );
+    expect(scrollable.position.pixels, 0);
+
+    await tester.drag(slider, const Offset(-240, 0));
+    await tester.pumpAndSettle();
+    expect(scrollable.position.pixels, greaterThan(0));
+
+    await tester.tap(find.byKey(const ValueKey('home-continue-remove-ep-3')));
+    await tester.pumpAndSettle();
+    expect(find.text('Removed from continue watching'), findsOneWidget);
+    expect(
+      (await LibraryRepository(database).getEpisode('ep-3'))!.lastPosition,
+      Duration.zero,
+    );
+    expect(find.text('Show 3'), findsNothing);
   });
 
   testWidgets(

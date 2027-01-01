@@ -25,6 +25,8 @@ import 'package:andillo/core/database/tables/media_jobs.dart';
 import 'package:andillo/core/database/tables/note_media.dart';
 import 'package:andillo/core/database/tables/note_tags.dart';
 import 'package:andillo/core/database/tables/notes.dart';
+import 'package:andillo/core/database/tables/quiz_attempts.dart';
+import 'package:andillo/core/database/tables/quizzes.dart';
 import 'package:andillo/core/database/tables/reviews.dart';
 import 'package:andillo/core/database/tables/saved_filters.dart';
 import 'package:andillo/core/database/tables/shop_items.dart';
@@ -73,6 +75,8 @@ part 'app_database.g.dart';
     JlptEpisodeStats,
     JlptEpisodeWords,
     JlptShowStats,
+    Quizzes,
+    QuizAttempts,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -87,7 +91,7 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 12;
+  int get schemaVersion => 15;
 
   @override
   MigrationStrategy get migration {
@@ -212,6 +216,37 @@ class AppDatabase extends _$AppDatabase {
             await customStatement(statement);
           }
         }
+        if (from < 13) {
+          await migrator.createTable(quizzes);
+          await migrator.createTable(quizAttempts);
+          for (final statement in _v13Indexes) {
+            await customStatement(statement);
+          }
+        }
+        if (from < 14) {
+          final columns = await customSelect('PRAGMA table_info(quizzes)')
+              .get();
+          final hasOffset = columns.any(
+            (row) => row.read<String>('name') == 'subtitle_offset_ms',
+          );
+          if (columns.isNotEmpty && !hasOffset) {
+            await customStatement(
+              'ALTER TABLE quizzes ADD COLUMN subtitle_offset_ms INTEGER NOT NULL DEFAULT 0',
+            );
+          }
+        }
+        if (from < 15) {
+          final columns = await customSelect('PRAGMA table_info(quizzes)')
+              .get();
+          final hasAudioTrack = columns.any(
+            (row) => row.read<String>('name') == 'audio_track',
+          );
+          if (columns.isNotEmpty && !hasAudioTrack) {
+            await customStatement(
+              'ALTER TABLE quizzes ADD COLUMN audio_track INTEGER NOT NULL DEFAULT 0',
+            );
+          }
+        }
       },
       beforeOpen: (details) async {
         await customStatement('PRAGMA foreign_keys = ON');
@@ -280,5 +315,12 @@ class AppDatabase extends _$AppDatabase {
     'CREATE INDEX IF NOT EXISTS idx_jlpt_words_episode ON jlpt_episode_words (episode_id)',
     'CREATE INDEX IF NOT EXISTS idx_jlpt_words_level ON jlpt_episode_words (level)',
     'CREATE UNIQUE INDEX IF NOT EXISTS idx_jlpt_words_episode_expression ON jlpt_episode_words (episode_id, expression)',
+  ];
+
+  static const _v13Indexes = <String>[
+    'CREATE INDEX IF NOT EXISTS idx_quizzes_episode ON quizzes (episode_id)',
+    'CREATE INDEX IF NOT EXISTS idx_quizzes_created ON quizzes (created_at)',
+    'CREATE INDEX IF NOT EXISTS idx_quiz_attempts_quiz ON quiz_attempts (quiz_id)',
+    'CREATE INDEX IF NOT EXISTS idx_quiz_attempts_completed ON quiz_attempts (completed_at)',
   ];
 }

@@ -84,6 +84,44 @@ class DictionaryRepository {
         .toSet();
   }
 
+  /// Maps every known expression and reading to a [DictionaryPos] bitmask.
+  ///
+  /// Entries without part-of-speech rules keep mask `0`; they remain valid for
+  /// direct surface matches but are rejected when a deinflection rule requires
+  /// a specific part of speech.
+  Future<Map<String, int>> getLookupFormMasks(Set<String> sourceIds) async {
+    if (sourceIds.isEmpty) {
+      return const {};
+    }
+    final rows =
+        await (_db.selectOnly(_db.dictTerms)
+              ..addColumns([
+                _db.dictTerms.expression,
+                _db.dictTerms.reading,
+                _db.dictTerms.rules,
+              ])
+              ..where(_db.dictTerms.sourceId.isIn(sourceIds)))
+            .get();
+    final masks = <String, int>{};
+    for (final row in rows) {
+      final expression = row.rawData.readNullable<String>(
+        'dict_terms.expression',
+      );
+      if (expression == null || expression.isEmpty) {
+        continue;
+      }
+      final mask = DictionaryPos.maskForRuleCsv(
+        row.rawData.readNullable<String>('dict_terms.rules'),
+      );
+      masks[expression] = (masks[expression] ?? 0) | mask;
+      final reading = row.rawData.readNullable<String>('dict_terms.reading');
+      if (reading != null && reading.isNotEmpty && reading != expression) {
+        masks[reading] = (masks[reading] ?? 0) | mask;
+      }
+    }
+    return masks;
+  }
+
   Future<Map<String, List<DictTermRow>>> getTermsForExpressions(
     Iterable<String> expressions,
     Set<String> sourceIds,
@@ -102,6 +140,43 @@ class DictionaryRepository {
               .get();
       for (final row in rows) {
         result.putIfAbsent(row.expression, () => []).add(row);
+      }
+    }
+    return result;
+  }
+
+  /// Rows whose expression or reading matches any of [forms].
+  ///
+  /// Kana input (e.g. `ごはん` or `おかえりなさい`) should resolve to kanji
+  /// dictionary entries through their readings, not just entries whose written
+  /// expression is kana.
+  Future<Map<String, List<DictTermRow>>> getTermsForForms(
+    Iterable<String> forms,
+    Set<String> sourceIds,
+  ) async {
+    final values = forms.toSet().toList(growable: false);
+    final result = <String, List<DictTermRow>>{};
+    for (var start = 0; start < values.length; start += 200) {
+      final end = (start + 200).clamp(0, values.length);
+      final chunk = values.sublist(start, end);
+      final chunkSet = chunk.toSet();
+      final rows =
+          await (_db.select(_db.dictTerms)..where(
+                (table) =>
+                    (table.expression.isIn(chunk) | table.reading.isIn(chunk)) &
+                    table.sourceId.isIn(sourceIds),
+              ))
+              .get();
+      for (final row in rows) {
+        if (chunkSet.contains(row.expression)) {
+          result.putIfAbsent(row.expression, () => []).add(row);
+        }
+        final reading = row.reading;
+        if (reading != null &&
+            reading != row.expression &&
+            chunkSet.contains(reading)) {
+          result.putIfAbsent(reading, () => []).add(row);
+        }
       }
     }
     return result;

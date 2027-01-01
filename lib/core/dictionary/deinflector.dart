@@ -71,7 +71,26 @@ class Deinflector {
           if (candidate.isEmpty || candidate == current) {
             continue;
           }
-          if (results.containsKey(candidate)) {
+          final existing = results[candidate];
+          if (existing != null) {
+            // Different rules can reach the same dictionary form while
+            // requiring different parts of speech (e.g. はしります →
+            // はしる as both v1 and v5). Keep every valid condition so the
+            // dictionary lookup can match the right entry.
+            if (rule.rulesOut.isNotEmpty) {
+              final merged = <String>{
+                ...existing.rulesOut,
+                ...rule.rulesOut,
+              }.toList(growable: false);
+              if (merged.length != existing.rulesOut.length) {
+                results[candidate] = DeinflectedForm(
+                  text: existing.text,
+                  reasons: existing.reasons,
+                  depth: existing.depth,
+                  rulesOut: merged,
+                );
+              }
+            }
             continue;
           }
           results[candidate] = DeinflectedForm(

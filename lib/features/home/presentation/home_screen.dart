@@ -1,4 +1,6 @@
+import 'dart:async';
 import 'dart:io';
+import 'dart:ui' show PointerDeviceKind;
 
 import 'package:andillo/app/l10n/generated/app_localizations.dart';
 import 'package:andillo/app/locale_provider.dart';
@@ -711,12 +713,27 @@ class _ContinueWatching extends ConsumerStatefulWidget {
 }
 
 class _ContinueWatchingState extends ConsumerState<_ContinueWatching> {
+  static const _continueLimit = 20;
+
   late Future<List<ContinueWatchingEntry>> _entries;
+  final _scrollController = ScrollController();
 
   @override
   void initState() {
     super.initState();
-    _entries = ref.read(libraryRepositoryProvider).continueWatching();
+    _entries = _loadEntries();
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  Future<List<ContinueWatchingEntry>> _loadEntries() {
+    return ref
+        .read(libraryRepositoryProvider)
+        .continueWatching(limit: _continueLimit);
   }
 
   void _reload() {
@@ -724,8 +741,60 @@ class _ContinueWatchingState extends ConsumerState<_ContinueWatching> {
       return;
     }
     setState(() {
-      _entries = ref.read(libraryRepositoryProvider).continueWatching();
+      _entries = _loadEntries();
     });
+  }
+
+  Future<void> _removeEntry(ContinueWatchingEntry entry) async {
+    final l10n = AppLocalizations.of(context);
+    final repository = ref.read(libraryRepositoryProvider);
+    final episode = entry.episode;
+    await repository.clearContinuePosition(episode.id);
+    if (!mounted) {
+      return;
+    }
+    _reload();
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    messenger?.hideCurrentSnackBar();
+    messenger?.showSnackBar(
+      SnackBar(
+        content: Text(l10n.homeContinueRemoved),
+        action: SnackBarAction(
+          label: l10n.homeContinueUndo,
+          onPressed: () {
+            unawaited(
+              repository.updateProgress(
+                episodeId: episode.id,
+                position: episode.lastPosition,
+                watched: episode.watched,
+                finished: episode.finished,
+              ),
+            );
+            _reload();
+          },
+        ),
+      ),
+    );
+  }
+
+  void _scrollBy(double delta) {
+    if (!_scrollController.hasClients) {
+      return;
+    }
+    final position = _scrollController.position;
+    final target = (_scrollController.offset + delta).clamp(
+      position.minScrollExtent,
+      position.maxScrollExtent,
+    );
+    if (context.andilloReducedMotion) {
+      _scrollController.jumpTo(target);
+      return;
+    }
+    _scrollController.animateTo(
+      target,
+      duration: const Duration(milliseconds: 220),
+      curve: Curves.easeOut,
+    );
   }
 
   @override
@@ -750,24 +819,71 @@ class _ContinueWatchingState extends ConsumerState<_ContinueWatching> {
                   color: colors.primary,
                 ),
                 const SizedBox(width: 6),
-                Text(
-                  l10n.homeContinue,
-                  style: Theme.of(context).textTheme.titleSmall
-                      ?.copyWith(color: colors.primary),
+                Expanded(
+                  child: Text(
+                    l10n.homeContinue,
+                    style: Theme.of(context).textTheme.titleSmall
+                        ?.copyWith(color: colors.primary),
+                  ),
                 ),
+                if (entries.length > 1) ...[
+                  IconButton(
+                    key: const ValueKey('home-continue-previous'),
+                    tooltip: l10n.homeContinuePrevious,
+                    visualDensity: VisualDensity.compact,
+                    onPressed: () => _scrollBy(-292),
+                    icon: const Icon(Icons.chevron_left),
+                  ),
+                  IconButton(
+                    key: const ValueKey('home-continue-next'),
+                    tooltip: l10n.homeContinueNext,
+                    visualDensity: VisualDensity.compact,
+                    onPressed: () => _scrollBy(292),
+                    icon: const Icon(Icons.chevron_right),
+                  ),
+                ],
               ],
             ),
             const SizedBox(height: 8),
             SizedBox(
-              height: 112,
-              child: ListView.separated(
-                scrollDirection: Axis.horizontal,
-                itemCount: entries.length,
-                separatorBuilder: (context, index) => const SizedBox(width: 8),
-                itemBuilder: (context, index) {
-                  final entry = entries[index];
-                  return _ContinueCard(entry: entry, onReturned: _reload);
-                },
+              height: 124,
+              child: ScrollConfiguration(
+                behavior: ScrollConfiguration.of(context).copyWith(
+                  dragDevices: const {
+                    PointerDeviceKind.touch,
+                    PointerDeviceKind.mouse,
+                    PointerDeviceKind.trackpad,
+                    PointerDeviceKind.stylus,
+                  },
+                ),
+                child: Scrollbar(
+                  controller: _scrollController,
+                  thumbVisibility: entries.length > 1,
+                  interactive: true,
+                  thickness: 5,
+                  radius: const Radius.circular(AndilloRadii.pill),
+                  scrollbarOrientation: ScrollbarOrientation.bottom,
+                  child: ListView.separated(
+                    key: const ValueKey('home-continue-slider'),
+                    controller: _scrollController,
+                    scrollDirection: Axis.horizontal,
+                    physics: const BouncingScrollPhysics(
+                      parent: AlwaysScrollableScrollPhysics(),
+                    ),
+                    padding: const EdgeInsets.only(bottom: 10),
+                    itemCount: entries.length,
+                    separatorBuilder: (context, index) =>
+                        const SizedBox(width: 8),
+                    itemBuilder: (context, index) {
+                      final entry = entries[index];
+                      return _ContinueCard(
+                        entry: entry,
+                        onReturned: _reload,
+                        onRemove: () => unawaited(_removeEntry(entry)),
+                      );
+                    },
+                  ),
+                ),
               ),
             ),
           ],
@@ -778,10 +894,15 @@ class _ContinueWatchingState extends ConsumerState<_ContinueWatching> {
 }
 
 class _ContinueCard extends ConsumerWidget {
-  const _ContinueCard({required this.entry, required this.onReturned});
+  const _ContinueCard({
+    required this.entry,
+    required this.onReturned,
+    required this.onRemove,
+  });
 
   final ContinueWatchingEntry entry;
   final VoidCallback onReturned;
+  final VoidCallback onRemove;
 
   Future<void> _play(BuildContext context, WidgetRef ref) async {
     if (!File(entry.episode.videoPath).existsSync()) {
@@ -836,37 +957,62 @@ class _ContinueCard extends ConsumerWidget {
                 ),
               ),
             ),
-            child: Row(
+            child: Stack(
               children: [
-                ShowCover(show: entry.show, width: 62, height: 88),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        entry.show.title,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.titleSmall,
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        '${entry.episode.number == null ? '' : 'E${entry.episode.number} '}'
-                        '${entry.episode.title ?? ''}',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: colors.textMuted,
+                Row(
+                  children: [
+                    ShowCover(show: entry.show, width: 62, height: 88),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.only(right: 24),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              entry.show.title,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.titleSmall,
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              '${entry.episode.number == null ? '' : 'E${entry.episode.number} '}'
+                              '${entry.episode.title ?? ''}',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: colors.textMuted,
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            LinearProgressIndicator(
+                              value: entry.episode.progress,
+                              minHeight: 3,
+                            ),
+                          ],
                         ),
                       ),
-                      const SizedBox(height: 6),
-                      LinearProgressIndicator(
-                        value: entry.episode.progress,
-                        minHeight: 3,
-                      ),
-                    ],
+                    ),
+                  ],
+                ),
+                Positioned(
+                  top: 0,
+                  right: 0,
+                  child: IconButton(
+                    key: ValueKey('home-continue-remove-${entry.episode.id}'),
+                    tooltip: l10n.homeContinueRemove,
+                    visualDensity: VisualDensity.compact,
+                    constraints: const BoxConstraints(
+                      minWidth: 28,
+                      minHeight: 28,
+                    ),
+                    padding: EdgeInsets.zero,
+                    iconSize: 16,
+                    color: colors.textMuted,
+                    onPressed: onRemove,
+                    icon: const Icon(Icons.close),
                   ),
                 ),
               ],

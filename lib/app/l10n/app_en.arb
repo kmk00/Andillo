@@ -5310,5 +5310,694 @@
   "jlptExamClose": "Back to JLPT",
   "@jlptExamClose": {
     "description": "Close exam button"
+  },
+  "quizTitle": "Clip quiz",
+  "@quizTitle": {
+    "description": "quizTitle"
+  },
+  "quizSubtitle": "Check your understanding of episode scenes with short video clips",
+  "@quizSubtitle": {
+    "description": "quizSubtitle"
+  },
+  "quizNewTitle": "New quiz",
+  "@quizNewTitle": {
+    "description": "quizNewTitle"
+  },
+  "quizNewDescription": "Pick JLPT levels, number of questions and task types. Short video clips will be cut from this episode.",
+  "@quizNewDescription": {
+    "description": "quizNewDescription"
+  },
+  "quizLevelsLabel": "Difficulty levels",
+  "@quizLevelsLabel": {
+    "description": "quizLevelsLabel"
+  },
+  "quizLevelsHint": "You can combine several levels, e.g. N5 and N4.",
+  "@quizLevelsHint": {
+    "description": "quizLevelsHint"
+  },
+  "quizLevelsRequired": "Select at least one level.",
+  "@quizLevelsRequired": {
+    "description": "quizLevelsRequired"
+  },
+  "quizCountLabel": "Number of questions",
+  "@quizCountLabel": {
+    "description": "quizCountLabel"
+  },
+  "quizTypesLabel": "Question types",
+  "@quizTypesLabel": {
+    "description": "quizTypesLabel"
+  },
+  "quizTypesRequired": "Select at least one question type.",
+  "@quizTypesRequired": {
+    "description": "quizTypesRequired"
+  },
+  "quizTypesSelectAll": "All",
+  "@quizTypesSelectAll": {
+    "description": "quizTypesSelectAll"
+  },
+  "quizGenerate": "Generate new quiz",
+  "@quizGenerate": {
+    "description": "quizGenerate"
+  },
+  "quizGenerateAgain": "Generate new",
+  "@quizGenerateAgain": {
+    "description": "quizGenerateAgain"
+  },
+  "quizGeneratingTitle": "Preparing your quiz…",
+  "@quizGeneratingTitle": {
+    "description": "quizGeneratingTitle"
+  },
+  "quizGeneratingPreparing": "Loading the episode and subtitles…",
+  "@quizGeneratingPreparing": {
+    "description": "quizGeneratingPreparing"
+  },
+  "quizGeneratingQuestions": "Building questions and answers…",
+  "@quizGeneratingQuestions": {
+    "description": "quizGeneratingQuestions"
+  },
+  "quizGeneratingClips": "Cutting clip {current} of {total}…",
+  "@quizGeneratingClips": {
+    "description": "quizGeneratingClips",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "quizGeneratingSaving": "Saving the quiz…",
+  "@quizGeneratingSaving": {
+    "description": "quizGeneratingSaving"
+  },
+  "quizErrorTitle": "Could not generate the quiz",
+  "@quizErrorTitle": {
+    "description": "quizErrorTitle"
+  },
+  "quizErrorInvalidConfig": "The quiz settings are invalid.",
+  "@quizErrorInvalidConfig": {
+    "description": "quizErrorInvalidConfig"
+  },
+  "quizErrorEpisodeNotFound": "Episode not found.",
+  "@quizErrorEpisodeNotFound": {
+    "description": "quizErrorEpisodeNotFound"
+  },
+  "quizErrorMissingVideo": "The episode video file is missing. Relink the episode in the library.",
+  "@quizErrorMissingVideo": {
+    "description": "quizErrorMissingVideo"
+  },
+  "quizErrorNoSubtitles": "This episode has no Japanese subtitles. Add subtitles before generating a quiz.",
+  "@quizErrorNoSubtitles": {
+    "description": "quizErrorNoSubtitles"
+  },
+  "quizErrorNoDictionary": "Import and enable a dictionary to generate questions.",
+  "@quizErrorNoDictionary": {
+    "description": "quizErrorNoDictionary"
+  },
+  "quizErrorNoMatchingWords": "No words from the selected JLPT levels were found in this episode. Try different levels.",
+  "@quizErrorNoMatchingWords": {
+    "description": "quizErrorNoMatchingWords"
+  },
+  "quizErrorNoQuestions": "Could not build questions from the available clips. Try more task types or different levels.",
+  "@quizErrorNoQuestions": {
+    "description": "quizErrorNoQuestions"
+  },
+  "quizErrorClipFailed": "Could not cut a video clip. Check ffmpeg and the episode file.",
+  "@quizErrorClipFailed": {
+    "description": "quizErrorClipFailed"
+  },
+  "quizErrorUnknown": "Unexpected error: {details}",
+  "@quizErrorUnknown": {
+    "description": "quizErrorUnknown",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "quizTypeMultipleChoice": "ABCD: word meaning",
+  "@quizTypeMultipleChoice": {
+    "description": "quizTypeMultipleChoice"
+  },
+  "quizTypeFreeMeaning": "Write what it is about",
+  "@quizTypeFreeMeaning": {
+    "description": "quizTypeFreeMeaning"
+  },
+  "quizTypeTranslation": "Give a translation",
+  "@quizTypeTranslation": {
+    "description": "quizTypeTranslation"
+  },
+  "quizTypeKanjiMeaning": "What does the kanji mean",
+  "@quizTypeKanjiMeaning": {
+    "description": "quizTypeKanjiMeaning"
+  },
+  "quizTypeListeningChoice": "What did you hear",
+  "@quizTypeListeningChoice": {
+    "description": "quizTypeListeningChoice"
+  },
+  "quizTypeReadingChoice": "How is it read",
+  "@quizTypeReadingChoice": {
+    "description": "quizTypeReadingChoice"
+  },
+  "quizTypeClozeChoice": "Fill the blank",
+  "@quizTypeClozeChoice": {
+    "description": "quizTypeClozeChoice"
+  },
+  "quizTypeTrueFalse": "True / false",
+  "@quizTypeTrueFalse": {
+    "description": "quizTypeTrueFalse"
+  },
+  "quizHistoryTitle": "Saved quizzes",
+  "@quizHistoryTitle": {
+    "description": "quizHistoryTitle"
+  },
+  "quizHistoryLoading": "Loading saved quizzes…",
+  "@quizHistoryLoading": {
+    "description": "quizHistoryLoading"
+  },
+  "quizHistoryEmpty": "No saved quizzes for this episode yet.",
+  "@quizHistoryEmpty": {
+    "description": "quizHistoryEmpty"
+  },
+  "quizHistoryLoadError": "Could not load saved quizzes.",
+  "@quizHistoryLoadError": {
+    "description": "quizHistoryLoadError"
+  },
+  "quizHistoryAttempts": "{count, plural, =0{No attempts} =1{1 attempt} other{{count} attempts}}",
+  "@quizHistoryAttempts": {
+    "description": "quizHistoryAttempts",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "quizHistoryBest": "Best score: {percent}%",
+  "@quizHistoryBest": {
+    "description": "quizHistoryBest",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "quizHistoryLast": "Last score: {score} / {total}",
+  "@quizHistoryLast": {
+    "description": "quizHistoryLast",
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "quizHistoryQuestions": "{count, plural, =1{1 question} other{{count} questions}}",
+  "@quizHistoryQuestions": {
+    "description": "quizHistoryQuestions",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "quizHistoryReplay": "Solve again",
+  "@quizHistoryReplay": {
+    "description": "quizHistoryReplay"
+  },
+  "quizHistoryNew": "New",
+  "@quizHistoryNew": {
+    "description": "quizHistoryNew"
+  },
+  "quizHistoryResults": "Results",
+  "@quizHistoryResults": {
+    "description": "quizHistoryResults"
+  },
+  "quizHistoryDelete": "Delete quiz",
+  "@quizHistoryDelete": {
+    "description": "quizHistoryDelete"
+  },
+  "quizHistoryDeleteConfirm": "Delete this quiz together with its clips and saved results?",
+  "@quizHistoryDeleteConfirm": {
+    "description": "quizHistoryDeleteConfirm"
+  },
+  "quizHistoryCreatedAt": "Created {date}",
+  "@quizHistoryCreatedAt": {
+    "description": "quizHistoryCreatedAt",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "quizHistoryNoAttempts": "No completed attempts",
+  "@quizHistoryNoAttempts": {
+    "description": "quizHistoryNoAttempts"
+  },
+  "quizAttemptsTitle": "Quiz results",
+  "@quizAttemptsTitle": {
+    "description": "quizAttemptsTitle"
+  },
+  "quizAttemptsEmpty": "This quiz has no completed attempts yet.",
+  "@quizAttemptsEmpty": {
+    "description": "quizAttemptsEmpty"
+  },
+  "quizAttemptScore": "{score} / {total} · {percent}%",
+  "@quizAttemptScore": {
+    "description": "quizAttemptScore",
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "quizAttemptDuration": "Time: {duration}",
+  "@quizAttemptDuration": {
+    "description": "quizAttemptDuration",
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "quizSummaryClose": "Back to quizzes",
+  "@quizSummaryClose": {
+    "description": "quizSummaryClose"
+  },
+  "quizSummaryRetry": "Solve again",
+  "@quizSummaryRetry": {
+    "description": "quizSummaryRetry"
+  },
+  "quizSummaryNew": "New quiz",
+  "@quizSummaryNew": {
+    "description": "quizSummaryNew"
+  },
+  "quizLoading": "Loading quiz…",
+  "@quizLoading": {
+    "description": "quizLoading"
+  },
+  "quizQuestionProgress": "Question {current} / {total}",
+  "@quizQuestionProgress": {
+    "description": "quizQuestionProgress",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "quizClipUnavailable": "The video clip is unavailable.",
+  "@quizClipUnavailable": {
+    "description": "quizClipUnavailable"
+  },
+  "quizClipError": "Could not play the clip: {details}",
+  "@quizClipError": {
+    "description": "quizClipError",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "quizPlayClip": "Play clip",
+  "@quizPlayClip": {
+    "description": "quizPlayClip"
+  },
+  "quizPauseClip": "Pause",
+  "@quizPauseClip": {
+    "description": "quizPauseClip"
+  },
+  "quizReplayClip": "Replay clip",
+  "@quizReplayClip": {
+    "description": "quizReplayClip"
+  },
+  "quizPromptMultipleChoice": "What does the word「{word}」mean?",
+  "@quizPromptMultipleChoice": {
+    "description": "quizPromptMultipleChoice",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "quizPromptFreeMeaning": "Explain in your own words what is happening in this scene.",
+  "@quizPromptFreeMeaning": {
+    "description": "quizPromptFreeMeaning"
+  },
+  "quizPromptTranslation": "Translate this fragment.",
+  "@quizPromptTranslation": {
+    "description": "quizPromptTranslation"
+  },
+  "quizPromptKanjiMeaning": "What does the kanji「{kanji}」mean?",
+  "@quizPromptKanjiMeaning": {
+    "description": "quizPromptKanjiMeaning",
+    "placeholders": {
+      "kanji": {
+        "type": "String"
+      }
+    }
+  },
+  "quizPromptListening": "Which word can you hear in this clip?",
+  "@quizPromptListening": {
+    "description": "quizPromptListening"
+  },
+  "quizPromptReading": "How do you read the word「{word}」?",
+  "@quizPromptReading": {
+    "description": "quizPromptReading",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "quizPromptCloze": "Fill in the missing word.",
+  "@quizPromptCloze": {
+    "description": "quizPromptCloze"
+  },
+  "quizPromptTrueFalse": "Is this statement true?",
+  "@quizPromptTrueFalse": {
+    "description": "quizPromptTrueFalse"
+  },
+  "quizTrue": "True",
+  "@quizTrue": {
+    "description": "quizTrue"
+  },
+  "quizFalse": "False",
+  "@quizFalse": {
+    "description": "quizFalse"
+  },
+  "quizStatementWord": "The word「{word}」appears in this clip.",
+  "@quizStatementWord": {
+    "description": "quizStatementWord",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "quizFreeHint": "Write your answer in Polish, English or Japanese…",
+  "@quizFreeHint": {
+    "description": "quizFreeHint"
+  },
+  "quizSubmit": "Check",
+  "@quizSubmit": {
+    "description": "quizSubmit"
+  },
+  "quizDontKnow": "I don't know",
+  "@quizDontKnow": {
+    "description": "quizDontKnow"
+  },
+  "quizYourAnswer": "Your answer",
+  "@quizYourAnswer": {
+    "description": "quizYourAnswer"
+  },
+  "quizReferenceTranslation": "Reference translation",
+  "@quizReferenceTranslation": {
+    "description": "quizReferenceTranslation"
+  },
+  "quizReferenceMeaning": "Model answer",
+  "@quizReferenceMeaning": {
+    "description": "quizReferenceMeaning"
+  },
+  "quizKeyWords": "Keywords",
+  "@quizKeyWords": {
+    "description": "quizKeyWords"
+  },
+  "quizTranscript": "Clip transcript",
+  "@quizTranscript": {
+    "description": "quizTranscript"
+  },
+  "quizSelfGradePrompt": "Was your answer a match?",
+  "@quizSelfGradePrompt": {
+    "description": "quizSelfGradePrompt"
+  },
+  "quizSelfGradeCorrect": "Count as correct",
+  "@quizSelfGradeCorrect": {
+    "description": "quizSelfGradeCorrect"
+  },
+  "quizSelfGradeWrong": "Do not count",
+  "@quizSelfGradeWrong": {
+    "description": "quizSelfGradeWrong"
+  },
+  "quizFreeSuggestedCorrect": "Your answer contains the key words.",
+  "@quizFreeSuggestedCorrect": {
+    "description": "quizFreeSuggestedCorrect"
+  },
+  "quizFreeSuggestedWrong": "Some key words are missing — compare with the model answer.",
+  "@quizFreeSuggestedWrong": {
+    "description": "quizFreeSuggestedWrong"
+  },
+  "quizCorrect": "Correct!",
+  "@quizCorrect": {
+    "description": "quizCorrect"
+  },
+  "quizIncorrect": "Incorrect",
+  "@quizIncorrect": {
+    "description": "quizIncorrect"
+  },
+  "quizCorrectAnswer": "Correct answer: {answer}",
+  "@quizCorrectAnswer": {
+    "description": "quizCorrectAnswer",
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
+  "quizExplanation": "Explanation",
+  "@quizExplanation": {
+    "description": "quizExplanation"
+  },
+  "quizNext": "Next",
+  "@quizNext": {
+    "description": "quizNext"
+  },
+  "quizFinish": "Show result",
+  "@quizFinish": {
+    "description": "quizFinish"
+  },
+  "quizSummaryTitle": "Quiz result",
+  "@quizSummaryTitle": {
+    "description": "quizSummaryTitle"
+  },
+  "quizSummaryScore": "{score} / {total}",
+  "@quizSummaryScore": {
+    "description": "quizSummaryScore",
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "quizSummaryPercent": "{percent}% correct",
+  "@quizSummaryPercent": {
+    "description": "quizSummaryPercent",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "quizSummarySaved": "The quiz and result were saved locally.",
+  "@quizSummarySaved": {
+    "description": "quizSummarySaved"
+  },
+  "quizSummaryMissed": "Questions to review",
+  "@quizSummaryMissed": {
+    "description": "quizSummaryMissed"
+  },
+  "quizSummaryByType": "By question type",
+  "@quizSummaryByType": {
+    "description": "quizSummaryByType"
+  },
+  "quizSummarySaveError": "Could not save the result: {details}",
+  "@quizSummarySaveError": {
+    "description": "quizSummarySaveError",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "quizHistoryDeleteError": "Could not delete the quiz: {details}",
+  "@quizHistoryDeleteError": {
+    "description": "quizHistoryDeleteError",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "quizSavingResult": "Saving result…",
+  "@quizSavingResult": {
+    "description": "quizSavingResult"
+  },
+  "quizReviewTitle": "Questions and clips",
+  "@quizReviewTitle": {
+    "description": "quizReviewTitle"
+  },
+  "quizReferenceFallback": "No translation subtitle — use these meanings:",
+  "@quizReferenceFallback": {
+    "description": "quizReferenceFallback"
+  },
+  "quizListeningHint": "You will hear the whole utterance first, then the fragment with the word.",
+  "@quizListeningHint": {
+    "description": "quizListeningHint"
+  },
+  "quizClipFocus": "Play fragment",
+  "@quizClipFocus": {
+    "description": "quizClipFocus"
+  },
+  "quizReviewQuestion": "Question {current}",
+  "@quizReviewQuestion": {
+    "description": "quizReviewQuestion",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "quizGeneratingTranslations": "Translating utterances…",
+  "@quizGeneratingTranslations": {
+    "description": "quizGeneratingTranslations"
+  },
+  "quizSubtitleOffsetLabel": "Subtitle offset (ms)",
+  "@quizSubtitleOffsetLabel": {
+    "description": "quizSubtitleOffsetLabel"
+  },
+  "quizSubtitleOffsetHint": "Use the same offset as in the player. Positive shifts subtitles and clip starts earlier, negative shifts them later.",
+  "@quizSubtitleOffsetHint": {
+    "description": "quizSubtitleOffsetHint"
+  },
+  "quizSubtitleOffsetReset": "Reset",
+  "@quizSubtitleOffsetReset": {
+    "description": "quizSubtitleOffsetReset"
+  },
+  "quizPreviewPlayerTitle": "Subtitle preview",
+  "@quizPreviewPlayerTitle": {
+    "description": "quizPreviewPlayerTitle"
+  },
+  "quizPreviewPlayerHint": "Check subtitle sync with the selected offset before generating the quiz.",
+  "@quizPreviewPlayerHint": {
+    "description": "quizPreviewPlayerHint"
+  },
+  "quizPreviewPlay": "Play",
+  "@quizPreviewPlay": {
+    "description": "quizPreviewPlay"
+  },
+  "quizPreviewPreviousLine": "Previous subtitle",
+  "@quizPreviewPreviousLine": {
+    "description": "quizPreviewPreviousLine"
+  },
+  "quizPreviewNextLine": "Next subtitle",
+  "@quizPreviewNextLine": {
+    "description": "quizPreviewNextLine"
+  },
+  "quizPreviewNoSubtitle": "No subtitle at this position",
+  "@quizPreviewNoSubtitle": {
+    "description": "quizPreviewNoSubtitle"
+  },
+  "quizPreviewOffset": "Offset: {offset} ms",
+  "@quizPreviewOffset": {
+    "description": "quizPreviewOffset",
+    "placeholders": {
+      "offset": {
+        "type": "int"
+      }
+    }
+  },
+  "quizPreviewUnavailable": "Video preview is unavailable.",
+  "@quizPreviewUnavailable": {
+    "description": "quizPreviewUnavailable"
+  },
+  "homeContinueRemove": "Remove from continue watching",
+  "@homeContinueRemove": {
+    "description": "homeContinueRemove"
+  },
+  "homeContinueRemoved": "Removed from continue watching",
+  "@homeContinueRemoved": {
+    "description": "homeContinueRemoved"
+  },
+  "homeContinueUndo": "Undo",
+  "@homeContinueUndo": {
+    "description": "homeContinueUndo"
+  },
+  "homeContinuePrevious": "Previous",
+  "@homeContinuePrevious": {
+    "description": "homeContinuePrevious"
+  },
+  "homeContinueNext": "Next",
+  "@homeContinueNext": {
+    "description": "homeContinueNext"
+  },
+  "quizAudioTrackLabel": "Audio language",
+  "@quizAudioTrackLabel": {
+    "description": "quizAudioTrackLabel"
+  },
+  "quizAudioTrackHint": "Choose the audio track used for clips and the preview player.",
+  "@quizAudioTrackHint": {
+    "description": "quizAudioTrackHint"
+  },
+  "quizAudioDefaultTrack": "Default audio track",
+  "@quizAudioDefaultTrack": {
+    "description": "quizAudioDefaultTrack"
+  },
+  "quizAudioDefaultBadge": "default",
+  "@quizAudioDefaultBadge": {
+    "description": "quizAudioDefaultBadge"
+  },
+  "quizAudioTrackNumber": "Track {number}",
+  "@quizAudioTrackNumber": {
+    "description": "quizAudioTrackNumber",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "quizSubtitleTrackLabel": "Subtitle source",
+  "@quizSubtitleTrackLabel": {
+    "description": "quizSubtitleTrackLabel"
+  },
+  "quizSubtitleTrackHint": "Choose an existing subtitle file, import another file, or generate subtitles from transcription.",
+  "@quizSubtitleTrackHint": {
+    "description": "quizSubtitleTrackHint"
+  },
+  "quizSubtitlePickFile": "Choose file…",
+  "@quizSubtitlePickFile": {
+    "description": "quizSubtitlePickFile"
+  },
+  "quizSubtitleGenerate": "Generate from transcription",
+  "@quizSubtitleGenerate": {
+    "description": "quizSubtitleGenerate"
+  },
+  "quizSubtitleGeneratedBadge": "transcription",
+  "@quizSubtitleGeneratedBadge": {
+    "description": "quizSubtitleGeneratedBadge"
+  },
+  "quizSubtitlePrimaryBadge": "primary",
+  "@quizSubtitlePrimaryBadge": {
+    "description": "quizSubtitlePrimaryBadge"
+  },
+  "quizNoSubtitleTracks": "No subtitles. Choose a file or generate from transcription.",
+  "@quizNoSubtitleTracks": {
+    "description": "quizNoSubtitleTracks"
+  },
+  "quizSubtitleAdded": "Subtitles added",
+  "@quizSubtitleAdded": {
+    "description": "quizSubtitleAdded"
   }
 }

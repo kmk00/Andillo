@@ -1,5 +1,84 @@
 # Changelog
 
+## 1.5.0 — 2027-01-01
+
+### Clip quiz ("Sprawdzian")
+- Fixed word-meaning choices using part-of-speech tags (e.g. “noun”) instead
+  of dictionary meanings; glossary extraction now skips tags and examples.
+- Free-response reference answers use clean meanings and clearly mark when no
+  translation subtitle is available.
+- Added a subtitle offset control (ms, ± buttons and text field) in the quiz
+  setup before generation so clips and listening focus fragments are cut with
+  the same offset as the player. The offset is saved with the quiz and reused
+  as the default for the next quiz on that episode (schema v14 adds
+  `quizzes.subtitle_offset_ms`).
+- Added a mini preview player in the quiz setup: play/pause, scrub slider,
+  previous/next subtitle line buttons and a live subtitle overlay (Japanese +
+  translation if available) that updates immediately when the offset changes.
+- Quiz setup now lets the learner choose the **audio track** used by clips and
+  the preview player (Japanese is preferred by default when available), and the
+  **subtitle source**: any existing subtitle track, a newly imported subtitle
+  file, or subtitles generated from Whisper transcription using the selected
+  audio track. Choices are saved with the quiz; schema v15 adds
+  `quizzes.audio_track` while the selected subtitle track uses
+  `quizzes.source_track_id`.
+- Quiz Japanese text and answer choices no longer dim or underline known
+  words; dictionary lookups in the quiz now require holding **Shift** while
+  hovering.
+- Single-kana stutter/interjection fragments (e.g. the `ど` from `ど… どうも`
+  or `あ` from `あ… あの時？`) are no longer accepted as target vocabulary.
+- Quiz generation now strips fansub speaker labels (`（四葉）`, `(Yotsuba)`)
+  and skips useless onomatopoeia/filler-only lines such as `むむむむ…`,
+  `ドキドキ`, `ああ～ッ` or `うーん`, so they no longer become questions.
+- Level filtering now targets words from the selected JLPT levels without
+  discarding lines that merely contain harder supporting words, so a 20-question
+  N5 quiz can use 20 different clips (easier clips are still preferred first).
+- Every clip is used by at most one question; duplicate clips, questions and
+  target words are no longer generated.
+- Clips have a longer lead-in/tail so the first word is not cut off.
+- Listening questions play the whole utterance first and then the fragment
+  containing the target word, with a manual “Play fragment” control.
+- Quiz summary and saved quiz history include a “Questions and clips” preview
+  with the clip for each question.
+- When an episode has no translation subtitle track, quiz generation asks the
+  active AI profile (if available) for translations of the whole utterances and
+  stores them with the quiz, so feedback, missed-question cards and the review
+  list show the full translation. Generation still works offline when AI is
+  unavailable or fails.
+- New **Sprawdzian** mode for every library episode: short video clips are cut
+  from the episode with `ffmpeg` and turned into a generated quiz.
+- Mixable JLPT levels (N5–N1), question count and eight task types: ABCD word
+  meaning, writing what a scene is about, translation, kanji meaning, listening
+  word choice, reading, cloze and true/false.
+- Free-form answers show a model answer, keywords and a heuristic hint before
+  the learner confirms the grade.
+- Every generated quiz (questions + clip paths) and every completed attempt
+  (answers + score) is saved locally. Saved quizzes can be replayed with the
+  same clips or regenerated as a new quiz.
+- Added `quizzes` and `quiz_attempts` tables (schema v13). Generated clips live
+  in `quizzes/` and are included in ZIP backups and restores.
+- Japanese text in quiz prompts, choices, transcripts, answers and the question
+  preview now supports dictionary hover lookups; answer buttons still select on
+  click. Quiz screen typography is 20% larger for easier reading.
+- Kanji-meaning questions work with term-only dictionaries such as Jitendex:
+  when no kanji bank is installed, kanji meanings and distractors are derived
+  from single-character dictionary entries.
+
+### Home
+- **Continue watching** on the home screen is now a draggable horizontal slider
+  with a visible scrollbar and previous/next arrow buttons (up to 20 entries).
+- Each continue-watching card has a remove button; removing clears the saved
+  resume position without deleting the episode or watched statistics, and the
+  snackbar offers an Undo action.
+
+### Dictionary
+- Kanji-only Yomitan dictionaries such as KANJIDIC (ZIP with `kanji_bank_*`
+  but no `term_bank_*`) now import successfully.
+- Kana input now resolves through dictionary readings (`ごはん` → `ご飯`,
+  `おかえりなさい` → `お帰りなさい`) and deinflection respects part-of-speech
+  tags, so lookups no longer split valid words or pick bogus deinflected
+  matches (e.g. `はんでき` → `はぶ`, `します` → `しる`).
+
 ## 1.4.6 — 2026-12-21
 
 ### Card media job recovery

@@ -53,6 +53,7 @@ class AsrSubtitleService {
   Future<SubtitleTrack> generateForEpisode({
     required String episodeId,
     String language = 'ja',
+    int audioTrack = 0,
     String? executable,
     String? modelPath,
     bool setPrimary = true,
@@ -83,6 +84,7 @@ class AsrSubtitleService {
       media: File(episode.videoPath),
       output: output,
       language: language,
+      audioTrack: audioTrack,
       executable: executable,
       modelPath: modelPath,
       cancellation: cancellation,

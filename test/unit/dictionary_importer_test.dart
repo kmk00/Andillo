@@ -8,6 +8,7 @@ import 'package:andillo/core/dictionary/dictionary_service.dart';
 import 'package:andillo/core/dictionary/models.dart';
 import 'package:andillo/core/dictionary/yomitan_importer.dart';
 import 'package:andillo/core/subtitles/models.dart';
+import 'package:archive/archive.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers/fixtures.dart';
@@ -49,6 +50,47 @@ void main() {
 
     final expressions = await repository.getExpressions({sources.single.id});
     expect(expressions, containsAll(['食べる', '映画', '友達', '見る']));
+  });
+
+  test('imports a kanji-only Yomitan dictionary such as KANJIDIC', () async {
+    final archive = Archive();
+    void addJson(String name, Object value) {
+      final bytes = utf8.encode(jsonEncode(value));
+      archive.addFile(ArchiveFile(name, bytes.length, bytes));
+    }
+
+    addJson('index.json', {
+      'title': 'KANJIDIC test',
+      'format': 3,
+      'revision': 'test',
+    });
+    addJson('kanji_bank_1.json', [
+      [
+        '亜',
+        'ア',
+        'つ.ぐ',
+        'jouyou',
+        ['Asia', 'rank next'],
+        {'strokes': '7'},
+      ],
+    ]);
+
+    final directory = Directory.systemTemp.createTempSync('andillo-kanjidic-');
+    final file = File('${directory.path}/KANJIDIC.zip')
+      ..writeAsBytesSync(ZipEncoder().encode(archive));
+    try {
+      final source = await YomitanImporter(database).importZip(file);
+      expect(source.name, 'KANJIDIC test');
+      expect(source.termCount, 0);
+      expect(source.kanjiCount, 1);
+
+      await service.refresh();
+      final kanji = await service.getKanji('亜');
+      expect(kanji, hasLength(1));
+      expect(kanji.single.meanings, contains('Asia'));
+    } finally {
+      directory.deleteSync(recursive: true);
+    }
   });
 
   test('deinflects common forms', () {

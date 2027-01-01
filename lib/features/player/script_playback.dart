@@ -34,11 +34,18 @@ abstract interface class ScriptPlayback {
   Future<void> dispose();
 }
 
+/// Optional capability for playback implementations that can switch the
+/// selected audio stream.
+abstract interface class AudioTrackSelectablePlayback {
+  Future<void> selectAudioTrack(int audioTrackIndex);
+}
+
 /// Production [ScriptPlayback] backed by `media_kit`.
 ///
 /// It deliberately disables embedded subtitles: the script view renders its
 /// own subtitle lines from the library database.
-class MediaKitScriptPlayback implements ScriptPlayback {
+class MediaKitScriptPlayback
+    implements ScriptPlayback, AudioTrackSelectablePlayback {
   MediaKitScriptPlayback() {
     MediaKit.ensureInitialized();
     _player = Player();
@@ -51,12 +58,19 @@ class MediaKitScriptPlayback implements ScriptPlayback {
         _hasVideoController.add(hasVideo);
       }
     });
+    _tracksSubscription = _player.stream.tracks.listen((tracks) {
+      _audioTracks = tracks.audio
+          .where((track) => track.id != 'auto' && track.id != 'no')
+          .toList(growable: false);
+    });
   }
 
   late final Player _player;
   late final VideoController _videoController;
   final _hasVideoController = StreamController<bool>.broadcast();
   StreamSubscription<int?>? _widthSubscription;
+  StreamSubscription<Tracks>? _tracksSubscription;
+  List<AudioTrack> _audioTracks = const [];
   var _hasVideo = true;
 
   @override
@@ -107,6 +121,20 @@ class MediaKitScriptPlayback implements ScriptPlayback {
   }
 
   @override
+  Future<void> selectAudioTrack(int audioTrackIndex) async {
+    var tracks = _audioTracks;
+    if (tracks.isEmpty) {
+      tracks = _player.state.tracks.audio
+          .where((track) => track.id != 'auto' && track.id != 'no')
+          .toList(growable: false);
+    }
+    if (audioTrackIndex < 0 || audioTrackIndex >= tracks.length) {
+      return;
+    }
+    await _player.setAudioTrack(tracks[audioTrackIndex]);
+  }
+
+  @override
   Future<void> playOrPause() => _player.playOrPause();
 
   @override
@@ -115,6 +143,7 @@ class MediaKitScriptPlayback implements ScriptPlayback {
   @override
   Future<void> dispose() async {
     await _widthSubscription?.cancel();
+    await _tracksSubscription?.cancel();
     await _hasVideoController.close();
     await _player.dispose();
   }

@@ -42,12 +42,14 @@ WHERE type = 'table'
     'inventory',
     'jlpt_episode_stats',
     'jlpt_episode_words',
-    'jlpt_show_stats'
+    'jlpt_show_stats',
+    'quiz_attempts',
+    'quizzes'
   )
 ORDER BY name
 ''').get();
 
-    expect(database.schemaVersion, 12);
+    expect(database.schemaVersion, 15);
     expect(rows.map((row) => row.read<String>('name')), [
       'achievements',
       'ai_cache',
@@ -74,6 +76,8 @@ ORDER BY name
       'note_media',
       'note_tags',
       'notes',
+      'quiz_attempts',
+      'quizzes',
       'reviews',
       'saved_filters',
       'shop_items',

@@ -46,11 +46,11 @@ class YomitanImporter {
     }
 
     final termBanks = _banks(archive, 'term_bank');
-    if (termBanks.isEmpty) {
-      throw const FormatException('No term banks found');
-    }
     final kanjiBanks = _banks(archive, 'kanji_bank');
     final metaBanks = _banks(archive, 'meta_bank');
+    if (termBanks.isEmpty && kanjiBanks.isEmpty) {
+      throw const FormatException('No term or kanji banks found');
+    }
 
     final now = DateTime.now();
     final sourceId = _uuid.v4();
