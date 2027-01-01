@@ -123,7 +123,12 @@ void main() {
     await tester.pumpAndSettle();
     expect(scrollable.position.pixels, greaterThan(0));
 
-    await tester.tap(find.byKey(const ValueKey('home-continue-remove-ep-3')));
+    final removeButton = find.byKey(
+      const ValueKey('home-continue-remove-ep-3'),
+    );
+    await tester.ensureVisible(removeButton);
+    await tester.pumpAndSettle();
+    await tester.tap(removeButton);
     await tester.pumpAndSettle();
     expect(find.text('Removed from continue watching'), findsOneWidget);
     expect(
