@@ -335,6 +335,7 @@ void main() {
     await tester.pump();
     expect(find.text('Select at least one question type.'), findsNothing);
 
+    expect(find.text('100'), findsOneWidget);
     await tester.tap(find.text('15'));
     await tester.pump();
 

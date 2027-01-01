@@ -989,6 +989,96 @@ void main() {
     expect(base.single.focusEndMs! - shifted.single.focusEndMs!, 800);
   });
 
+  test('can reach up to 100 questions when material allows', () async {
+    final questions = await generator().generate(
+      config: const QuizConfig(
+        levels: {JlptLevel.n5, JlptLevel.n4},
+        questionCount: 100,
+      ),
+      source: source(),
+    );
+    expect(questions.length, greaterThan(20));
+    expect(questions.length, lessThanOrEqualTo(100));
+    final fingerprints = questions.map(quizQuestionFingerprint).toSet();
+    expect(fingerprints, hasLength(questions.length));
+  });
+
+  test(
+    'returns as many questions as possible when material is limited',
+    () async {
+      final questions = await generator().generate(
+        config: const QuizConfig(
+          levels: {JlptLevel.n5},
+          questionCount: 100,
+          types: {
+            QuizQuestionType.multipleChoice,
+            QuizQuestionType.listeningChoice,
+            QuizQuestionType.readingChoice,
+            QuizQuestionType.freeMeaning,
+            QuizQuestionType.translation,
+          },
+        ),
+        source: QuizGenerationSource(
+          episodeId: 'ep-1',
+          lines: [_line(0, 1000, 2500, '映画 見る 友達')],
+          translationLines: [_line(1, 1000, 2500, 'A movie, watch, friend.')],
+          durationMs: 10000,
+        ),
+      );
+      expect(questions.length, greaterThan(1));
+      expect(questions.length, lessThanOrEqualTo(100));
+      final fingerprints = questions.map(quizQuestionFingerprint).toSet();
+      expect(fingerprints, hasLength(questions.length));
+    },
+  );
+
+  test(
+    'second quiz avoids earlier questions and revisits missed ones',
+    () async {
+      final first = await generator().generate(
+        config: const QuizConfig(levels: {JlptLevel.n5, JlptLevel.n4}),
+        source: source(),
+      );
+      expect(first, isNotEmpty);
+      final asked = first.map(quizQuestionFingerprint).toSet();
+      final problem = first.first;
+      final second = await generator().generate(
+        config: const QuizConfig(
+          levels: {JlptLevel.n5, JlptLevel.n4},
+          questionCount: 8,
+        ),
+        source: source(),
+        history: QuizGenerationHistory(
+          askedFingerprints: asked,
+          problematicQuestions: [problem],
+          previousQuestions: first,
+        ),
+      );
+      expect(second, isNotEmpty);
+      expect(second.length, lessThanOrEqualTo(8));
+      final secondFingerprints = second
+          .map(quizQuestionFingerprint)
+          .toList(growable: false);
+      expect(secondFingerprints, contains(quizQuestionFingerprint(problem)));
+      expect(secondFingerprints.toSet(), hasLength(second.length));
+      final revisited = second.firstWhere(
+        (question) =>
+            quizQuestionFingerprint(question) ==
+            quizQuestionFingerprint(problem),
+      );
+      expect(revisited.id, isNot(problem.id));
+      final fresh = secondFingerprints
+          .where(
+            (fingerprint) => fingerprint != quizQuestionFingerprint(problem),
+          )
+          .toList(growable: false);
+      expect(fresh, isNotEmpty);
+      for (final fingerprint in fresh) {
+        expect(asked, isNot(contains(fingerprint)));
+      }
+    },
+  );
+
   test('listening questions keep the focus line timing', () async {
     final questions = await generator().generate(
       config: const QuizConfig(

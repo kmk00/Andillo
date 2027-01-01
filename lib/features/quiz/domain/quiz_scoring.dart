@@ -1,5 +1,32 @@
 import 'dart:math';
 
+import 'package:andillo/features/quiz/domain/quiz_models.dart';
+
+/// Stable content identity used to avoid asking the same question twice in
+/// later quizzes for the same episode. Choices and explanations are ignored so
+/// regenerated questions still match their earlier counterparts.
+String quizQuestionFingerprint(QuizQuestion question) {
+  final parts = <String>[
+    question.type.name,
+    normalizeQuizText(question.sourceText),
+  ];
+  final targetWord = question.targetWord?.trim();
+  if (targetWord != null && targetWord.isNotEmpty) {
+    parts.add('w:${normalizeQuizText(targetWord)}');
+  }
+  final targetKanji = question.targetKanji?.trim();
+  if (targetKanji != null && targetKanji.isNotEmpty) {
+    parts.add('k:${normalizeQuizText(targetKanji)}');
+  }
+  if (question.type == QuizQuestionType.trueFalse) {
+    final statement = question.displayText?.trim();
+    if (statement != null && statement.isNotEmpty) {
+      parts.add('s:${normalizeQuizText(statement)}');
+    }
+  }
+  return parts.join('|');
+}
+
 /// Pure helpers for grading free-form answers and extracting keywords from
 /// reference translations. They intentionally stay language-agnostic enough
 /// for English, Polish and Japanese answers; the UI still lets the learner

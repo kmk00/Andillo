@@ -17,7 +17,7 @@ AI tutor for context-aware explanations.
 </p>
 
 <p align="center">
-  <strong>Version 1.5.1+19</strong> · Linux desktop · Flutter 3.50.2 · Dart 3.14.2
+  <strong>Version 1.6.0+20</strong> · Linux desktop · Flutter 3.50.2 · Dart 3.14.2
 </p>
 
 > The screenshots use *K-On!* and *Gotoubun no Hanayome* episodes with Japanese

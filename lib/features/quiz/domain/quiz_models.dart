@@ -55,6 +55,30 @@ const Set<QuizQuestionType> allQuizQuestionTypes = {
   QuizQuestionType.trueFalse,
 };
 
+/// Upper bound for a single generated quiz. The generator will return fewer
+/// questions when the episode does not contain enough usable material.
+const int maxQuizQuestionCount = 100;
+
+/// Prior quiz context for an episode. Questions already asked are skipped in
+/// favour of fresh material, while questions missed in earlier attempts are
+/// revisited automatically.
+class QuizGenerationHistory {
+  const QuizGenerationHistory({
+    this.askedFingerprints = const <String>{},
+    this.problematicQuestions = const <QuizQuestion>[],
+    this.previousQuestions = const <QuizQuestion>[],
+  });
+
+  /// Fingerprints of every question asked so far for this episode.
+  final Set<String> askedFingerprints;
+
+  /// Questions answered incorrectly in at least one earlier attempt.
+  final List<QuizQuestion> problematicQuestions;
+
+  /// All previously generated questions for this episode, in history order.
+  final List<QuizQuestion> previousQuestions;
+}
+
 class QuizConfig {
   const QuizConfig({
     required this.levels,

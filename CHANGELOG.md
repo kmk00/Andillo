@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.6.0 — 2027-01-01
+
+### Clip quiz ("Sprawdzian")
+- Question count can now be set up to **100** (5, 10, 15, 20, 30, 50, 100).
+  When the episode does not contain enough material for the requested count,
+  the generator returns as many distinct questions as it can build instead of
+  stopping at one question per clip.
+- Subsequent quizzes for the same episode avoid repeating questions that were
+  already asked and reuse previously missed questions (~20% of the quiz when
+  available) so problem items are revisited automatically. If fresh material
+  runs out, remaining slots are filled with the maximum available review
+  questions.
+
 ## 1.5.1 — 2027-01-01
 
 ### Script view

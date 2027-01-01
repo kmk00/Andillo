@@ -124,6 +124,7 @@ class DefaultQuizService implements QuizService {
       onProgress?.call(
         const QuizProgress(stage: QuizGenerationStage.analyzing),
       );
+      final history = await _loadGenerationHistory(episode.id);
       final generated = await _generator.generate(
         config: config,
         source: QuizGenerationSource(
@@ -133,6 +134,7 @@ class DefaultQuizService implements QuizService {
           durationMs: episode.duration?.inMilliseconds,
           subtitleOffsetMs: config.subtitleOffsetMs,
         ),
+        history: history,
       );
 
       final quizId = _uuid.v4();
@@ -279,6 +281,38 @@ class DefaultQuizService implements QuizService {
   Future<void> deleteQuiz(Quiz quiz) async {
     await _repository.deleteQuiz(quiz.id);
     await _clips.deleteClips(quiz.id);
+  }
+
+  Future<QuizGenerationHistory> _loadGenerationHistory(String episodeId) async {
+    final entries = await _repository.listForEpisode(episodeId);
+    final asked = <String>{};
+    final previous = <QuizQuestion>[];
+    final problematic = <QuizQuestion>[];
+    for (final entry in entries) {
+      final wrongQuestionIds = <String>{};
+      for (final attempt in entry.attempts) {
+        for (final answer in attempt.answers) {
+          if (!answer.correct) {
+            wrongQuestionIds.add(answer.questionId);
+          }
+        }
+      }
+      for (final question in entry.quiz.questions) {
+        previous.add(question);
+        final fingerprint = quizQuestionFingerprint(question);
+        if (fingerprint.isNotEmpty) {
+          asked.add(fingerprint);
+        }
+        if (wrongQuestionIds.contains(question.id)) {
+          problematic.add(question);
+        }
+      }
+    }
+    return QuizGenerationHistory(
+      askedFingerprints: asked,
+      problematicQuestions: problematic,
+      previousQuestions: previous,
+    );
   }
 
   QuizQuestion _withTranslation(QuizQuestion question, String translation) {

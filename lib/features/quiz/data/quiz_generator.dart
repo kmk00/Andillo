@@ -58,6 +58,7 @@ class QuizGenerator {
   Future<List<QuizQuestion>> generate({
     required QuizConfig config,
     required QuizGenerationSource source,
+    QuizGenerationHistory history = const QuizGenerationHistory(),
   }) async {
     if (config.levels.isEmpty ||
         config.types.isEmpty ||
@@ -163,6 +164,7 @@ class QuizGenerator {
       repository: _repository,
       random: _random,
       uuid: _uuid,
+      history: history,
     );
     final questions = await run.build();
     if (questions.isEmpty) {
@@ -554,6 +556,7 @@ class _GenerationRun {
     required this.repository,
     required this.random,
     required this.uuid,
+    required this.history,
   });
 
   final QuizConfig config;
@@ -562,6 +565,7 @@ class _GenerationRun {
   final QuizRepository repository;
   final Random random;
   final Uuid uuid;
+  final QuizGenerationHistory history;
 
   late final List<_Word> _poolWords;
   Map<String, QuizKanji>? _kanjiPool;
@@ -599,44 +603,219 @@ class _GenerationRun {
       ...knownHard,
     ];
 
-    final questions = <QuizQuestion>[];
+    final desired = min(config.questionCount, maxQuizQuestionCount);
+    final asked = history.askedFingerprints;
+    final fresh = <QuizQuestion>[];
+    final freshFingerprints = <String>{};
     final usedExpressions = <String>{};
     final usedClips = <int>{};
     final usedTexts = <String>{};
     var typeIndex = 0;
 
-    for (final candidate in ordered) {
-      if (questions.length >= config.questionCount) {
-        break;
+    Future<bool> tryAddFresh(
+      _Candidate candidate, {
+      required bool skipUsedClip,
+      required bool skipUsedText,
+      required bool skipUsedExpression,
+    }) async {
+      if (fresh.length >= desired) {
+        return false;
       }
-      if (usedClips.contains(candidate.clip.order)) {
-        continue;
+      if (skipUsedClip && usedClips.contains(candidate.clip.order)) {
+        return false;
       }
       final expressionKey = normalizeQuizText(candidate.word.expression);
       final textKey = normalizeQuizText(candidate.clip.text);
       if (expressionKey.isEmpty ||
-          usedExpressions.contains(expressionKey) ||
-          usedTexts.contains(textKey)) {
-        continue;
+          (skipUsedExpression && usedExpressions.contains(expressionKey)) ||
+          (skipUsedText && usedTexts.contains(textKey))) {
+        return false;
       }
       for (var offset = 0; offset < enabledTypes.length; offset++) {
         final type = enabledTypes[(typeIndex + offset) % enabledTypes.length];
         final question = await _buildQuestion(type, candidate);
-        if (question != null) {
-          questions.add(question);
-          usedExpressions.add(expressionKey);
-          usedClips.add(candidate.clip.order);
-          usedTexts.add(textKey);
-          typeIndex = (typeIndex + offset + 1) % enabledTypes.length;
+        if (question == null) {
+          continue;
+        }
+        final fingerprint = quizQuestionFingerprint(question);
+        if (fingerprint.isEmpty ||
+            asked.contains(fingerprint) ||
+            freshFingerprints.contains(fingerprint)) {
+          continue;
+        }
+        fresh.add(question);
+        freshFingerprints.add(fingerprint);
+        usedExpressions.add(expressionKey);
+        usedClips.add(candidate.clip.order);
+        usedTexts.add(textKey);
+        typeIndex = (typeIndex + offset + 1) % enabledTypes.length;
+        return true;
+      }
+      return false;
+    }
+
+    // Pass 1: one question per clip, distinct target words and clip texts.
+    // This preserves the original preference for clip variety.
+    for (final candidate in ordered) {
+      if (fresh.length >= desired) {
+        break;
+      }
+      await tryAddFresh(
+        candidate,
+        skipUsedClip: true,
+        skipUsedText: true,
+        skipUsedExpression: true,
+      );
+    }
+
+    // Large quizzes and follow-up quizzes for the same episode may revisit a
+    // clip with another word or question type when unique clips are exhausted.
+    final allowClipReuse =
+        desired > 20 ||
+        history.askedFingerprints.isNotEmpty ||
+        history.problematicQuestions.isNotEmpty ||
+        history.previousQuestions.isNotEmpty;
+    if (allowClipReuse) {
+      // Pass 2: reuse clips with other not-yet-tested target words.
+      for (final candidate in ordered) {
+        if (fresh.length >= desired) {
+          break;
+        }
+        await tryAddFresh(
+          candidate,
+          skipUsedClip: false,
+          skipUsedText: false,
+          skipUsedExpression: true,
+        );
+      }
+
+      // Pass 3: reuse clips and words with other enabled question types. Repeat
+      // until every type/word combination has been used so a short episode
+      // still yields as many distinct questions as its material allows.
+      for (var pass = 0; pass < 32 && fresh.length < desired; pass++) {
+        var addedInPass = false;
+        for (final candidate in ordered) {
+          if (fresh.length >= desired) {
+            break;
+          }
+          if (await tryAddFresh(
+            candidate,
+            skipUsedClip: false,
+            skipUsedText: false,
+            skipUsedExpression: false,
+          )) {
+            addedInPass = true;
+          }
+        }
+        if (!addedInPass) {
           break;
         }
       }
+    }
+
+    // Previously missed questions are revisited deliberately (about 20% of
+    // the quiz) while the remaining slots favour fresh material.
+    final problemReview = _uniqueReusable(
+      history.problematicQuestions,
+      enabledTypes,
+    );
+    final problemFingerprints = {
+      for (final question in problemReview) quizQuestionFingerprint(question),
+    };
+    final oldReview = _uniqueReusable([
+      for (final question in history.previousQuestions)
+        if (!problemFingerprints.contains(quizQuestionFingerprint(question)))
+          question,
+    ], enabledTypes);
+    final reviewQuota = desired <= 1 || problemReview.isEmpty
+        ? 0
+        : min(problemReview.length, max(1, (desired * 0.2).round()));
+    final freshCap = desired - reviewQuota;
+    final selectedFingerprints = <String>{};
+    final questions = <QuizQuestion>[];
+
+    void addQuestion(QuizQuestion question) {
+      if (questions.length >= desired) {
+        return;
+      }
+      final fingerprint = quizQuestionFingerprint(question);
+      if (fingerprint.isNotEmpty && !selectedFingerprints.add(fingerprint)) {
+        return;
+      }
+      questions.add(question);
+    }
+
+    var freshIndex = 0;
+    while (freshIndex < fresh.length && questions.length < freshCap) {
+      addQuestion(fresh[freshIndex]);
+      freshIndex++;
+    }
+    for (final question in problemReview) {
+      if (questions.length >= desired) {
+        break;
+      }
+      addQuestion(_cloneReused(question));
+    }
+    while (freshIndex < fresh.length && questions.length < desired) {
+      addQuestion(fresh[freshIndex]);
+      freshIndex++;
+    }
+    for (final question in oldReview) {
+      if (questions.length >= desired) {
+        break;
+      }
+      addQuestion(_cloneReused(question));
     }
 
     return [
       for (var index = 0; index < questions.length; index++)
         questions[index].copyWith(index: index),
     ];
+  }
+
+  List<QuizQuestion> _uniqueReusable(
+    List<QuizQuestion> questions,
+    List<QuizQuestionType> enabledTypes,
+  ) {
+    final result = <QuizQuestion>[];
+    final seen = <String>{};
+    for (final question in questions) {
+      if (!enabledTypes.contains(question.type)) {
+        continue;
+      }
+      final fingerprint = quizQuestionFingerprint(question);
+      if (fingerprint.isEmpty || !seen.add(fingerprint)) {
+        continue;
+      }
+      result.add(question);
+    }
+    return result;
+  }
+
+  QuizQuestion _cloneReused(QuizQuestion question) {
+    return QuizQuestion(
+      id: uuid.v4(),
+      index: 0,
+      type: question.type,
+      clipPath: '',
+      startMs: question.startMs,
+      endMs: question.endMs,
+      sourceText: question.sourceText,
+      correctAnswer: question.correctAnswer,
+      displayText: question.displayText,
+      targetWord: question.targetWord,
+      targetReading: question.targetReading,
+      targetKanji: question.targetKanji,
+      choices: question.choices,
+      correctIndex: question.correctIndex,
+      correctBool: question.correctBool,
+      sourceTranslation: question.sourceTranslation,
+      explanation: question.explanation,
+      acceptedKeywords: question.acceptedKeywords,
+      focusStartMs: question.focusStartMs,
+      focusEndMs: question.focusEndMs,
+      focusIsLineLevel: question.focusIsLineLevel,
+    );
   }
 
   Future<List<_Word>> _loadTermWords() async {

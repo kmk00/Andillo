@@ -51,7 +51,7 @@ class QuizHubScreen extends ConsumerStatefulWidget {
 }
 
 class _QuizHubScreenState extends ConsumerState<QuizHubScreen> {
-  static const _questionCounts = [5, 10, 15, 20];
+  static const _questionCounts = [5, 10, 15, 20, 30, 50, 100];
 
   Show? _show;
   Episode? _episode;
@@ -959,10 +959,11 @@ class _QuizHubScreenState extends ConsumerState<QuizHubScreen> {
           const SizedBox(height: 16),
           Text(l10n.quizCountLabel, style: theme.textTheme.titleSmall),
           const SizedBox(height: 8),
-          Align(
-            alignment: Alignment.centerLeft,
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
             child: SegmentedButton<int>(
               key: const ValueKey('quiz-count-selector'),
+              showSelectedIcon: false,
               segments: [
                 for (final count in _questionCounts)
                   ButtonSegment<int>(value: count, label: Text('$count')),
