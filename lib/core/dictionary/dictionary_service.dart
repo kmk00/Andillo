@@ -31,6 +31,8 @@ class DictionaryService {
   final DictionaryRepository _repository;
   final Deinflector _deinflector;
 
+  Deinflector get deinflector => _deinflector;
+
   List<DictionarySource> _sources = const [];
   Map<String, DictionarySource> _sourceById = const {};
   Set<String> _enabledSourceIds = const {};

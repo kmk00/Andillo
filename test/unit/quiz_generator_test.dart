@@ -1,7 +1,9 @@
 import 'dart:convert';
+import 'dart:io';
 import 'dart:math';
 
 import 'package:andillo/core/database/app_database.dart';
+import 'package:andillo/core/dictionary/deinflector.dart';
 import 'package:andillo/core/dictionary/models.dart';
 import 'package:andillo/core/subtitles/models.dart';
 import 'package:andillo/features/jlpt/data/jlpt_repository.dart';
@@ -58,6 +60,20 @@ final _words = <String, _Lex>{
   '経験': (reading: 'けいけん', definition: 'experience', level: _n3),
   '概念': (reading: 'がいねん', definition: 'concept', level: _n2),
   'それ': (reading: 'それ', definition: 'that', level: _n5),
+  // Inflected cloze answers need same-POS distractor pools.
+  '残る': (reading: 'のこる', definition: 'to remain', level: _n5),
+  '残す': (reading: 'のこす', definition: 'to leave', level: _n5),
+  '書く': (reading: 'かく', definition: 'to write', level: _n5),
+  '読む': (reading: 'よむ', definition: 'to read', level: _n5),
+};
+
+final _wordRules = <String, List<String>>{
+  '見る': ['v1'],
+  '残る': ['v5r'],
+  '残す': ['v5s'],
+  '書く': ['v5k'],
+  '読む': ['v5m'],
+  '新しい': ['adj-i'],
 };
 
 final _kanji = <String, String>{
@@ -154,6 +170,7 @@ void main() {
   QuizGenerator generator({
     QuizLineAnnotator? annotate,
     bool hasDictionary = true,
+    Deinflector? deinflector,
     int seed = 7,
   }) {
     return QuizGenerator(
@@ -162,6 +179,7 @@ void main() {
       vocabulary: vocabulary,
       jlptRepository: jlpt,
       repository: quizzes,
+      deinflector: deinflector,
       random: Random(seed),
     );
   }
@@ -1079,6 +1097,80 @@ void main() {
     },
   );
 
+  test('cloze answers keep the inflected form from the clip', () async {
+    final deinflector = Deinflector.fromJson(
+      jsonDecode(File('assets/dictionary/deinflect.json').readAsStringSync())
+          as Map<String, dynamic>,
+    );
+    Future<AnnotatedLine> annotate(String text) async {
+      const surface = '残っています';
+      final start = text.indexOf(surface);
+      return AnnotatedLine(
+        text: text,
+        tokens: [
+          if (start > 0)
+            AnnotatedToken(
+              text: text.substring(0, start),
+              start: 0,
+              end: start,
+            ),
+          AnnotatedToken(
+            text: surface,
+            start: start,
+            end: start + surface.length,
+            match: DictionaryMatch(
+              surface: surface,
+              matchedForm: '残る',
+              start: start,
+              end: start + surface.length,
+              entries: const [
+                DictionaryEntry(
+                  sourceId: 'dict-1',
+                  sourceName: 'Test dictionary',
+                  expression: '残る',
+                  reading: 'のこる',
+                  definitions: [GlossaryText('to remain')],
+                  rules: ['v5r'],
+                ),
+              ],
+              reasons: const [],
+              isKnown: false,
+              reading: 'のこる',
+            ),
+          ),
+        ],
+      );
+    }
+
+    final questions =
+        await generator(annotate: annotate, deinflector: deinflector).generate(
+          config: const QuizConfig(
+            levels: {JlptLevel.n5},
+            questionCount: 1,
+            types: {QuizQuestionType.clozeChoice},
+          ),
+          source: QuizGenerationSource(
+            episodeId: 'ep-1',
+            lines: [_line(0, 1000, 2500, 'まだ一花が残っています')],
+            durationMs: 10000,
+          ),
+        );
+    final question = questions.single;
+    expect(question.type, QuizQuestionType.clozeChoice);
+    expect(question.targetWord, '残る');
+    expect(question.correctAnswer, '残っています');
+    expect(question.displayText, 'まだ一花が［…］');
+    expect(question.choices, hasLength(4));
+    expect(question.choices, contains('残っています'));
+    expect(question.choices, isNot(contains('残る')));
+    expect(question.choices, isNot(contains('残す')));
+    for (final choice in question.choices) {
+      expect(choice, endsWith('います'));
+    }
+    expect(question.correctChoice, '残っています');
+    expect(question.explanation, contains('残っています ← 残る'));
+  });
+
   test('listening questions keep the focus line timing', () async {
     final questions = await generator().generate(
       config: const QuizConfig(
@@ -1140,6 +1232,7 @@ QuizLineAnnotator _fakeAnnotator({Set<String> known = const {}}) {
         expression: surface,
         reading: lex.reading,
         definitions: [GlossaryText(lex.definition)],
+        rules: _wordRules[surface] ?? const [],
       );
       tokens.add(
         AnnotatedToken(
@@ -1188,6 +1281,7 @@ Future<void> _seedDictionary(AppDatabase database) async {
               'jlpt-${entry.value.level.label.toLowerCase()}',
             ),
             termTags: Value('jlpt-${entry.value.level.label.toLowerCase()}'),
+            rules: Value(_wordRules[entry.key]?.join(',')),
             glossaryJson: jsonEncode([entry.value.definition]),
           ),
       ])

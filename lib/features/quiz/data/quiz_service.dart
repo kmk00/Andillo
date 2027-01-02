@@ -420,6 +420,7 @@ final FutureProvider<QuizService> quizServiceProvider =
         vocabulary: vocabulary,
         jlptRepository: ref.watch(jlptRepositoryProvider),
         repository: repository,
+        deinflector: dictionary.deinflector,
       );
       final locale =
           ref.watch(localeProvider)?.languageCode ??

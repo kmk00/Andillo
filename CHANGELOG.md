@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.6.1 — 2027-01-02
+
+### Clip quiz ("Sprawdzian")
+- Cloze questions now use the inflected form from the clip as the correct
+  answer (e.g. `残っています` instead of dictionary `残る`) and inflect the
+  three distractors into the same grammatical form. The explanation shows both
+  the in-clip form and the dictionary headword.
+
 ## 1.6.0 — 2027-01-01
 
 ### Clip quiz ("Sprawdzian")

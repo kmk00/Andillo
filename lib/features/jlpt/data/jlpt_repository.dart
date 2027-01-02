@@ -212,6 +212,7 @@ SELECT
   t.expression AS expression,
   t.reading AS reading,
   t.definition_tags AS definition_tags,
+  t.rules AS rules,
   t.term_tags AS term_tags,
   t.glossary_json AS glossary_json,
   t.score AS score,
@@ -250,6 +251,7 @@ SELECT
   t.expression AS expression,
   t.reading AS reading,
   t.definition_tags AS definition_tags,
+  t.rules AS rules,
   t.term_tags AS term_tags,
   t.glossary_json AS glossary_json,
   t.score AS score,
@@ -303,6 +305,7 @@ LIMIT ?
     }
     final tags = <String>[
       ..._splitTags(row.readNullable<String>('definition_tags')),
+      ..._splitTags(row.readNullable<String>('rules')),
       ..._splitTags(row.readNullable<String>('term_tags')),
     ];
     return JlptTerm(
@@ -313,6 +316,7 @@ LIMIT ?
       sourceName: row.read<String>('source_name'),
       score: row.read<int>('score'),
       priority: row.read<int>('priority'),
+      tags: tags,
     );
   }
 

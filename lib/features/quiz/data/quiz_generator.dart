@@ -2,6 +2,7 @@
 // ignore_for_file: prefer_initializing_formals
 import 'dart:math';
 
+import 'package:andillo/core/dictionary/deinflector.dart';
 import 'package:andillo/core/dictionary/models.dart';
 import 'package:andillo/core/subtitles/models.dart';
 import 'package:andillo/features/jlpt/data/jlpt_repository.dart';
@@ -37,6 +38,7 @@ class QuizGenerator {
     required JlptVocabulary vocabulary,
     required JlptRepository jlptRepository,
     required QuizRepository repository,
+    Deinflector? deinflector,
     Random? random,
     Uuid? uuid,
   }) : _annotate = annotate,
@@ -44,6 +46,7 @@ class QuizGenerator {
        _vocabulary = vocabulary,
        _jlptRepository = jlptRepository,
        _repository = repository,
+       _deinflector = deinflector,
        _random = random ?? Random(),
        _uuid = uuid ?? const Uuid();
 
@@ -52,6 +55,7 @@ class QuizGenerator {
   final JlptVocabulary _vocabulary;
   final JlptRepository _jlptRepository;
   final QuizRepository _repository;
+  final Deinflector? _deinflector;
   final Random _random;
   final Uuid _uuid;
 
@@ -162,6 +166,7 @@ class QuizGenerator {
       clips: clips,
       jlptRepository: _jlptRepository,
       repository: _repository,
+      deinflector: _deinflector,
       random: _random,
       uuid: _uuid,
       history: history,
@@ -427,6 +432,10 @@ class QuizGenerator {
         if (definitionEntry != null) ...definitionEntry.tags,
         if (definitionEntry != null) ...definitionEntry.termTags,
       ];
+      final posMask = DictionaryPos.maskForTags([
+        if (definitionEntry != null) ...definitionEntry.rules,
+        ...tags,
+      ]);
       final level = _vocabulary.resolve(
         expression: expression,
         reading: reading,
@@ -461,6 +470,7 @@ class QuizGenerator {
         surfaces: [if (surface.isNotEmpty) surface],
         startOffset: token.start,
         endOffset: token.end,
+        posMask: posMask,
       );
     }
 
@@ -485,6 +495,7 @@ class _Word {
     required this.surfaces,
     this.startOffset,
     this.endOffset,
+    this.posMask = 0,
   });
 
   final String expression;
@@ -498,6 +509,10 @@ class _Word {
   final int? startOffset;
   final int? endOffset;
 
+  /// Part-of-speech mask used to inflect distraction words into the same
+  /// grammatical form as the word in the clip.
+  final int posMask;
+
   _Word withSurface(String surface) {
     return _Word(
       expression: expression,
@@ -508,6 +523,7 @@ class _Word {
       surfaces: [...surfaces, surface],
       startOffset: startOffset,
       endOffset: endOffset,
+      posMask: posMask,
     );
   }
 }
@@ -554,6 +570,7 @@ class _GenerationRun {
     required this.clips,
     required this.jlptRepository,
     required this.repository,
+    required this.deinflector,
     required this.random,
     required this.uuid,
     required this.history,
@@ -563,6 +580,7 @@ class _GenerationRun {
   final List<_Clip> clips;
   final JlptRepository jlptRepository;
   final QuizRepository repository;
+  final Deinflector? deinflector;
   final Random random;
   final Uuid uuid;
   final QuizGenerationHistory history;
@@ -841,6 +859,7 @@ class _GenerationRun {
             level: term.level ?? level,
             known: false,
             surfaces: const [],
+            posMask: DictionaryPos.maskForTags(term.tags),
           ),
         );
       }
@@ -1158,27 +1177,86 @@ class _GenerationRun {
     if (surface == null) {
       return null;
     }
-    final correct = word.expression.trim();
+    final expression = word.expression.trim();
+    if (expression.isEmpty) {
+      return null;
+    }
+    final correct = surface.trim();
     if (correct.isEmpty) {
       return null;
     }
-    final data = _choiceData(
-      correct,
-      _poolWords.map((item) => item.expression),
-    );
-    if (data == null) {
-      return null;
+    final List<String> choices;
+    final int correctIndex;
+    if (correct == expression) {
+      final data = _choiceData(
+        correct,
+        _poolWords.map((item) => item.expression),
+      );
+      if (data == null) {
+        return null;
+      }
+      choices = data.choices;
+      correctIndex = data.index;
+    } else {
+      final deinflector = this.deinflector;
+      if (deinflector == null) {
+        return null;
+      }
+      final path = deinflector.findDeinflectionPath(
+        surface,
+        expression,
+        posMask: word.posMask,
+      );
+      if (path == null || path.isEmpty) {
+        return null;
+      }
+      final seen = <String>{normalizeQuizText(correct)};
+      final distractors = <String>[];
+      final candidates = <_Word>[
+        for (final item in _poolWords)
+          if (item.posMask != 0 &&
+              item.expression.trim().isNotEmpty &&
+              item.expression.trim() != expression)
+            item,
+      ]..shuffle(random);
+      for (final item in candidates) {
+        final form = deinflector.inflectWithPath(
+          path,
+          targetDictionaryForm: item.expression.trim(),
+          targetPosMask: item.posMask,
+        );
+        if (form == null) {
+          continue;
+        }
+        final normalized = normalizeQuizText(form);
+        if (normalized.isEmpty || !seen.add(normalized)) {
+          continue;
+        }
+        if (clip.text.contains(form)) {
+          continue;
+        }
+        distractors.add(form);
+        if (distractors.length == 3) {
+          break;
+        }
+      }
+      if (distractors.length < 3) {
+        return null;
+      }
+      final options = <String>[correct, ...distractors]..shuffle(random);
+      choices = List.unmodifiable(options);
+      correctIndex = options.indexOf(correct);
     }
     return _question(
       clip: clip,
       type: QuizQuestionType.clozeChoice,
       correctAnswer: correct,
       displayText: clip.text.replaceFirst(surface, '［…］'),
-      targetWord: correct,
+      targetWord: expression,
       targetReading: word.reading,
-      choices: data.choices,
-      correctIndex: data.index,
-      explanation: _wordExplanation(word),
+      choices: choices,
+      correctIndex: correctIndex,
+      explanation: _wordExplanation(word, surface: correct),
     );
   }
 
@@ -1320,12 +1398,17 @@ class _GenerationRun {
     return '';
   }
 
-  static String _wordExplanation(_Word word) {
+  static String _wordExplanation(_Word word, {String? surface}) {
     final expression = word.expression.trim();
     final reading = word.reading?.trim();
-    final head = reading != null && reading.isNotEmpty && reading != expression
+    final baseHead =
+        reading != null && reading.isNotEmpty && reading != expression
         ? '$expression（$reading）'
         : expression;
+    final form = surface?.trim();
+    final head = form != null && form.isNotEmpty && form != expression
+        ? '$form ← $baseHead'
+        : baseHead;
     final definition = word.definition.trim();
     return definition.isEmpty ? head : '$head — $definition';
   }

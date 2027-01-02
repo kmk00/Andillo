@@ -144,6 +144,7 @@ class JlptTerm {
     this.sourceName = '',
     this.score = 0,
     this.priority = 0,
+    this.tags = const [],
   });
 
   final String expression;
@@ -153,6 +154,7 @@ class JlptTerm {
   final String sourceName;
   final int score;
   final int priority;
+  final List<String> tags;
 
   bool get hasDefinition => definition != null && definition!.isNotEmpty;
   bool get hasReading =>
